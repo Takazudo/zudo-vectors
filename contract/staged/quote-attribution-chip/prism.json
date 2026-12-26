@@ -1,0 +1,265 @@
+{
+  "id": "quote-attribution-chip",
+  "family": "prism",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original MIT drawing for zudo-vectors V008, quote-attribution-chip — overlapping chromatic facets. Constructed from the batch 04 brief without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "sea": "#196fa1",
+    "rose": "#ab3b6c",
+    "iris": "#6649ac",
+    "portrait": {
+      "input": "avatarColor"
+    },
+    "type": {
+      "input": "textColor"
+    },
+    "bg": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      130,
+      32
+    ]
+  },
+  "regions": {
+    "name": {
+      "kind": "text",
+      "box": [
+        69,
+        17,
+        153,
+        18
+      ]
+    },
+    "role": {
+      "kind": "text",
+      "box": [
+        69,
+        36,
+        153,
+        14
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 0.26,
+      "d": [
+        [
+          "M",
+          25,
+          4
+        ],
+        [
+          "L",
+          256,
+          10
+        ],
+        [
+          "L",
+          240,
+          60
+        ],
+        [
+          "L",
+          4,
+          55
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "bg"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.74,
+      "d": [
+        [
+          "M",
+          25,
+          4
+        ],
+        [
+          "L",
+          256,
+          10
+        ],
+        [
+          "L",
+          240,
+          60
+        ],
+        [
+          "L",
+          4,
+          55
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          30,
+          16
+        ],
+        [
+          "L",
+          230,
+          16
+        ],
+        [
+          "L",
+          236,
+          22
+        ],
+        [
+          "L",
+          236,
+          42
+        ],
+        [
+          "L",
+          230,
+          48
+        ],
+        [
+          "L",
+          30,
+          48
+        ],
+        [
+          "L",
+          24,
+          42
+        ],
+        [
+          "L",
+          24,
+          22
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "portrait"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.68,
+      "d": [
+        [
+          "M",
+          218,
+          14
+        ],
+        [
+          "L",
+          230,
+          2
+        ],
+        [
+          "L",
+          242,
+          14
+        ],
+        [
+          "L",
+          230,
+          26
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "sea"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.62,
+      "d": [
+        [
+          "M",
+          212.0,
+          22.4
+        ],
+        [
+          "L",
+          237.2,
+          2
+        ],
+        [
+          "L",
+          232.4,
+          26
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "rose"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.76,
+      "d": [
+        [
+          "M",
+          218,
+          14
+        ],
+        [
+          "L",
+          237.2,
+          2
+        ],
+        [
+          "L",
+          230,
+          26
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "iris"
+    },
+    {
+      "kind": "circle",
+      "opacity": 1,
+      "cx": 35,
+      "cy": 32,
+      "r": 19,
+      "fill": "portrait"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "name",
+      "fontSize": 16,
+      "content": [
+        "name"
+      ],
+      "fill": "type"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "role",
+      "fontSize": 12,
+      "content": [
+        "role"
+      ],
+      "fill": "type"
+    }
+  ]
+}

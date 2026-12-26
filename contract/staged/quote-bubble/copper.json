@@ -1,0 +1,420 @@
+{
+  "id": "quote-bubble",
+  "family": "copper",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original MIT drawing for zudo-vectors V008, quote-bubble — metal inlay. Constructed from the batch 04 brief without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28",
+    "spot": "#9a4919",
+    "bg": {
+      "input": "bg"
+    },
+    "type": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "tail": [
+      {
+        "input": "tailPosition",
+        "cases": [
+          41,
+          279,
+          41,
+          279
+        ]
+      },
+      {
+        "input": "tailPosition",
+        "cases": [
+          145,
+          145,
+          5,
+          5
+        ]
+      }
+    ]
+  },
+  "regions": {
+    "quote": {
+      "kind": "text",
+      "box": [
+        78,
+        53,
+        191,
+        24
+      ]
+    },
+    "attribution": {
+      "kind": "text",
+      "box": [
+        102,
+        80,
+        155,
+        19
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 0.88,
+      "d": [
+        [
+          "M",
+          48,
+          104
+        ],
+        [
+          "Q",
+          59,
+          120,
+          41,
+          145
+        ],
+        [
+          "Q",
+          77,
+          133,
+          89,
+          108
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "tailPosition",
+        "equals": "bottom-left"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.88,
+      "d": [
+        [
+          "M",
+          272,
+          104
+        ],
+        [
+          "Q",
+          261,
+          120,
+          279,
+          145
+        ],
+        [
+          "Q",
+          243,
+          133,
+          231,
+          108
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "tailPosition",
+        "equals": "bottom-right"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.88,
+      "d": [
+        [
+          "M",
+          48,
+          46
+        ],
+        [
+          "Q",
+          59,
+          30,
+          41,
+          5
+        ],
+        [
+          "Q",
+          77,
+          17,
+          89,
+          42
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "tailPosition",
+        "equals": "top-left"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.88,
+      "d": [
+        [
+          "M",
+          272,
+          46
+        ],
+        [
+          "Q",
+          261,
+          30,
+          279,
+          5
+        ],
+        [
+          "Q",
+          243,
+          17,
+          231,
+          42
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "tailPosition",
+        "equals": "top-right"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.26,
+      "d": [
+        [
+          "M",
+          51,
+          33
+        ],
+        [
+          "L",
+          269,
+          33
+        ],
+        [
+          "Q",
+          305,
+          33,
+          305,
+          69
+        ],
+        [
+          "L",
+          305,
+          81
+        ],
+        [
+          "Q",
+          305,
+          117,
+          269,
+          117
+        ],
+        [
+          "L",
+          51,
+          117
+        ],
+        [
+          "Q",
+          15,
+          117,
+          15,
+          81
+        ],
+        [
+          "L",
+          15,
+          69
+        ],
+        [
+          "Q",
+          15,
+          33,
+          51,
+          33
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "bg"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          51,
+          33
+        ],
+        [
+          "L",
+          269,
+          33
+        ],
+        [
+          "Q",
+          305,
+          33,
+          305,
+          69
+        ],
+        [
+          "L",
+          305,
+          81
+        ],
+        [
+          "Q",
+          305,
+          117,
+          269,
+          117
+        ],
+        [
+          "L",
+          51,
+          117
+        ],
+        [
+          "Q",
+          15,
+          117,
+          15,
+          81
+        ],
+        [
+          "L",
+          15,
+          69
+        ],
+        [
+          "Q",
+          15,
+          33,
+          51,
+          33
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "stroke": "ink",
+      "strokeWidth": 3
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          54,
+          65
+        ],
+        [
+          "Q",
+          40,
+          69,
+          40,
+          86
+        ],
+        [
+          "Q",
+          47,
+          99,
+          54,
+          86
+        ],
+        [
+          "Q",
+          54,
+          77,
+          46,
+          79
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "spot"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          72,
+          65
+        ],
+        [
+          "Q",
+          58,
+          69,
+          58,
+          86
+        ],
+        [
+          "Q",
+          65,
+          99,
+          72,
+          86
+        ],
+        [
+          "Q",
+          72,
+          77,
+          64,
+          79
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "spot"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "quote",
+      "fontSize": 21,
+      "content": [
+        "quote"
+      ],
+      "fill": "type"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "attribution",
+      "fontSize": 14,
+      "content": [
+        "attribution"
+      ],
+      "fill": "type"
+    }
+  ]
+}

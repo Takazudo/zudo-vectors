@@ -1,0 +1,315 @@
+{
+  "id": "quote-ribbon",
+  "family": "pixel",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original MIT drawing for zudo-vectors V008, quote-ribbon — integer stair blocks. Constructed from the batch 04 brief without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28",
+    "bg": {
+      "input": "bg"
+    },
+    "edge": {
+      "input": "borderColor"
+    },
+    "type": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      250,
+      70
+    ]
+  },
+  "regions": {
+    "quote": {
+      "kind": "text",
+      "box": [
+        64,
+        47,
+        372,
+        46
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          4,
+          31
+        ],
+        [
+          "L",
+          16,
+          31
+        ],
+        [
+          "L",
+          16,
+          109
+        ],
+        [
+          "L",
+          4,
+          109
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          484,
+          31
+        ],
+        [
+          "L",
+          496,
+          31
+        ],
+        [
+          "L",
+          496,
+          109
+        ],
+        [
+          "L",
+          484,
+          109
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.26,
+      "d": [
+        [
+          "M",
+          34,
+          19
+        ],
+        [
+          "L",
+          466,
+          19
+        ],
+        [
+          "L",
+          466,
+          26
+        ],
+        [
+          "L",
+          480,
+          26
+        ],
+        [
+          "L",
+          480,
+          114
+        ],
+        [
+          "L",
+          466,
+          114
+        ],
+        [
+          "L",
+          466,
+          121
+        ],
+        [
+          "L",
+          34,
+          121
+        ],
+        [
+          "L",
+          34,
+          114
+        ],
+        [
+          "L",
+          20,
+          114
+        ],
+        [
+          "L",
+          20,
+          26
+        ],
+        [
+          "L",
+          34,
+          26
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "bg"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          34,
+          19
+        ],
+        [
+          "L",
+          466,
+          19
+        ],
+        [
+          "L",
+          466,
+          26
+        ],
+        [
+          "L",
+          480,
+          26
+        ],
+        [
+          "L",
+          480,
+          114
+        ],
+        [
+          "L",
+          466,
+          114
+        ],
+        [
+          "L",
+          466,
+          121
+        ],
+        [
+          "L",
+          34,
+          121
+        ],
+        [
+          "L",
+          34,
+          114
+        ],
+        [
+          "L",
+          20,
+          114
+        ],
+        [
+          "L",
+          20,
+          26
+        ],
+        [
+          "L",
+          34,
+          26
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          37,
+          26
+        ],
+        [
+          "L",
+          463,
+          26
+        ],
+        [
+          "L",
+          463,
+          31
+        ],
+        [
+          "L",
+          473,
+          31
+        ],
+        [
+          "L",
+          473,
+          109
+        ],
+        [
+          "L",
+          463,
+          109
+        ],
+        [
+          "L",
+          463,
+          114
+        ],
+        [
+          "L",
+          37,
+          114
+        ],
+        [
+          "L",
+          37,
+          109
+        ],
+        [
+          "L",
+          27,
+          109
+        ],
+        [
+          "L",
+          27,
+          31
+        ],
+        [
+          "L",
+          37,
+          31
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "edge"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "quote",
+      "fontSize": 32,
+      "content": [
+        "quote"
+      ],
+      "fill": "type"
+    }
+  ]
+}

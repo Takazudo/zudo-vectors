@@ -1,0 +1,373 @@
+{
+  "id": "quote-card",
+  "family": "pixel",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original MIT drawing for zudo-vectors V008, quote-card — integer stair blocks. Constructed from the batch 04 brief without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "type": {
+      "input": "textColor"
+    },
+    "accent": {
+      "input": "accentColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      210,
+      110
+    ]
+  },
+  "regions": {
+    "quote": {
+      "kind": "text",
+      "box": [
+        71,
+        49,
+        298,
+        74
+      ]
+    },
+    "attribution": {
+      "kind": "text",
+      "box": [
+        125,
+        140,
+        241,
+        32
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 0.26,
+      "d": [
+        [
+          "M",
+          25,
+          10
+        ],
+        [
+          "L",
+          395,
+          10
+        ],
+        [
+          "L",
+          395,
+          17
+        ],
+        [
+          "L",
+          409,
+          17
+        ],
+        [
+          "L",
+          409,
+          203
+        ],
+        [
+          "L",
+          395,
+          203
+        ],
+        [
+          "L",
+          395,
+          210
+        ],
+        [
+          "L",
+          25,
+          210
+        ],
+        [
+          "L",
+          25,
+          203
+        ],
+        [
+          "L",
+          11,
+          203
+        ],
+        [
+          "L",
+          11,
+          17
+        ],
+        [
+          "L",
+          25,
+          17
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "bg"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          25,
+          10
+        ],
+        [
+          "L",
+          395,
+          10
+        ],
+        [
+          "L",
+          395,
+          17
+        ],
+        [
+          "L",
+          409,
+          17
+        ],
+        [
+          "L",
+          409,
+          203
+        ],
+        [
+          "L",
+          395,
+          203
+        ],
+        [
+          "L",
+          395,
+          210
+        ],
+        [
+          "L",
+          25,
+          210
+        ],
+        [
+          "L",
+          25,
+          203
+        ],
+        [
+          "L",
+          11,
+          203
+        ],
+        [
+          "L",
+          11,
+          17
+        ],
+        [
+          "L",
+          25,
+          17
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          28,
+          17
+        ],
+        [
+          "L",
+          392,
+          17
+        ],
+        [
+          "L",
+          392,
+          22
+        ],
+        [
+          "L",
+          402,
+          22
+        ],
+        [
+          "L",
+          402,
+          198
+        ],
+        [
+          "L",
+          392,
+          198
+        ],
+        [
+          "L",
+          392,
+          203
+        ],
+        [
+          "L",
+          28,
+          203
+        ],
+        [
+          "L",
+          28,
+          198
+        ],
+        [
+          "L",
+          18,
+          198
+        ],
+        [
+          "L",
+          18,
+          22
+        ],
+        [
+          "L",
+          28,
+          22
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "accent"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          23,
+          44
+        ],
+        [
+          "L",
+          35,
+          44
+        ],
+        [
+          "L",
+          35,
+          50
+        ],
+        [
+          "L",
+          29,
+          50
+        ],
+        [
+          "L",
+          29,
+          57
+        ],
+        [
+          "L",
+          36,
+          57
+        ],
+        [
+          "L",
+          36,
+          69
+        ],
+        [
+          "L",
+          23,
+          69
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "accent"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          41,
+          44
+        ],
+        [
+          "L",
+          53,
+          44
+        ],
+        [
+          "L",
+          53,
+          50
+        ],
+        [
+          "L",
+          47,
+          50
+        ],
+        [
+          "L",
+          47,
+          57
+        ],
+        [
+          "L",
+          54,
+          57
+        ],
+        [
+          "L",
+          54,
+          69
+        ],
+        [
+          "L",
+          41,
+          69
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "accent"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "quote",
+      "fontSize": 33,
+      "content": [
+        "quote"
+      ],
+      "fill": "type"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "attribution",
+      "fontSize": 19,
+      "content": [
+        "attribution"
+      ],
+      "fill": "type"
+    }
+  ]
+}

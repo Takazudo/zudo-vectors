@@ -1,0 +1,212 @@
+{
+  "id": "quote-attribution-chip",
+  "family": "copper",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original MIT drawing for zudo-vectors V008, quote-attribution-chip — metal inlay. Constructed from the batch 04 brief without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "spot": "#9a4919",
+    "portrait": {
+      "input": "avatarColor"
+    },
+    "type": {
+      "input": "textColor"
+    },
+    "bg": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      130,
+      32
+    ]
+  },
+  "regions": {
+    "name": {
+      "kind": "text",
+      "box": [
+        69,
+        17,
+        153,
+        18
+      ]
+    },
+    "role": {
+      "kind": "text",
+      "box": [
+        69,
+        36,
+        153,
+        14
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 0.26,
+      "d": [
+        [
+          "M",
+          32,
+          7
+        ],
+        [
+          "L",
+          228,
+          7
+        ],
+        [
+          "Q",
+          252,
+          7,
+          252,
+          31
+        ],
+        [
+          "L",
+          252,
+          33
+        ],
+        [
+          "Q",
+          252,
+          57,
+          228,
+          57
+        ],
+        [
+          "L",
+          32,
+          57
+        ],
+        [
+          "Q",
+          8,
+          57,
+          8,
+          33
+        ],
+        [
+          "L",
+          8,
+          31
+        ],
+        [
+          "Q",
+          8,
+          7,
+          32,
+          7
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "bg"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          32,
+          7
+        ],
+        [
+          "L",
+          228,
+          7
+        ],
+        [
+          "Q",
+          252,
+          7,
+          252,
+          31
+        ],
+        [
+          "L",
+          252,
+          33
+        ],
+        [
+          "Q",
+          252,
+          57,
+          228,
+          57
+        ],
+        [
+          "L",
+          32,
+          57
+        ],
+        [
+          "Q",
+          8,
+          57,
+          8,
+          33
+        ],
+        [
+          "L",
+          8,
+          31
+        ],
+        [
+          "Q",
+          8,
+          7,
+          32,
+          7
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "stroke": "portrait",
+      "strokeWidth": 3
+    },
+    {
+      "kind": "circle",
+      "opacity": 1,
+      "cx": 35,
+      "cy": 32,
+      "r": 19,
+      "fill": "portrait"
+    },
+    {
+      "kind": "circle",
+      "opacity": 1,
+      "cx": 50,
+      "cy": 44,
+      "r": 5,
+      "fill": "spot"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "name",
+      "fontSize": 16,
+      "content": [
+        "name"
+      ],
+      "fill": "type"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "role",
+      "fontSize": 12,
+      "content": [
+        "role"
+      ],
+      "fill": "type"
+    }
+  ]
+}

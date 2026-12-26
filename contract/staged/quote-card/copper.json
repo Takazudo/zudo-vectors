@@ -1,0 +1,270 @@
+{
+  "id": "quote-card",
+  "family": "copper",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original MIT drawing for zudo-vectors V008, quote-card — metal inlay. Constructed from the batch 04 brief without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "spot": "#9a4919",
+    "bg": {
+      "input": "bg"
+    },
+    "type": {
+      "input": "textColor"
+    },
+    "accent": {
+      "input": "accentColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      210,
+      110
+    ]
+  },
+  "regions": {
+    "quote": {
+      "kind": "text",
+      "box": [
+        71,
+        49,
+        298,
+        74
+      ]
+    },
+    "attribution": {
+      "kind": "text",
+      "box": [
+        125,
+        140,
+        241,
+        32
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 0.26,
+      "d": [
+        [
+          "M",
+          25,
+          13
+        ],
+        [
+          "L",
+          395,
+          13
+        ],
+        [
+          "Q",
+          405,
+          13,
+          405,
+          23
+        ],
+        [
+          "L",
+          405,
+          197
+        ],
+        [
+          "Q",
+          405,
+          207,
+          395,
+          207
+        ],
+        [
+          "L",
+          25,
+          207
+        ],
+        [
+          "Q",
+          15,
+          207,
+          15,
+          197
+        ],
+        [
+          "L",
+          15,
+          23
+        ],
+        [
+          "Q",
+          15,
+          13,
+          25,
+          13
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "bg"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          25,
+          13
+        ],
+        [
+          "L",
+          395,
+          13
+        ],
+        [
+          "Q",
+          405,
+          13,
+          405,
+          23
+        ],
+        [
+          "L",
+          405,
+          197
+        ],
+        [
+          "Q",
+          405,
+          207,
+          395,
+          207
+        ],
+        [
+          "L",
+          25,
+          207
+        ],
+        [
+          "Q",
+          15,
+          207,
+          15,
+          197
+        ],
+        [
+          "L",
+          15,
+          23
+        ],
+        [
+          "Q",
+          15,
+          13,
+          25,
+          13
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "stroke": "accent",
+      "strokeWidth": 3
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          37,
+          44
+        ],
+        [
+          "Q",
+          23,
+          48,
+          23,
+          65
+        ],
+        [
+          "Q",
+          30,
+          78,
+          37,
+          65
+        ],
+        [
+          "Q",
+          37,
+          56,
+          29,
+          58
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "spot"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          55,
+          44
+        ],
+        [
+          "Q",
+          41,
+          48,
+          41,
+          65
+        ],
+        [
+          "Q",
+          48,
+          78,
+          55,
+          65
+        ],
+        [
+          "Q",
+          55,
+          56,
+          47,
+          58
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "spot"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "quote",
+      "fontSize": 33,
+      "content": [
+        "quote"
+      ],
+      "fill": "type"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "attribution",
+      "fontSize": 19,
+      "content": [
+        "attribution"
+      ],
+      "fill": "type"
+    }
+  ]
+}

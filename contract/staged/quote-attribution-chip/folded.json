@@ -1,0 +1,285 @@
+{
+  "id": "quote-attribution-chip",
+  "family": "folded",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original MIT drawing for zudo-vectors V008, quote-attribution-chip — creased paper returns. Constructed from the batch 04 brief without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28",
+    "face": "#167462",
+    "back": "#946207",
+    "portrait": {
+      "input": "avatarColor"
+    },
+    "type": {
+      "input": "textColor"
+    },
+    "bg": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      130,
+      32
+    ]
+  },
+  "regions": {
+    "name": {
+      "kind": "text",
+      "box": [
+        69,
+        17,
+        153,
+        18
+      ]
+    },
+    "role": {
+      "kind": "text",
+      "box": [
+        69,
+        36,
+        153,
+        14
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 0.26,
+      "d": [
+        [
+          "M",
+          4,
+          4
+        ],
+        [
+          "L",
+          229,
+          4
+        ],
+        [
+          "L",
+          256,
+          26
+        ],
+        [
+          "L",
+          256,
+          60
+        ],
+        [
+          "L",
+          24,
+          60
+        ],
+        [
+          "L",
+          4,
+          44
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "bg"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.88,
+      "d": [
+        [
+          "M",
+          4,
+          4
+        ],
+        [
+          "L",
+          229,
+          4
+        ],
+        [
+          "L",
+          256,
+          26
+        ],
+        [
+          "L",
+          256,
+          60
+        ],
+        [
+          "L",
+          24,
+          60
+        ],
+        [
+          "L",
+          4,
+          44
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          27,
+          11
+        ],
+        [
+          "L",
+          233,
+          11
+        ],
+        [
+          "L",
+          249,
+          27
+        ],
+        [
+          "L",
+          249,
+          37
+        ],
+        [
+          "L",
+          233,
+          53
+        ],
+        [
+          "L",
+          27,
+          53
+        ],
+        [
+          "L",
+          11,
+          37
+        ],
+        [
+          "L",
+          11,
+          27
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "portrait"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.83,
+      "d": [
+        [
+          "M",
+          232,
+          2
+        ],
+        [
+          "L",
+          222,
+          12
+        ],
+        [
+          "L",
+          232,
+          18.5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "back"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.53,
+      "d": [
+        [
+          "M",
+          222,
+          12
+        ],
+        [
+          "L",
+          232,
+          18.5
+        ],
+        [
+          "L",
+          218.2,
+          16.8
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.94,
+      "d": [
+        [
+          "M",
+          232,
+          2
+        ],
+        [
+          "L",
+          222,
+          12
+        ],
+        [
+          "L",
+          218.2,
+          16.8
+        ],
+        [
+          "L",
+          216.0,
+          7.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "face"
+    },
+    {
+      "kind": "circle",
+      "opacity": 1,
+      "cx": 35,
+      "cy": 32,
+      "r": 19,
+      "fill": "portrait"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "name",
+      "fontSize": 16,
+      "content": [
+        "name"
+      ],
+      "fill": "type"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "role",
+      "fontSize": 12,
+      "content": [
+        "role"
+      ],
+      "fill": "type"
+    }
+  ]
+}

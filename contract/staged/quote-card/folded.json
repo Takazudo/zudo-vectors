@@ -1,0 +1,351 @@
+{
+  "id": "quote-card",
+  "family": "folded",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original MIT drawing for zudo-vectors V008, quote-card — creased paper returns. Constructed from the batch 04 brief without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28",
+    "face": "#167462",
+    "back": "#946207",
+    "bg": {
+      "input": "bg"
+    },
+    "type": {
+      "input": "textColor"
+    },
+    "accent": {
+      "input": "accentColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      210,
+      110
+    ]
+  },
+  "regions": {
+    "quote": {
+      "kind": "text",
+      "box": [
+        71,
+        49,
+        298,
+        74
+      ]
+    },
+    "attribution": {
+      "kind": "text",
+      "box": [
+        125,
+        140,
+        241,
+        32
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 0.26,
+      "d": [
+        [
+          "M",
+          11,
+          10
+        ],
+        [
+          "L",
+          382,
+          10
+        ],
+        [
+          "L",
+          409,
+          32
+        ],
+        [
+          "L",
+          409,
+          210
+        ],
+        [
+          "L",
+          31,
+          210
+        ],
+        [
+          "L",
+          11,
+          194
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "bg"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.88,
+      "d": [
+        [
+          "M",
+          11,
+          10
+        ],
+        [
+          "L",
+          382,
+          10
+        ],
+        [
+          "L",
+          409,
+          32
+        ],
+        [
+          "L",
+          409,
+          210
+        ],
+        [
+          "L",
+          31,
+          210
+        ],
+        [
+          "L",
+          11,
+          194
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          34,
+          17
+        ],
+        [
+          "L",
+          386,
+          17
+        ],
+        [
+          "L",
+          402,
+          33
+        ],
+        [
+          "L",
+          402,
+          187
+        ],
+        [
+          "L",
+          386,
+          203
+        ],
+        [
+          "L",
+          34,
+          203
+        ],
+        [
+          "L",
+          18,
+          187
+        ],
+        [
+          "L",
+          18,
+          33
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "accent"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.83,
+      "d": [
+        [
+          "M",
+          385,
+          8
+        ],
+        [
+          "L",
+          367,
+          26
+        ],
+        [
+          "L",
+          385,
+          37.7
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "back"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.53,
+      "d": [
+        [
+          "M",
+          367,
+          26
+        ],
+        [
+          "L",
+          385,
+          37.7
+        ],
+        [
+          "L",
+          360.16,
+          34.64
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.94,
+      "d": [
+        [
+          "M",
+          385,
+          8
+        ],
+        [
+          "L",
+          367,
+          26
+        ],
+        [
+          "L",
+          360.16,
+          34.64
+        ],
+        [
+          "L",
+          356.2,
+          17.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "face"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          37,
+          44
+        ],
+        [
+          "Q",
+          23,
+          48,
+          23,
+          65
+        ],
+        [
+          "Q",
+          30,
+          78,
+          37,
+          65
+        ],
+        [
+          "Q",
+          37,
+          56,
+          29,
+          58
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "accent"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          55,
+          44
+        ],
+        [
+          "Q",
+          41,
+          48,
+          41,
+          65
+        ],
+        [
+          "Q",
+          48,
+          78,
+          55,
+          65
+        ],
+        [
+          "Q",
+          55,
+          56,
+          47,
+          58
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "accent"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "quote",
+      "fontSize": 33,
+      "content": [
+        "quote"
+      ],
+      "fill": "type"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "attribution",
+      "fontSize": 19,
+      "content": [
+        "attribution"
+      ],
+      "fill": "type"
+    }
+  ]
+}

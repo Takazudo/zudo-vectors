@@ -1,0 +1,288 @@
+{
+  "id": "quote-side-bar",
+  "family": "prism",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original MIT drawing for zudo-vectors V008, quote-side-bar — overlapping chromatic facets. Constructed from the batch 04 brief without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "sea": "#196fa1",
+    "rose": "#ab3b6c",
+    "iris": "#6649ac",
+    "accent": {
+      "input": "accentColor"
+    },
+    "type": {
+      "input": "textColor"
+    },
+    "bg": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      200,
+      80
+    ]
+  },
+  "regions": {
+    "quote": {
+      "kind": "text",
+      "box": [
+        55,
+        31,
+        303,
+        53
+      ]
+    },
+    "attribution": {
+      "kind": "text",
+      "box": [
+        57,
+        98,
+        245,
+        32
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 0.26,
+      "d": [
+        [
+          "M",
+          39,
+          9
+        ],
+        [
+          "L",
+          391,
+          15
+        ],
+        [
+          "L",
+          375,
+          151
+        ],
+        [
+          "L",
+          18,
+          146
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "bg"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.74,
+      "d": [
+        [
+          "M",
+          39,
+          9
+        ],
+        [
+          "L",
+          391,
+          15
+        ],
+        [
+          "L",
+          375,
+          151
+        ],
+        [
+          "L",
+          18,
+          146
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          44,
+          21
+        ],
+        [
+          "L",
+          365,
+          21
+        ],
+        [
+          "L",
+          371,
+          27
+        ],
+        [
+          "L",
+          371,
+          133
+        ],
+        [
+          "L",
+          365,
+          139
+        ],
+        [
+          "L",
+          44,
+          139
+        ],
+        [
+          "L",
+          38,
+          133
+        ],
+        [
+          "L",
+          38,
+          27
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "accent"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.68,
+      "d": [
+        [
+          "M",
+          346,
+          19
+        ],
+        [
+          "L",
+          365,
+          0
+        ],
+        [
+          "L",
+          384,
+          19
+        ],
+        [
+          "L",
+          365,
+          38
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "sea"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.62,
+      "d": [
+        [
+          "M",
+          336.5,
+          32.3
+        ],
+        [
+          "L",
+          376.4,
+          0
+        ],
+        [
+          "L",
+          368.8,
+          38
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "rose"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.76,
+      "d": [
+        [
+          "M",
+          346,
+          19
+        ],
+        [
+          "L",
+          376.4,
+          0
+        ],
+        [
+          "L",
+          365,
+          38
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "iris"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          6,
+          15
+        ],
+        [
+          "L",
+          14,
+          15
+        ],
+        [
+          "L",
+          14,
+          126
+        ],
+        [
+          "L",
+          6,
+          126
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "accent"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "quote",
+      "fontSize": 28,
+      "content": [
+        "quote"
+      ],
+      "fill": "type"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "attribution",
+      "fontSize": 18,
+      "content": [
+        "attribution"
+      ],
+      "fill": "type"
+    }
+  ]
+}
