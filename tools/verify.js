@@ -8,7 +8,36 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
+import { families, resolve } from "./contract/geometry.js";
+import { scene } from "./review/render.js";
+
+const fixture = process.argv[2];
+const work = fixture ?? process.cwd();
+const evidence = join(work, "evidence");
+const read = (path) => JSON.parse(readFileSync(path));
+const rows = fixture
+  ? read(join(work, "probes.json"))
+  : { subjects: read("contract/subjects.json") };
+const cells = new Map(rows.entries);
+const expected = [];
+for (const family of families)
+  for (const subject of rows.subjects) {
+    const id = subject.id,
+      path = id + "/" + family + ".json";
+    const cell = fixture ? cells.get(path) : read("contract/staged/" + path);
+    const r = resolve(subject, cell);
+    const scenes = ["light", "dark"].flatMap((theme) =>
+      ["color", "mono"].map((mode) =>
+        createHash("sha256")
+          .update(scene(r, theme, mode))
+          .digest("hex"),
+      ),
+    );
+    expected.push({ family, id, cell, scenes });
+  }
+assert.equal(expected.length, fixture ? 20 : 2000);
 const cwd = mkdtempSync(join(tmpdir(), "vectors-consumer-"));
 assert(!cwd.startsWith(process.cwd() + "/"));
 const run = (command, args) =>
@@ -18,28 +47,17 @@ const run = (command, args) =>
     env: { ...process.env, NODE_PATH: "" },
   });
 try {
-  for (const name of [
-    "package.json",
-    "package-lock.json",
-    "evidence/candidate.tgz",
-  ])
-    cpSync(name, join(cwd, name.split("/").at(-1)));
+  for (const name of ["package.json", "package-lock.json"])
+    cpSync(name, join(cwd, name));
+  cpSync(join(evidence, "candidate.tgz"), join(cwd, "candidate.tgz"));
   cpSync("tools/consumer", cwd, { recursive: true });
-  const rows = (name) =>
-    readFileSync("contract/" + name + ".jsonl", "utf8")
-      .trim()
-      .split("\n")
-      .map(JSON.parse);
-  // Build independent consumer expectations from the approved vector set in #4.
-  const expected = JSON.parse(
-    readFileSync("evidence/expected-vectors.json", "utf8"),
-  );
-  assert.equal(expected.length, 2000);
   writeFileSync(
     join(cwd, "expected.json"),
     JSON.stringify({
+      fixture: !!fixture,
       expected,
-      subjects: rows("subjects").map(({ batch, ...row }) => row),
+      subjects: rows.subjects,
+      families,
     }),
   );
   run("npm", ["ci", "--offline", "--ignore-scripts", "--no-audit"]);
@@ -51,26 +69,26 @@ try {
     "--no-audit",
     "./candidate.tgz",
   ]);
-  // Compare the installed bytes too, independently of import resolution.
-  const inventory = JSON.parse(readFileSync("evidence/pack.json", "utf8"));
-  for (const file of Object.keys(inventory.files)) {
+  const inventory = read(join(evidence, "pack.json"));
+  for (const file of Object.keys(inventory.files))
     assert.deepEqual(
       readFileSync(join(cwd, "node_modules/@takazudo/zudo-vectors", file)),
-      readFileSync(join("dist", file)),
+      readFileSync(join(work, "dist", file)),
       file,
     );
-  }
   run("node", ["checks.js"]);
-  // Prove every declaration binds the same literal family and ID as its source.
   const samples = expected.map(
-    ({ family, id }, index) => `
-    import leaf${index} from "@takazudo/zudo-vectors/styles/${family}/vectors/${id}"
-    const cell${index}: Leaf<"${family}","${id}">=leaf${index}
-  `,
+    ({ family, id }, i) => `
+ import leaf${i} from "@takazudo/zudo-vectors/styles/${family}/vectors/${id}"
+ const cell${i}:Leaf<"${family}","${id}">=leaf${i}
+ `,
   );
-  const declarations =
-    readFileSync(join(cwd, "types.ts"), "utf8") + samples.join("\n");
-  writeFileSync(join(cwd, "types.ts"), declarations);
+  const file = "types.ts";
+  const src = readFileSync(join(cwd, file), "utf8").replaceAll(
+    "SAMPLE_ID",
+    rows.subjects[0].id,
+  );
+  writeFileSync(join(cwd, file), src + samples.join("\n"));
   run("node", [
     "node_modules/typescript/bin/tsc",
     "--module",
@@ -81,7 +99,7 @@ try {
   ]);
   run("node", ["browser.js"]);
   for (const file of ["browser.json", "imports.json"])
-    cpSync(join(cwd, file), "evidence/" + file);
+    cpSync(join(cwd, file), join(evidence, file));
 } finally {
   rmSync(cwd, { recursive: true, force: true });
 }

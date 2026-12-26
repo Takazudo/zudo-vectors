@@ -1,0 +1,19 @@
+// Both hosts replay the reviewed default glyphs. Accept only the numeric
+// translate/scale and plain path groups emitted by the pinned renderer.
+function type(n, r, paint) {
+  if (!n.text.trim()) return "";
+  const key = JSON.stringify([n, r.regions[n.region].box]);
+  const hit = r.outlines.find(([k]) => k === key);
+  if (!hit) return measure(n, r, paint);
+  const data = hit[1];
+  if (
+    typeof data !== "string" ||
+    !/^transform="translate\([-+.0-9e ]+\) scale\([-+.0-9e]+\)">/.test(data) ||
+    data
+      .slice(data.indexOf(">") + 1)
+      .replace(/<\/?g>|<path +d="[MLCQZ0-9e+. -]+"\/>/g, "")
+      .trim()
+  )
+    throw new TypeError("Invalid glyph outline");
+  return "<g " + paint + " " + data;
+}

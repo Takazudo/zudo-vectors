@@ -3,24 +3,25 @@ import type {
   Drawable,
   Family,
   Leaf,
-  VectorNode,
 } from "@takazudo/zudo-vectors/validate";
 import { isDrawable } from "@takazudo/zudo-vectors/validate";
-import { subjects } from "@takazudo/zudo-vectors/metadata";
-import { resolve } from "@takazudo/zudo-vectors/build";
-import { toSVG } from "@takazudo/zudo-vectors/svg";
-import rocket from "@takazudo/zudo-vectors/styles/rounded/vectors/rocket";
+import { subjects, search, getSubject } from "@takazudo/zudo-vectors/metadata";
+import { resolve, getVector } from "@takazudo/zudo-vectors/build";
+import { toSVG, toJSX, toTSX, geometry } from "@takazudo/zudo-vectors/svg";
+import sample from "@takazudo/zudo-vectors/styles/rounded/vectors/SAMPLE_ID";
 import registry from "@takazudo/zudo-vectors/styles/folded/registry";
-const a: Leaf<"rounded", "rocket"> = rocket;
-const b: Leaf<"folded", "rocket"> = registry.rocket;
-const id: Id = "eye";
-const nodes: readonly VectorNode[] = a.nodes;
+const a: Leaf<"rounded", "SAMPLE_ID"> = sample;
+const b: Leaf<"folded", "SAMPLE_ID"> = registry["SAMPLE_ID"];
+const id: Id = sample.id;
 for (const row of subjects)
   if (isDrawable(row.id))
     resolve({ enabled: true, family: "rounded", ids: [row.id] });
 const k: Drawable = id;
 const svg: string = toSVG(a);
-toSVG(b, { size: 18, accent: "#1359ad" });
+toJSX(b, { size: 18, theme: "dark", mode: "mono" });
+toTSX(await getVector(k, "rounded"), { parameters: {} });
+geometry(a).anchors;
+getSubject(search("test")[0].id);
 resolve().then((leaves) => leaves.map((leaf) => toSVG(leaf)));
 // @ts-expect-error size belongs in the options object
 toSVG(a, 32);

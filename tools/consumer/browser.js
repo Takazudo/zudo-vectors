@@ -29,11 +29,13 @@ const server = createServer((req, res) => {
       ? "no-store"
       : "public,max-age=3600",
     "content-security-policy":
-      "default-src 'none'; script-src 'self'; img-src 'self'",
+      "default-src 'none'; script-src 'self'; img-src 'self' data:",
   });
   res.end(assets.get(path));
 });
-const browser = await chromium.launch();
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_PATH,
+});
 await new Promise((done) => server.listen(0, "127.0.0.1", done));
 const report = {
   node: process.version,
@@ -46,9 +48,18 @@ const sizes = (data) => ({
   brotli: brotliCompressSync(data).length,
 });
 const base = "@takazudo/zudo-vectors/styles/";
-const assignments = ["rocket", "book-open", "components", "rocket"];
+const { subjects, fixture: synthetic } = JSON.parse(
+  readFileSync("expected.json"),
+);
+const [first, second, third = first] = subjects.map((s) => s.id);
+const assignments = [first, second, third, first];
+const pkg = "@takazudo/zudo-vectors/";
+const projection = ["svg", "geometry", "controls", "browser-scene"].map(
+  (n) => pkg + n + ".js",
+);
 const main = "<button>Launch</button>";
-const readme = '<!doctype html><meta charset="utf-8"><title>Icons</title>';
+const readme =
+  '<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><title>Vectors</title>';
 async function bundle(name, source, wanted) {
   const result = await build({
     stdin: { contents: source, resolveDir: process.cwd() },
@@ -88,32 +99,39 @@ async function fixture(name, config, ids = []) {
       "app",
       source +
         `
-   import {icon,dom} from './render.js'
+   import {draw} from './vector.js'
+   import {toSVG,toJSX} from '@takazudo/zudo-vectors/svg'
    const leaves=[${paths.map((_, i) => "i" + i)}]
+   if(${synthetic}){
+    const opts={parameters:{height:70,label:'{alert(1)} <script> 日本語'}};
+    const markup=toSVG(i0,opts);
+    if(!markup.includes('&lt;script&gt;')||markup.includes('<script>')||toJSX(i0,opts).includes('{alert'))throw Error('text escape')
+    if(toSVG(i0).includes('<text'))throw Error('missing reviewed glyphs')
+   }
    for(const id of ${JSON.stringify(ids)}){
     const leaf=leaves.find(l=>l.id===id)
-    const el=icon(dom,leaf);el.dataset.id=leaf.id;el.dataset.family=leaf.family
+    const el=draw(leaf);el.dataset.id=leaf.id;el.dataset.family=leaf.family
     document.querySelector('button').append(el)
    }`,
-      paths.map((p) => p + ".js"),
+      [...projection, ...paths.map((p) => p + ".js")],
     );
   } else if (name === "external") {
     assets.set(
-      "rocket.svg",
+      "sample.svg",
       readFileSync(
-        new URL(import.meta.resolve(base + "rounded/vectors/rocket.svg")),
+        new URL(
+          import.meta.resolve(base + "rounded/vectors/" + first + ".svg"),
+        ),
       ),
     );
-    markup += '<img alt="" src="rocket.svg"><img alt="" src="rocket.svg">';
+    markup += '<img alt="" src="sample.svg"><img alt="" src="sample.svg">';
   } else if (name === "hydrate") {
     markup +=
       '<div id="preact">' +
       render(preact()) +
       "</div>" +
       renderToString(islandRoot(zudo(), { identity }));
-    graph.app = await bundle("app", "import './hydrate.js'", [
-      base + "rounded/vectors/rocket.js",
-    ]);
+    graph.app = await bundle("app", "import './hydrate.js'", []);
   } else if (name === "switch") {
     for (const family of ["rounded", "folded"]) {
       const registry = base + family + "/registry";
@@ -127,11 +145,9 @@ async function fixture(name, config, ids = []) {
         ],
       );
     }
-    await bundle(
-      "renderer",
-      "import {icon,dom} from './render.js'; export const draw=leaf=>icon(dom,leaf)",
-      [],
-    );
+    await bundle("renderer", "export {draw} from './vector.js'", [
+      ...projection,
+    ]);
     assets.set(
       "app.js",
       Buffer.from(`import {draw} from './renderer.js';const ids=${JSON.stringify(assignments)};
@@ -212,16 +228,17 @@ async function fixture(name, config, ids = []) {
       ids.map((id) => [id, config.family]),
     );
     if (ids.length) {
-      await page.emulateMedia({ forcedColors: "active" });
-      assert(
-        await page
-          .locator("svg path")
-          .first()
-          .evaluate((p) =>
-            [getComputedStyle(p).fill, getComputedStyle(p).stroke].includes(
-              getComputedStyle(p).color,
-            ),
-          ),
+      const boxes = await page
+        .locator("button svg")
+        .evaluateAll((nodes) =>
+          nodes.map((n) => [n.viewBox.baseVal.width, n.viewBox.baseVal.height]),
+        );
+      assert.deepEqual(
+        boxes,
+        ids.map((id) => {
+          const s = subjects.find((s) => s.id === id);
+          return [s.width, s.height];
+        }),
       );
     }
   }
@@ -258,6 +275,25 @@ async function fixture(name, config, ids = []) {
   console.log(name, cold);
 }
 try {
+  // Prove an unused second leaf contributes zero output bytes even when imported.
+  const keep = base + "rounded/vectors/" + first;
+  const unused = base + "rounded/vectors/" + second;
+  const shaken = await build({
+    stdin: {
+      contents: `import one from "${keep}"; import two from "${unused}"; export default one`,
+      resolveDir: process.cwd(),
+    },
+    bundle: true,
+    format: "esm",
+    platform: "browser",
+    write: false,
+    metafile: true,
+  });
+  const [output] = Object.values(shaken.metafile.outputs);
+  assert.deepEqual(
+    Object.keys(output.inputs).filter((p) => p.startsWith("node_modules/")),
+    ["node_modules/" + keep + ".js"],
+  );
   // The installed resolver must fail at the browser import, before loaders enter the graph.
   await assert.rejects(
     build({
@@ -280,16 +316,20 @@ try {
     report[subpath] = await bundle(
       subpath,
       `export * from "@takazudo/zudo-vectors/${subpath}"`,
-      ["@takazudo/zudo-vectors/" + subpath + ".js"],
+      subpath === "svg"
+        ? [...projection]
+        : subpath === "metadata"
+          ? [pkg + "metadata.js", pkg + "search.js"]
+          : [pkg + "validate.js"],
     );
   }
   await fixture("absent");
   await fixture("disabled", { enabled: false });
   assert.deepEqual(report.cases.absent, report.cases.disabled);
   for (const [name, family, ids] of [
-    ["single", "rounded", ["rocket"]],
-    ["repeat", "rounded", ["rocket", "rocket"]],
-    ["three", "rounded", assignments],
+    ["single", "rounded", [first]],
+    ["repeat", "rounded", [first, first]],
+    ["selection", "rounded", assignments],
     ["switched", "folded", assignments],
   ])
     await fixture(name, { enabled: true, family, ids }, ids);

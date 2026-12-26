@@ -1,81 +1,48 @@
-const fields = {
-  g: [],
-  circle: ["cx", "cy", "r"],
-  rect: ["x", "y", "width", "height", "rx"],
-  path: ["fill-rule", "stroke-linecap", "stroke-linejoin"],
-};
-const entities = { "&": "&amp;", '"': "&quot;", "<": "&lt;", ">": "&gt;" };
+import { resolve, fields } from "../contract/geometry.js";
+import { scene } from "../review/render.js";
 
-function element(name, attrs, children = "") {
-  const text = Object.entries(attrs)
-    .filter(([, value]) => value !== undefined)
-    .map(
-      ([key, value]) =>
-        ` ${key}="${String(value).replace(/[&"<>]/g, (c) => entities[c])}"`,
-    )
-    .join("");
-  return `<${name}${text}${children ? `>${children}</${name}>` : "/>"}`;
+export function geometry(leaf, parameters, placement) {
+  return resolve(leaf.subject, leaf.cell, parameters, placement);
 }
-
-function draw(node, accent) {
-  if (!Object.hasOwn(fields, node.kind))
-    throw new TypeError("Unknown shape: " + String(node.kind));
-  const attrs = {};
-  for (const name of [...fields[node.kind], "stroke-width", "opacity"])
-    attrs[name] = node[name];
-  if (node.kind === "path")
-    attrs.d = node.d.map((command) => command.join(" ")).join(" ");
-  if (node.kind === "g") {
-    attrs.transform = node.transform
-      ?.map(([name, ...args]) => `${name}(${args.join(" ")})`)
-      .join(" ");
-    return element(
-      "g",
-      attrs,
-      node.children.map((child) => draw(child, accent)).join(""),
-    );
-  }
-  for (const name of ["fill", "stroke"])
-    if (node[name])
-      attrs[name] =
-        node[name] === "none"
-          ? "none"
-          : node[name] === "ink"
-            ? "currentColor"
-            : accent;
-  return element(node.kind, attrs);
-}
-
 export function toSVG(leaf, options = {}) {
-  if (!Array.isArray(leaf?.nodes))
-    throw new TypeError("Expected a drawing, got " + String(leaf));
-  // Reject toSVG(leaf, 32), which would otherwise draw at the default size.
-  if (!options || typeof options !== "object")
-    throw new TypeError(
-      "Expected options such as { size: 24 }, got " + String(options),
+  fields(options, "", "size parameters theme mode");
+  const { size, parameters, theme = "light", mode = "color" } = options;
+  if (size !== undefined && (!Number.isFinite(size) || size <= 0))
+    throw new TypeError("Expected size to be a positive number");
+  if (!["light", "dark"].includes(theme) || !["mono", "color"].includes(mode))
+    throw new TypeError("Unknown theme or mode");
+  // Bootstrap's empty viewBox probe is not a drawable vector.
+  if (!leaf.subject) {
+    if (leaf.nodes?.length !== 0) throw new TypeError("Unknown shape");
+    if (
+      !Array.isArray(leaf.viewBox) ||
+      leaf.viewBox.length !== 4 ||
+      !leaf.viewBox.every(Number.isFinite)
+    )
+      throw new TypeError("Expected viewBox");
+    return `<svg viewBox="${leaf.viewBox.join(" ")}"/>`;
+  }
+  const r = geometry(leaf, parameters);
+  const width = size ?? r.width,
+    height = size === undefined ? r.height : size / r.aspect;
+  if (!Number.isFinite(height) || height <= 0)
+    throw new TypeError("Invalid height");
+  return scene({ ...r, outlines: leaf.outlines }, theme, mode)
+    .replace("<svg ", '<svg aria-hidden="true" focusable="false" ')
+    .replace(
+      `width="${r.width}" height="${r.height}"`,
+      `width="${width}" height="${height}"`,
     );
-  const { size = 24, accent = "currentColor", ...extra } = options;
-  if (Object.keys(extra).length)
-    throw new TypeError(
-      "Unexpected options: " +
-        Object.keys(extra).join(", ") +
-        ". Expected size or accent",
-    );
-  if (!Number.isFinite(size) || size <= 0)
-    throw new TypeError("Expected size to be a positive number, got " + size);
-  if (typeof accent !== "string" || !accent)
-    throw new TypeError("Expected accent to be a CSS color, got " + accent);
-  return element(
-    "svg",
-    {
-      xmlns: "http://www.w3.org/2000/svg",
-      viewBox: leaf.viewBox.join(" "),
-      width: size,
-      height: size,
-      fill: "none",
-      "aria-hidden": "true",
-      focusable: "false",
-    },
-    leaf.nodes.map((node) => draw(node, accent)).join(""),
-  );
 }
+// Return a standalone expression for both JSX parsers. Escape braces in
+// edited text as entities so text can never become a JavaScript expression.
+export function toJSX(leaf, options) {
+  return toSVG(leaf, options)
+    .replace(
+      /\b(fill-rule|stroke-width|stroke-linecap|stroke-linejoin|stroke-dasharray|font-family|font-size|xml:space)(?==")/g,
+      (name) => name.replace(/[-:](.)/, (_, c) => c.toUpperCase()),
+    )
+    .replaceAll("{", "&#123;")
+    .replaceAll("}", "&#125;");
+}
+export const toTSX = toJSX;

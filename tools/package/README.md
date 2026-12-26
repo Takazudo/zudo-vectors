@@ -1,3 +1,57 @@
 # @takazudo/zudo-vectors
 
-Private package template. Public exports, natural dimensions, metadata and consumer behavior await Task 03. The upstream MIT notice accompanies the package.
+Private ESM candidate. Release remains on HOLD. A fixture archive contains only synthetic probes and cannot supply the catalog examples below.
+
+## Individual imports
+
+```js
+import tag from "@takazudo/zudo-vectors/styles/fine-line/vectors/label-price-tag";
+import { geometry, toSVG, toJSX, toTSX } from "@takazudo/zudo-vectors/svg";
+
+const parameters = { currency: "¥", price: "1200", strikethrough: true };
+const options = { parameters, size: 320, theme: "light", mode: "color" };
+const svg = toSVG(tag, options);
+const jsx = toJSX(tag, options);
+const tsx = toTSX(tag, options);
+const { anchors, regions, palette } = geometry(tag, parameters);
+const { author, origin, license } = tag.cell;
+```
+
+Each leaf includes one subject and one family's source. The matching subpath ending in `.svg` is a static default asset. The optional `styles/fine-line/registry` default export loads that whole family.
+
+The SVG is decorative. Give the surrounding content an accessible name when the image conveys meaning. Size sets the output width in pixels and preserves aspect. Omit it for native dimensions. Choose light or dark and color or mono. JSX and TSX return standalone React-style expressions. ZFB expects native SVG attribute spelling.
+
+Use the returned viewBox and dimensions after each edit. Pass an optional six-number SVG placement matrix as the third geometry argument to obtain placed anchors and region corners. Region boxes stay local. Placement does not change exported SVG. The resolved record includes requested values, effective Pixel controls, nodes, matrix and role palette. Pass only trusted package leaves. Put user input in parameters.
+
+Default glyphs use the reviewed outlines. Edited text in Node uses Resvg with Noto Sans and Serif CJK Regular installed under `/usr/share/fonts/opentype/noto/`. Browser bundles measure edits with Canvas and clip to the text region. Edited browser typography can vary by installed font. Bundle with package imports support so the browser selects the DOM implementation.
+
+## Discovery and loading
+
+```js
+import { subjects, families, getSubject, search } from "@takazudo/zudo-vectors/metadata";
+import { isId, isDrawable, isFamily } from "@takazudo/zudo-vectors/validate";
+
+const matches = search("値札");
+const controls = getSubject("label-price-tag")?.parameters;
+```
+
+The bilingual index includes names, aliases, descriptions, features, uses, categories and IDs. Missing IDs return undefined. Discovery and validation import no drawings. Build tools in Node can select leaves dynamically.
+
+```js
+import { getVector, resolve } from "@takazudo/zudo-vectors/build";
+
+const tag = await getVector("label-price-tag", "fine-line");
+const leaves = await resolve({
+  enabled: true,
+  family: "fine-line",
+  ids: ["label-price-tag", "arrow-curved"],
+});
+```
+
+Selection deduplicates and sorts IDs. Disabled or omitted selections return an empty list. The build entry is Node-only. For browsers generate individual imports from the selection.
+
+## Workbench verification
+
+Run `npm ci --ignore-scripts` and `npm run test:package:fixture` with Chromium available to Playwright or set CHROMIUM_PATH. The temporary consumer uses the warmed npm cache offline. Fixture results grant zero admissions and write no production files.
+
+Only after independent approval and a committed complete ledger, run `npm run build` and `npm run test:package` from the clean trusted repository. Recheck all 2,000 cells whenever checker inputs change. The ledger comparison verifies binding and receipts. Review authorization, provenance and publication remain separate decisions. See LICENSE for the MIT terms.
