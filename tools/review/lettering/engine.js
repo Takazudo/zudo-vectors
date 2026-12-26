@@ -90,7 +90,8 @@ export function engine(bytes) {
       // Join only at boundaries shared by both the raw EGC and shaped code-point streams.
       while (j < egcs.length) {
         const from = egcs[j].from,
-          gs = [];
+          gs = [],
+          marks = new Set();
         let input = "",
           output = "",
           advance = 0;
@@ -142,6 +143,14 @@ export function engine(bytes) {
               (!path.length && !/^[ \u00a0\u3000]+$/u.test(scalars))
             )
               fail("outline", g.id);
+            // Compare ink and actual pen origins, not code points. Different
+            // marks may overlap, and the same mark may be correctly stacked.
+            if (!pos[0]) {
+              const ink = JSON.stringify([advance + pos[2], pos[3], path]);
+              if (marks.has(ink))
+                fail("coincident-mark", from, g.codePoints[0]);
+              marks.add(ink);
+            }
             gs.push({ gid: g.id, pos, path });
             advance += pos[0];
           }

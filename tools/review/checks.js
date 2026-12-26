@@ -254,10 +254,15 @@ export function visibility(r, theme, paint, pixels) {
       if ([0, 1, 2].some((k) => Math.abs(pixels[i + k] - before[i + k]) >= 24))
         change++;
     }
-    if (change < 4)
-      warnings.push(
-        omitted?.region ?? (labels.length === 1 ? labels[0].region : "all"),
+    if (change < 4) {
+      const region =
+        omitted?.region ?? (labels.length === 1 ? labels[0].region : "all");
+      check(
+        !r.regions.text?.arc || !labels.length,
+        "Insufficient visible stamp ink: " + region,
       );
+      warnings.push(region);
+    }
   }
   return warnings;
 }

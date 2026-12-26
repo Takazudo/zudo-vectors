@@ -318,6 +318,11 @@ function letteringProfile(subject, cell, arc, point) {
       "kind region content fontSize fill",
       "opacity stroke strokeWidth",
     );
+    // Both stamp labels must remain opaque at every control value.
+    check(
+      !Object.hasOwn(n, "opacity") || n.opacity === 1,
+      "Arc label opacity must be 1",
+    );
     fields(n.fontSize, "input", "scale offset");
     check(
       tuple(n.content, 1)[0] === key &&

@@ -86,6 +86,7 @@ export function validatePlan(r, p) {
     );
     for (const row of label.rows) numbers(row, 2, 96);
     for (const br of label.breaks) numbers(br, 2, 96);
+    const marks = new Set();
     let i = 0,
       prev = -1;
     const skip = () => {
@@ -125,6 +126,13 @@ export function validatePlan(r, p) {
             ? path[0][0] === 0
             : /^[ \u00a0\u3000]+$/u.test(raw.slice(from, to))),
       );
+      // Older serialized plans can contain duplicate ink even when their
+      // checksum is intact. Scope the check to zero-advance glyphs in one cluster.
+      if (!advance[0]) {
+        const ink = JSON.stringify([from, matrix, path]);
+        if (marks.has(ink)) throw new TypeError("coincident-mark");
+        marks.add(ink);
+      }
       commands += path.length;
       check(commands <= 98304);
       for (const op of path) {

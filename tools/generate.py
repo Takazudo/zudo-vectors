@@ -66,7 +66,8 @@ def compile_package(probe=None):
         files[name] = (TOOLS / 'contract' / name).read_text()
     files.update(json.loads(subprocess.check_output(['node', 'tools/review/lettering/build.js'], cwd=ROOT)))
     files['lettering-replay.js'] = (TOOLS / 'review/lettering/replay.js').read_text()
-    files['browser-prepare.js'] = (TEMPLATES / 'browser-prepare.js').read_text()
+    files['browser-prepare.js'] = (TEMPLATES / 'browser-prepare.js').read_text().replace(
+        '../review/lettering/replay.js', './lettering-replay.js')
     files['node-prepare.js'] = """let engine;
 export async function shape(r, signal) {
   const {load} = await import('./lettering-worker.js');

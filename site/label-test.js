@@ -58,6 +58,24 @@ try {
     const save = p.locator("article:visible [data-act=save]");
     const first = panel.locator("[name=text]"),
       second = panel.locator("[name=innerText]");
+    // Simulate a broken same-origin worker response. A failed edit clears
+    // the preview and keeps export disabled. No navigation is needed to retry.
+    await p.route(
+      "**/lettering-worker.js",
+      (route) =>
+        route.fulfill({
+          contentType: "text/javascript",
+          body: "self.postMessage(null);",
+        }),
+      { times: 1 },
+    );
+    await first.fill("broken worker");
+    await panel
+      .locator('[role="alert"]')
+      .filter({ hasText: "Lettering worker unavailable" })
+      .waitFor({ timeout: 8000 });
+    assert(await save.isDisabled());
+    assert.equal(await panel.locator(".label-preview svg").count(), 0);
     const cold = p.waitForRequest((r) =>
       r.url().endsWith("/lettering-worker.js"),
     );
@@ -104,6 +122,21 @@ try {
       await panel.locator("small").first().textContent(),
       /hard-breaks/,
     );
+    for (const field of [first, second]) {
+      const raw = "ㄓ\u0301\u0301";
+      await field.fill(raw);
+      await wait("unrenderable");
+      assert(await save.isDisabled());
+      assert.equal(await field.inputValue(), raw);
+      assert.match(
+        await panel.locator('[role="alert"]').textContent(),
+        /coincident-mark/,
+      );
+      assert.equal(await panel.locator(".label-preview svg").count(), 0);
+      await field.fill(field === first ? "1\n2\n3\n4" : "ㄓ\u0301");
+      await wait("box-fallback");
+      assert(await save.isEnabled());
+    }
     await second.fill("👋");
     await wait("unrenderable");
     assert(await save.isDisabled());

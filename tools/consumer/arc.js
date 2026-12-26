@@ -57,6 +57,7 @@ export async function arcBrowser(browser, dist, leaves, csp) {
     if (path === "/client.js") return res.end(client);
     if (path !== "/lettering-worker.js" || fault === "absent")
       return res.writeHead(404).end();
+    if (fault.source) return res.end(fault.source);
     if (fault === "corrupt") {
       const bad = Buffer.from(worker);
       const i = bad.indexOf("T1RUTw");
@@ -123,6 +124,16 @@ export async function arcBrowser(browser, dist, leaves, csp) {
       { text: "\n".repeat(96) },
       { text: "<&>{}", innerText: "夏。" },
     );
+    const duplicate = "ㄓ\u0301\u0301";
+    for (const field of ["text", "innerText"])
+      for (const value of [
+        duplicate,
+        "ㄓ\u0301",
+        "ㄓ\u0301ㄓ\u0301",
+        "ㄓ\u0301\u0300",
+        "か\u3099e\u0301 office",
+      ])
+        cases.push({ [field]: value });
     const inputs = cases.map((parameters, i) => [
       leaves[i % leaves.length],
       {
@@ -156,6 +167,16 @@ export async function arcBrowser(browser, dist, leaves, csp) {
       const result = await prepareSVG(leaf, options);
       if (expected.length < 16)
         assert(result.svg && result.jsx && !result.svg.includes("<text"));
+      for (const field of ["text", "innerText"]) {
+        const raw = options.parameters[field];
+        if (raw === duplicate) {
+          assert.equal(result.plan.mode, "unrenderable");
+          assert.equal(result.plan.reason, "coincident-mark");
+          assert.equal(result.plan.field, field);
+          assert(!result.svg && !result.jsx);
+        } else if (raw?.includes("ㄓ") || raw?.includes("か"))
+          assert(result.svg && result.jsx);
+      }
       expected.push(digest(result));
     }
     const result = await page.evaluate(async (rows) => {
@@ -226,6 +247,72 @@ export async function arcBrowser(browser, dist, leaves, csp) {
             : "arc",
       );
     }
+    // Exercise the module worker event boundary under this page's real CSP.
+    // Each failure rejects the active and waiting edits before the 60 s timer.
+    await page.reload();
+    const malformed = badReplies();
+    const start = requests.length;
+    let slowest = 0;
+    for (const source of malformed) {
+      fault = { source };
+      const timed = await page.evaluate(async (leaf) => {
+        const t = performance.now();
+        let timeout;
+        try {
+          const tasks = ["active", "queued"].map((text) =>
+            window.pkg.prepareSVG(leaf, { parameters: { text } }),
+          );
+          const results = await Promise.race([
+            Promise.allSettled(tasks),
+            new Promise((_, reject) => {
+              timeout = setTimeout(
+                () => reject(Error("Worker response left pending")),
+                8000,
+              );
+            }),
+          ]);
+          return {
+            elapsed: performance.now() - t,
+            errors: results.map((r) =>
+              r.status === "rejected" ? r.reason.message : "accepted",
+            ),
+          };
+        } finally {
+          clearTimeout(timeout);
+        }
+      }, leaves[0]);
+      assert.deepEqual(
+        timed.errors,
+        Array(2).fill("Lettering worker unavailable"),
+        source,
+      );
+      slowest = Math.max(slowest, timed.elapsed);
+    }
+    // The next valid edit starts one fresh worker on the same page. A second
+    // valid edit must reuse it, with no late reply from a broken predecessor.
+    fault = "";
+    assert(
+      await page.evaluate(async (leaf) => {
+        for (const text of ["again", "second"]) {
+          const result = await window.pkg.prepareSVG(leaf, {
+            parameters: { text },
+          });
+          if (!result.svg || !result.jsx || result.plan.mode !== "arc")
+            return false;
+        }
+        return true;
+      }, leaves[0]),
+    );
+    assert.deepEqual(
+      requests.slice(start),
+      Array(malformed.length + 1).fill("/lettering-worker.js"),
+    );
+    console.log(
+      "Malformed worker rejections and recovery",
+      malformed.length,
+      "slowest ms",
+      slowest,
+    );
     assert.deepEqual(errors, []);
     console.log(
       "Arc",
@@ -328,4 +415,41 @@ async function guards(browser, svgs) {
   } finally {
     await page.close();
   }
+}
+
+// Only fixed local fixtures are served by the loopback test server.
+function badReplies() {
+  const both = ["null", "undefined", "[]", "true", "42", "'wrong'", "{}"];
+  const startup = [
+    ...both,
+    "{ready:1}",
+    "{ready:'true'}",
+    "{ready:true,error:'bad'}",
+    "{error:{}}",
+  ];
+  const replies = [
+    ...both,
+    "{id:id+1,plan:{}}",
+    "{id:String(id),plan:{}}",
+    "{plan:{}}",
+    "{id}",
+    "{id,error:0}",
+    "{id,plan:null}",
+    "{id,plan:undefined}",
+    "{id,plan:[]}",
+    "{id,plan:true}",
+    "{id,plan:{mode:'unrenderable'}}",
+    "{id,plan:{mode:'arc'}}",
+    "{id,plan:{},error:'bad'}",
+    "{ready:true}",
+  ];
+  return [
+    ...startup.map((payload) => "self.postMessage(" + payload + ");"),
+    ...replies.map(
+      (payload) =>
+        "self.onmessage=({data:{id}})=>self.postMessage(" +
+        payload +
+        ");self.postMessage({ready:true});",
+    ),
+  ];
 }

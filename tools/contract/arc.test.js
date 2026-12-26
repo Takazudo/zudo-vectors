@@ -4,8 +4,9 @@ import { resolve, families } from "./geometry.js";
 import { arcFixture, arcLeaf } from "./arc-fixture.js";
 import { reviewLettering } from "../review/lettering/node.js";
 import { environment, verify } from "../review/lettering/clearance.js";
-import { validatePlan } from "../review/lettering/replay.js";
-import { checkText, scene } from "../review/render.js";
+import { validatePlan, checksum, key } from "../review/lettering/replay.js";
+import { visibility } from "../review/checks.js";
+import { checkText, scene, raster, papers } from "../review/render.js";
 import { prepareSVG } from "../package/lettering.js";
 import { toSVG, toTSX } from "../package/svg.js";
 import { gridCheck } from "./grid.js";
@@ -238,4 +239,100 @@ test("Prepared bytes, closed numeric replay, stale keys and cancellation", async
   await assert.rejects(prepareSVG(leaf, opts, AbortSignal.abort()), {
     name: "AbortError",
   });
+});
+
+test("Only opaque stamp text passes, and both fields must leave visible ink", async () => {
+  const opts = { text: "Sale", innerText: "夏" };
+  let comparisons = 0;
+  for (const family of ["rounded", "pixel"])
+    for (const field of ["text", "innerText"]) {
+      const leaf = structuredClone(arcLeaf(family));
+      const { subject, cell } = leaf;
+      const label = cell.nodes.find((n) => n.region === field);
+      for (const bad of [
+        0,
+        0.001,
+        0.25,
+        0.999,
+        1.1,
+        { input: "fontSize", scale: 0.01 },
+      ]) {
+        label.opacity = bad;
+        assert.throws(() => resolve(subject, cell, opts), /Arc label opacity/);
+        await assert.rejects(
+          prepareSVG(leaf, { parameters: opts }),
+          /Arc label opacity/,
+        );
+      }
+      label.opacity = 1;
+      const r = resolve(subject, cell, opts);
+      const omitted = r.nodes.find((n) => n.region === field);
+      for (const theme of Object.keys(papers))
+        for (const mode of ["color", "mono"]) {
+          const draw = (omit) =>
+            raster(scene(r, theme, mode, omit), 160, papers[theme], false)
+              .pixels;
+          const all = draw(),
+            without = draw(omitted);
+          assert(!all.equals(without));
+          assert.deepEqual(visibility(r, theme, mode, all), []);
+          assert.throws(
+            () => visibility(r, theme, mode, without),
+            new RegExp("Insufficient visible stamp ink: " + field),
+          );
+          comparisons++;
+        }
+      delete cell.regions.text.arc;
+      label.opacity = 0.001;
+      assert.equal(
+        resolve(subject, cell, opts).nodes.find((n) => n.region === field)
+          .opacity,
+        0.001,
+      );
+    }
+  assert.equal(comparisons, 16);
+  assert.equal(drawing({}, "duotone").nodes[0].opacity, 0.2);
+});
+
+test("Repeated zero-advance marks at the same origin fail without erasing input", async () => {
+  const raw = "ㄓ\u0301\u0301";
+  for (const field of ["text", "innerText"]) {
+    const leaf = arcLeaf("rounded");
+    const parameters = { [field]: raw };
+    const r = drawing(parameters);
+    assert.equal(r.values[field], raw);
+    const { plan, svg, jsx } = await prepareSVG(leaf, { parameters });
+    assert.equal(plan.mode, "unrenderable");
+    assert.equal(plan.field, field);
+    assert.equal(plan.index, 0);
+    assert.equal(plan.codePoint, 0x301);
+    assert.equal(plan.reason, "coincident-mark");
+    assert.equal(svg, undefined);
+    assert.equal(jsx, undefined);
+    assert.throws(() => checkText(r), /coincident-mark/);
+
+    // Reconstruct the stale plan accepted before this guard. A checksum on
+    // identical bytes cannot establish that both acute marks are visible.
+    const older = structuredClone(
+      reviewLettering(drawing({ [field]: "ㄓ\u0301" })),
+    );
+    older.key = key(r);
+    const label = older[field];
+    for (const g of label.placements) g.to = raw.length;
+    label.placements.push(structuredClone(label.placements.at(-1)));
+    label.rows[0][1] = raw.length;
+    older.checksum = checksum(older);
+    assert.throws(() => validatePlan(r, older), /coincident-mark/);
+    for (const value of [
+      "ㄓ\u0301",
+      "ㄓ\u0301ㄓ\u0301",
+      "ㄓ\u0301\u0300",
+      "か\u3099e\u0301",
+      "Café office",
+    ]) {
+      const valid = await prepareSVG(leaf, { parameters: { [field]: value } });
+      assert(valid.svg && valid.jsx);
+      assert.equal(valid.plan[field].placements.at(-1).to, value.length);
+    }
+  }
 });
