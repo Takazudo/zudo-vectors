@@ -1,0 +1,235 @@
+{
+  "id": "pebble-balance",
+  "family": "fine-line",
+  "author": "Moya (Codex)",
+  "origin": "Original V035 geometry for Balanced pebble forms from batch 18 composition. Open contour study.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "base": [
+      145.0,
+      369.6
+    ],
+    "apex": [
+      176.9,
+      19.25
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          145,
+          370
+        ],
+        [
+          "C",
+          6.5,
+          370,
+          -4.5,
+          277,
+          124,
+          277
+        ],
+        [
+          "C",
+          281.5,
+          277,
+          262.5,
+          370,
+          145,
+          370
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          64.1,
+          319.78
+        ],
+        [
+          "Q",
+          73.06,
+          298.39,
+          124,
+          292.81
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          124,
+          277
+        ],
+        [
+          "C",
+          45.5,
+          277,
+          34.5,
+          206,
+          159,
+          206
+        ],
+        [
+          "C",
+          256.5,
+          206,
+          237.5,
+          277,
+          124,
+          277
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          88.7,
+          238.66
+        ],
+        [
+          "Q",
+          95.42,
+          222.33,
+          159,
+          218.07
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          159,
+          206
+        ],
+        [
+          "C",
+          40.5,
+          206,
+          29.5,
+          91,
+          146,
+          91
+        ],
+        [
+          "C",
+          283.5,
+          91,
+          264.5,
+          206,
+          159,
+          206
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          90.9,
+          143.9
+        ],
+        [
+          "Q",
+          98.74,
+          117.45,
+          146,
+          110.55
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          146,
+          91
+        ],
+        [
+          "C",
+          100.5,
+          91,
+          89.5,
+          19,
+          177,
+          19
+        ],
+        [
+          "C",
+          241.5,
+          19,
+          222.5,
+          91,
+          146,
+          91
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          127.95,
+          52.12
+        ],
+        [
+          "Q",
+          132.22,
+          35.56,
+          177,
+          31.24
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    }
+  ]
+}

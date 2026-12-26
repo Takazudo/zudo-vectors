@@ -1,0 +1,257 @@
+{
+  "id": "forked-river-lines",
+  "family": "fine-line",
+  "author": "Moya (Codex)",
+  "origin": "Original V035 geometry for Branching line bundle from batch 18 composition. Open contour study.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "entry": [
+      5.25,
+      142.5
+    ],
+    "upper": [
+      519.75,
+      54.15
+    ],
+    "lower": [
+      519.75,
+      239.4
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          6,
+          137.5
+        ],
+        [
+          "C",
+          350,
+          137.5,
+          198,
+          74.15,
+          519,
+          74.15
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          6,
+          127.5
+        ],
+        [
+          "C",
+          350,
+          127.5,
+          198,
+          64.15,
+          519,
+          64.15
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          6,
+          117.5
+        ],
+        [
+          "C",
+          350,
+          117.5,
+          198,
+          54.15,
+          519,
+          54.15
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          6,
+          107.5
+        ],
+        [
+          "C",
+          350,
+          107.5,
+          198,
+          44.15,
+          519,
+          44.15
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          6,
+          97.5
+        ],
+        [
+          "C",
+          350,
+          97.5,
+          198,
+          34.15,
+          519,
+          34.15
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          6,
+          147.5
+        ],
+        [
+          "C",
+          350,
+          147.5,
+          198,
+          219.4,
+          519,
+          219.4
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          6,
+          157.5
+        ],
+        [
+          "C",
+          350,
+          157.5,
+          198,
+          229.4,
+          519,
+          229.4
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          6,
+          167.5
+        ],
+        [
+          "C",
+          350,
+          167.5,
+          198,
+          239.4,
+          519,
+          239.4
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          6,
+          177.5
+        ],
+        [
+          "C",
+          350,
+          177.5,
+          198,
+          249.4,
+          519,
+          249.4
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          6,
+          187.5
+        ],
+        [
+          "C",
+          350,
+          187.5,
+          198,
+          259.4,
+          519,
+          259.4
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    }
+  ]
+}

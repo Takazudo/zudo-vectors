@@ -1,0 +1,215 @@
+{
+  "id": "orbital-cage",
+  "family": "fine-line",
+  "author": "Moya (Codex)",
+  "origin": "Original V035 geometry for Orbital wire cage from batch 18 composition. Open contour study.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "axis": [
+      165.0,
+      180.0
+    ],
+    "pole": [
+      165.0,
+      18.0
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          165,
+          18
+        ],
+        [
+          "A",
+          146,
+          162,
+          0,
+          0,
+          0,
+          165,
+          342
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          165,
+          18
+        ],
+        [
+          "A",
+          146,
+          162,
+          0,
+          0,
+          1,
+          165,
+          342
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          165,
+          18
+        ],
+        [
+          "A",
+          111,
+          162,
+          0,
+          0,
+          0,
+          165,
+          342
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          165,
+          18
+        ],
+        [
+          "A",
+          111,
+          162,
+          0,
+          0,
+          1,
+          165,
+          342
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          165,
+          18
+        ],
+        [
+          "A",
+          67,
+          162,
+          0,
+          0,
+          0,
+          165,
+          342
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          165,
+          18
+        ],
+        [
+          "A",
+          67,
+          162,
+          0,
+          0,
+          1,
+          165,
+          342
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          165,
+          18
+        ],
+        [
+          "A",
+          23,
+          162,
+          0,
+          0,
+          0,
+          165,
+          342
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          165,
+          18
+        ],
+        [
+          "A",
+          23,
+          162,
+          0,
+          0,
+          1,
+          165,
+          342
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    }
+  ]
+}

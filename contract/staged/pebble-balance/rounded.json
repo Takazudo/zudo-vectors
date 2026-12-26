@@ -1,0 +1,151 @@
+{
+  "id": "pebble-balance",
+  "family": "rounded",
+  "author": "Moya (Codex)",
+  "origin": "Original V035 geometry for Balanced pebble forms from batch 18 composition. Radiused construction.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "base": [
+      145.0,
+      369.6
+    ],
+    "apex": [
+      176.9,
+      19.25
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          145,
+          370
+        ],
+        [
+          "C",
+          30.0,
+          370,
+          19.0,
+          277,
+          157,
+          277
+        ],
+        [
+          "C",
+          291.0,
+          277,
+          272.0,
+          370,
+          145,
+          370
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 13,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          157,
+          277
+        ],
+        [
+          "C",
+          55.0,
+          277,
+          44.0,
+          206,
+          131,
+          206
+        ],
+        [
+          "C",
+          252.0,
+          206,
+          233.0,
+          277,
+          157,
+          277
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 13,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          131,
+          206
+        ],
+        [
+          "C",
+          48.0,
+          206,
+          37.0,
+          91,
+          175,
+          91
+        ],
+        [
+          "C",
+          277.0,
+          91,
+          258.0,
+          206,
+          131,
+          206
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 13,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          175,
+          91
+        ],
+        [
+          "C",
+          122.0,
+          91,
+          111.0,
+          19,
+          177,
+          19
+        ],
+        [
+          "C",
+          249.0,
+          19,
+          230.0,
+          91,
+          175,
+          91
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 13,
+      "linejoin": "round",
+      "linecap": "round"
+    }
+  ]
+}
