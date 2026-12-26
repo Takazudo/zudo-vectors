@@ -1,0 +1,221 @@
+{
+  "id": "step-fraction-badge",
+  "family": "solid",
+  "author": "Moya · Codex V005",
+  "origin": "Original solid geometry drawn from the Fraction counter composition brief for zudo-vectors #10.",
+  "license": "MIT",
+  "palette": {
+    "paper": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      48.0,
+      20.0
+    ]
+  },
+  "regions": {
+    "current": {
+      "kind": "text",
+      "box": [
+        12,
+        8,
+        27,
+        23
+      ]
+    },
+    "total": {
+      "kind": "text",
+      "box": [
+        56,
+        9,
+        27,
+        21
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          1,
+          1
+        ],
+        [
+          "L",
+          95,
+          1
+        ],
+        [
+          "L",
+          95,
+          15
+        ],
+        [
+          "L",
+          90,
+          20
+        ],
+        [
+          "L",
+          95,
+          25
+        ],
+        [
+          "L",
+          95,
+          39
+        ],
+        [
+          "L",
+          1,
+          39
+        ],
+        [
+          "L",
+          1,
+          25
+        ],
+        [
+          "L",
+          6,
+          20
+        ],
+        [
+          "L",
+          1,
+          15
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          10,
+          7
+        ],
+        [
+          "L",
+          49,
+          7
+        ],
+        [
+          "L",
+          38,
+          33
+        ],
+        [
+          "L",
+          10,
+          33
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          57,
+          7
+        ],
+        [
+          "L",
+          86,
+          7
+        ],
+        [
+          "L",
+          86,
+          33
+        ],
+        [
+          "L",
+          46,
+          33
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          10,
+          7
+        ],
+        [
+          "L",
+          49,
+          7
+        ],
+        [
+          "L",
+          38,
+          33
+        ],
+        [
+          "L",
+          10,
+          33
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          57,
+          7
+        ],
+        [
+          "L",
+          86,
+          7
+        ],
+        [
+          "L",
+          86,
+          33
+        ],
+        [
+          "L",
+          46,
+          33
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.64,
+      "fill": "paper"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "current"
+      ],
+      "region": "current",
+      "fontSize": 22,
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "total"
+      ],
+      "region": "total",
+      "fontSize": 18,
+      "fill": "ink"
+    }
+  ]
+}

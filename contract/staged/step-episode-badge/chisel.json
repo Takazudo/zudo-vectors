@@ -1,0 +1,195 @@
+{
+  "id": "step-episode-badge",
+  "family": "chisel",
+  "author": "Moya · Codex V005",
+  "origin": "Original chisel geometry drawn from the Episode marker composition brief for zudo-vectors #10.",
+  "license": "MIT",
+  "palette": {
+    "paper": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      48.0,
+      20.0
+    ]
+  },
+  "regions": {
+    "prefix": {
+      "kind": "text",
+      "box": [
+        9,
+        10,
+        36,
+        19
+      ]
+    },
+    "number": {
+      "kind": "text",
+      "box": [
+        56,
+        7,
+        28,
+        25
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          10,
+          2
+        ],
+        [
+          "L",
+          95,
+          2
+        ],
+        [
+          "L",
+          95,
+          29
+        ],
+        [
+          "L",
+          86,
+          38
+        ],
+        [
+          "L",
+          1,
+          38
+        ],
+        [
+          "L",
+          1,
+          11
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          11,
+          6
+        ],
+        [
+          "L",
+          91,
+          6
+        ],
+        [
+          "L",
+          91,
+          28
+        ],
+        [
+          "L",
+          85,
+          34
+        ],
+        [
+          "L",
+          5,
+          34
+        ],
+        [
+          "L",
+          5,
+          12
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          11,
+          6
+        ],
+        [
+          "L",
+          91,
+          6
+        ],
+        [
+          "L",
+          91,
+          28
+        ],
+        [
+          "L",
+          85,
+          34
+        ],
+        [
+          "L",
+          5,
+          34
+        ],
+        [
+          "L",
+          5,
+          12
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.22,
+      "fill": "paper"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          49,
+          11
+        ],
+        [
+          "L",
+          45,
+          29
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "prefix"
+      ],
+      "region": "prefix",
+      "fontSize": 12,
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "number"
+      ],
+      "region": "number",
+      "fontSize": 24,
+      "fill": "ink"
+    }
+  ]
+}

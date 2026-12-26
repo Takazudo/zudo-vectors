@@ -1,0 +1,204 @@
+{
+  "id": "step-chapter-tab",
+  "family": "solid",
+  "author": "Moya · Codex V005",
+  "origin": "Original solid geometry drawn from the Chapter tab composition brief for zudo-vectors #10.",
+  "license": "MIT",
+  "palette": {
+    "paper": {
+      "input": "bg"
+    },
+    "accent": {
+      "input": "accentColor"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      60.0,
+      40.0
+    ]
+  },
+  "regions": {
+    "number": {
+      "kind": "text",
+      "box": [
+        12,
+        8,
+        29,
+        21
+      ]
+    },
+    "label": {
+      "kind": "text",
+      "box": [
+        12,
+        41,
+        94,
+        26
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          1,
+          1
+        ],
+        [
+          "L",
+          51,
+          1
+        ],
+        [
+          "L",
+          51,
+          23
+        ],
+        [
+          "L",
+          119,
+          23
+        ],
+        [
+          "L",
+          119,
+          79
+        ],
+        [
+          "L",
+          1,
+          79
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          9,
+          7
+        ],
+        [
+          "L",
+          43,
+          7
+        ],
+        [
+          "L",
+          43,
+          30
+        ],
+        [
+          "L",
+          9,
+          30
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          9,
+          38
+        ],
+        [
+          "L",
+          111,
+          38
+        ],
+        [
+          "L",
+          111,
+          71
+        ],
+        [
+          "L",
+          9,
+          71
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "accent",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          9,
+          7
+        ],
+        [
+          "L",
+          43,
+          7
+        ],
+        [
+          "L",
+          43,
+          30
+        ],
+        [
+          "L",
+          9,
+          30
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          9,
+          38
+        ],
+        [
+          "L",
+          111,
+          38
+        ],
+        [
+          "L",
+          111,
+          71
+        ],
+        [
+          "L",
+          9,
+          71
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.64,
+      "fill": "paper"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "number"
+      ],
+      "region": "number",
+      "fontSize": 19,
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "label"
+      ],
+      "region": "label",
+      "fontSize": 20,
+      "fill": "ink"
+    }
+  ]
+}

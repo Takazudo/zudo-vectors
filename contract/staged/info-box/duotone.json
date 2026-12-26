@@ -1,0 +1,122 @@
+{
+  "id": "info-box",
+  "family": "duotone",
+  "author": "Moya · Codex V005",
+  "origin": "Original duotone geometry drawn from the Information panel composition brief for zudo-vectors #10.",
+  "license": "MIT",
+  "palette": {
+    "accent": {
+      "input": "accentColor"
+    },
+    "paper": {
+      "input": "bgColor"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      200.0,
+      80.0
+    ]
+  },
+  "regions": {
+    "title": {
+      "kind": "text",
+      "box": [
+        39,
+        19,
+        319,
+        34
+      ]
+    },
+    "body": {
+      "kind": "text",
+      "box": [
+        39,
+        77,
+        319,
+        55
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "x": 20,
+      "y": 16,
+      "width": 378,
+      "height": 142,
+      "rx": 19,
+      "fill": "accent",
+      "opacity": 0.34
+    },
+    {
+      "kind": "rect",
+      "x": 3,
+      "y": 3,
+      "width": 376,
+      "height": 139,
+      "rx": 16,
+      "fill": "paper",
+      "opacity": 0.36
+    },
+    {
+      "kind": "rect",
+      "x": 3,
+      "y": 3,
+      "width": 376,
+      "height": 139,
+      "rx": 16,
+      "stroke": "accent",
+      "strokeWidth": 4
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          24,
+          31
+        ],
+        [
+          "V",
+          124
+        ],
+        [
+          "M",
+          24,
+          63
+        ],
+        [
+          "H",
+          353
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "accent",
+      "strokeWidth": 11,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "title"
+      ],
+      "region": "title",
+      "fontSize": 26,
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "body"
+      ],
+      "region": "body",
+      "fontSize": 19,
+      "fill": "ink"
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "id": "step-fraction-badge",
+  "family": "fine-line",
+  "author": "Moya · Codex V005",
+  "origin": "Original fine-line geometry drawn from the Fraction counter composition brief for zudo-vectors #10.",
+  "license": "MIT",
+  "palette": {
+    "paper": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      48.0,
+      20.0
+    ]
+  },
+  "regions": {
+    "current": {
+      "kind": "text",
+      "box": [
+        12,
+        8,
+        27,
+        23
+      ]
+    },
+    "total": {
+      "kind": "text",
+      "box": [
+        56,
+        9,
+        27,
+        21
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          3,
+          5
+        ],
+        [
+          "L",
+          93,
+          5
+        ],
+        [
+          "L",
+          93,
+          35
+        ],
+        [
+          "L",
+          3,
+          35
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.22,
+      "fill": "paper"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          31,
+          4
+        ],
+        [
+          "H",
+          4
+        ],
+        [
+          "V",
+          36
+        ],
+        [
+          "H",
+          18
+        ],
+        [
+          "M",
+          65,
+          36
+        ],
+        [
+          "H",
+          92
+        ],
+        [
+          "V",
+          4
+        ],
+        [
+          "H",
+          78
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": 1.6,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          53,
+          7
+        ],
+        [
+          "L",
+          41,
+          32
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": 1.6,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "current"
+      ],
+      "region": "current",
+      "fontSize": 22,
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "total"
+      ],
+      "region": "total",
+      "fontSize": 18,
+      "fill": "ink"
+    }
+  ]
+}

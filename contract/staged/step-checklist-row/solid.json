@@ -1,0 +1,191 @@
+{
+  "id": "step-checklist-row",
+  "family": "solid",
+  "author": "Moya · Codex V005",
+  "origin": "Original solid geometry drawn from the Checklist strip composition brief for zudo-vectors #10.",
+  "license": "MIT",
+  "palette": {
+    "accent": {
+      "input": "checkColor"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      120.0,
+      20.0
+    ]
+  },
+  "regions": {
+    "label": {
+      "kind": "text",
+      "box": [
+        52,
+        6,
+        178,
+        24
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          1,
+          4
+        ],
+        [
+          "L",
+          35,
+          4
+        ],
+        [
+          "L",
+          35,
+          38
+        ],
+        [
+          "L",
+          1,
+          38
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          7,
+          10
+        ],
+        [
+          "L",
+          29,
+          10
+        ],
+        [
+          "L",
+          29,
+          32
+        ],
+        [
+          "L",
+          7,
+          32
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "accent",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          43,
+          4
+        ],
+        [
+          "L",
+          48,
+          4
+        ],
+        [
+          "L",
+          48,
+          32
+        ],
+        [
+          "L",
+          237,
+          32
+        ],
+        [
+          "L",
+          237,
+          38
+        ],
+        [
+          "L",
+          43,
+          38
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "accent"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          10,
+          19
+        ],
+        [
+          "L",
+          17,
+          26
+        ],
+        [
+          "L",
+          37,
+          4
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "accent",
+      "strokeWidth": 5,
+      "linecap": "round",
+      "linejoin": "round",
+      "when": {
+        "input": "state",
+        "equals": "checked"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          11,
+          20
+        ],
+        [
+          "H",
+          24
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "accent",
+      "strokeWidth": 5,
+      "linecap": "round",
+      "linejoin": "round",
+      "when": {
+        "input": "state",
+        "equals": "pending"
+      }
+    },
+    {
+      "kind": "text",
+      "content": [
+        "label"
+      ],
+      "region": "label",
+      "fontSize": {
+        "input": "fontSize"
+      },
+      "fill": "ink"
+    }
+  ]
+}

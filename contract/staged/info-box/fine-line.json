@@ -1,0 +1,166 @@
+{
+  "id": "info-box",
+  "family": "fine-line",
+  "author": "Moya · Codex V005",
+  "origin": "Original fine-line geometry drawn from the Information panel composition brief for zudo-vectors #10.",
+  "license": "MIT",
+  "palette": {
+    "accent": {
+      "input": "accentColor"
+    },
+    "paper": {
+      "input": "bgColor"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      200.0,
+      80.0
+    ]
+  },
+  "regions": {
+    "title": {
+      "kind": "text",
+      "box": [
+        39,
+        19,
+        319,
+        34
+      ]
+    },
+    "body": {
+      "kind": "text",
+      "box": [
+        39,
+        77,
+        319,
+        55
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          7,
+          8
+        ],
+        [
+          "L",
+          393,
+          8
+        ],
+        [
+          "L",
+          393,
+          152
+        ],
+        [
+          "L",
+          7,
+          152
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.22,
+      "fill": "paper"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          86,
+          7
+        ],
+        [
+          "H",
+          7
+        ],
+        [
+          "V",
+          153
+        ],
+        [
+          "H",
+          52
+        ],
+        [
+          "M",
+          321,
+          153
+        ],
+        [
+          "H",
+          393
+        ],
+        [
+          "V",
+          7
+        ],
+        [
+          "H",
+          371
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "accent",
+      "strokeWidth": 2,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          24,
+          31
+        ],
+        [
+          "V",
+          124
+        ],
+        [
+          "M",
+          24,
+          63
+        ],
+        [
+          "H",
+          125
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "accent",
+      "strokeWidth": 2,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "title"
+      ],
+      "region": "title",
+      "fontSize": 26,
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "body"
+      ],
+      "region": "body",
+      "fontSize": 19,
+      "fill": "ink"
+    }
+  ]
+}

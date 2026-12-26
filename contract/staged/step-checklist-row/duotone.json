@@ -1,0 +1,137 @@
+{
+  "id": "step-checklist-row",
+  "family": "duotone",
+  "author": "Moya · Codex V005",
+  "origin": "Original duotone geometry drawn from the Checklist strip composition brief for zudo-vectors #10.",
+  "license": "MIT",
+  "palette": {
+    "accent": {
+      "input": "checkColor"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      120.0,
+      20.0
+    ]
+  },
+  "regions": {
+    "label": {
+      "kind": "text",
+      "box": [
+        52,
+        6,
+        178,
+        24
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "x": 7,
+      "y": 11,
+      "width": 30,
+      "height": 28,
+      "rx": 4,
+      "fill": "accent",
+      "opacity": 0.3
+    },
+    {
+      "kind": "rect",
+      "x": 2,
+      "y": 5,
+      "width": 28,
+      "height": 28,
+      "rx": 4,
+      "fill": "accent",
+      "opacity": 0.15
+    },
+    {
+      "kind": "rect",
+      "x": 2,
+      "y": 5,
+      "width": 28,
+      "height": 28,
+      "rx": 4,
+      "stroke": "accent",
+      "strokeWidth": 2
+    },
+    {
+      "kind": "rect",
+      "x": 47,
+      "y": 27,
+      "width": 189,
+      "height": 7,
+      "rx": 3,
+      "fill": "accent",
+      "opacity": 0.24
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          10,
+          19
+        ],
+        [
+          "L",
+          17,
+          26
+        ],
+        [
+          "L",
+          37,
+          4
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "accent",
+      "strokeWidth": 3.5,
+      "linecap": "round",
+      "linejoin": "round",
+      "when": {
+        "input": "state",
+        "equals": "checked"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          11,
+          20
+        ],
+        [
+          "H",
+          24
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "accent",
+      "strokeWidth": 3.5,
+      "linecap": "round",
+      "linejoin": "round",
+      "when": {
+        "input": "state",
+        "equals": "pending"
+      }
+    },
+    {
+      "kind": "text",
+      "content": [
+        "label"
+      ],
+      "region": "label",
+      "fontSize": {
+        "input": "fontSize"
+      },
+      "fill": "ink"
+    }
+  ]
+}

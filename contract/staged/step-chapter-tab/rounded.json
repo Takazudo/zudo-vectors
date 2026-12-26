@@ -1,0 +1,231 @@
+{
+  "id": "step-chapter-tab",
+  "family": "rounded",
+  "author": "Moya · Codex V005",
+  "origin": "Original rounded geometry drawn from the Chapter tab composition brief for zudo-vectors #10.",
+  "license": "MIT",
+  "palette": {
+    "paper": {
+      "input": "bg"
+    },
+    "accent": {
+      "input": "accentColor"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      60.0,
+      40.0
+    ]
+  },
+  "regions": {
+    "number": {
+      "kind": "text",
+      "box": [
+        12,
+        8,
+        29,
+        21
+      ]
+    },
+    "label": {
+      "kind": "text",
+      "box": [
+        12,
+        41,
+        94,
+        26
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          4,
+          63
+        ],
+        [
+          "V",
+          19
+        ],
+        [
+          "Q",
+          4,
+          4,
+          19,
+          4
+        ],
+        [
+          "H",
+          37
+        ],
+        [
+          "Q",
+          51,
+          4,
+          51,
+          18
+        ],
+        [
+          "Q",
+          51,
+          30,
+          65,
+          30
+        ],
+        [
+          "H",
+          100
+        ],
+        [
+          "Q",
+          116,
+          30,
+          116,
+          46
+        ],
+        [
+          "V",
+          62
+        ],
+        [
+          "Q",
+          116,
+          76,
+          102,
+          76
+        ],
+        [
+          "H",
+          18
+        ],
+        [
+          "Q",
+          4,
+          76,
+          4,
+          63
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.22,
+      "fill": "paper"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          4,
+          63
+        ],
+        [
+          "V",
+          19
+        ],
+        [
+          "Q",
+          4,
+          4,
+          19,
+          4
+        ],
+        [
+          "H",
+          37
+        ],
+        [
+          "Q",
+          51,
+          4,
+          51,
+          18
+        ],
+        [
+          "Q",
+          51,
+          30,
+          65,
+          30
+        ],
+        [
+          "H",
+          100
+        ],
+        [
+          "Q",
+          116,
+          30,
+          116,
+          46
+        ],
+        [
+          "V",
+          62
+        ],
+        [
+          "Q",
+          116,
+          76,
+          102,
+          76
+        ],
+        [
+          "H",
+          18
+        ],
+        [
+          "Q",
+          4,
+          76,
+          4,
+          63
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "accent",
+      "strokeWidth": 4,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "rect",
+      "x": 9,
+      "y": 9,
+      "width": 37,
+      "height": 23,
+      "rx": 11,
+      "fill": "accent",
+      "opacity": 0.22
+    },
+    {
+      "kind": "text",
+      "content": [
+        "number"
+      ],
+      "region": "number",
+      "fontSize": 19,
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "label"
+      ],
+      "region": "label",
+      "fontSize": 20,
+      "fill": "ink"
+    }
+  ]
+}

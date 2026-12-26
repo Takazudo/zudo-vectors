@@ -1,0 +1,791 @@
+{
+  "id": "bubble-rect-caption",
+  "family": "duotone",
+  "author": "Moya · Codex V005",
+  "origin": "Original duotone geometry drawn from the Pointed caption composition brief for zudo-vectors #10.",
+  "license": "MIT",
+  "palette": {
+    "paper": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "tail": [
+      {
+        "input": "pointerPosition",
+        "cases": [
+          57,
+          223,
+          57,
+          223
+        ]
+      },
+      {
+        "input": "pointerPosition",
+        "cases": [
+          115,
+          115,
+          5,
+          5
+        ]
+      }
+    ]
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        27,
+        {
+          "input": "pointerPosition",
+          "cases": [
+            23.0,
+            23.0,
+            51.0,
+            51.0
+          ]
+        },
+        226,
+        46
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "x": 18,
+      "y": 17,
+      "width": 260,
+      "height": 80,
+      "rx": 5,
+      "fill": "ink",
+      "opacity": 0.31,
+      "when": {
+        "input": "pointerPosition",
+        "equals": "bottom-left"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          8,
+          4
+        ],
+        [
+          "L",
+          259,
+          4
+        ],
+        [
+          "Q",
+          262,
+          4,
+          262,
+          7
+        ],
+        [
+          "L",
+          262,
+          82
+        ],
+        [
+          "Q",
+          262,
+          85,
+          259,
+          85
+        ],
+        [
+          "L",
+          73,
+          85
+        ],
+        [
+          "L",
+          57,
+          115
+        ],
+        [
+          "L",
+          45,
+          85
+        ],
+        [
+          "L",
+          8,
+          85
+        ],
+        [
+          "Q",
+          5,
+          85,
+          5,
+          82
+        ],
+        [
+          "L",
+          5,
+          7
+        ],
+        [
+          "Q",
+          5,
+          4,
+          8,
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.22,
+      "fill": "paper",
+      "when": {
+        "input": "pointerPosition",
+        "equals": "bottom-left"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          8,
+          4
+        ],
+        [
+          "L",
+          259,
+          4
+        ],
+        [
+          "Q",
+          262,
+          4,
+          262,
+          7
+        ],
+        [
+          "L",
+          262,
+          82
+        ],
+        [
+          "Q",
+          262,
+          85,
+          259,
+          85
+        ],
+        [
+          "L",
+          73,
+          85
+        ],
+        [
+          "L",
+          57,
+          115
+        ],
+        [
+          "L",
+          45,
+          85
+        ],
+        [
+          "L",
+          8,
+          85
+        ],
+        [
+          "Q",
+          5,
+          85,
+          5,
+          82
+        ],
+        [
+          "L",
+          5,
+          7
+        ],
+        [
+          "Q",
+          5,
+          4,
+          8,
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linecap": "round",
+      "linejoin": "round",
+      "when": {
+        "input": "pointerPosition",
+        "equals": "bottom-left"
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 18,
+      "y": 17,
+      "width": 260,
+      "height": 80,
+      "rx": 5,
+      "fill": "ink",
+      "opacity": 0.31,
+      "when": {
+        "input": "pointerPosition",
+        "equals": "bottom-right"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          272,
+          4
+        ],
+        [
+          "L",
+          21,
+          4
+        ],
+        [
+          "Q",
+          18,
+          4,
+          18,
+          7
+        ],
+        [
+          "L",
+          18,
+          82
+        ],
+        [
+          "Q",
+          18,
+          85,
+          21,
+          85
+        ],
+        [
+          "L",
+          207,
+          85
+        ],
+        [
+          "L",
+          223,
+          115
+        ],
+        [
+          "L",
+          235,
+          85
+        ],
+        [
+          "L",
+          272,
+          85
+        ],
+        [
+          "Q",
+          275,
+          85,
+          275,
+          82
+        ],
+        [
+          "L",
+          275,
+          7
+        ],
+        [
+          "Q",
+          275,
+          4,
+          272,
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.22,
+      "fill": "paper",
+      "when": {
+        "input": "pointerPosition",
+        "equals": "bottom-right"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          272,
+          4
+        ],
+        [
+          "L",
+          21,
+          4
+        ],
+        [
+          "Q",
+          18,
+          4,
+          18,
+          7
+        ],
+        [
+          "L",
+          18,
+          82
+        ],
+        [
+          "Q",
+          18,
+          85,
+          21,
+          85
+        ],
+        [
+          "L",
+          207,
+          85
+        ],
+        [
+          "L",
+          223,
+          115
+        ],
+        [
+          "L",
+          235,
+          85
+        ],
+        [
+          "L",
+          272,
+          85
+        ],
+        [
+          "Q",
+          275,
+          85,
+          275,
+          82
+        ],
+        [
+          "L",
+          275,
+          7
+        ],
+        [
+          "Q",
+          275,
+          4,
+          272,
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linecap": "round",
+      "linejoin": "round",
+      "when": {
+        "input": "pointerPosition",
+        "equals": "bottom-right"
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 18,
+      "y": 23,
+      "width": 260,
+      "height": 80,
+      "rx": 5,
+      "fill": "ink",
+      "opacity": 0.31,
+      "when": {
+        "input": "pointerPosition",
+        "equals": "top-left"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          8,
+          116
+        ],
+        [
+          "L",
+          259,
+          116
+        ],
+        [
+          "Q",
+          262,
+          116,
+          262,
+          113
+        ],
+        [
+          "L",
+          262,
+          38
+        ],
+        [
+          "Q",
+          262,
+          35,
+          259,
+          35
+        ],
+        [
+          "L",
+          73,
+          35
+        ],
+        [
+          "L",
+          57,
+          5
+        ],
+        [
+          "L",
+          45,
+          35
+        ],
+        [
+          "L",
+          8,
+          35
+        ],
+        [
+          "Q",
+          5,
+          35,
+          5,
+          38
+        ],
+        [
+          "L",
+          5,
+          113
+        ],
+        [
+          "Q",
+          5,
+          116,
+          8,
+          116
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.22,
+      "fill": "paper",
+      "when": {
+        "input": "pointerPosition",
+        "equals": "top-left"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          8,
+          116
+        ],
+        [
+          "L",
+          259,
+          116
+        ],
+        [
+          "Q",
+          262,
+          116,
+          262,
+          113
+        ],
+        [
+          "L",
+          262,
+          38
+        ],
+        [
+          "Q",
+          262,
+          35,
+          259,
+          35
+        ],
+        [
+          "L",
+          73,
+          35
+        ],
+        [
+          "L",
+          57,
+          5
+        ],
+        [
+          "L",
+          45,
+          35
+        ],
+        [
+          "L",
+          8,
+          35
+        ],
+        [
+          "Q",
+          5,
+          35,
+          5,
+          38
+        ],
+        [
+          "L",
+          5,
+          113
+        ],
+        [
+          "Q",
+          5,
+          116,
+          8,
+          116
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linecap": "round",
+      "linejoin": "round",
+      "when": {
+        "input": "pointerPosition",
+        "equals": "top-left"
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 18,
+      "y": 23,
+      "width": 260,
+      "height": 80,
+      "rx": 5,
+      "fill": "ink",
+      "opacity": 0.31,
+      "when": {
+        "input": "pointerPosition",
+        "equals": "top-right"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          272,
+          116
+        ],
+        [
+          "L",
+          21,
+          116
+        ],
+        [
+          "Q",
+          18,
+          116,
+          18,
+          113
+        ],
+        [
+          "L",
+          18,
+          38
+        ],
+        [
+          "Q",
+          18,
+          35,
+          21,
+          35
+        ],
+        [
+          "L",
+          207,
+          35
+        ],
+        [
+          "L",
+          223,
+          5
+        ],
+        [
+          "L",
+          235,
+          35
+        ],
+        [
+          "L",
+          272,
+          35
+        ],
+        [
+          "Q",
+          275,
+          35,
+          275,
+          38
+        ],
+        [
+          "L",
+          275,
+          113
+        ],
+        [
+          "Q",
+          275,
+          116,
+          272,
+          116
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.22,
+      "fill": "paper",
+      "when": {
+        "input": "pointerPosition",
+        "equals": "top-right"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          272,
+          116
+        ],
+        [
+          "L",
+          21,
+          116
+        ],
+        [
+          "Q",
+          18,
+          116,
+          18,
+          113
+        ],
+        [
+          "L",
+          18,
+          38
+        ],
+        [
+          "Q",
+          18,
+          35,
+          21,
+          35
+        ],
+        [
+          "L",
+          207,
+          35
+        ],
+        [
+          "L",
+          223,
+          5
+        ],
+        [
+          "L",
+          235,
+          35
+        ],
+        [
+          "L",
+          272,
+          35
+        ],
+        [
+          "Q",
+          275,
+          35,
+          275,
+          38
+        ],
+        [
+          "L",
+          275,
+          113
+        ],
+        [
+          "Q",
+          275,
+          116,
+          272,
+          116
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linecap": "round",
+      "linejoin": "round",
+      "when": {
+        "input": "pointerPosition",
+        "equals": "top-right"
+      }
+    },
+    {
+      "kind": "text",
+      "content": [
+        "text"
+      ],
+      "region": "text",
+      "fontSize": 26,
+      "fill": "ink"
+    }
+  ]
+}

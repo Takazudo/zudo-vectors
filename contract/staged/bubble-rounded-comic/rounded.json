@@ -1,0 +1,618 @@
+{
+  "id": "bubble-rounded-comic",
+  "family": "rounded",
+  "author": "Moya · Codex V005",
+  "origin": "Original rounded geometry drawn from the Comic balloon composition brief for zudo-vectors #10.",
+  "license": "MIT",
+  "palette": {
+    "paper": {
+      "input": "bg"
+    },
+    "accent": {
+      "input": "border"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "tail": [
+      {
+        "input": "tailPosition",
+        "cases": [
+          64,
+          216,
+          64,
+          216
+        ]
+      },
+      {
+        "input": "tailPosition",
+        "cases": [
+          125,
+          125,
+          5,
+          5
+        ]
+      }
+    ]
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        52,
+        {
+          "input": "tailPosition",
+          "cases": [
+            33.0,
+            33.0,
+            59.0,
+            59.0
+          ]
+        },
+        176,
+        38
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          68,
+          98
+        ],
+        [
+          "C",
+          6,
+          89,
+          7,
+          69,
+          6,
+          55
+        ],
+        [
+          "C",
+          6,
+          14,
+          79,
+          5,
+          137,
+          5
+        ],
+        [
+          "C",
+          218,
+          5,
+          274,
+          16,
+          274,
+          54
+        ],
+        [
+          "C",
+          274,
+          97,
+          196,
+          109,
+          98,
+          103
+        ],
+        [
+          "Q",
+          90,
+          112,
+          64,
+          125
+        ],
+        [
+          "L",
+          68,
+          98
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.22,
+      "fill": "paper",
+      "when": {
+        "input": "tailPosition",
+        "equals": "bottom-left"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          68,
+          98
+        ],
+        [
+          "C",
+          6,
+          89,
+          7,
+          69,
+          6,
+          55
+        ],
+        [
+          "C",
+          6,
+          14,
+          79,
+          5,
+          137,
+          5
+        ],
+        [
+          "C",
+          218,
+          5,
+          274,
+          16,
+          274,
+          54
+        ],
+        [
+          "C",
+          274,
+          97,
+          196,
+          109,
+          98,
+          103
+        ],
+        [
+          "Q",
+          90,
+          112,
+          64,
+          125
+        ],
+        [
+          "L",
+          68,
+          98
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "accent",
+      "strokeWidth": 8,
+      "linecap": "round",
+      "linejoin": "round",
+      "when": {
+        "input": "tailPosition",
+        "equals": "bottom-left"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          212,
+          98
+        ],
+        [
+          "C",
+          274,
+          89,
+          273,
+          69,
+          274,
+          55
+        ],
+        [
+          "C",
+          274,
+          14,
+          201,
+          5,
+          143,
+          5
+        ],
+        [
+          "C",
+          62,
+          5,
+          6,
+          16,
+          6,
+          54
+        ],
+        [
+          "C",
+          6,
+          97,
+          84,
+          109,
+          182,
+          103
+        ],
+        [
+          "Q",
+          190,
+          112,
+          216,
+          125
+        ],
+        [
+          "L",
+          212,
+          98
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.22,
+      "fill": "paper",
+      "when": {
+        "input": "tailPosition",
+        "equals": "bottom-right"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          212,
+          98
+        ],
+        [
+          "C",
+          274,
+          89,
+          273,
+          69,
+          274,
+          55
+        ],
+        [
+          "C",
+          274,
+          14,
+          201,
+          5,
+          143,
+          5
+        ],
+        [
+          "C",
+          62,
+          5,
+          6,
+          16,
+          6,
+          54
+        ],
+        [
+          "C",
+          6,
+          97,
+          84,
+          109,
+          182,
+          103
+        ],
+        [
+          "Q",
+          190,
+          112,
+          216,
+          125
+        ],
+        [
+          "L",
+          212,
+          98
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "accent",
+      "strokeWidth": 8,
+      "linecap": "round",
+      "linejoin": "round",
+      "when": {
+        "input": "tailPosition",
+        "equals": "bottom-right"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          68,
+          32
+        ],
+        [
+          "C",
+          6,
+          41,
+          7,
+          61,
+          6,
+          75
+        ],
+        [
+          "C",
+          6,
+          116,
+          79,
+          125,
+          137,
+          125
+        ],
+        [
+          "C",
+          218,
+          125,
+          274,
+          114,
+          274,
+          76
+        ],
+        [
+          "C",
+          274,
+          33,
+          196,
+          21,
+          98,
+          27
+        ],
+        [
+          "Q",
+          90,
+          18,
+          64,
+          5
+        ],
+        [
+          "L",
+          68,
+          32
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.22,
+      "fill": "paper",
+      "when": {
+        "input": "tailPosition",
+        "equals": "top-left"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          68,
+          32
+        ],
+        [
+          "C",
+          6,
+          41,
+          7,
+          61,
+          6,
+          75
+        ],
+        [
+          "C",
+          6,
+          116,
+          79,
+          125,
+          137,
+          125
+        ],
+        [
+          "C",
+          218,
+          125,
+          274,
+          114,
+          274,
+          76
+        ],
+        [
+          "C",
+          274,
+          33,
+          196,
+          21,
+          98,
+          27
+        ],
+        [
+          "Q",
+          90,
+          18,
+          64,
+          5
+        ],
+        [
+          "L",
+          68,
+          32
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "accent",
+      "strokeWidth": 8,
+      "linecap": "round",
+      "linejoin": "round",
+      "when": {
+        "input": "tailPosition",
+        "equals": "top-left"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          212,
+          32
+        ],
+        [
+          "C",
+          274,
+          41,
+          273,
+          61,
+          274,
+          75
+        ],
+        [
+          "C",
+          274,
+          116,
+          201,
+          125,
+          143,
+          125
+        ],
+        [
+          "C",
+          62,
+          125,
+          6,
+          114,
+          6,
+          76
+        ],
+        [
+          "C",
+          6,
+          33,
+          84,
+          21,
+          182,
+          27
+        ],
+        [
+          "Q",
+          190,
+          18,
+          216,
+          5
+        ],
+        [
+          "L",
+          212,
+          32
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.22,
+      "fill": "paper",
+      "when": {
+        "input": "tailPosition",
+        "equals": "top-right"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          212,
+          32
+        ],
+        [
+          "C",
+          274,
+          41,
+          273,
+          61,
+          274,
+          75
+        ],
+        [
+          "C",
+          274,
+          116,
+          201,
+          125,
+          143,
+          125
+        ],
+        [
+          "C",
+          62,
+          125,
+          6,
+          114,
+          6,
+          76
+        ],
+        [
+          "C",
+          6,
+          33,
+          84,
+          21,
+          182,
+          27
+        ],
+        [
+          "Q",
+          190,
+          18,
+          216,
+          5
+        ],
+        [
+          "L",
+          212,
+          32
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "accent",
+      "strokeWidth": 8,
+      "linecap": "round",
+      "linejoin": "round",
+      "when": {
+        "input": "tailPosition",
+        "equals": "top-right"
+      }
+    },
+    {
+      "kind": "text",
+      "content": [
+        "text"
+      ],
+      "region": "text",
+      "fontSize": 26,
+      "fill": "ink"
+    }
+  ]
+}
