@@ -36,16 +36,12 @@
       "kind": "text",
       "box": [
         22,
-        {
-          "input": "height",
-          "scale": 0.125,
-          "offset": -2
-        },
+        2,
         256,
         {
           "input": "height",
-          "scale": 0.75,
-          "offset": 4
+          "scale": 0.9375,
+          "offset": -2
         }
       ]
     }
@@ -143,8 +139,8 @@
       ],
       "fontSize": {
         "input": "height",
-        "scale": 0.66,
-        "offset": 0
+        "scale": 0.6325000000000001,
+        "offset": 0.879999999999999
       }
     }
   ]
