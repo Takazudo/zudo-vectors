@@ -1,0 +1,240 @@
+{
+  "id": "label-folder-tab",
+  "family": "rounded",
+  "author": "OpenAI Codex",
+  "origin": "Original vector drawing for zudo-vectors V001, Folder tab — soft continuous joins. Drawn from the assigned composition without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "stock": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      70.0,
+      22.0
+    ]
+  },
+  "regions": {
+    "type": {
+      "kind": "text",
+      "box": [
+        34,
+        7,
+        72,
+        24
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          2,
+          42
+        ],
+        [
+          "Q",
+          2,
+          37,
+          6,
+          37
+        ],
+        [
+          "Q",
+          9,
+          37,
+          10,
+          32
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": 0.5,
+            "offset": 10
+          },
+          8
+        ],
+        [
+          "Q",
+          {
+            "input": "angle",
+            "scale": 0.5,
+            "offset": 10
+          },
+          2,
+          {
+            "input": "angle",
+            "scale": 0.5,
+            "offset": 17
+          },
+          2
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": -0.5,
+            "offset": 123
+          },
+          2
+        ],
+        [
+          "Q",
+          {
+            "input": "angle",
+            "scale": -0.5,
+            "offset": 130
+          },
+          2,
+          {
+            "input": "angle",
+            "scale": -0.5,
+            "offset": 130
+          },
+          8
+        ],
+        [
+          "L",
+          130,
+          32
+        ],
+        [
+          "Q",
+          131,
+          37,
+          134,
+          37
+        ],
+        [
+          "Q",
+          138,
+          37,
+          138,
+          42
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "stock",
+      "opacity": 0.26,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          2,
+          42
+        ],
+        [
+          "Q",
+          2,
+          37,
+          6,
+          37
+        ],
+        [
+          "Q",
+          9,
+          37,
+          10,
+          32
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": 0.5,
+            "offset": 10
+          },
+          8
+        ],
+        [
+          "Q",
+          {
+            "input": "angle",
+            "scale": 0.5,
+            "offset": 10
+          },
+          2,
+          {
+            "input": "angle",
+            "scale": 0.5,
+            "offset": 17
+          },
+          2
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": -0.5,
+            "offset": 123
+          },
+          2
+        ],
+        [
+          "Q",
+          {
+            "input": "angle",
+            "scale": -0.5,
+            "offset": 130
+          },
+          2,
+          {
+            "input": "angle",
+            "scale": -0.5,
+            "offset": 130
+          },
+          8
+        ],
+        [
+          "L",
+          130,
+          32
+        ],
+        [
+          "Q",
+          131,
+          37,
+          134,
+          37
+        ],
+        [
+          "Q",
+          138,
+          37,
+          138,
+          42
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "text",
+      "fill": "ink",
+      "region": "type",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      }
+    }
+  ]
+}

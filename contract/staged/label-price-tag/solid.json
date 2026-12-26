@@ -1,0 +1,315 @@
+{
+  "id": "label-price-tag",
+  "family": "solid",
+  "author": "OpenAI Codex",
+  "origin": "Original vector drawing for zudo-vectors V001, Punched price tag — pierced block. Drawn from the assigned composition without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "stock": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "hole": [
+      9,
+      28
+    ]
+  },
+  "regions": {
+    "punch": {
+      "kind": "negative",
+      "box": [
+        7,
+        26.0,
+        4,
+        4
+      ]
+    },
+    "type": {
+      "kind": "text",
+      "box": [
+        29,
+        8,
+        121,
+        40
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          0,
+          11
+        ],
+        [
+          "L",
+          12,
+          0
+        ],
+        [
+          "L",
+          160,
+          0
+        ],
+        [
+          "L",
+          160,
+          56
+        ],
+        [
+          "L",
+          12,
+          56
+        ],
+        [
+          "L",
+          0,
+          45
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          3.5,
+          28.0
+        ],
+        [
+          "A",
+          5.5,
+          5.5,
+          0,
+          1,
+          1,
+          14.5,
+          28.0
+        ],
+        [
+          "A",
+          5.5,
+          5.5,
+          0,
+          1,
+          1,
+          3.5,
+          28.0
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          27,
+          5
+        ],
+        [
+          "L",
+          152,
+          5
+        ],
+        [
+          "A",
+          2,
+          2,
+          0,
+          0,
+          1,
+          154,
+          7
+        ],
+        [
+          "L",
+          154,
+          49
+        ],
+        [
+          "A",
+          2,
+          2,
+          0,
+          0,
+          1,
+          152,
+          51
+        ],
+        [
+          "L",
+          27,
+          51
+        ],
+        [
+          "A",
+          2,
+          2,
+          0,
+          0,
+          1,
+          25,
+          49
+        ],
+        [
+          "L",
+          25,
+          7
+        ],
+        [
+          "A",
+          2,
+          2,
+          0,
+          0,
+          1,
+          27,
+          5
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          17,
+          21.0
+        ],
+        [
+          "L",
+          20,
+          21.0
+        ],
+        [
+          "L",
+          20,
+          35.0
+        ],
+        [
+          "L",
+          17,
+          35.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          27,
+          5
+        ],
+        [
+          "L",
+          152,
+          5
+        ],
+        [
+          "A",
+          2,
+          2,
+          0,
+          0,
+          1,
+          154,
+          7
+        ],
+        [
+          "L",
+          154,
+          49
+        ],
+        [
+          "A",
+          2,
+          2,
+          0,
+          0,
+          1,
+          152,
+          51
+        ],
+        [
+          "L",
+          27,
+          51
+        ],
+        [
+          "A",
+          2,
+          2,
+          0,
+          0,
+          1,
+          25,
+          49
+        ],
+        [
+          "L",
+          25,
+          7
+        ],
+        [
+          "A",
+          2,
+          2,
+          0,
+          0,
+          1,
+          27,
+          5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "stock",
+      "opacity": 0.26,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          32,
+          28.0
+        ],
+        [
+          "L",
+          146,
+          28.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 1.5,
+      "linecap": "round",
+      "linejoin": "round",
+      "opacity": 0.6,
+      "when": {
+        "input": "strikethrough",
+        "equals": true
+      }
+    },
+    {
+      "kind": "text",
+      "fill": "ink",
+      "region": "type",
+      "content": [
+        "currency",
+        "price"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      }
+    }
+  ]
+}

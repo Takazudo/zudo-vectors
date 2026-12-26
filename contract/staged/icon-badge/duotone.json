@@ -1,0 +1,667 @@
+{
+  "id": "icon-badge",
+  "family": "duotone",
+  "author": "OpenAI Codex",
+  "origin": "Original vector drawing for zudo-vectors V001, Pictogram badge — offset depth planes. Drawn from the assigned composition without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "fg"
+    },
+    "stock": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      32.0,
+      32.0
+    ]
+  },
+  "regions": {
+    "type": {
+      "kind": "text",
+      "box": [
+        {
+          "input": "shape",
+          "cases": [
+            15,
+            8,
+            22
+          ]
+        },
+        37,
+        {
+          "input": "shape",
+          "cases": [
+            34,
+            48,
+            20
+          ]
+        },
+        11
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          2,
+          32
+        ],
+        [
+          "A",
+          30,
+          30,
+          0,
+          1,
+          1,
+          62,
+          32
+        ],
+        [
+          "A",
+          30,
+          30,
+          0,
+          1,
+          1,
+          2,
+          32
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "stock",
+      "opacity": 0.26,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "shape",
+        "equals": "circle"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          2,
+          32
+        ],
+        [
+          "A",
+          30,
+          30,
+          0,
+          1,
+          1,
+          62,
+          32
+        ],
+        [
+          "A",
+          30,
+          30,
+          0,
+          1,
+          1,
+          2,
+          32
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 2,
+      "linecap": "round",
+      "linejoin": "round",
+      "when": {
+        "input": "shape",
+        "equals": "circle"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          13,
+          36
+        ],
+        [
+          "L",
+          32,
+          55
+        ],
+        [
+          "L",
+          51,
+          36
+        ],
+        [
+          "L",
+          51,
+          43
+        ],
+        [
+          "L",
+          32,
+          62
+        ],
+        [
+          "L",
+          13,
+          43
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.5,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "shape",
+        "equals": "circle"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          7,
+          2
+        ],
+        [
+          "L",
+          57,
+          2
+        ],
+        [
+          "A",
+          5,
+          5,
+          0,
+          0,
+          1,
+          62,
+          7
+        ],
+        [
+          "L",
+          62,
+          57
+        ],
+        [
+          "A",
+          5,
+          5,
+          0,
+          0,
+          1,
+          57,
+          62
+        ],
+        [
+          "L",
+          7,
+          62
+        ],
+        [
+          "A",
+          5,
+          5,
+          0,
+          0,
+          1,
+          2,
+          57
+        ],
+        [
+          "L",
+          2,
+          7
+        ],
+        [
+          "A",
+          5,
+          5,
+          0,
+          0,
+          1,
+          7,
+          2
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "stock",
+      "opacity": 0.26,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "shape",
+        "equals": "square"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          7,
+          2
+        ],
+        [
+          "L",
+          57,
+          2
+        ],
+        [
+          "A",
+          5,
+          5,
+          0,
+          0,
+          1,
+          62,
+          7
+        ],
+        [
+          "L",
+          62,
+          57
+        ],
+        [
+          "A",
+          5,
+          5,
+          0,
+          0,
+          1,
+          57,
+          62
+        ],
+        [
+          "L",
+          7,
+          62
+        ],
+        [
+          "A",
+          5,
+          5,
+          0,
+          0,
+          1,
+          2,
+          57
+        ],
+        [
+          "L",
+          2,
+          7
+        ],
+        [
+          "A",
+          5,
+          5,
+          0,
+          0,
+          1,
+          7,
+          2
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 2,
+      "linecap": "round",
+      "linejoin": "round",
+      "when": {
+        "input": "shape",
+        "equals": "square"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          13,
+          36
+        ],
+        [
+          "L",
+          32,
+          55
+        ],
+        [
+          "L",
+          51,
+          36
+        ],
+        [
+          "L",
+          51,
+          43
+        ],
+        [
+          "L",
+          32,
+          62
+        ],
+        [
+          "L",
+          13,
+          43
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.5,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "shape",
+        "equals": "square"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          32,
+          2
+        ],
+        [
+          "L",
+          62,
+          32
+        ],
+        [
+          "L",
+          32,
+          62
+        ],
+        [
+          "L",
+          2,
+          32
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "stock",
+      "opacity": 0.26,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "shape",
+        "equals": "diamond"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          32,
+          2
+        ],
+        [
+          "L",
+          62,
+          32
+        ],
+        [
+          "L",
+          32,
+          62
+        ],
+        [
+          "L",
+          2,
+          32
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 2,
+      "linecap": "round",
+      "linejoin": "round",
+      "when": {
+        "input": "shape",
+        "equals": "diamond"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          13,
+          36
+        ],
+        [
+          "L",
+          32,
+          55
+        ],
+        [
+          "L",
+          51,
+          36
+        ],
+        [
+          "L",
+          51,
+          43
+        ],
+        [
+          "L",
+          32,
+          62
+        ],
+        [
+          "L",
+          13,
+          43
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.5,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "shape",
+        "equals": "diamond"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          32,
+          14
+        ],
+        [
+          "L",
+          35,
+          21
+        ],
+        [
+          "L",
+          43,
+          22
+        ],
+        [
+          "L",
+          37,
+          27
+        ],
+        [
+          "L",
+          39,
+          34
+        ],
+        [
+          "L",
+          32,
+          30
+        ],
+        [
+          "L",
+          25,
+          34
+        ],
+        [
+          "L",
+          27,
+          27
+        ],
+        [
+          "L",
+          21,
+          22
+        ],
+        [
+          "L",
+          29,
+          21
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.78,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "icon",
+        "equals": "star"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          20,
+          25
+        ],
+        [
+          "L",
+          24,
+          21
+        ],
+        [
+          "L",
+          30,
+          27
+        ],
+        [
+          "L",
+          40,
+          17
+        ],
+        [
+          "L",
+          44,
+          21
+        ],
+        [
+          "L",
+          30,
+          35
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.78,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "icon",
+        "equals": "check"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          32,
+          34
+        ],
+        [
+          "C",
+          29,
+          31,
+          20,
+          26,
+          22,
+          21
+        ],
+        [
+          "Q",
+          25,
+          14,
+          32,
+          21
+        ],
+        [
+          "Q",
+          39,
+          14,
+          42,
+          21
+        ],
+        [
+          "C",
+          44,
+          26,
+          35,
+          31,
+          32,
+          34
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.78,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "icon",
+        "equals": "heart"
+      }
+    },
+    {
+      "kind": "text",
+      "fill": "ink",
+      "region": "type",
+      "content": [
+        "label"
+      ],
+      "fontSize": 11
+    }
+  ]
+}

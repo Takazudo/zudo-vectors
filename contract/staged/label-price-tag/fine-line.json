@@ -1,0 +1,262 @@
+{
+  "id": "label-price-tag",
+  "family": "fine-line",
+  "author": "OpenAI Codex",
+  "origin": "Original vector drawing for zudo-vectors V001, Punched price tag — broken hairline contour. Drawn from the assigned composition without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "stock": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "hole": [
+      9,
+      28
+    ]
+  },
+  "regions": {
+    "punch": {
+      "kind": "negative",
+      "box": [
+        7,
+        26.0,
+        4,
+        4
+      ]
+    },
+    "type": {
+      "kind": "text",
+      "box": [
+        29,
+        8,
+        121,
+        40
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          2,
+          21.0
+        ],
+        [
+          "L",
+          24,
+          2
+        ],
+        [
+          "L",
+          158,
+          2
+        ],
+        [
+          "L",
+          158,
+          54
+        ],
+        [
+          "L",
+          24,
+          54
+        ],
+        [
+          "L",
+          2,
+          35.0
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          4.5,
+          28.0
+        ],
+        [
+          "A",
+          4.5,
+          4.5,
+          0,
+          1,
+          1,
+          13.5,
+          28.0
+        ],
+        [
+          "A",
+          4.5,
+          4.5,
+          0,
+          1,
+          1,
+          4.5,
+          28.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "stock",
+      "opacity": 0.26,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          2,
+          21.0
+        ],
+        [
+          "L",
+          24,
+          2
+        ],
+        [
+          "L",
+          158,
+          2
+        ],
+        [
+          "L",
+          158,
+          54
+        ],
+        [
+          "L",
+          24,
+          54
+        ],
+        [
+          "L",
+          2,
+          35.0
+        ],
+        [
+          "L",
+          2,
+          32.0
+        ],
+        [
+          "M",
+          2,
+          24.0
+        ],
+        [
+          "L",
+          2,
+          21.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 1.5,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          4.5,
+          28.0
+        ],
+        [
+          "A",
+          4.5,
+          4.5,
+          0,
+          1,
+          1,
+          13.5,
+          28.0
+        ],
+        [
+          "A",
+          4.5,
+          4.5,
+          0,
+          1,
+          1,
+          4.5,
+          28.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 1.5,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          24,
+          10
+        ],
+        [
+          "L",
+          24,
+          46
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 1,
+      "linecap": "round",
+      "linejoin": "round",
+      "dash": [
+        3,
+        4
+      ]
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          32,
+          28.0
+        ],
+        [
+          "L",
+          146,
+          28.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 1.5,
+      "linecap": "round",
+      "linejoin": "round",
+      "opacity": 0.6,
+      "when": {
+        "input": "strikethrough",
+        "equals": true
+      }
+    },
+    {
+      "kind": "text",
+      "fill": "ink",
+      "region": "type",
+      "content": [
+        "currency",
+        "price"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      }
+    }
+  ]
+}

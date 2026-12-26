@@ -1,0 +1,150 @@
+{
+  "id": "cta-outlined",
+  "family": "fine-line",
+  "author": "OpenAI Codex",
+  "origin": "Original vector drawing for zudo-vectors V001, Outlined action button — broken hairline contour. Drawn from the assigned composition without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "stock": {
+      "input": "borderColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      110.0,
+      28.0
+    ]
+  },
+  "regions": {
+    "type": {
+      "kind": "text",
+      "box": [
+        25,
+        12,
+        170,
+        32
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          23,
+          5
+        ],
+        [
+          "L",
+          215,
+          5
+        ],
+        [
+          "L",
+          215,
+          43
+        ],
+        [
+          "M",
+          197,
+          51
+        ],
+        [
+          "L",
+          5,
+          51
+        ],
+        [
+          "L",
+          5,
+          13
+        ]
+      ],
+      "stroke": "stock",
+      "strokeWidth": {
+        "input": "borderWidth"
+      },
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          6,
+          6
+        ],
+        [
+          "A",
+          3,
+          3,
+          0,
+          1,
+          1,
+          12,
+          6
+        ],
+        [
+          "A",
+          3,
+          3,
+          0,
+          1,
+          1,
+          6,
+          6
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          208,
+          50
+        ],
+        [
+          "A",
+          3,
+          3,
+          0,
+          1,
+          1,
+          214,
+          50
+        ],
+        [
+          "A",
+          3,
+          3,
+          0,
+          1,
+          1,
+          208,
+          50
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "stock",
+      "opacity": 1,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "fill": "ink",
+      "region": "type",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      }
+    }
+  ]
+}

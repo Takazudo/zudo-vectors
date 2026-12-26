@@ -1,0 +1,177 @@
+{
+  "id": "label-sharp-rect",
+  "family": "solid",
+  "author": "OpenAI Codex",
+  "origin": "Original vector drawing for zudo-vectors V001, Square label — pierced block. Drawn from the assigned composition without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "stock": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      65.0,
+      18.0
+    ]
+  },
+  "regions": {
+    "type": {
+      "kind": "text",
+      "box": [
+        12,
+        6,
+        106,
+        24
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          0,
+          0
+        ],
+        [
+          "L",
+          130,
+          0
+        ],
+        [
+          "L",
+          130,
+          36
+        ],
+        [
+          "L",
+          0,
+          36
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          10,
+          5
+        ],
+        [
+          "L",
+          120,
+          5
+        ],
+        [
+          "L",
+          120,
+          31
+        ],
+        [
+          "L",
+          10,
+          31
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          3,
+          4
+        ],
+        [
+          "L",
+          7,
+          4
+        ],
+        [
+          "L",
+          7,
+          12
+        ],
+        [
+          "L",
+          3,
+          12
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          123,
+          24
+        ],
+        [
+          "L",
+          127,
+          24
+        ],
+        [
+          "L",
+          127,
+          32
+        ],
+        [
+          "L",
+          123,
+          32
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          10,
+          5
+        ],
+        [
+          "L",
+          120,
+          5
+        ],
+        [
+          "L",
+          120,
+          31
+        ],
+        [
+          "L",
+          10,
+          31
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "stock",
+      "opacity": 0.26,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "fill": "ink",
+      "region": "type",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      },
+      "uppercase": "uppercase"
+    }
+  ]
+}

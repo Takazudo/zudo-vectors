@@ -1,0 +1,275 @@
+{
+  "id": "label-sharp-rect",
+  "family": "rounded",
+  "author": "OpenAI Codex",
+  "origin": "Original vector drawing for zudo-vectors V001, Square label — soft continuous joins. Drawn from the assigned composition without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "stock": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      65.0,
+      18.0
+    ]
+  },
+  "regions": {
+    "type": {
+      "kind": "text",
+      "box": [
+        12,
+        6,
+        106,
+        24
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          1,
+          1
+        ],
+        [
+          "L",
+          129,
+          1
+        ],
+        [
+          "L",
+          129,
+          35
+        ],
+        [
+          "L",
+          1,
+          35
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "stock",
+      "opacity": 0.26,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          1,
+          1
+        ],
+        [
+          "L",
+          129,
+          1
+        ],
+        [
+          "L",
+          129,
+          35
+        ],
+        [
+          "L",
+          1,
+          35
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          3.6,
+          3.6
+        ],
+        [
+          "L",
+          126.4,
+          3.6
+        ],
+        [
+          "L",
+          126.4,
+          32.4
+        ],
+        [
+          "L",
+          3.6,
+          32.4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          7.5,
+          6
+        ],
+        [
+          "L",
+          7.5,
+          6
+        ],
+        [
+          "A",
+          2.5,
+          2.5,
+          0,
+          0,
+          1,
+          10,
+          8.5
+        ],
+        [
+          "L",
+          10,
+          27.5
+        ],
+        [
+          "A",
+          2.5,
+          2.5,
+          0,
+          0,
+          1,
+          7.5,
+          30
+        ],
+        [
+          "L",
+          7.5,
+          30
+        ],
+        [
+          "A",
+          2.5,
+          2.5,
+          0,
+          0,
+          1,
+          5,
+          27.5
+        ],
+        [
+          "L",
+          5,
+          8.5
+        ],
+        [
+          "A",
+          2.5,
+          2.5,
+          0,
+          0,
+          1,
+          7.5,
+          6
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          122.5,
+          6
+        ],
+        [
+          "L",
+          122.5,
+          6
+        ],
+        [
+          "A",
+          2.5,
+          2.5,
+          0,
+          0,
+          1,
+          125,
+          8.5
+        ],
+        [
+          "L",
+          125,
+          27.5
+        ],
+        [
+          "A",
+          2.5,
+          2.5,
+          0,
+          0,
+          1,
+          122.5,
+          30
+        ],
+        [
+          "L",
+          122.5,
+          30
+        ],
+        [
+          "A",
+          2.5,
+          2.5,
+          0,
+          0,
+          1,
+          120,
+          27.5
+        ],
+        [
+          "L",
+          120,
+          8.5
+        ],
+        [
+          "A",
+          2.5,
+          2.5,
+          0,
+          0,
+          1,
+          122.5,
+          6
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "fill": "ink",
+      "region": "type",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      },
+      "uppercase": "uppercase"
+    }
+  ]
+}

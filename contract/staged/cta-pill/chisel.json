@@ -1,0 +1,190 @@
+{
+  "id": "cta-pill",
+  "family": "chisel",
+  "author": "OpenAI Codex",
+  "origin": "Original vector drawing for zudo-vectors V001, Filled action pill — faceted aperture. Drawn from the assigned composition without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "fg"
+    },
+    "stock": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      120.0,
+      32.0
+    ]
+  },
+  "regions": {
+    "type": {
+      "kind": "text",
+      "box": [
+        32,
+        9,
+        176,
+        46
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          18,
+          1
+        ],
+        [
+          "L",
+          222,
+          1
+        ],
+        [
+          "L",
+          239,
+          18
+        ],
+        [
+          "L",
+          239,
+          46
+        ],
+        [
+          "L",
+          222,
+          63
+        ],
+        [
+          "L",
+          18,
+          63
+        ],
+        [
+          "L",
+          1,
+          46
+        ],
+        [
+          "L",
+          1,
+          18
+        ],
+        [
+          "L",
+          18,
+          1
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "stock",
+      "opacity": 0.26,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          18,
+          1
+        ],
+        [
+          "L",
+          222,
+          1
+        ],
+        [
+          "L",
+          239,
+          18
+        ],
+        [
+          "L",
+          239,
+          46
+        ],
+        [
+          "L",
+          222,
+          63
+        ],
+        [
+          "L",
+          18,
+          63
+        ],
+        [
+          "L",
+          1,
+          46
+        ],
+        [
+          "L",
+          1,
+          18
+        ],
+        [
+          "L",
+          18,
+          1
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          32,
+          7
+        ],
+        [
+          "L",
+          214,
+          7
+        ],
+        [
+          "L",
+          224.0,
+          32.0
+        ],
+        [
+          "L",
+          208,
+          57
+        ],
+        [
+          "L",
+          26,
+          57
+        ],
+        [
+          "L",
+          16.0,
+          32.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "fill": "ink",
+      "region": "type",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      }
+    }
+  ]
+}

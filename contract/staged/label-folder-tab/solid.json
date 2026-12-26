@@ -1,0 +1,181 @@
+{
+  "id": "label-folder-tab",
+  "family": "solid",
+  "author": "OpenAI Codex",
+  "origin": "Original vector drawing for zudo-vectors V001, Folder tab — pierced block. Drawn from the assigned composition without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "stock": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      70.0,
+      22.0
+    ]
+  },
+  "regions": {
+    "type": {
+      "kind": "text",
+      "box": [
+        34,
+        7,
+        72,
+        24
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          0,
+          44
+        ],
+        [
+          "L",
+          0,
+          32
+        ],
+        [
+          "L",
+          6,
+          32
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": 0.62,
+            "offset": 6
+          },
+          0
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": -0.62,
+            "offset": 134
+          },
+          0
+        ],
+        [
+          "L",
+          134,
+          32
+        ],
+        [
+          "L",
+          140,
+          32
+        ],
+        [
+          "L",
+          140,
+          44
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          33,
+          6
+        ],
+        [
+          "L",
+          107,
+          6
+        ],
+        [
+          "L",
+          107,
+          33
+        ],
+        [
+          "L",
+          33,
+          33
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          15,
+          36
+        ],
+        [
+          "L",
+          125,
+          36
+        ],
+        [
+          "L",
+          125,
+          40
+        ],
+        [
+          "L",
+          15,
+          40
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          33,
+          6
+        ],
+        [
+          "L",
+          107,
+          6
+        ],
+        [
+          "L",
+          107,
+          33
+        ],
+        [
+          "L",
+          33,
+          33
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "stock",
+      "opacity": 0.26,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "fill": "ink",
+      "region": "type",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      }
+    }
+  ]
+}

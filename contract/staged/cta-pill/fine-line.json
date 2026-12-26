@@ -1,0 +1,210 @@
+{
+  "id": "cta-pill",
+  "family": "fine-line",
+  "author": "OpenAI Codex",
+  "origin": "Original vector drawing for zudo-vectors V001, Filled action pill — broken hairline contour. Drawn from the assigned composition without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "fg"
+    },
+    "stock": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      120.0,
+      32.0
+    ]
+  },
+  "regions": {
+    "type": {
+      "kind": "text",
+      "box": [
+        32,
+        9,
+        176,
+        46
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          32,
+          2
+        ],
+        [
+          "L",
+          208,
+          2
+        ],
+        [
+          "A",
+          30,
+          30,
+          0,
+          0,
+          1,
+          238,
+          32
+        ],
+        [
+          "L",
+          238,
+          32
+        ],
+        [
+          "A",
+          30,
+          30,
+          0,
+          0,
+          1,
+          208,
+          62
+        ],
+        [
+          "L",
+          32,
+          62
+        ],
+        [
+          "A",
+          30,
+          30,
+          0,
+          0,
+          1,
+          2,
+          32
+        ],
+        [
+          "L",
+          2,
+          32
+        ],
+        [
+          "A",
+          30,
+          30,
+          0,
+          0,
+          1,
+          32,
+          2
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "stock",
+      "opacity": 0.26,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          42,
+          2
+        ],
+        [
+          "L",
+          208,
+          2
+        ],
+        [
+          "A",
+          30,
+          30,
+          0,
+          0,
+          1,
+          238,
+          32
+        ],
+        [
+          "L",
+          238,
+          32
+        ],
+        [
+          "A",
+          30,
+          30,
+          0,
+          0,
+          1,
+          208,
+          62
+        ],
+        [
+          "L",
+          198,
+          62
+        ],
+        [
+          "M",
+          186,
+          62
+        ],
+        [
+          "L",
+          32,
+          62
+        ],
+        [
+          "A",
+          30,
+          30,
+          0,
+          0,
+          1,
+          2,
+          32
+        ],
+        [
+          "L",
+          2,
+          32
+        ],
+        [
+          "A",
+          30,
+          30,
+          0,
+          0,
+          1,
+          32,
+          2
+        ],
+        [
+          "L",
+          30,
+          2
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 1.5,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "text",
+      "fill": "ink",
+      "region": "type",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      }
+    }
+  ]
+}

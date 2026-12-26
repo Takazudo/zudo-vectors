@@ -1,0 +1,326 @@
+{
+  "id": "label-price-tag",
+  "family": "duotone",
+  "author": "OpenAI Codex",
+  "origin": "Original vector drawing for zudo-vectors V001, Punched price tag — offset depth planes. Drawn from the assigned composition without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "stock": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "hole": [
+      9,
+      28
+    ]
+  },
+  "regions": {
+    "punch": {
+      "kind": "negative",
+      "box": [
+        7,
+        26.0,
+        4,
+        4
+      ]
+    },
+    "type": {
+      "kind": "text",
+      "box": [
+        28,
+        6,
+        119,
+        38
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          30,
+          49
+        ],
+        [
+          "L",
+          153,
+          49
+        ],
+        [
+          "L",
+          153,
+          7
+        ],
+        [
+          "L",
+          160,
+          7
+        ],
+        [
+          "L",
+          160,
+          56
+        ],
+        [
+          "L",
+          36,
+          56
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.42,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          0,
+          23.0
+        ],
+        [
+          "L",
+          24,
+          0
+        ],
+        [
+          "L",
+          154,
+          0
+        ],
+        [
+          "L",
+          154,
+          50
+        ],
+        [
+          "L",
+          24,
+          50
+        ],
+        [
+          "L",
+          0,
+          34.0
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          4.5,
+          28.0
+        ],
+        [
+          "A",
+          4.5,
+          4.5,
+          0,
+          1,
+          1,
+          13.5,
+          28.0
+        ],
+        [
+          "A",
+          4.5,
+          4.5,
+          0,
+          1,
+          1,
+          4.5,
+          28.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "stock",
+      "opacity": 0.26,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          0,
+          23.0
+        ],
+        [
+          "L",
+          24,
+          0
+        ],
+        [
+          "L",
+          154,
+          0
+        ],
+        [
+          "L",
+          154,
+          50
+        ],
+        [
+          "L",
+          24,
+          50
+        ],
+        [
+          "L",
+          0,
+          34.0
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          4.5,
+          28.0
+        ],
+        [
+          "A",
+          4.5,
+          4.5,
+          0,
+          1,
+          1,
+          13.5,
+          28.0
+        ],
+        [
+          "A",
+          4.5,
+          4.5,
+          0,
+          1,
+          1,
+          4.5,
+          28.0
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          27,
+          3
+        ],
+        [
+          "L",
+          148,
+          3
+        ],
+        [
+          "A",
+          3,
+          3,
+          0,
+          0,
+          1,
+          151,
+          6
+        ],
+        [
+          "L",
+          151,
+          44
+        ],
+        [
+          "A",
+          3,
+          3,
+          0,
+          0,
+          1,
+          148,
+          47
+        ],
+        [
+          "L",
+          27,
+          47
+        ],
+        [
+          "A",
+          3,
+          3,
+          0,
+          0,
+          1,
+          24,
+          44
+        ],
+        [
+          "L",
+          24,
+          6
+        ],
+        [
+          "A",
+          3,
+          3,
+          0,
+          0,
+          1,
+          27,
+          3
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          32,
+          25.0
+        ],
+        [
+          "L",
+          146,
+          25.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 1.5,
+      "linecap": "round",
+      "linejoin": "round",
+      "opacity": 0.6,
+      "when": {
+        "input": "strikethrough",
+        "equals": true
+      }
+    },
+    {
+      "kind": "text",
+      "fill": "ink",
+      "region": "type",
+      "content": [
+        "currency",
+        "price"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      }
+    }
+  ]
+}
