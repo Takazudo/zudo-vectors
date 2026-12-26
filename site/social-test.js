@@ -1,3 +1,4 @@
+import { root as staticRoot } from "./preview.js";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { once } from "node:events";
@@ -8,7 +9,7 @@ import { preview } from "./preview.js";
 const origin = "https://zudo-vectors.zudolab.dev";
 import { imageDigest as digest, imagePath as image } from "./social.js";
 assert(digest && image, "HOLD: vector social card pending (#5)");
-const pages = readdirSync("evidence/site", { recursive: true }).filter((name) =>
+const pages = readdirSync(staticRoot, { recursive: true }).filter((name) =>
   name.endsWith(".html"),
 );
 assert.equal(pages.length, 44);
@@ -109,7 +110,7 @@ try {
     assert.equal(descriptions.size, 42);
     console.log(
       prefix,
-      "42 unique localized social descriptions, two noindex recoveries and approved 1200×630 JPEG passed",
+      "42 unique localized social descriptions, two noindex recoveries and pinned 1200×630 JPEG passed",
     );
   }
 } finally {

@@ -1,3 +1,4 @@
+import { root as staticRoot } from "./preview.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { hold } from "./loading-test.js";
@@ -242,7 +243,7 @@ export async function checkLocalSwitch(browser, base) {
     const loader = p.locator(".preview-loader");
     const expected = (family) =>
       readFileSync(
-        "evidence/site/" + prefix + "browse/" + family + "/index.html",
+        staticRoot + "/" + prefix + "browse/" + family + "/index.html",
         "utf8",
       );
     async function stationary(steady) {
@@ -270,7 +271,7 @@ export async function checkLocalSwitch(browser, base) {
         ({ source, family, ids }) => {
           const page = new DOMParser().parseFromString(source, "text/html");
           const article = (d, id) =>
-            d.getElementById("icon-" + id).closest("article");
+            d.getElementById("vector-" + id).closest("article");
           const grid = (d) =>
             [...d.querySelectorAll(".results .item svg")].map(
               (svg) => svg.outerHTML,
@@ -334,8 +335,10 @@ export async function checkLocalSwitch(browser, base) {
       const leaf = await p.evaluate(
         ({ source, id }) => {
           const page = new DOMParser().parseFromString(source, "text/html");
-          const article = page.getElementById("icon-" + id).closest("article");
-          return [article.dataset.leaf, article.dataset.slot];
+          const article = page
+            .getElementById("vector-" + id)
+            .closest("article");
+          return article.dataset.leaf;
         },
         { source: expected(family), id },
       );
@@ -349,8 +352,7 @@ export async function checkLocalSwitch(browser, base) {
             window.copied,
             window.r04.snippet(
               {
-                drawings: { [family]: JSON.parse(leaf[0]) },
-                prismSlot: Number(leaf[1]),
+                drawings: { [family]: JSON.parse(leaf) },
               },
               family,
               id,
@@ -378,7 +380,9 @@ export async function checkLocalSwitch(browser, base) {
     };
 
     // Start deep in the grid with a scrolled panel, as a reader would.
-    await p.goto(gallery + "fine-line/?icon=arrow-down#icon-arrow-down");
+    await p.goto(
+      gallery + "fine-line/?vector=arrow-curved#vector-arrow-curved",
+    );
     await style("solid").waitFor();
     await p.evaluate(() => {
       scrollTo(0, scrollY + 37);
@@ -391,8 +395,8 @@ export async function checkLocalSwitch(browser, base) {
           "#search",
           "#family-filter",
           "#category",
-          "#row-arrow-down",
-          "#row-rocket",
+          "#row-arrow-curved",
+          "#row-banking-swallow",
           "#locale",
           "#languages",
           "#gallery",
@@ -430,10 +434,12 @@ export async function checkLocalSwitch(browser, base) {
     await p.waitForFunction(
       () =>
         getComputedStyle(
-          document.querySelector("#details article:not([hidden]) .sample svg"),
+          document.querySelector(
+            "#details article:not([hidden]) .sample > svg",
+          ),
         ).opacity === "0.35",
     );
-    assert(await panel.locator(".sample svg").isVisible());
+    assert(await panel.locator(".sample > svg").isVisible());
     const [spinner, stamp, rail] = await Promise.all([
       loader.boundingBox(),
       panel.locator(".stamp").boundingBox(),
@@ -450,14 +456,18 @@ export async function checkLocalSwitch(browser, base) {
     held.release();
     await settled("solid");
     await stationary(true);
-    await matches("solid", ["arrow-down", "rocket", "brush"]);
+    await matches("solid", [
+      "arrow-curved",
+      "banking-swallow",
+      "label-price-tag",
+    ]);
     assert(
       await style("solid").evaluate((el) => el === document.activeElement),
     );
     const url = new URL(p.url());
     assert.equal(url.pathname, new URL(gallery + "solid/").pathname);
-    assert.equal(url.searchParams.get("icon"), "arrow-down");
-    assert.equal(url.hash, "#icon-arrow-down");
+    assert.equal(url.searchParams.get("vector"), "arrow-curved");
+    assert.equal(url.hash, "#vector-arrow-curved");
     assert.equal(await p.evaluate(() => history.length), history0 + 1);
     await p.waitForFunction(
       () =>
@@ -478,7 +488,7 @@ export async function checkLocalSwitch(browser, base) {
     pixel.release();
     await quiet();
     await stationary(false);
-    await matches("reverse", ["arrow-down", "rocket"]);
+    await matches("reverse", ["arrow-curved", "banking-swallow"]);
 
     // Returning to the committed family cancels the pending one.
     const prism = await hold(p, gallery + "prism/");
@@ -490,7 +500,7 @@ export async function checkLocalSwitch(browser, base) {
     assert.equal(await p.locator("[aria-busy]").count(), 0);
     prism.release();
     await quiet();
-    await matches("reverse", ["arrow-down"]);
+    await matches("reverse", ["arrow-curved"]);
     assert(new URL(p.url()).pathname.endsWith("/reverse/"));
 
     // A failed request keeps the last verified content with local retry.
@@ -505,14 +515,14 @@ export async function checkLocalSwitch(browser, base) {
     assert.equal(await p.locator("[aria-busy]").count(), 0);
     assert.equal(
       await panel
-        .locator(".sample svg")
+        .locator(".sample > svg")
         .evaluate((el) => getComputedStyle(el).opacity),
       "1",
     );
     assert(
       await style("pixel").evaluate((el) => el === document.activeElement),
     );
-    await matches("reverse", ["arrow-down"]);
+    await matches("reverse", ["arrow-curved"]);
     assert(new URL(p.url()).pathname.endsWith("/reverse/"));
     assert.equal(
       await panel
@@ -524,7 +534,7 @@ export async function checkLocalSwitch(browser, base) {
     await retry.press("Enter");
     await settled("pixel");
     assert.equal(await p.locator("#error:not(:empty)").count(), 0);
-    await matches("pixel", ["arrow-down", "rocket"]);
+    await matches("pixel", ["arrow-curved", "banking-swallow"]);
 
     // C. The toolbar select uses the same preview feedback and keeps focus.
     await p.locator("#family-filter").focus();
@@ -541,7 +551,7 @@ export async function checkLocalSwitch(browser, base) {
     toolbar.release();
     await settled("prism");
     await stationary(true);
-    await matches("prism", ["arrow-down", "rocket"]);
+    await matches("prism", ["arrow-curved", "banking-swallow"]);
     assert(await p.locator("#family-filter:focus").count());
     assert.equal(await p.locator("#gallery-detail[open]").count(), 0);
 
@@ -562,13 +572,13 @@ export async function checkLocalSwitch(browser, base) {
       ]),
       [false, true, true, true, []],
     );
-    await matches("prism", ["arrow-down", "rocket"]);
+    await matches("prism", ["arrow-curved", "banking-swallow"]);
 
     // Back to an entry that selects another icon, with a local error shown.
     await style("fine-line").click();
     await settled("fine-line");
-    await p.locator("#search").fill("rocket");
-    await panel.locator("#icon-rocket").waitFor();
+    await p.locator("#search").fill("banking-swallow");
+    await panel.locator("#vector-banking-swallow").waitFor();
     const refused = await hold(p, gallery + "pixel/");
     await style("pixel").click();
     await refused.seen;
@@ -577,7 +587,7 @@ export async function checkLocalSwitch(browser, base) {
     const kept = await p.evaluateHandle(() => document.querySelector("main"));
     await p.goBack();
     await settled("prism");
-    await panel.locator("#icon-arrow-down").waitFor();
+    await panel.locator("#vector-arrow-curved").waitFor();
     assert.deepEqual(
       await p.evaluate(
         (main) => [
@@ -591,18 +601,18 @@ export async function checkLocalSwitch(browser, base) {
       ),
       [true, 1, 1, false, ""],
     );
-    await matches("prism", ["arrow-down", "rocket"]);
+    await matches("prism", ["arrow-curved", "banking-swallow"]);
 
     // Exports follow the family, then the next selected subject.
-    await exportsMatch("prism", "arrow-down");
-    await p.locator("#row-rocket").click();
-    await panel.locator("#icon-rocket").waitFor();
-    await exportsMatch("prism", "rocket");
+    await exportsMatch("prism", "arrow-curved");
+    await p.locator("#row-banking-swallow").click();
+    await panel.locator("#vector-banking-swallow").waitFor();
+    await exportsMatch("prism", "banking-swallow");
 
     // Retained controls must not gain handlers, and a click pushes once.
     assert.deepEqual(await counts(), listeners);
     const before = await p.evaluate(() => [history.length, counters.syncs]);
-    await p.locator("#row-arrow-down").click();
+    await p.locator("#row-arrow-curved").click();
     assert.deepEqual(await p.evaluate(() => [history.length, counters.syncs]), [
       before[0] + 1,
       before[1] + 1,
@@ -610,8 +620,8 @@ export async function checkLocalSwitch(browser, base) {
     await p.locator("#search").pressSequentially("a");
     assert.equal(await p.evaluate(() => counters.syncs), before[1] + 2);
     await p.locator("#search").fill("");
-    await p.locator("#row-rocket").click();
-    await panel.locator("#icon-rocket").waitFor();
+    await p.locator("#row-banking-swallow").click();
+    await panel.locator("#vector-banking-swallow").waitFor();
 
     // Selecting another icon during loading cancels the family change.
     const requested = documents.length;
@@ -619,12 +629,12 @@ export async function checkLocalSwitch(browser, base) {
     await style("fine-line").click();
     await selecting.seen;
     await loader.waitFor();
-    await p.locator("#row-arrow-down").click();
+    await p.locator("#row-arrow-curved").click();
     await loader.waitFor({ state: "detached" });
     assert.equal(await p.locator("[aria-busy]").count(), 0);
     selecting.release();
     await quiet();
-    await matches("prism", ["arrow-down"]);
+    await matches("prism", ["arrow-curved"]);
     assert.equal(
       documents.slice(requested).filter((path) => path.endsWith("/fine-line/"))
         .length,
@@ -635,16 +645,16 @@ export async function checkLocalSwitch(browser, base) {
     const filtering = await hold(p, gallery + "solid/");
     await style("solid").click();
     await filtering.seen;
-    await p.locator("#search").fill("down");
+    await p.locator("#search").fill("curved");
     await loader.waitFor({ state: "detached" });
     filtering.release();
     await quiet();
-    await matches("prism", ["arrow-down"]);
+    await matches("prism", ["arrow-curved"]);
     assert.equal(await p.inputValue("#family-filter"), "prism");
 
     // Text style links (no previews yet) are patched in place, keeping focus.
-    await p.locator("#search").fill("hourglass");
-    await panel.locator("#icon-hourglass").waitFor();
+    await p.locator("#search").fill("moth-at-rest");
+    await panel.locator("#vector-moth-at-rest").waitFor();
     const text = panel.locator(
       ".style-links:not(.families) [data-style=fine-line]",
     );
@@ -654,11 +664,11 @@ export async function checkLocalSwitch(browser, base) {
     await settled("fine-line");
     assert(await textLink.evaluate((a) => a === document.activeElement));
     assert.equal(await textLink.getAttribute("aria-current"), "page");
-    await matches("fine-line", ["hourglass", "arrow-down"]);
+    await matches("fine-line", ["moth-at-rest", "arrow-curved"]);
 
     // Scrolling while a toolbar change is pending is kept at commit.
     await p.locator("#search").fill("");
-    await p.locator("#row-arrow-down").click();
+    await p.locator("#row-arrow-curved").click();
     await p.locator("#family-filter").focus();
     const scrolling = await hold(p, gallery + "prism/");
     await p.locator("#family-filter").selectOption("prism");
@@ -704,8 +714,8 @@ export async function checkLocalSwitch(browser, base) {
     assert(await p.locator("#family-filter:focus").count());
     assert.equal(new URL(p.url()).searchParams.get("q"), "zz-no-match");
     await p.locator("#search").fill("");
-    await p.locator("#row-rocket").click();
-    await panel.locator("#icon-rocket").waitFor();
+    await p.locator("#row-banking-swallow").click();
+    await panel.locator("#vector-banking-swallow").waitFor();
 
     // Resizing across the breakpoint while pending cancels the change.
     const resizing = await hold(p, gallery + "fine-line/");
@@ -716,8 +726,8 @@ export async function checkLocalSwitch(browser, base) {
     resizing.release();
     await quiet();
     await p.setViewportSize({ width: 1440, height: 900 });
-    await p.locator("#details #icon-rocket:visible").waitFor();
-    await matches("solid", ["rocket"]);
+    await p.locator("#details #vector-banking-swallow:visible").waitFor();
+    await matches("solid", ["banking-swallow"]);
 
     // A. Genuine navigation keeps the page loader and the entrance.
     await p.evaluate(() => {

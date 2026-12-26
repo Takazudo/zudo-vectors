@@ -86,7 +86,7 @@ const previews = new WeakMap(),
   entries = new WeakMap();
 
 // ZFB restores the saved position of an entry before mount() gives the page
-// its final height and centers the chosen icon. Restore it again afterwards.
+// its final height and centers the chosen vector. Restore it again afterwards.
 function returnTo(entry) {
   if (entry) scrollTo(entry.scrollX, entry.scrollY);
 }
@@ -151,8 +151,8 @@ document.addEventListener("zfb:before-preparation", (event) => {
         return;
       }
       // The runtime delegates failed preparation to a full document load. Without
-      // a fragment that is a visit to the selected icon and opens its details.
-      if (event.to.searchParams.has("icon") && !event.to.hash)
+      // a fragment that is a visit to the selected vector and opens its details.
+      if (event.to.searchParams.has("vector") && !event.to.hash)
         event.to.hash = "main";
       event.preventDefault();
     }

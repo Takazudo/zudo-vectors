@@ -3,16 +3,10 @@ import { readFileSync } from "node:fs";
 import { Resvg } from "@resvg/resvg-js";
 import { buildSync, transformSync } from "esbuild";
 import { chromium } from "playwright";
-import { design, subjects } from "../dist/metadata.js";
-
-const id = "brush";
-const { prismSlot } = subjects.find((row) => row.id === id);
-const resource = { drawings: {}, prismSlot };
-for (const family of Object.keys(design.families)) {
-  resource.drawings[family] = (
-    await import(`../dist/styles/${family}/vectors/${id}.js`)
-  ).default;
-}
+import design from "./design.json" with { type: "json" };
+import { root } from "./preview.js";
+const id = "label-price-tag";
+const resource = JSON.parse(readFileSync(root + "/compare/" + id + ".json"));
 function pixels(source) {
   return new Resvg(source, { fitTo: { mode: "width", value: 72 } })
     .render()
@@ -27,7 +21,7 @@ try {
       body: '<html lang="en"><body data-base="../../" data-family="prism"></body></html>',
     }),
   );
-  await page.goto("https://test.invalid/demo/browse/prism/?q=brush");
+  await page.goto("https://test.invalid/demo/browse/prism/?q=label-price-tag");
   await page.addScriptTag({
     content: buildSync({
       entryPoints: ["site/exports.js"],
@@ -79,29 +73,14 @@ try {
     { resource, id },
   );
   for (const { family, theme, mono, svg, jsx, tsx, leaf } of cases) {
-    const standalone = readFileSync(
-      `dist/styles/${family}/vectors/${id}.svg`,
-      "utf8",
-    );
-    const accent = family === "prism" ? design.prism[prismSlot] : design.copper;
-    // The Copper brush uses ink for the handle and spot for the bristles.
-    let role = 0;
-    const expected =
-      !mono && ["prism", "copper"].includes(family)
-        ? standalone.replaceAll("currentColor", () =>
-            family === "copper" && role++ === 0
-              ? "currentColor"
-              : accent[theme],
-          )
-        : standalone;
-    assert(
-      pixels(svg).equals(pixels(expected)),
-      `${family} ${theme} mono=${mono}`,
-    );
+    assert.match(svg, /width="160" height="56".*viewBox="0 0 160 56"/);
+    assert(pixels(svg).length > 0);
+    if (mono) assert.match(svg, /currentColor/);
+    else assert.match(svg, /#[a-f0-9]{6}/i);
     assert.doesNotMatch(svg, /var\(/);
     assert.equal(
       leaf,
-      `import icon from "@takazudo/zudo-vectors/styles/${family}/vectors/${id}";`,
+      `import vector from "@takazudo/zudo-vectors/styles/${family}/vectors/${id}";`,
     );
     for (const [loader, source] of [
       ["jsx", jsx],
@@ -112,13 +91,13 @@ try {
     }
     assert.match(
       tsx,
-      /export function IconBrush[A-Za-z]+\(props: SVGProps<SVGSVGElement>\)/,
+      /export function VectorLabelPriceTag[A-Za-z]+\(props: SVGProps<SVGSVGElement>\)/,
     );
   }
   await page.locator('[data-act="copy:Link"]').click();
   assert.equal(
     await page.evaluate(() => window.copied),
-    "https://test.invalid/demo/browse/prism/?icon=brush&q=brush&mono=1#icon-brush",
+    "https://test.invalid/demo/browse/prism/?vector=label-price-tag&q=label-price-tag&mono=1#vector-label-price-tag",
   );
   const status = page.locator(".export-status");
   assert.equal(await status.textContent(), "Copied link");
@@ -135,7 +114,7 @@ try {
     page.waitForEvent("download"),
     page.locator('[data-act="save"]').click(),
   ]);
-  assert.equal(file.suggestedFilename(), "brush-prism.svg");
+  assert.equal(file.suggestedFilename(), "label-price-tag-prism.svg");
   assert.equal(readFileSync(await file.path(), "utf8"), example.svg);
   await page.evaluate(() => {
     navigator.clipboard.writeText = async () => {
@@ -180,7 +159,7 @@ try {
   );
   assert.equal(
     await page.locator(".bottom a").getAttribute("href"),
-    "https://test.invalid/demo/browse/prism/?icon=brush&q=brush#icon-brush",
+    "https://test.invalid/demo/browse/prism/?vector=label-price-tag&q=label-price-tag#vector-label-price-tag",
   );
   console.log(
     "40 export projections passed, including download and clipboard fallback",

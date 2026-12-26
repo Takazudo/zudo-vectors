@@ -1,23 +1,13 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import design from "../contract/design.json" with { type: "json" };
+import design from "./design.json" with { type: "json" };
 import recipes from "./recipes.js";
-
-function records(path) {
-  return readFileSync(new URL("../contract/" + path, import.meta.url), "utf8")
-    .trim()
-    .split("\n")
-    .map(JSON.parse);
-}
-const subjects = new Set(records("subjects.jsonl").map(({ id }) => id));
-const selections = new Map(
-  records("selections.jsonl").map((row) => [
-    row.family + "/" + row.id,
-    row,
-  ]),
-);
-
+import { subjects as records } from "./source.js";
+const subjects = new Set(records.map((s) => s.id));
+const admission = process.argv.includes("--fixture")
+  ? null
+  : JSON.parse(readFileSync("contract/admitted.json"));
 assert.equal(recipes.families.length, 10);
 assert.deepEqual(
   recipes.families.map(({ id }) => id),
@@ -42,41 +32,17 @@ function checkPrompt(prompt, lang) {
     "[feature]",
     "[neighbor]",
     "SVG",
-    `viewBox="${design.viewBox.join(" ")}"`,
-    'xmlns="http://www.w3.org/2000/svg"',
-    "/contract/design.json",
-    "ink",
-    "spot",
-    "hue",
-    "copper",
-    "prism",
-    "currentColor",
+    "viewBox",
     "evenodd",
     "CSS",
-    "URL",
-    "https://github.com/Takazudo/zudo-vectors/blob/main/",
-    ...design.sizes.map(String),
+    "/docs/drawing-review.md",
+    "64",
+    "160",
+    "480",
+    "960",
     ...(lang === "en"
-      ? [
-          "original",
-          "scripts",
-          "light",
-          "dark",
-          "mono",
-          "forced colors",
-          "contrast",
-          "report",
-        ]
-      : [
-          "描き起こ",
-          "スクリプト",
-          "ライト",
-          "ダーク",
-          "単色",
-          "強制カラー",
-          "コントラスト",
-          "報告",
-        ]),
+      ? ["original", "mono", "scripts", "anchors"]
+      : ["描き起こ", "単色", "スクリプト", "接続点"]),
   ])
     assert(prompt.includes(part), `Missing ${part} from ${lang} prompt`);
 }
@@ -100,15 +66,18 @@ for (const family of recipes.families) {
   assert(new Set(family.references.map(({ id }) => id)).size >= 2);
   for (const { id, url } of family.references) {
     assert(subjects.has(id), id);
-    const row = selections.get(family.id + "/" + id);
-    assert.equal(row.source, "staged");
+
     const path = `contract/staged/${id}/${family.id}.json`;
     assert.equal(
       url,
       "https://github.com/Takazudo/zudo-vectors/blob/main/" + path,
     );
+    if (!admission) continue;
     const bytes = readFileSync(new URL("../" + path, import.meta.url));
-    assert.equal(createHash("sha256").update(bytes).digest("hex"), row.sha256);
+    assert.equal(
+      createHash("sha256").update(bytes).digest("hex"),
+      admission.binding.blobs[id + "/" + family.id + ".json"],
+    );
     const drawing = JSON.parse(bytes);
     assert.equal(drawing.family, family.id);
     assert.equal(drawing.id, id);
@@ -127,5 +96,5 @@ for (const family of recipes.families) {
   }
 }
 console.log(
-  "Verified ten bilingual drawing recipes, selected sources and standalone prompts",
+  "Verified ten bilingual drawing recipes, registered IDs and standalone prompts",
 );

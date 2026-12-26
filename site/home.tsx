@@ -14,12 +14,12 @@ function Home({
   const styles = Object.keys(families);
   const local = base + (lang === "ja" ? "ja/" : "");
   const gallery = (family, id) =>
-    local + "browse/" + family + "/?icon=" + id + "#icon-" + id;
+    local + "browse/" + family + "/?vector=" + id + "#vector-" + id;
   const glyph = (id, size) => draw(homeArt["rounded/" + id], size);
 
   function example(id, family, className, size, repeat = 1) {
     const row = byId.get(id);
-    const art = draw(homeArt[family + "/" + id], size, row.prismSlot);
+    const art = draw(homeArt[family + "/" + id], size);
     const name = row.label + " · " + families[family];
     return (
       <a
@@ -40,7 +40,7 @@ function Home({
     );
   }
   const concept = path === "concept/";
-  const label = t("Subject", "アイコンの種類");
+  const label = t("Subject", "ベクターの種類");
   const picker = (
     <label hidden id="subject-label" class={concept ? "field" : ""}>
       {concept ? (
@@ -54,7 +54,7 @@ function Home({
       <span class="selectBox">
         <select id="subject">
           {subjects.map(({ id, label }) => (
-            <option value={id} selected={id === "rocket"}>
+            <option value={id} selected={id === "banking-swallow"}>
               {label}
             </option>
           ))}
@@ -65,7 +65,7 @@ function Home({
   );
   const choices = (
     <div class="comparison choices">
-      {styles.map((f) => example("rocket", f, "choice", 48))}
+      {styles.map((f) => example("banking-swallow", f, "choice", 48))}
     </div>
   );
   const status = <div id="comparison-status" role="status"></div>;
@@ -83,14 +83,14 @@ function Home({
           <h1>{t("One ID, ten styles", "ひとつの ID と10のスタイル")}</h1>
           <p class="lede">
             {t(
-              "A rocket and a folded paper plane can both mean “Launch”. Save the meaning as an ID, then pick a drawing style for the entire project.",
-              "ロケットと紙飛行機、どちらも「開始」を表せます。意味を ID として保存し、プロジェクト全体で使うスタイルを選びます。",
+              "Follow the wings of a banking swallow across ten styles. Keep its ID and choose a drawing style for your project.",
+              "旋回するツバメの翼を10通りの表現で見比べましょう。同じ ID のまま、プロジェクトに合うスタイルを選べます。",
             )}
           </p>
           <div class="lab">
             <div class="labHead">
               {picker}
-              <code id="subject-id">rocket</code>
+              <code id="subject-id">banking-swallow</code>
             </div>
             <div class="comparePad">
               {choices}
@@ -109,7 +109,7 @@ function Home({
               <a
                 class="textlink"
                 data-browse-style={family}
-                href={gallery(family, "rocket")}
+                href={gallery(family, "banking-swallow")}
               >
                 {t(
                   "Browse " + families[family],
@@ -153,7 +153,10 @@ function Home({
             )}
           </p>
           <div class="flex">
-            <a class="btn primary" href={gallery("fine-line", "brush")}>
+            <a
+              class="btn primary"
+              href={gallery("fine-line", "label-price-tag")}
+            >
               {t("Browse vectors", "一覧を見る")}
             </a>
             <button class="btn" id="shuffle" hidden>

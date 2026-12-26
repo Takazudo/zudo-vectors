@@ -1,6 +1,8 @@
 import { createServer } from "node:http";
 import { readFileSync, statSync, existsSync } from "node:fs";
-const root = "evidence/site";
+export const root = process.argv.includes("--fixture")
+  ? "evidence/site-fixture"
+  : "evidence/site";
 const headers = readFileSync("site/_headers", "utf8")
   .trim()
   .split("\n")

@@ -1,5 +1,6 @@
 // Closed projection of trusted package nodes, shared by all three fixture hosts.
 export function icon(h, leaf, accent = "currentColor") {
+  if (leaf.palette) return vector(h, leaf, accent);
   function draw(n) {
     const attrs = {};
     if (n.opacity !== undefined) attrs.opacity = n.opacity;
@@ -46,4 +47,69 @@ export function dom(tag, attrs, children) {
     el.setAttribute(name, value);
   el.append(...children);
   return el;
+}
+
+// Match the contract review renderer. Unrecognised authored colours remain literal.
+export const darkColors = {
+  "#332e28": "#faf7f1",
+  "#f7f6f3": "#161513",
+  "#9a4919": "#e9aa79",
+  "#196fa1": "#77caf0",
+  "#6649ac": "#bcabff",
+  "#ad4924": "#ffa580",
+  "#167462": "#69daba",
+  "#ab3b6c": "#ffa3c8",
+  "#946207": "#f6c462",
+};
+
+// Only resolved records enter the site. Each viewport preserves its own proportions.
+function vector(h, leaf, mode) {
+  function color(role) {
+    if (!role) return "none";
+    const c = leaf.palette[role].toLowerCase();
+    if (mode === "mono") return "currentColor";
+    if (mode === "light") return c;
+    if (mode === "dark") return darkColors[c] ?? c;
+    return "var(--vector-mono,var(--v" + c.slice(1) + "," + c + "))";
+  }
+  const body = leaf.nodes.map((n) => {
+    const attrs = { fill: color(n.fill) };
+    if (n.stroke)
+      Object.assign(attrs, {
+        stroke: color(n.stroke),
+        "stroke-width": n.strokeWidth,
+      });
+    if (n.opacity !== undefined) attrs.opacity = n.opacity;
+    if (n.kind === "glyphs")
+      return h(
+        "g",
+        { ...attrs, transform: n.transform },
+        n.paths.map((d) => h("path", { d }, [])),
+      );
+    if (n.kind === "path") {
+      attrs.d = n.d.map((op) => op.join(" ")).join(" ");
+      if (n.fillRule) attrs["fill-rule"] = n.fillRule;
+      if (n.linecap) attrs["stroke-linecap"] = n.linecap;
+      if (n.linejoin) attrs["stroke-linejoin"] = n.linejoin;
+      if (n.dash) attrs["stroke-dasharray"] = n.dash.join(" ");
+    } else {
+      const fields = {
+        rect: ["x", "y", "width", "height", "rx"],
+        circle: ["cx", "cy", "r"],
+      };
+      for (const key of fields[n.kind]) attrs[key] = n[key];
+    }
+    return h(n.kind, attrs, []);
+  });
+  return h(
+    "svg",
+    {
+      "aria-hidden": "true",
+      width: leaf.width,
+      height: leaf.height,
+      fill: "none",
+      viewBox: leaf.viewBox.join(" "),
+    },
+    [h("g", { transform: "matrix(" + leaf.matrix.join(" ") + ")" }, body)],
+  );
 }

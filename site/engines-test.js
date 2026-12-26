@@ -67,13 +67,13 @@ async function checkTour(browser, base) {
 
       await menu.nth(0).click();
       await arrived("browse/fine-line/", "#gallery.interactive");
-      await page.fill("#search", prefix ? "だうんろーど" : "down load");
-      const row = page.locator("#row-download");
+      await page.fill("#search", prefix ? "値札" : "price tag");
+      const row = page.locator("#row-label-price-tag");
       await page.waitForFunction(
-        () => !document.querySelector("#row-rocket").checkVisibility(),
+        () => !document.querySelector("#row-banking-swallow").checkVisibility(),
       );
       await row.click();
-      const title = page.locator("#icon-download");
+      const title = page.locator("#vector-label-price-tag");
       await title.waitFor();
       const icon = page.locator("article", { has: title });
       await icon.locator("[data-act='copy:SVG']").first().click();
@@ -82,7 +82,7 @@ async function checkTour(browser, base) {
         page.waitForEvent("download"),
         icon.locator("[data-act=save]").click(),
       ]);
-      assert.equal(file.suggestedFilename(), "download-fine-line.svg");
+      assert.equal(file.suggestedFilename(), "label-price-tag-fine-line.svg");
       if (phone) {
         await page.keyboard.press("Escape");
         await title.waitFor({ state: "hidden" });
@@ -103,12 +103,14 @@ async function checkTour(browser, base) {
       await page.goBack();
       await arrived("concept/", ".conceptLayout");
       await page.goBack();
-      await arrived("browse/fine-line/", "#row-download.chosen");
+      await arrived("browse/fine-line/", "#row-label-price-tag.chosen");
       assert(await row.isVisible());
 
-      await page.goto(site + "browse/solid/?icon=git-branch#icon-git-branch");
+      await page.goto(
+        site + "browse/solid/?vector=steam-locomotive#vector-steam-locomotive",
+      );
       await arrived("browse/solid/", "#gallery.interactive");
-      await page.locator("#icon-git-branch").waitFor();
+      await page.locator("#vector-steam-locomotive").waitFor();
       assert.equal(await page.locator("#gallery-detail").isVisible(), phone);
       assert.equal(
         await page.locator("html").getAttribute("data-theme"),

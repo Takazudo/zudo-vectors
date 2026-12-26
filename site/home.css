@@ -38,3 +38,9 @@
 .introduction [role="status"]:empty {
   display: none;
 }
+
+/* Keep mosaic motifs in the original eight tile colours. */
+.tile svg,
+.swatch svg {
+  --vector-mono: currentColor;
+}

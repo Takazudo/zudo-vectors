@@ -1,3 +1,4 @@
+import { root as staticRoot } from "./preview.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
@@ -41,7 +42,7 @@ export async function checkRouter(browser, base) {
         (c) => document.querySelector("link[rel=canonical]").href === c,
         canonical,
       );
-      const html = readFileSync("evidence/site/" + path + "index.html", "utf8");
+      const html = readFileSync(staticRoot + "/" + path + "index.html", "utf8");
       assert.deepEqual(
         await p.evaluate((source) => {
           const expected = new DOMParser().parseFromString(source, "text/html");
@@ -99,15 +100,15 @@ export async function checkRouter(browser, base) {
     await p.waitForFunction((y) => Math.abs(scrollY - y) < 2, offset);
     await p.goForward();
     await destination("browse/fine-line/");
-    await p.locator("#search").fill("はじめに");
-    await p.locator("#row-rocket").press("Enter");
+    await p.locator("#search").fill("つばめ");
+    await p.locator("#row-banking-swallow").press("Enter");
     await p.selectOption("#family-filter", "solid");
     await destination("browse/solid/");
     await p.locator("#locale").press("Enter");
     await p.locator("[data-locale=ja]").press("Enter");
     await destination("ja/browse/solid/");
-    assert.equal(await p.inputValue("#search"), "はじめに");
-    assert.equal(new URL(p.url()).hash, "#icon-rocket");
+    assert.equal(await p.inputValue("#search"), "つばめ");
+    assert.equal(new URL(p.url()).hash, "#vector-banking-swallow");
     assert(!requests.some((url) => new URL(url).searchParams.has("q")));
     await p.locator("#theme-toggle").press("Enter");
     assert.equal(
@@ -151,7 +152,8 @@ export async function checkRouter(browser, base) {
     new URL(p.url()).pathname,
     new URL(base + "browse/prism/").pathname,
   );
-  const deep = base + "browse/prism/?icon=rocket#icon-rocket";
+  const deep =
+    base + "browse/prism/?vector=banking-swallow#vector-banking-swallow";
   await p.goto(deep);
   await p.locator(".nav a").nth(1).click();
   await p.waitForSelector(".reader");
@@ -167,7 +169,7 @@ export async function checkRouter(browser, base) {
   const reload = p.waitForEvent("load", { timeout: 10000 });
   await p.goBack();
   await reload;
-  await p.waitForSelector("#icon-rocket:visible");
+  await p.waitForSelector("#vector-banking-swallow:visible");
   assert.equal(p.url(), deep);
   // Once through the HTTP cache and once past it.
   assert.equal(stale, 2);

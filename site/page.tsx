@@ -1,17 +1,16 @@
 import { jsx } from "@takazudo/zfb/zudo-react/jsx-runtime";
 import { icon } from "./render.js";
-function draw(leaf, n, slot = 0) {
+function draw(leaf, n) {
   return icon(
     (tag, attrs, children) =>
       jsx(tag, {
         ...attrs,
-        ...(tag === "svg" ? { focusable: "false", width: n, height: n } : {}),
+        ...(tag === "svg" && attrs.viewBox
+          ? { focusable: "false", width: n, height: n }
+          : {}),
         children,
       }),
     leaf,
-    leaf.family === "prism"
-      ? "var(--p" + slot + ",currentColor)"
-      : "var(--spot,currentColor)",
   );
 }
 export default function Page(data) {
@@ -26,10 +25,13 @@ export default function Page(data) {
     "browse/fine-line/": t("Gallery", "ギャラリー"),
     "guide/": t("Getting started", "はじめに"),
     "guide/folded/": t("Getting started · Folded", "はじめに · Folded"),
-    "guide/off/": t("Getting started · Icons off", "はじめに · アイコンなし"),
-    "guide/using-vectors/": t("Using icons", "アイコンの使い方"),
+    "guide/off/": t("Getting started · Vectors off", "はじめに · ベクターなし"),
+    "guide/using-vectors/": t("Using vectors", "ベクターの使い方"),
     "guide/appearance/": t("Color & accessibility", "配色とアクセシビリティ"),
-    "guide/creating-vectors/": t("Make your own icon", "自分のアイコンを作る"),
+    "guide/creating-vectors/": t(
+      "Make your own vector",
+      "自分のベクターを作る",
+    ),
     "concept/": t("Concept", "コンセプト"),
     "api/": t("API reference", "API リファレンス"),
     "license/": t("MIT License", "MIT ライセンス"),
@@ -251,8 +253,8 @@ export default function Page(data) {
                 </div>
                 <p>
                   {t(
-                    "AI agents generated zudo-vectors and its icon collection under project direction.",
-                    "zudo-vectors とそのアイコンコレクションは、プロジェクトの方針に沿って AI エージェントが生成しました。",
+                    "AI agents generated zudo-vectors and its vector collection under project direction.",
+                    "zudo-vectors とそのベクターコレクションは、プロジェクトの方針に沿って AI エージェントが生成しました。",
                   )}
                 </p>
               </div>

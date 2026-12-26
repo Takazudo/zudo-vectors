@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { checkGithub } from "./shell-test.js";
-import { design } from "../dist/metadata.js";
+import design from "./design.json" with { type: "json" };
 
 async function palette(page, mode) {
   const colors = await page.evaluate(() => {

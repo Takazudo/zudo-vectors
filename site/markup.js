@@ -1,27 +1,33 @@
 import { icon } from "../tools/consumer/render.js";
 
+// All geometry, including measured text, has already been reduced to paths.
+// Path strings may exceed the contract's user-input length limit.
+function attribute(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+}
 function write(tag, attrs, children) {
   if (tag === "svg")
     attrs = {
       xmlns: "http://www.w3.org/2000/svg",
       ...attrs,
-      width: 24,
-      height: 24,
       focusable: "false",
     };
   const start =
     "<" +
     tag +
     Object.entries(attrs)
-      .map(([name, value]) => ` ${name}="${value}"`)
+      .map(([key, value]) => " " + key + '="' + attribute(value) + '"')
       .join("");
   return children.length
-    ? `${start}>${children.join("")}</${tag}>`
+    ? start + ">" + children.join("") + "</" + tag + ">"
     : start + "/>";
 }
-
-// The SVG that people copy, save or read as an example on a page.
-export const markup = (leaf, accent) =>
-  icon(write, leaf, accent)
+export function markup(leaf, mode = "light") {
+  return icon(write, leaf, mode)
     .replaceAll("><", ">\n  <")
     .replace("  </svg>", "</svg>");
+}
