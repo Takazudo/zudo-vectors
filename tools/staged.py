@@ -44,6 +44,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('scope', choices=['full'] + [f'V{i:03}' for i in range(1, 41)])
     parser.add_argument('directory', type=Path, help='isolated staged root')
+    parser.add_argument("--review", type=Path, help="write optical evidence to a new directory")
     args = parser.parse_args()
     contract = ROOT / 'contract'
     payload = {'subjects': read(contract / 'subjects.json', 4_000_000), 'entries': []}
@@ -61,7 +62,10 @@ def main():
             if size > 128_000_000:
                 raise ValueError('submission too large')
             payload['entries'].append([path.relative_to(args.directory).as_posix(), cell])
-    subprocess.run(['node', str(ROOT / 'tools/contract/validate.js')],
+    command = ['node', str(ROOT / 'tools/contract/validate.js')]
+    if args.review:
+        command = ['node', str(ROOT / 'tools/review/run.js'), 'stdin', str(args.review)]
+    subprocess.run(command,
                    input=json.dumps(payload).encode(), check=True)
 
 
