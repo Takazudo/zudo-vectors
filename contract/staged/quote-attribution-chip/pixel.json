@@ -1,0 +1,342 @@
+{
+  "id": "quote-attribution-chip",
+  "family": "pixel",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original MIT drawing for zudo-vectors V008, quote-attribution-chip — integer stair blocks. Constructed from the batch 04 brief without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "portrait": {
+      "input": "avatarColor"
+    },
+    "type": {
+      "input": "textColor"
+    },
+    "bg": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      130,
+      32
+    ]
+  },
+  "regions": {
+    "name": {
+      "kind": "text",
+      "box": [
+        69,
+        17,
+        153,
+        18
+      ]
+    },
+    "role": {
+      "kind": "text",
+      "box": [
+        69,
+        36,
+        153,
+        14
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 0.26,
+      "d": [
+        [
+          "M",
+          14,
+          4
+        ],
+        [
+          "L",
+          246,
+          4
+        ],
+        [
+          "L",
+          246,
+          9
+        ],
+        [
+          "L",
+          256,
+          9
+        ],
+        [
+          "L",
+          256,
+          55
+        ],
+        [
+          "L",
+          246,
+          55
+        ],
+        [
+          "L",
+          246,
+          60
+        ],
+        [
+          "L",
+          14,
+          60
+        ],
+        [
+          "L",
+          14,
+          55
+        ],
+        [
+          "L",
+          4,
+          55
+        ],
+        [
+          "L",
+          4,
+          9
+        ],
+        [
+          "L",
+          14,
+          9
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "bg"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          14,
+          4
+        ],
+        [
+          "L",
+          246,
+          4
+        ],
+        [
+          "L",
+          246,
+          9
+        ],
+        [
+          "L",
+          256,
+          9
+        ],
+        [
+          "L",
+          256,
+          55
+        ],
+        [
+          "L",
+          246,
+          55
+        ],
+        [
+          "L",
+          246,
+          60
+        ],
+        [
+          "L",
+          14,
+          60
+        ],
+        [
+          "L",
+          14,
+          55
+        ],
+        [
+          "L",
+          4,
+          55
+        ],
+        [
+          "L",
+          4,
+          9
+        ],
+        [
+          "L",
+          14,
+          9
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          21,
+          11
+        ],
+        [
+          "L",
+          239,
+          11
+        ],
+        [
+          "L",
+          239,
+          16
+        ],
+        [
+          "L",
+          249,
+          16
+        ],
+        [
+          "L",
+          249,
+          48
+        ],
+        [
+          "L",
+          239,
+          48
+        ],
+        [
+          "L",
+          239,
+          53
+        ],
+        [
+          "L",
+          21,
+          53
+        ],
+        [
+          "L",
+          21,
+          48
+        ],
+        [
+          "L",
+          11,
+          48
+        ],
+        [
+          "L",
+          11,
+          16
+        ],
+        [
+          "L",
+          21,
+          16
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "portrait"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          25,
+          13
+        ],
+        [
+          "L",
+          45,
+          13
+        ],
+        [
+          "L",
+          45,
+          17
+        ],
+        [
+          "L",
+          54,
+          17
+        ],
+        [
+          "L",
+          54,
+          47
+        ],
+        [
+          "L",
+          45,
+          47
+        ],
+        [
+          "L",
+          45,
+          51
+        ],
+        [
+          "L",
+          25,
+          51
+        ],
+        [
+          "L",
+          25,
+          47
+        ],
+        [
+          "L",
+          16,
+          47
+        ],
+        [
+          "L",
+          16,
+          17
+        ],
+        [
+          "L",
+          25,
+          17
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "portrait"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "name",
+      "fontSize": 16,
+      "content": [
+        "name"
+      ],
+      "fill": "type"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "role",
+      "fontSize": 12,
+      "content": [
+        "role"
+      ],
+      "fill": "type"
+    }
+  ]
+}

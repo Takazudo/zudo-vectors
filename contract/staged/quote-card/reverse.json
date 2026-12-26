@@ -1,0 +1,302 @@
+{
+  "id": "quote-card",
+  "family": "reverse",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original MIT drawing for zudo-vectors V008, quote-card — pierced ink field. Constructed from the batch 04 brief without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "type": {
+      "input": "textColor"
+    },
+    "accent": {
+      "input": "accentColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      210,
+      110
+    ]
+  },
+  "regions": {
+    "opening": {
+      "kind": "negative",
+      "box": [
+        78,
+        37,
+        24,
+        3
+      ]
+    },
+    "quote": {
+      "kind": "text",
+      "box": [
+        71,
+        49,
+        298,
+        74
+      ]
+    },
+    "attribution": {
+      "kind": "text",
+      "box": [
+        125,
+        140,
+        241,
+        32
+      ]
+    },
+    "first": {
+      "kind": "negative",
+      "box": [
+        27,
+        61,
+        6,
+        5
+      ]
+    },
+    "second": {
+      "kind": "negative",
+      "box": [
+        45,
+        61,
+        6,
+        5
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          33,
+          10
+        ],
+        [
+          "L",
+          387,
+          10
+        ],
+        [
+          "Q",
+          409,
+          10,
+          409,
+          32
+        ],
+        [
+          "L",
+          409,
+          188
+        ],
+        [
+          "Q",
+          409,
+          210,
+          387,
+          210
+        ],
+        [
+          "L",
+          33,
+          210
+        ],
+        [
+          "Q",
+          11,
+          210,
+          11,
+          188
+        ],
+        [
+          "L",
+          11,
+          32
+        ],
+        [
+          "Q",
+          11,
+          10,
+          33,
+          10
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          74,
+          34
+        ],
+        [
+          "L",
+          371,
+          34
+        ],
+        [
+          "Q",
+          381,
+          34,
+          381,
+          44
+        ],
+        [
+          "L",
+          381,
+          172
+        ],
+        [
+          "Q",
+          381,
+          182,
+          371,
+          182
+        ],
+        [
+          "L",
+          74,
+          182
+        ],
+        [
+          "Q",
+          64,
+          182,
+          64,
+          172
+        ],
+        [
+          "L",
+          64,
+          44
+        ],
+        [
+          "Q",
+          64,
+          34,
+          74,
+          34
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          37,
+          44
+        ],
+        [
+          "Q",
+          23,
+          48,
+          23,
+          65
+        ],
+        [
+          "Q",
+          30,
+          78,
+          37,
+          65
+        ],
+        [
+          "Q",
+          37,
+          56,
+          29,
+          58
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          55,
+          44
+        ],
+        [
+          "Q",
+          41,
+          48,
+          41,
+          65
+        ],
+        [
+          "Q",
+          48,
+          78,
+          55,
+          65
+        ],
+        [
+          "Q",
+          55,
+          56,
+          47,
+          58
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "accent"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.76,
+      "d": [
+        [
+          "M",
+          81,
+          27
+        ],
+        [
+          "L",
+          364,
+          27
+        ],
+        [
+          "L",
+          364,
+          31
+        ],
+        [
+          "L",
+          81,
+          31
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "bg"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "quote",
+      "fontSize": 33,
+      "content": [
+        "quote"
+      ],
+      "fill": "type"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "attribution",
+      "fontSize": 19,
+      "content": [
+        "attribution"
+      ],
+      "fill": "type"
+    }
+  ]
+}

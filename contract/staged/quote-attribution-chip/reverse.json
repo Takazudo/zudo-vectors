@@ -1,0 +1,282 @@
+{
+  "id": "quote-attribution-chip",
+  "family": "reverse",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original MIT drawing for zudo-vectors V008, quote-attribution-chip — pierced ink field. Constructed from the batch 04 brief without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "portrait": {
+      "input": "avatarColor"
+    },
+    "type": {
+      "input": "textColor"
+    },
+    "bg": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      130,
+      32
+    ]
+  },
+  "regions": {
+    "opening": {
+      "kind": "negative",
+      "box": [
+        26,
+        24,
+        18,
+        16
+      ]
+    },
+    "name": {
+      "kind": "text",
+      "box": [
+        69,
+        17,
+        153,
+        18
+      ]
+    },
+    "role": {
+      "kind": "text",
+      "box": [
+        69,
+        36,
+        153,
+        14
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          26,
+          4
+        ],
+        [
+          "L",
+          234,
+          4
+        ],
+        [
+          "Q",
+          256,
+          4,
+          256,
+          26
+        ],
+        [
+          "L",
+          256,
+          38
+        ],
+        [
+          "Q",
+          256,
+          60,
+          234,
+          60
+        ],
+        [
+          "L",
+          26,
+          60
+        ],
+        [
+          "Q",
+          4,
+          60,
+          4,
+          38
+        ],
+        [
+          "L",
+          4,
+          26
+        ],
+        [
+          "Q",
+          4,
+          4,
+          26,
+          4
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          73,
+          11
+        ],
+        [
+          "L",
+          229,
+          11
+        ],
+        [
+          "Q",
+          239,
+          11,
+          239,
+          21
+        ],
+        [
+          "L",
+          239,
+          43
+        ],
+        [
+          "Q",
+          239,
+          53,
+          229,
+          53
+        ],
+        [
+          "L",
+          73,
+          53
+        ],
+        [
+          "Q",
+          63,
+          53,
+          63,
+          43
+        ],
+        [
+          "L",
+          63,
+          21
+        ],
+        [
+          "Q",
+          63,
+          11,
+          73,
+          11
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          35,
+          13
+        ],
+        [
+          "L",
+          35,
+          13
+        ],
+        [
+          "Q",
+          54,
+          13,
+          54,
+          32
+        ],
+        [
+          "L",
+          54,
+          32
+        ],
+        [
+          "Q",
+          54,
+          51,
+          35,
+          51
+        ],
+        [
+          "L",
+          35,
+          51
+        ],
+        [
+          "Q",
+          16,
+          51,
+          16,
+          32
+        ],
+        [
+          "L",
+          16,
+          32
+        ],
+        [
+          "Q",
+          16,
+          13,
+          35,
+          13
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "portrait"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.76,
+      "d": [
+        [
+          "M",
+          80,
+          4
+        ],
+        [
+          "L",
+          222,
+          4
+        ],
+        [
+          "L",
+          222,
+          8
+        ],
+        [
+          "L",
+          80,
+          8
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "bg"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "name",
+      "fontSize": 16,
+      "content": [
+        "name"
+      ],
+      "fill": "type"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "role",
+      "fontSize": 12,
+      "content": [
+        "role"
+      ],
+      "fill": "type"
+    }
+  ]
+}

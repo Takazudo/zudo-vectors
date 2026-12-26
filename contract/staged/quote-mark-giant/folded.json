@@ -1,0 +1,534 @@
+{
+  "id": "quote-mark-giant",
+  "family": "folded",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original MIT drawing for zudo-vectors V008, quote-mark-giant — creased paper returns. Constructed from the batch 04 brief without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    },
+    "back": "#946207"
+  },
+  "anchors": {
+    "center": [
+      100,
+      90
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 0.9,
+      "d": [
+        [
+          "M",
+          88,
+          14
+        ],
+        [
+          "L",
+          54,
+          79
+        ],
+        [
+          "L",
+          36,
+          109
+        ],
+        [
+          "L",
+          {
+            "input": "weight",
+            "cases": [
+              19,
+              10
+            ]
+          },
+          82
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "variant",
+        "equals": "open"
+      },
+      "fill": "back"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.56,
+      "d": [
+        [
+          "M",
+          88,
+          14
+        ],
+        [
+          "L",
+          54,
+          79
+        ],
+        [
+          "L",
+          76,
+          86
+        ],
+        [
+          "L",
+          34,
+          115
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "variant",
+        "equals": "open"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "weight",
+            "cases": [
+              19,
+              10
+            ]
+          },
+          82
+        ],
+        [
+          "L",
+          72,
+          76
+        ],
+        [
+          "L",
+          {
+            "input": "weight",
+            "cases": [
+              86,
+              96
+            ]
+          },
+          116
+        ],
+        [
+          "L",
+          64,
+          161
+        ],
+        [
+          "L",
+          25,
+          149
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "variant",
+        "equals": "open"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.9,
+      "d": [
+        [
+          "M",
+          184,
+          14
+        ],
+        [
+          "L",
+          150,
+          79
+        ],
+        [
+          "L",
+          132,
+          109
+        ],
+        [
+          "L",
+          {
+            "input": "weight",
+            "cases": [
+              115,
+              106
+            ]
+          },
+          82
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "variant",
+        "equals": "open"
+      },
+      "fill": "back"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.56,
+      "d": [
+        [
+          "M",
+          184,
+          14
+        ],
+        [
+          "L",
+          150,
+          79
+        ],
+        [
+          "L",
+          172,
+          86
+        ],
+        [
+          "L",
+          130,
+          115
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "variant",
+        "equals": "open"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "weight",
+            "cases": [
+              115,
+              106
+            ]
+          },
+          82
+        ],
+        [
+          "L",
+          168,
+          76
+        ],
+        [
+          "L",
+          {
+            "input": "weight",
+            "cases": [
+              182,
+              192
+            ]
+          },
+          116
+        ],
+        [
+          "L",
+          160,
+          161
+        ],
+        [
+          "L",
+          121,
+          149
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "variant",
+        "equals": "open"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.9,
+      "d": [
+        [
+          "M",
+          112,
+          166
+        ],
+        [
+          "L",
+          146,
+          101
+        ],
+        [
+          "L",
+          164,
+          71
+        ],
+        [
+          "L",
+          {
+            "input": "weight",
+            "cases": [
+              181,
+              190
+            ]
+          },
+          98
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "variant",
+        "equals": "close"
+      },
+      "fill": "back"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.56,
+      "d": [
+        [
+          "M",
+          112,
+          166
+        ],
+        [
+          "L",
+          146,
+          101
+        ],
+        [
+          "L",
+          124,
+          94
+        ],
+        [
+          "L",
+          166,
+          65
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "variant",
+        "equals": "close"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "weight",
+            "cases": [
+              181,
+              190
+            ]
+          },
+          98
+        ],
+        [
+          "L",
+          128,
+          104
+        ],
+        [
+          "L",
+          {
+            "input": "weight",
+            "cases": [
+              114,
+              104
+            ]
+          },
+          64
+        ],
+        [
+          "L",
+          136,
+          19
+        ],
+        [
+          "L",
+          175,
+          31
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "variant",
+        "equals": "close"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.9,
+      "d": [
+        [
+          "M",
+          16,
+          166
+        ],
+        [
+          "L",
+          50,
+          101
+        ],
+        [
+          "L",
+          68,
+          71
+        ],
+        [
+          "L",
+          {
+            "input": "weight",
+            "cases": [
+              85,
+              94
+            ]
+          },
+          98
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "variant",
+        "equals": "close"
+      },
+      "fill": "back"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.56,
+      "d": [
+        [
+          "M",
+          16,
+          166
+        ],
+        [
+          "L",
+          50,
+          101
+        ],
+        [
+          "L",
+          28,
+          94
+        ],
+        [
+          "L",
+          70,
+          65
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "variant",
+        "equals": "close"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "weight",
+            "cases": [
+              85,
+              94
+            ]
+          },
+          98
+        ],
+        [
+          "L",
+          32,
+          104
+        ],
+        [
+          "L",
+          {
+            "input": "weight",
+            "cases": [
+              18,
+              8
+            ]
+          },
+          64
+        ],
+        [
+          "L",
+          40,
+          19
+        ],
+        [
+          "L",
+          79,
+          31
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "variant",
+        "equals": "close"
+      },
+      "fill": "ink"
+    }
+  ]
+}

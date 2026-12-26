@@ -1,0 +1,8897 @@
+{
+  "id": "bubble-pointer-label",
+  "family": "pixel",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original MIT drawing for zudo-vectors V008, bubble-pointer-label — integer stair blocks. Constructed from the batch 04 brief without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28",
+    "bg": {
+      "input": "bg"
+    },
+    "type": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "tail": [
+      {
+        "input": "lineDirection",
+        "cases": [
+          256,
+          130,
+          4,
+          130
+        ]
+      },
+      {
+        "input": "lineDirection",
+        "cases": [
+          40,
+          76,
+          40,
+          4
+        ]
+      }
+    ]
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        {
+          "input": "lineDirection",
+          "cases": [
+            58,
+            76,
+            117,
+            76
+          ]
+        },
+        {
+          "input": "lineDirection",
+          "cases": [
+            27,
+            17,
+            27,
+            37
+          ]
+        },
+        {
+          "input": "lineDirection",
+          "cases": [
+            110,
+            108,
+            110,
+            108
+          ]
+        },
+        26
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          22,
+          14
+        ],
+        [
+          "L",
+          {
+            "input": "lineLength",
+            "scale": -1,
+            "offset": 256
+          },
+          14
+        ],
+        [
+          "L",
+          {
+            "input": "lineLength",
+            "scale": -1,
+            "offset": 256
+          },
+          66
+        ],
+        [
+          "L",
+          22,
+          66
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          26,
+          18
+        ],
+        [
+          "L",
+          {
+            "input": "lineLength",
+            "scale": -1,
+            "offset": 252
+          },
+          18
+        ],
+        [
+          "L",
+          {
+            "input": "lineLength",
+            "scale": -1,
+            "offset": 252
+          },
+          62
+        ],
+        [
+          "L",
+          26,
+          62
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineDirection",
+        "equals": "right"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.22,
+      "d": [
+        [
+          "M",
+          26,
+          18
+        ],
+        [
+          "L",
+          {
+            "input": "lineLength",
+            "scale": -1,
+            "offset": 252
+          },
+          18
+        ],
+        [
+          "L",
+          {
+            "input": "lineLength",
+            "scale": -1,
+            "offset": 252
+          },
+          62
+        ],
+        [
+          "L",
+          26,
+          62
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineDirection",
+        "equals": "right"
+      },
+      "fill": "bg"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          255,
+          37
+        ],
+        [
+          "L",
+          257,
+          37
+        ],
+        [
+          "L",
+          257,
+          38
+        ],
+        [
+          "L",
+          259,
+          38
+        ],
+        [
+          "L",
+          259,
+          42
+        ],
+        [
+          "L",
+          257,
+          42
+        ],
+        [
+          "L",
+          257,
+          43
+        ],
+        [
+          "L",
+          255,
+          43
+        ],
+        [
+          "L",
+          255,
+          42
+        ],
+        [
+          "L",
+          253,
+          42
+        ],
+        [
+          "L",
+          253,
+          38
+        ],
+        [
+          "L",
+          255,
+          38
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineDirection",
+        "equals": "right"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          18,
+          14
+        ],
+        [
+          "L",
+          32,
+          14
+        ],
+        [
+          "L",
+          32,
+          24
+        ],
+        [
+          "L",
+          18,
+          24
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineDirection",
+        "equals": "right"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          42,
+          7
+        ],
+        [
+          "L",
+          218,
+          7
+        ],
+        [
+          "L",
+          218,
+          {
+            "input": "lineLength",
+            "scale": -0.25,
+            "offset": 73
+          }
+        ],
+        [
+          "L",
+          42,
+          {
+            "input": "lineLength",
+            "scale": -0.25,
+            "offset": 73
+          }
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          46,
+          11
+        ],
+        [
+          "L",
+          214,
+          11
+        ],
+        [
+          "L",
+          214,
+          {
+            "input": "lineLength",
+            "scale": -0.25,
+            "offset": 69
+          }
+        ],
+        [
+          "L",
+          46,
+          {
+            "input": "lineLength",
+            "scale": -0.25,
+            "offset": 69
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineDirection",
+        "equals": "down"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.22,
+      "d": [
+        [
+          "M",
+          46,
+          11
+        ],
+        [
+          "L",
+          214,
+          11
+        ],
+        [
+          "L",
+          214,
+          {
+            "input": "lineLength",
+            "scale": -0.25,
+            "offset": 69
+          }
+        ],
+        [
+          "L",
+          46,
+          {
+            "input": "lineLength",
+            "scale": -0.25,
+            "offset": 69
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineDirection",
+        "equals": "down"
+      },
+      "fill": "bg"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          129,
+          73
+        ],
+        [
+          "L",
+          131,
+          73
+        ],
+        [
+          "L",
+          131,
+          74
+        ],
+        [
+          "L",
+          133,
+          74
+        ],
+        [
+          "L",
+          133,
+          78
+        ],
+        [
+          "L",
+          131,
+          78
+        ],
+        [
+          "L",
+          131,
+          79
+        ],
+        [
+          "L",
+          129,
+          79
+        ],
+        [
+          "L",
+          129,
+          78
+        ],
+        [
+          "L",
+          127,
+          78
+        ],
+        [
+          "L",
+          127,
+          74
+        ],
+        [
+          "L",
+          129,
+          74
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineDirection",
+        "equals": "down"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          38,
+          7
+        ],
+        [
+          "L",
+          52,
+          7
+        ],
+        [
+          "L",
+          52,
+          17
+        ],
+        [
+          "L",
+          38,
+          17
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineDirection",
+        "equals": "down"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineLength",
+            "scale": 1,
+            "offset": 4
+          },
+          14
+        ],
+        [
+          "L",
+          238,
+          14
+        ],
+        [
+          "L",
+          238,
+          66
+        ],
+        [
+          "L",
+          {
+            "input": "lineLength",
+            "scale": 1,
+            "offset": 4
+          },
+          66
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          {
+            "input": "lineLength",
+            "scale": 1,
+            "offset": 8
+          },
+          18
+        ],
+        [
+          "L",
+          234,
+          18
+        ],
+        [
+          "L",
+          234,
+          62
+        ],
+        [
+          "L",
+          {
+            "input": "lineLength",
+            "scale": 1,
+            "offset": 8
+          },
+          62
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineDirection",
+        "equals": "left"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.22,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineLength",
+            "scale": 1,
+            "offset": 8
+          },
+          18
+        ],
+        [
+          "L",
+          234,
+          18
+        ],
+        [
+          "L",
+          234,
+          62
+        ],
+        [
+          "L",
+          {
+            "input": "lineLength",
+            "scale": 1,
+            "offset": 8
+          },
+          62
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineDirection",
+        "equals": "left"
+      },
+      "fill": "bg"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          3,
+          37
+        ],
+        [
+          "L",
+          5,
+          37
+        ],
+        [
+          "L",
+          5,
+          38
+        ],
+        [
+          "L",
+          7,
+          38
+        ],
+        [
+          "L",
+          7,
+          42
+        ],
+        [
+          "L",
+          5,
+          42
+        ],
+        [
+          "L",
+          5,
+          43
+        ],
+        [
+          "L",
+          3,
+          43
+        ],
+        [
+          "L",
+          3,
+          42
+        ],
+        [
+          "L",
+          1,
+          42
+        ],
+        [
+          "L",
+          1,
+          38
+        ],
+        [
+          "L",
+          3,
+          38
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineDirection",
+        "equals": "left"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          224,
+          14
+        ],
+        [
+          "L",
+          238,
+          14
+        ],
+        [
+          "L",
+          238,
+          24
+        ],
+        [
+          "L",
+          224,
+          24
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineDirection",
+        "equals": "left"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          42,
+          {
+            "input": "lineLength",
+            "scale": 0.25,
+            "offset": 7
+          }
+        ],
+        [
+          "L",
+          218,
+          {
+            "input": "lineLength",
+            "scale": 0.25,
+            "offset": 7
+          }
+        ],
+        [
+          "L",
+          218,
+          73
+        ],
+        [
+          "L",
+          42,
+          73
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          46,
+          {
+            "input": "lineLength",
+            "scale": 0.25,
+            "offset": 11
+          }
+        ],
+        [
+          "L",
+          214,
+          {
+            "input": "lineLength",
+            "scale": 0.25,
+            "offset": 11
+          }
+        ],
+        [
+          "L",
+          214,
+          69
+        ],
+        [
+          "L",
+          46,
+          69
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineDirection",
+        "equals": "up"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.22,
+      "d": [
+        [
+          "M",
+          46,
+          {
+            "input": "lineLength",
+            "scale": 0.25,
+            "offset": 11
+          }
+        ],
+        [
+          "L",
+          214,
+          {
+            "input": "lineLength",
+            "scale": 0.25,
+            "offset": 11
+          }
+        ],
+        [
+          "L",
+          214,
+          69
+        ],
+        [
+          "L",
+          46,
+          69
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineDirection",
+        "equals": "up"
+      },
+      "fill": "bg"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          129,
+          1
+        ],
+        [
+          "L",
+          131,
+          1
+        ],
+        [
+          "L",
+          131,
+          2
+        ],
+        [
+          "L",
+          133,
+          2
+        ],
+        [
+          "L",
+          133,
+          6
+        ],
+        [
+          "L",
+          131,
+          6
+        ],
+        [
+          "L",
+          131,
+          7
+        ],
+        [
+          "L",
+          129,
+          7
+        ],
+        [
+          "L",
+          129,
+          6
+        ],
+        [
+          "L",
+          127,
+          6
+        ],
+        [
+          "L",
+          127,
+          2
+        ],
+        [
+          "L",
+          129,
+          2
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineDirection",
+        "equals": "up"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          38,
+          63
+        ],
+        [
+          "L",
+          52,
+          63
+        ],
+        [
+          "L",
+          52,
+          73
+        ],
+        [
+          "L",
+          38,
+          73
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineDirection",
+        "equals": "up"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              255,
+              129,
+              4,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              73,
+              39,
+              4
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              256,
+              131,
+              5,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              73,
+              39,
+              4
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              256,
+              131,
+              5,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              76,
+              41,
+              7
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              255,
+              129,
+              4,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              76,
+              41,
+              7
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              254,
+              129,
+              5,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              73,
+              39,
+              7
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              255,
+              131,
+              6,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              73,
+              39,
+              7
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              255,
+              131,
+              6,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              73,
+              41,
+              8
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              254,
+              129,
+              5,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              73,
+              41,
+              8
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              253,
+              129,
+              6,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              72,
+              39,
+              8
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              254,
+              131,
+              7,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              72,
+              39,
+              8
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              254,
+              131,
+              7,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              73,
+              41,
+              8
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              253,
+              129,
+              6,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              73,
+              41,
+              8
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              252,
+              129,
+              7,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              72,
+              39,
+              8
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              253,
+              131,
+              8,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              72,
+              39,
+              8
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              253,
+              131,
+              8,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              72,
+              41,
+              8
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              252,
+              129,
+              7,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              72,
+              41,
+              8
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              251,
+              129,
+              8,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              72,
+              39,
+              8
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              252,
+              131,
+              9,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              72,
+              39,
+              8
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              252,
+              131,
+              9,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              72,
+              41,
+              8
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              251,
+              129,
+              8,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              72,
+              41,
+              8
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 5
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              250,
+              129,
+              9,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              72,
+              39,
+              8
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              251,
+              131,
+              10,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              72,
+              39,
+              8
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              251,
+              131,
+              10,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              72,
+              41,
+              9
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              250,
+              129,
+              9,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              72,
+              41,
+              9
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 6
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              249,
+              129,
+              10,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              71,
+              39,
+              9
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              250,
+              131,
+              11,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              71,
+              39,
+              9
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              250,
+              131,
+              11,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              72,
+              41,
+              9
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              249,
+              129,
+              10,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              72,
+              41,
+              9
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 7
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              248,
+              129,
+              11,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              71,
+              39,
+              9
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              249,
+              131,
+              12,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              71,
+              39,
+              9
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              249,
+              131,
+              12,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              71,
+              41,
+              9
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              248,
+              129,
+              11,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              71,
+              41,
+              9
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 8
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              247,
+              129,
+              12,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              71,
+              39,
+              9
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              248,
+              131,
+              13,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              71,
+              39,
+              9
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              248,
+              131,
+              13,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              71,
+              41,
+              9
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              247,
+              129,
+              12,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              71,
+              41,
+              9
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 9
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              246,
+              129,
+              13,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              71,
+              39,
+              9
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              247,
+              131,
+              14,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              71,
+              39,
+              9
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              247,
+              131,
+              14,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              71,
+              41,
+              10
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              246,
+              129,
+              13,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              71,
+              41,
+              10
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 10
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              245,
+              129,
+              14,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              70,
+              39,
+              10
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              246,
+              131,
+              15,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              70,
+              39,
+              10
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              246,
+              131,
+              15,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              71,
+              41,
+              10
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              245,
+              129,
+              14,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              71,
+              41,
+              10
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 11
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              244,
+              129,
+              15,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              70,
+              39,
+              10
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              245,
+              131,
+              16,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              70,
+              39,
+              10
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              245,
+              131,
+              16,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              70,
+              41,
+              10
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              244,
+              129,
+              15,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              70,
+              41,
+              10
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 12
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              243,
+              129,
+              16,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              70,
+              39,
+              10
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              244,
+              131,
+              17,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              70,
+              39,
+              10
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              244,
+              131,
+              17,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              70,
+              41,
+              10
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              243,
+              129,
+              16,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              70,
+              41,
+              10
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 13
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              242,
+              129,
+              17,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              70,
+              39,
+              10
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              243,
+              131,
+              18,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              70,
+              39,
+              10
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              243,
+              131,
+              18,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              70,
+              41,
+              11
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              242,
+              129,
+              17,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              70,
+              41,
+              11
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 14
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              241,
+              129,
+              18,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              69,
+              39,
+              11
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              242,
+              131,
+              19,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              69,
+              39,
+              11
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              242,
+              131,
+              19,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              70,
+              41,
+              11
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              241,
+              129,
+              18,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              70,
+              41,
+              11
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 15
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              240,
+              129,
+              19,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              69,
+              39,
+              11
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              241,
+              131,
+              20,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              69,
+              39,
+              11
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              241,
+              131,
+              20,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              69,
+              41,
+              11
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              240,
+              129,
+              19,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              69,
+              41,
+              11
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 16
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              239,
+              129,
+              20,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              69,
+              39,
+              11
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              240,
+              131,
+              21,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              69,
+              39,
+              11
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              240,
+              131,
+              21,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              69,
+              41,
+              11
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              239,
+              129,
+              20,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              69,
+              41,
+              11
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 17
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              238,
+              129,
+              21,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              69,
+              39,
+              11
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              239,
+              131,
+              22,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              69,
+              39,
+              11
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              239,
+              131,
+              22,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              69,
+              41,
+              12
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              238,
+              129,
+              21,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              69,
+              41,
+              12
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 18
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              237,
+              129,
+              22,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              68,
+              39,
+              12
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              238,
+              131,
+              23,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              68,
+              39,
+              12
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              238,
+              131,
+              23,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              69,
+              41,
+              12
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              237,
+              129,
+              22,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              69,
+              41,
+              12
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 19
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              236,
+              129,
+              23,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              68,
+              39,
+              12
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              237,
+              131,
+              24,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              68,
+              39,
+              12
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              237,
+              131,
+              24,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              68,
+              41,
+              12
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              236,
+              129,
+              23,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              68,
+              41,
+              12
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 20
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              235,
+              129,
+              24,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              68,
+              39,
+              12
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              236,
+              131,
+              25,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              68,
+              39,
+              12
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              236,
+              131,
+              25,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              68,
+              41,
+              12
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              235,
+              129,
+              24,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              68,
+              41,
+              12
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 21
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              234,
+              129,
+              25,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              68,
+              39,
+              12
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              235,
+              131,
+              26,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              68,
+              39,
+              12
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              235,
+              131,
+              26,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              68,
+              41,
+              13
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              234,
+              129,
+              25,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              68,
+              41,
+              13
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 22
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              233,
+              129,
+              26,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              67,
+              39,
+              13
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              234,
+              131,
+              27,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              67,
+              39,
+              13
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              234,
+              131,
+              27,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              68,
+              41,
+              13
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              233,
+              129,
+              26,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              68,
+              41,
+              13
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 23
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              232,
+              129,
+              27,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              67,
+              39,
+              13
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              233,
+              131,
+              28,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              67,
+              39,
+              13
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              233,
+              131,
+              28,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              67,
+              41,
+              13
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              232,
+              129,
+              27,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              67,
+              41,
+              13
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 24
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              231,
+              129,
+              28,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              67,
+              39,
+              13
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              232,
+              131,
+              29,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              67,
+              39,
+              13
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              232,
+              131,
+              29,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              67,
+              41,
+              13
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              231,
+              129,
+              28,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              67,
+              41,
+              13
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 25
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              230,
+              129,
+              29,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              67,
+              39,
+              13
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              231,
+              131,
+              30,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              67,
+              39,
+              13
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              231,
+              131,
+              30,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              67,
+              41,
+              14
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              230,
+              129,
+              29,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              67,
+              41,
+              14
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 26
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              229,
+              129,
+              30,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              66,
+              39,
+              14
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              230,
+              131,
+              31,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              66,
+              39,
+              14
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              230,
+              131,
+              31,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              67,
+              41,
+              14
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              229,
+              129,
+              30,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              67,
+              41,
+              14
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 27
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              228,
+              129,
+              31,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              66,
+              39,
+              14
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              229,
+              131,
+              32,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              66,
+              39,
+              14
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              229,
+              131,
+              32,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              66,
+              41,
+              14
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              228,
+              129,
+              31,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              66,
+              41,
+              14
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 28
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              227,
+              129,
+              32,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              66,
+              39,
+              14
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              228,
+              131,
+              33,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              66,
+              39,
+              14
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              228,
+              131,
+              33,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              66,
+              41,
+              14
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              227,
+              129,
+              32,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              66,
+              41,
+              14
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 29
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              226,
+              129,
+              33,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              66,
+              39,
+              14
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              227,
+              131,
+              34,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              66,
+              39,
+              14
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              227,
+              131,
+              34,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              66,
+              41,
+              15
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              226,
+              129,
+              33,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              66,
+              41,
+              15
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 30
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              225,
+              129,
+              34,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              65,
+              39,
+              15
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              226,
+              131,
+              35,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              65,
+              39,
+              15
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              226,
+              131,
+              35,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              66,
+              41,
+              15
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              225,
+              129,
+              34,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              66,
+              41,
+              15
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 31
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              224,
+              129,
+              35,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              65,
+              39,
+              15
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              225,
+              131,
+              36,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              65,
+              39,
+              15
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              225,
+              131,
+              36,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              65,
+              41,
+              15
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              224,
+              129,
+              35,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              65,
+              41,
+              15
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 32
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              223,
+              129,
+              36,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              65,
+              39,
+              15
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              224,
+              131,
+              37,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              65,
+              39,
+              15
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              224,
+              131,
+              37,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              65,
+              41,
+              15
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              223,
+              129,
+              36,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              65,
+              41,
+              15
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 33
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              222,
+              129,
+              37,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              65,
+              39,
+              15
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              223,
+              131,
+              38,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              65,
+              39,
+              15
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              223,
+              131,
+              38,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              65,
+              41,
+              16
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              222,
+              129,
+              37,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              65,
+              41,
+              16
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 34
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              221,
+              129,
+              38,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              64,
+              39,
+              16
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              222,
+              131,
+              39,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              64,
+              39,
+              16
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              222,
+              131,
+              39,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              65,
+              41,
+              16
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              221,
+              129,
+              38,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              65,
+              41,
+              16
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 35
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              220,
+              129,
+              39,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              64,
+              39,
+              16
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              221,
+              131,
+              40,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              64,
+              39,
+              16
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              221,
+              131,
+              40,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              64,
+              41,
+              16
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              220,
+              129,
+              39,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              64,
+              41,
+              16
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 36
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              219,
+              129,
+              40,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              64,
+              39,
+              16
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              220,
+              131,
+              41,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              64,
+              39,
+              16
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              220,
+              131,
+              41,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              64,
+              41,
+              16
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              219,
+              129,
+              40,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              64,
+              41,
+              16
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 37
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              218,
+              129,
+              41,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              64,
+              39,
+              16
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              219,
+              131,
+              42,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              64,
+              39,
+              16
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              219,
+              131,
+              42,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              64,
+              41,
+              17
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              218,
+              129,
+              41,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              64,
+              41,
+              17
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 38
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              217,
+              129,
+              42,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              63,
+              39,
+              17
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              218,
+              131,
+              43,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              63,
+              39,
+              17
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              218,
+              131,
+              43,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              64,
+              41,
+              17
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              217,
+              129,
+              42,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              64,
+              41,
+              17
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 39
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              216,
+              129,
+              43,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              63,
+              39,
+              17
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              217,
+              131,
+              44,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              63,
+              39,
+              17
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              217,
+              131,
+              44,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              63,
+              41,
+              17
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              216,
+              129,
+              43,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              63,
+              41,
+              17
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 40
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              215,
+              129,
+              44,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              63,
+              39,
+              17
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              216,
+              131,
+              45,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              63,
+              39,
+              17
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              216,
+              131,
+              45,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              63,
+              41,
+              17
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              215,
+              129,
+              44,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              63,
+              41,
+              17
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 41
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              214,
+              129,
+              45,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              63,
+              39,
+              17
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              215,
+              131,
+              46,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              63,
+              39,
+              17
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              215,
+              131,
+              46,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              63,
+              41,
+              18
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              214,
+              129,
+              45,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              63,
+              41,
+              18
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 42
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              213,
+              129,
+              46,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              62,
+              39,
+              18
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              214,
+              131,
+              47,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              62,
+              39,
+              18
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              214,
+              131,
+              47,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              63,
+              41,
+              18
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              213,
+              129,
+              46,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              63,
+              41,
+              18
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 43
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              212,
+              129,
+              47,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              62,
+              39,
+              18
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              213,
+              131,
+              48,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              62,
+              39,
+              18
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              213,
+              131,
+              48,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              62,
+              41,
+              18
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              212,
+              129,
+              47,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              62,
+              41,
+              18
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 44
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              211,
+              129,
+              48,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              62,
+              39,
+              18
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              212,
+              131,
+              49,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              62,
+              39,
+              18
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              212,
+              131,
+              49,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              62,
+              41,
+              18
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              211,
+              129,
+              48,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              62,
+              41,
+              18
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 45
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              210,
+              129,
+              49,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              62,
+              39,
+              18
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              211,
+              131,
+              50,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              62,
+              39,
+              18
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              211,
+              131,
+              50,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              62,
+              41,
+              19
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              210,
+              129,
+              49,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              62,
+              41,
+              19
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 46
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              209,
+              129,
+              50,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              61,
+              39,
+              19
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              210,
+              131,
+              51,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              61,
+              39,
+              19
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              210,
+              131,
+              51,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              62,
+              41,
+              19
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              209,
+              129,
+              50,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              62,
+              41,
+              19
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 47
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              208,
+              129,
+              51,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              61,
+              39,
+              19
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              209,
+              131,
+              52,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              61,
+              39,
+              19
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              209,
+              131,
+              52,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              61,
+              41,
+              19
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              208,
+              129,
+              51,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              61,
+              41,
+              19
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 48
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              207,
+              129,
+              52,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              61,
+              39,
+              19
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              208,
+              131,
+              53,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              61,
+              39,
+              19
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              208,
+              131,
+              53,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              61,
+              41,
+              19
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              207,
+              129,
+              52,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              61,
+              41,
+              19
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 49
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              206,
+              129,
+              53,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              61,
+              39,
+              19
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              207,
+              131,
+              54,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              61,
+              39,
+              19
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              207,
+              131,
+              54,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              61,
+              41,
+              20
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              206,
+              129,
+              53,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              61,
+              41,
+              20
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 50
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              205,
+              129,
+              54,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              60,
+              39,
+              20
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              206,
+              131,
+              55,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              60,
+              39,
+              20
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              206,
+              131,
+              55,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              61,
+              41,
+              20
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              205,
+              129,
+              54,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              61,
+              41,
+              20
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 51
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              204,
+              129,
+              55,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              60,
+              39,
+              20
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              205,
+              131,
+              56,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              60,
+              39,
+              20
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              205,
+              131,
+              56,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              60,
+              41,
+              20
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              204,
+              129,
+              55,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              60,
+              41,
+              20
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 52
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              203,
+              129,
+              56,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              60,
+              39,
+              20
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              204,
+              131,
+              57,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              60,
+              39,
+              20
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              204,
+              131,
+              57,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              60,
+              41,
+              20
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              203,
+              129,
+              56,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              60,
+              41,
+              20
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 53
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              202,
+              129,
+              57,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              60,
+              39,
+              20
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              203,
+              131,
+              58,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              60,
+              39,
+              20
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              203,
+              131,
+              58,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              60,
+              41,
+              21
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              202,
+              129,
+              57,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              60,
+              41,
+              21
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 54
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              201,
+              129,
+              58,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              59,
+              39,
+              21
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              202,
+              131,
+              59,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              59,
+              39,
+              21
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              202,
+              131,
+              59,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              60,
+              41,
+              21
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              201,
+              129,
+              58,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              60,
+              41,
+              21
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 55
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              200,
+              129,
+              59,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              59,
+              39,
+              21
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              201,
+              131,
+              60,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              59,
+              39,
+              21
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              201,
+              131,
+              60,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              59,
+              41,
+              21
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              200,
+              129,
+              59,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              59,
+              41,
+              21
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 56
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              199,
+              129,
+              60,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              59,
+              39,
+              21
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              200,
+              131,
+              61,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              59,
+              39,
+              21
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              200,
+              131,
+              61,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              59,
+              41,
+              21
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              199,
+              129,
+              60,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              59,
+              41,
+              21
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 57
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              198,
+              129,
+              61,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              59,
+              39,
+              21
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              199,
+              131,
+              62,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              59,
+              39,
+              21
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              199,
+              131,
+              62,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              59,
+              41,
+              22
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              198,
+              129,
+              61,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              59,
+              41,
+              22
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 58
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              197,
+              129,
+              62,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              58,
+              39,
+              22
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              198,
+              131,
+              63,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              58,
+              39,
+              22
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              198,
+              131,
+              63,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              59,
+              41,
+              22
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              197,
+              129,
+              62,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              59,
+              41,
+              22
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 59
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              196,
+              129,
+              63,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              58,
+              39,
+              22
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              197,
+              131,
+              64,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              58,
+              39,
+              22
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              197,
+              131,
+              64,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              58,
+              41,
+              22
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              196,
+              129,
+              63,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              58,
+              41,
+              22
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 60
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              195,
+              129,
+              64,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              58,
+              39,
+              22
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              196,
+              131,
+              65,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              58,
+              39,
+              22
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              196,
+              131,
+              65,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              58,
+              41,
+              22
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              195,
+              129,
+              64,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              58,
+              41,
+              22
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 61
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              194,
+              129,
+              65,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              58,
+              39,
+              22
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              195,
+              131,
+              66,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              58,
+              39,
+              22
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              195,
+              131,
+              66,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              58,
+              41,
+              23
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              194,
+              129,
+              65,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              58,
+              41,
+              23
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 62
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              193,
+              129,
+              66,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              57,
+              39,
+              23
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              194,
+              131,
+              67,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              57,
+              39,
+              23
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              194,
+              131,
+              67,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              58,
+              41,
+              23
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              193,
+              129,
+              66,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              58,
+              41,
+              23
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 63
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              192,
+              129,
+              67,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              57,
+              39,
+              23
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              193,
+              131,
+              68,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              57,
+              39,
+              23
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              193,
+              131,
+              68,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              57,
+              41,
+              23
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              192,
+              129,
+              67,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              57,
+              41,
+              23
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 64
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              191,
+              129,
+              68,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              57,
+              39,
+              23
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              192,
+              131,
+              69,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              57,
+              39,
+              23
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              192,
+              131,
+              69,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              57,
+              41,
+              23
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              191,
+              129,
+              68,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              57,
+              41,
+              23
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 65
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              190,
+              129,
+              69,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              57,
+              39,
+              23
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              191,
+              131,
+              70,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              57,
+              39,
+              23
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              191,
+              131,
+              70,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              57,
+              41,
+              24
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              190,
+              129,
+              69,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              57,
+              41,
+              24
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 66
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              189,
+              129,
+              70,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              56,
+              39,
+              24
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              190,
+              131,
+              71,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              56,
+              39,
+              24
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              190,
+              131,
+              71,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              57,
+              41,
+              24
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              189,
+              129,
+              70,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              57,
+              41,
+              24
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 67
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              188,
+              129,
+              71,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              56,
+              39,
+              24
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              189,
+              131,
+              72,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              56,
+              39,
+              24
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              189,
+              131,
+              72,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              56,
+              41,
+              24
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              188,
+              129,
+              71,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              56,
+              41,
+              24
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 68
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              187,
+              129,
+              72,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              56,
+              39,
+              24
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              188,
+              131,
+              73,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              56,
+              39,
+              24
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              188,
+              131,
+              73,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              56,
+              41,
+              24
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              187,
+              129,
+              72,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              56,
+              41,
+              24
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 69
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              186,
+              129,
+              73,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              56,
+              39,
+              24
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              187,
+              131,
+              74,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              56,
+              39,
+              24
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              187,
+              131,
+              74,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              56,
+              41,
+              25
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              186,
+              129,
+              73,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              56,
+              41,
+              25
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 70
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              185,
+              129,
+              74,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              55,
+              39,
+              25
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              186,
+              131,
+              75,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              55,
+              39,
+              25
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              186,
+              131,
+              75,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              56,
+              41,
+              25
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              185,
+              129,
+              74,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              56,
+              41,
+              25
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 71
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              184,
+              129,
+              75,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              55,
+              39,
+              25
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              185,
+              131,
+              76,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              55,
+              39,
+              25
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              185,
+              131,
+              76,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              55,
+              41,
+              25
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              184,
+              129,
+              75,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              55,
+              41,
+              25
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 72
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              183,
+              129,
+              76,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              55,
+              39,
+              25
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              184,
+              131,
+              77,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              55,
+              39,
+              25
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              184,
+              131,
+              77,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              55,
+              41,
+              25
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              183,
+              129,
+              76,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              55,
+              41,
+              25
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 73
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              182,
+              129,
+              77,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              55,
+              39,
+              25
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              183,
+              131,
+              78,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              55,
+              39,
+              25
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              183,
+              131,
+              78,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              55,
+              41,
+              26
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              182,
+              129,
+              77,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              55,
+              41,
+              26
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 74
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              181,
+              129,
+              78,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              54,
+              39,
+              26
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              182,
+              131,
+              79,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              54,
+              39,
+              26
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              182,
+              131,
+              79,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              55,
+              41,
+              26
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              181,
+              129,
+              78,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              55,
+              41,
+              26
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 75
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              180,
+              129,
+              79,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              54,
+              39,
+              26
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              181,
+              131,
+              80,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              54,
+              39,
+              26
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              181,
+              131,
+              80,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              54,
+              41,
+              26
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              180,
+              129,
+              79,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              54,
+              41,
+              26
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 76
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              179,
+              129,
+              80,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              54,
+              39,
+              26
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              180,
+              131,
+              81,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              54,
+              39,
+              26
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              180,
+              131,
+              81,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              54,
+              41,
+              26
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              179,
+              129,
+              80,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              54,
+              41,
+              26
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 77
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              178,
+              129,
+              81,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              54,
+              39,
+              26
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              179,
+              131,
+              82,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              54,
+              39,
+              26
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              179,
+              131,
+              82,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              54,
+              41,
+              27
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              178,
+              129,
+              81,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              54,
+              41,
+              27
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 78
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              177,
+              129,
+              82,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              53,
+              39,
+              27
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              178,
+              131,
+              83,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              53,
+              39,
+              27
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              178,
+              131,
+              83,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              54,
+              41,
+              27
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              177,
+              129,
+              82,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              54,
+              41,
+              27
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 79
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineDirection",
+            "cases": [
+              176,
+              129,
+              83,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              53,
+              39,
+              27
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              177,
+              131,
+              84,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              39,
+              53,
+              39,
+              27
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              177,
+              131,
+              84,
+              131
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              53,
+              41,
+              27
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "lineDirection",
+            "cases": [
+              176,
+              129,
+              83,
+              129
+            ]
+          },
+          {
+            "input": "lineDirection",
+            "cases": [
+              41,
+              53,
+              41,
+              27
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "lineLength",
+        "atLeast": 80
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "text",
+      "fontSize": 20,
+      "content": [
+        "text"
+      ],
+      "fill": "type"
+    }
+  ]
+}
