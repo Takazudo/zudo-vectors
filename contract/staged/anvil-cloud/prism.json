@@ -1,0 +1,170 @@
+{
+  "id": "anvil-cloud",
+  "family": "prism",
+  "author": "Moya (Codex, V022)",
+  "origin": "Original prism drawing of Anvil thunderhead from the batch 11 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "violet": "#6649ac",
+    "blue": "#196fa1",
+    "teal": "#167462",
+    "rose": "#ab3b6c"
+  },
+  "anchors": {
+    "base": [
+      230.4,
+      254.8
+    ],
+    "shelf": [
+      451.2,
+      53.2
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "fill": "violet",
+      "opacity": 0.72,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          11,
+          71
+        ],
+        [
+          "L",
+          86,
+          13
+        ],
+        [
+          "L",
+          469,
+          36
+        ],
+        [
+          "L",
+          364,
+          89
+        ],
+        [
+          "L",
+          123,
+          124
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "blue",
+      "opacity": 0.83,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          61,
+          47
+        ],
+        [
+          "L",
+          272,
+          63
+        ],
+        [
+          "L",
+          193,
+          156
+        ],
+        [
+          "L",
+          286,
+          228
+        ],
+        [
+          "L",
+          113,
+          252
+        ],
+        [
+          "L",
+          138,
+          145
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "teal",
+      "opacity": 0.66,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          24,
+          258
+        ],
+        [
+          "L",
+          77,
+          185
+        ],
+        [
+          "L",
+          154,
+          211
+        ],
+        [
+          "L",
+          230,
+          146
+        ],
+        [
+          "L",
+          395,
+          257
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "rose",
+      "opacity": 0.62,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          110,
+          257
+        ],
+        [
+          "L",
+          269,
+          198
+        ],
+        [
+          "L",
+          343,
+          211
+        ],
+        [
+          "L",
+          398,
+          258
+        ],
+        [
+          "Z"
+        ]
+      ]
+    }
+  ]
+}
