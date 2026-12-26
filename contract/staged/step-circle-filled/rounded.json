@@ -40,6 +40,14 @@
     },
     {
       "kind": "circle",
+      "cx": 32,
+      "cy": 32,
+      "r": 26,
+      "fill": "textColor",
+      "opacity": 0.15
+    },
+    {
+      "kind": "circle",
       "cx": 13,
       "cy": 32,
       "r": 3,

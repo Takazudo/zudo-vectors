@@ -39,6 +39,14 @@
       "opacity": 0.38
     },
     {
+      "kind": "circle",
+      "cx": 32,
+      "cy": 32,
+      "r": 27,
+      "fill": "textColor",
+      "opacity": 0.19
+    },
+    {
       "kind": "path",
       "d": [
         [

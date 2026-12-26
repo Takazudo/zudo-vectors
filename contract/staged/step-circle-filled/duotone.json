@@ -34,7 +34,7 @@
       "kind": "circle",
       "cx": 32,
       "cy": 32,
-      "r": 30,
+      "r": 29,
       "fill": "bg",
       "opacity": 0.4
     },
@@ -42,7 +42,7 @@
       "kind": "circle",
       "cx": 32,
       "cy": 32,
-      "r": 30,
+      "r": 29,
       "fill": "textColor",
       "opacity": 0.24
     },
