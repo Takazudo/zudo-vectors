@@ -48,6 +48,24 @@
         241,
         32
       ]
+    },
+    "first": {
+      "kind": "negative",
+      "box": [
+        27,
+        61,
+        6,
+        5
+      ]
+    },
+    "second": {
+      "kind": "negative",
+      "box": [
+        45,
+        61,
+        6,
+        5
+      ]
     }
   },
   "nodes": [
@@ -166,46 +184,7 @@
         ],
         [
           "Z"
-        ]
-      ],
-      "fillRule": "evenodd",
-      "fill": "accent"
-    },
-    {
-      "kind": "path",
-      "opacity": 0.76,
-      "d": [
-        [
-          "M",
-          81,
-          27
         ],
-        [
-          "L",
-          364,
-          27
-        ],
-        [
-          "L",
-          364,
-          31
-        ],
-        [
-          "L",
-          81,
-          31
-        ],
-        [
-          "Z"
-        ]
-      ],
-      "fillRule": "evenodd",
-      "fill": "bg"
-    },
-    {
-      "kind": "path",
-      "opacity": 1,
-      "d": [
         [
           "M",
           37,
@@ -234,15 +213,7 @@
         ],
         [
           "Z"
-        ]
-      ],
-      "fillRule": "evenodd",
-      "fill": "bg"
-    },
-    {
-      "kind": "path",
-      "opacity": 1,
-      "d": [
+        ],
         [
           "M",
           55,
@@ -268,6 +239,37 @@
           56,
           47,
           58
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "accent"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.76,
+      "d": [
+        [
+          "M",
+          81,
+          27
+        ],
+        [
+          "L",
+          364,
+          27
+        ],
+        [
+          "L",
+          364,
+          31
+        ],
+        [
+          "L",
+          81,
+          31
         ],
         [
           "Z"
