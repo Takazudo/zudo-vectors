@@ -144,8 +144,8 @@
       "region": "label",
       "fontSize": {
         "input": "height",
-        "scale": 0.24,
-        "offset": 12.8
+        "scale": 0.56,
+        "offset": 2.56
       },
       "content": [
         "text"
