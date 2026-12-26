@@ -1,0 +1,210 @@
+{
+  "id": "ribbon-double",
+  "family": "folded",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V012 folded geometry drawn from the bilingual composition brief for Two-tier ribbon.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28",
+    "type": {
+      "input": "textColor"
+    },
+    "primaryBg": {
+      "input": "primaryBg"
+    },
+    "secondaryBg": {
+      "input": "secondaryBg"
+    }
+  },
+  "regions": {
+    "primary": {
+      "kind": "text",
+      "box": [
+        49,
+        18,
+        248,
+        30
+      ]
+    },
+    "secondary": {
+      "kind": "text",
+      "box": [
+        107,
+        72,
+        244,
+        30
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 0.42,
+      "d": [
+        [
+          "M",
+          6,
+          4
+        ],
+        [
+          "L",
+          340,
+          4
+        ],
+        [
+          "L",
+          326,
+          62
+        ],
+        [
+          "L",
+          20,
+          62
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "fill": "primaryBg"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "primary",
+      "fontSize": 22,
+      "content": [
+        "primary"
+      ],
+      "fill": "type"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.42,
+      "d": [
+        [
+          "M",
+          64,
+          58
+        ],
+        [
+          "L",
+          394,
+          58
+        ],
+        [
+          "L",
+          380,
+          116
+        ],
+        [
+          "L",
+          78,
+          116
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "fill": "secondaryBg"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "secondary",
+      "fontSize": 16,
+      "content": [
+        "secondary"
+      ],
+      "fill": "type"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.48,
+      "d": [
+        [
+          "M",
+          6,
+          4
+        ],
+        [
+          "L",
+          43,
+          4
+        ],
+        [
+          "L",
+          20,
+          62
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.97,
+      "d": [
+        [
+          "M",
+          20,
+          62
+        ],
+        [
+          "L",
+          64,
+          62
+        ],
+        [
+          "L",
+          78,
+          84
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.74,
+      "d": [
+        [
+          "M",
+          340,
+          58
+        ],
+        [
+          "L",
+          394,
+          58
+        ],
+        [
+          "L",
+          380,
+          116
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    }
+  ],
+  "anchors": {
+    "left": [
+      13,
+      33
+    ],
+    "right": [
+      387,
+      87
+    ]
+  }
+}

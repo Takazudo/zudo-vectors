@@ -1,0 +1,180 @@
+{
+  "id": "ribbon-ticket",
+  "family": "reverse",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V012 reverse geometry drawn from the bilingual composition brief for Ticket banner.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28",
+    "type": {
+      "input": "textColor"
+    },
+    "bg": {
+      "input": "bg"
+    }
+  },
+  "regions": {
+    "opening": {
+      "kind": "negative",
+      "box": [
+        53,
+        26,
+        6,
+        48
+      ]
+    },
+    "text": {
+      "kind": "text",
+      "box": [
+        70,
+        22,
+        260,
+        56
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          5,
+          5
+        ],
+        [
+          "H",
+          395
+        ],
+        [
+          "V",
+          {
+            "input": "notchRadius",
+            "scale": -1,
+            "offset": 50
+          }
+        ],
+        [
+          "A",
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 0
+          },
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 0
+          },
+          0,
+          0,
+          0,
+          395,
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 50
+          }
+        ],
+        [
+          "V",
+          95
+        ],
+        [
+          "H",
+          5
+        ],
+        [
+          "V",
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 50
+          }
+        ],
+        [
+          "A",
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 0
+          },
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 0
+          },
+          0,
+          0,
+          0,
+          5,
+          {
+            "input": "notchRadius",
+            "scale": -1,
+            "offset": 50
+          }
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          50,
+          18
+        ],
+        [
+          "H",
+          350
+        ],
+        [
+          "V",
+          82
+        ],
+        [
+          "H",
+          50
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 0.42,
+      "x": 62,
+      "y": 20,
+      "width": 276,
+      "height": 60,
+      "rx": 0,
+      "fill": "bg"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "type"
+    }
+  ],
+  "anchors": {
+    "left": [
+      5,
+      14
+    ],
+    "right": [
+      395,
+      14
+    ]
+  }
+}

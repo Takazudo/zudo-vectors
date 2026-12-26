@@ -1,0 +1,464 @@
+{
+  "id": "highlight-corners",
+  "family": "prism",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V012 prism geometry drawn from the bilingual composition brief for Corner ticks.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    },
+    "sea": "#196fa1",
+    "iris": "#6649ac",
+    "mint": "#167462"
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "cornerLength",
+            "scale": 1,
+            "offset": 10
+          },
+          10
+        ],
+        [
+          "H",
+          10
+        ],
+        [
+          "V",
+          {
+            "input": "cornerLength",
+            "scale": 1,
+            "offset": 10
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "linecap": "square"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.73,
+      "d": [
+        [
+          "M",
+          4,
+          30
+        ],
+        [
+          "L",
+          10,
+          3
+        ],
+        [
+          "L",
+          16,
+          16
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "sea"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.64,
+      "d": [
+        [
+          "M",
+          6,
+          10
+        ],
+        [
+          "L",
+          30,
+          4
+        ],
+        [
+          "L",
+          20,
+          19
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "iris"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.65,
+      "d": [
+        [
+          "M",
+          10,
+          10
+        ],
+        [
+          "L",
+          15,
+          26
+        ],
+        [
+          "L",
+          24,
+          15
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "mint"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "cornerLength",
+            "scale": -1,
+            "offset": 150
+          },
+          10
+        ],
+        [
+          "H",
+          150
+        ],
+        [
+          "V",
+          {
+            "input": "cornerLength",
+            "scale": 1,
+            "offset": 10
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "linecap": "square"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.73,
+      "d": [
+        [
+          "M",
+          156,
+          30
+        ],
+        [
+          "L",
+          150,
+          3
+        ],
+        [
+          "L",
+          144,
+          16
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "sea"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.64,
+      "d": [
+        [
+          "M",
+          154,
+          10
+        ],
+        [
+          "L",
+          130,
+          4
+        ],
+        [
+          "L",
+          140,
+          19
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "iris"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.65,
+      "d": [
+        [
+          "M",
+          150,
+          10
+        ],
+        [
+          "L",
+          145,
+          26
+        ],
+        [
+          "L",
+          136,
+          15
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "mint"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "cornerLength",
+            "scale": 1,
+            "offset": 10
+          },
+          110
+        ],
+        [
+          "H",
+          10
+        ],
+        [
+          "V",
+          {
+            "input": "cornerLength",
+            "scale": -1,
+            "offset": 110
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "linecap": "square"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.73,
+      "d": [
+        [
+          "M",
+          4,
+          90
+        ],
+        [
+          "L",
+          10,
+          117
+        ],
+        [
+          "L",
+          16,
+          104
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "sea"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.64,
+      "d": [
+        [
+          "M",
+          6,
+          110
+        ],
+        [
+          "L",
+          30,
+          116
+        ],
+        [
+          "L",
+          20,
+          101
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "iris"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.65,
+      "d": [
+        [
+          "M",
+          10,
+          110
+        ],
+        [
+          "L",
+          15,
+          94
+        ],
+        [
+          "L",
+          24,
+          105
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "mint"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "cornerLength",
+            "scale": -1,
+            "offset": 150
+          },
+          110
+        ],
+        [
+          "H",
+          150
+        ],
+        [
+          "V",
+          {
+            "input": "cornerLength",
+            "scale": -1,
+            "offset": 110
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "linecap": "square"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.73,
+      "d": [
+        [
+          "M",
+          156,
+          90
+        ],
+        [
+          "L",
+          150,
+          117
+        ],
+        [
+          "L",
+          144,
+          104
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "sea"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.64,
+      "d": [
+        [
+          "M",
+          154,
+          110
+        ],
+        [
+          "L",
+          130,
+          116
+        ],
+        [
+          "L",
+          140,
+          101
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "iris"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.65,
+      "d": [
+        [
+          "M",
+          150,
+          110
+        ],
+        [
+          "L",
+          145,
+          94
+        ],
+        [
+          "L",
+          136,
+          105
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "mint"
+    }
+  ],
+  "anchors": {
+    "start": [
+      10,
+      10
+    ],
+    "end": [
+      150,
+      110
+    ]
+  }
+}

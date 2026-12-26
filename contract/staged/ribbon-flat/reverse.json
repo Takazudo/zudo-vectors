@@ -1,0 +1,144 @@
+{
+  "id": "ribbon-flat",
+  "family": "reverse",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V012 reverse geometry drawn from the bilingual composition brief for Flat banner.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28",
+    "type": {
+      "input": "textColor"
+    },
+    "bg": {
+      "input": "bg"
+    }
+  },
+  "regions": {
+    "opening": {
+      "kind": "negative",
+      "box": [
+        30,
+        11,
+        4,
+        18
+      ]
+    },
+    "text": {
+      "kind": "text",
+      "box": [
+        42,
+        8,
+        316,
+        {
+          "input": "height",
+          "scale": 1,
+          "offset": -16
+        }
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          0,
+          0
+        ],
+        [
+          "H",
+          400
+        ],
+        [
+          "V",
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": 0
+          }
+        ],
+        [
+          "H",
+          0
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          28,
+          6
+        ],
+        [
+          "H",
+          372
+        ],
+        [
+          "V",
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": -6
+          }
+        ],
+        [
+          "H",
+          28
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 0.4,
+      "x": 36,
+      "y": 9,
+      "width": 328,
+      "height": {
+        "input": "height",
+        "scale": 1,
+        "offset": -18
+      },
+      "rx": 0,
+      "fill": "bg"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "type"
+    }
+  ],
+  "anchors": {
+    "left": [
+      4,
+      {
+        "input": "height",
+        "scale": 0.5,
+        "offset": 0
+      }
+    ],
+    "right": [
+      396,
+      {
+        "input": "height",
+        "scale": 0.5,
+        "offset": 0
+      }
+    ]
+  }
+}

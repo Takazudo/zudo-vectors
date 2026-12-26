@@ -1,0 +1,157 @@
+{
+  "id": "highlight-swipe",
+  "family": "folded",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V012 folded geometry drawn from the bilingual composition brief for Marker swipe.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    },
+    "type": {
+      "input": "textColor"
+    }
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        36,
+        16,
+        164,
+        28
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 0.28,
+      "d": [
+        [
+          "M",
+          18,
+          8
+        ],
+        [
+          "L",
+          238,
+          4
+        ],
+        [
+          "L",
+          221,
+          52
+        ],
+        [
+          "L",
+          2,
+          56
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.48,
+      "d": [
+        [
+          "M",
+          2,
+          56
+        ],
+        [
+          "L",
+          18,
+          8
+        ],
+        [
+          "L",
+          34,
+          11
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.97,
+      "d": [
+        [
+          "M",
+          2,
+          56
+        ],
+        [
+          "L",
+          29,
+          42
+        ],
+        [
+          "L",
+          34,
+          11
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.74,
+      "d": [
+        [
+          "M",
+          2,
+          56
+        ],
+        [
+          "L",
+          34,
+          49
+        ],
+        [
+          "L",
+          29,
+          42
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "type"
+    }
+  ],
+  "anchors": {
+    "start": [
+      16,
+      30
+    ],
+    "end": [
+      224,
+      30
+    ]
+  }
+}

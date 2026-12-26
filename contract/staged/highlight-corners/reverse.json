@@ -1,0 +1,271 @@
+{
+  "id": "highlight-corners",
+  "family": "reverse",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V012 reverse geometry drawn from the bilingual composition brief for Corner ticks.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "regions": {
+    "opening": {
+      "kind": "negative",
+      "box": [
+        42,
+        36,
+        76,
+        48
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "cornerLength",
+            "scale": 1,
+            "offset": 10
+          },
+          10
+        ],
+        [
+          "H",
+          10
+        ],
+        [
+          "V",
+          {
+            "input": "cornerLength",
+            "scale": 1,
+            "offset": 10
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 5
+      },
+      "linecap": "square"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          10,
+          22
+        ],
+        [
+          "L",
+          22,
+          10
+        ],
+        [
+          "L",
+          22,
+          22
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "cornerLength",
+            "scale": -1,
+            "offset": 150
+          },
+          10
+        ],
+        [
+          "H",
+          150
+        ],
+        [
+          "V",
+          {
+            "input": "cornerLength",
+            "scale": 1,
+            "offset": 10
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 5
+      },
+      "linecap": "square"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          150,
+          22
+        ],
+        [
+          "L",
+          138,
+          10
+        ],
+        [
+          "L",
+          138,
+          22
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "cornerLength",
+            "scale": 1,
+            "offset": 10
+          },
+          110
+        ],
+        [
+          "H",
+          10
+        ],
+        [
+          "V",
+          {
+            "input": "cornerLength",
+            "scale": -1,
+            "offset": 110
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 5
+      },
+      "linecap": "square"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          10,
+          98
+        ],
+        [
+          "L",
+          22,
+          110
+        ],
+        [
+          "L",
+          22,
+          98
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          {
+            "input": "cornerLength",
+            "scale": -1,
+            "offset": 150
+          },
+          110
+        ],
+        [
+          "H",
+          150
+        ],
+        [
+          "V",
+          {
+            "input": "cornerLength",
+            "scale": -1,
+            "offset": 110
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 5
+      },
+      "linecap": "square"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          150,
+          98
+        ],
+        [
+          "L",
+          138,
+          110
+        ],
+        [
+          "L",
+          138,
+          98
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    }
+  ],
+  "anchors": {
+    "start": [
+      10,
+      10
+    ],
+    "end": [
+      150,
+      110
+    ]
+  }
+}

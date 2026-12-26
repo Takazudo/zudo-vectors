@@ -1,0 +1,137 @@
+{
+  "id": "ribbon-flat",
+  "family": "copper",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V012 copper geometry drawn from the bilingual composition brief for Flat banner.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28",
+    "type": {
+      "input": "textColor"
+    },
+    "bg": {
+      "input": "bg"
+    },
+    "spot": "#9a4919"
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        42,
+        8,
+        316,
+        {
+          "input": "height",
+          "scale": 1,
+          "offset": -16
+        }
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "opacity": 0.38,
+      "x": 4,
+      "y": 9,
+      "width": 392,
+      "height": {
+        "input": "height",
+        "scale": 1,
+        "offset": -18
+      },
+      "rx": 10,
+      "fill": "bg"
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": 4,
+      "y": 9,
+      "width": 392,
+      "height": {
+        "input": "height",
+        "scale": 1,
+        "offset": -18
+      },
+      "rx": 10,
+      "stroke": "ink",
+      "strokeWidth": 3
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": 14,
+      "y": 10,
+      "width": 2,
+      "height": {
+        "input": "height",
+        "scale": 1,
+        "offset": -20
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": 384,
+      "y": 10,
+      "width": 2,
+      "height": {
+        "input": "height",
+        "scale": 1,
+        "offset": -20
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": 377,
+      "y": {
+        "input": "height",
+        "scale": 0.5,
+        "offset": -9
+      },
+      "width": 18,
+      "height": 18,
+      "rx": 5,
+      "fill": "spot"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "type"
+    }
+  ],
+  "anchors": {
+    "left": [
+      4,
+      {
+        "input": "height",
+        "scale": 0.5,
+        "offset": 0
+      }
+    ],
+    "right": [
+      396,
+      {
+        "input": "height",
+        "scale": 0.5,
+        "offset": 0
+      }
+    ]
+  }
+}
