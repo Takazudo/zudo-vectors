@@ -24,6 +24,60 @@
       "d": [
         [
           "M",
+          177,
+          180
+        ],
+        [
+          "L",
+          233,
+          180
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          184,
+          175
+        ],
+        [
+          "A",
+          4,
+          4,
+          0,
+          1,
+          1,
+          176,
+          175
+        ],
+        [
+          "A",
+          4,
+          4,
+          0,
+          1,
+          1,
+          184,
+          175
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
           178.54,
           248.246
         ],
@@ -966,6 +1020,25 @@
       ],
       "stroke": "ink",
       "strokeWidth": 2,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          187.2,
+          246.4
+        ],
+        [
+          "L",
+          422.4,
+          41.6
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
       "linejoin": "round",
       "linecap": "round"
     },
