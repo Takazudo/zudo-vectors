@@ -1,0 +1,601 @@
+{
+  "id": "highlight-box",
+  "family": "duotone",
+  "author": "Moya V011 (OpenAI Codex)",
+  "origin": "Original duotone drawing of Highlight rectangle constructed from the batch 06 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "regions": {
+    "window": {
+      "kind": "negative",
+      "box": [
+        40,
+        26,
+        80,
+        48
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          7,
+          50
+        ],
+        [
+          "L",
+          7,
+          {
+            "input": "radius",
+            "scale": 0.9,
+            "offset": 9
+          }
+        ],
+        [
+          "Q",
+          7,
+          7,
+          {
+            "input": "radius",
+            "scale": 0.9,
+            "offset": 9
+          },
+          7
+        ],
+        [
+          "L",
+          80,
+          7
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "linecap": "butt",
+      "linejoin": "bevel",
+      "when": {
+        "input": "dashed",
+        "equals": false
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          7,
+          50
+        ],
+        [
+          "L",
+          7,
+          {
+            "input": "radius",
+            "scale": -0.9,
+            "offset": 91
+          }
+        ],
+        [
+          "Q",
+          7,
+          93,
+          {
+            "input": "radius",
+            "scale": 0.9,
+            "offset": 9
+          },
+          93
+        ],
+        [
+          "L",
+          80,
+          93
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "linecap": "butt",
+      "linejoin": "bevel",
+      "when": {
+        "input": "dashed",
+        "equals": false
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          153,
+          50
+        ],
+        [
+          "L",
+          153,
+          {
+            "input": "radius",
+            "scale": 0.9,
+            "offset": 9
+          }
+        ],
+        [
+          "Q",
+          153,
+          7,
+          {
+            "input": "radius",
+            "scale": -0.9,
+            "offset": 151
+          },
+          7
+        ],
+        [
+          "L",
+          80,
+          7
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "linecap": "butt",
+      "linejoin": "bevel",
+      "when": {
+        "input": "dashed",
+        "equals": false
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          153,
+          50
+        ],
+        [
+          "L",
+          153,
+          {
+            "input": "radius",
+            "scale": -0.9,
+            "offset": 91
+          }
+        ],
+        [
+          "Q",
+          153,
+          93,
+          {
+            "input": "radius",
+            "scale": -0.9,
+            "offset": 151
+          },
+          93
+        ],
+        [
+          "L",
+          80,
+          93
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "linecap": "butt",
+      "linejoin": "bevel",
+      "when": {
+        "input": "dashed",
+        "equals": false
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          7,
+          35
+        ],
+        [
+          "L",
+          16,
+          44
+        ],
+        [
+          "L",
+          16,
+          56
+        ],
+        [
+          "L",
+          7,
+          65
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.36,
+      "when": {
+        "input": "dashed",
+        "equals": false
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          153,
+          35
+        ],
+        [
+          "L",
+          144,
+          44
+        ],
+        [
+          "L",
+          144,
+          56
+        ],
+        [
+          "L",
+          153,
+          65
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.36,
+      "when": {
+        "input": "dashed",
+        "equals": false
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          7,
+          50
+        ],
+        [
+          "L",
+          7,
+          {
+            "input": "radius",
+            "scale": 0.9,
+            "offset": 9
+          }
+        ],
+        [
+          "Q",
+          7,
+          7,
+          {
+            "input": "radius",
+            "scale": 0.9,
+            "offset": 9
+          },
+          7
+        ],
+        [
+          "L",
+          80,
+          7
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "linecap": "butt",
+      "linejoin": "bevel",
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "dash": [
+        16,
+        9
+      ]
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          7,
+          50
+        ],
+        [
+          "L",
+          7,
+          {
+            "input": "radius",
+            "scale": -0.9,
+            "offset": 91
+          }
+        ],
+        [
+          "Q",
+          7,
+          93,
+          {
+            "input": "radius",
+            "scale": 0.9,
+            "offset": 9
+          },
+          93
+        ],
+        [
+          "L",
+          80,
+          93
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "linecap": "butt",
+      "linejoin": "bevel",
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "dash": [
+        16,
+        9
+      ]
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          153,
+          50
+        ],
+        [
+          "L",
+          153,
+          {
+            "input": "radius",
+            "scale": 0.9,
+            "offset": 9
+          }
+        ],
+        [
+          "Q",
+          153,
+          7,
+          {
+            "input": "radius",
+            "scale": -0.9,
+            "offset": 151
+          },
+          7
+        ],
+        [
+          "L",
+          80,
+          7
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "linecap": "butt",
+      "linejoin": "bevel",
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "dash": [
+        16,
+        9
+      ]
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          153,
+          50
+        ],
+        [
+          "L",
+          153,
+          {
+            "input": "radius",
+            "scale": -0.9,
+            "offset": 91
+          }
+        ],
+        [
+          "Q",
+          153,
+          93,
+          {
+            "input": "radius",
+            "scale": -0.9,
+            "offset": 151
+          },
+          93
+        ],
+        [
+          "L",
+          80,
+          93
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "linecap": "butt",
+      "linejoin": "bevel",
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "dash": [
+        16,
+        9
+      ]
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          7,
+          35
+        ],
+        [
+          "L",
+          16,
+          44
+        ],
+        [
+          "L",
+          16,
+          56
+        ],
+        [
+          "L",
+          7,
+          65
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.36,
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "dash": [
+        16,
+        9
+      ]
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          153,
+          35
+        ],
+        [
+          "L",
+          144,
+          44
+        ],
+        [
+          "L",
+          144,
+          56
+        ],
+        [
+          "L",
+          153,
+          65
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.36,
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "dash": [
+        16,
+        9
+      ]
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          56,
+          8
+        ],
+        [
+          "L",
+          104,
+          8
+        ],
+        [
+          "L",
+          104,
+          15
+        ],
+        [
+          "L",
+          56,
+          15
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.48
+    }
+  ],
+  "anchors": {
+    "start": [
+      7,
+      50
+    ],
+    "end": [
+      153,
+      50
+    ]
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "id": "ribbon-bookmark-tab",
+  "family": "fine-line",
+  "author": "Moya V011 (OpenAI Codex)",
+  "origin": "Original fine-line drawing of Bookmark pennant constructed from the batch 06 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "face": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        13,
+        23,
+        54,
+        74
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          7,
+          2
+        ],
+        [
+          "L",
+          73,
+          2
+        ],
+        [
+          "L",
+          73,
+          157
+        ],
+        [
+          "L",
+          40,
+          {
+            "input": "pointDepth",
+            "scale": -1,
+            "offset": 157
+          }
+        ],
+        [
+          "L",
+          7,
+          157
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "face",
+      "opacity": 0.23,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          7,
+          2
+        ],
+        [
+          "L",
+          73,
+          2
+        ],
+        [
+          "L",
+          73,
+          157
+        ],
+        [
+          "L",
+          40,
+          {
+            "input": "pointDepth",
+            "scale": -1,
+            "offset": 157
+          }
+        ],
+        [
+          "L",
+          7,
+          157
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 2,
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          7,
+          10
+        ],
+        [
+          "L",
+          7,
+          149
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 2
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "ink"
+    }
+  ],
+  "anchors": {
+    "left": [
+      7,
+      60
+    ],
+    "right": [
+      73,
+      60
+    ]
+  }
+}

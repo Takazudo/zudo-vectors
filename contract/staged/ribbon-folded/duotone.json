@@ -1,0 +1,226 @@
+{
+  "id": "ribbon-folded",
+  "family": "duotone",
+  "author": "Moya V011 (OpenAI Codex)",
+  "origin": "Original duotone drawing of Turned ribbon constructed from the batch 06 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "face": {
+      "input": "bg"
+    },
+    "shade": {
+      "input": "shadowColor"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        72,
+        11,
+        256,
+        38
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          2,
+          23
+        ],
+        [
+          "L",
+          72,
+          23
+        ],
+        [
+          "L",
+          72,
+          78
+        ],
+        [
+          "L",
+          2,
+          78
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "shade",
+      "opacity": 0.36
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          48,
+          60
+        ],
+        [
+          "L",
+          72,
+          60
+        ],
+        [
+          "L",
+          72,
+          78
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "shade",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          398,
+          23
+        ],
+        [
+          "L",
+          328,
+          23
+        ],
+        [
+          "L",
+          328,
+          78
+        ],
+        [
+          "L",
+          398,
+          78
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "shade",
+      "opacity": 0.36
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          352,
+          60
+        ],
+        [
+          "L",
+          328,
+          60
+        ],
+        [
+          "L",
+          328,
+          78
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "shade",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          48,
+          3
+        ],
+        [
+          "L",
+          352,
+          3
+        ],
+        [
+          "L",
+          352,
+          60
+        ],
+        [
+          "L",
+          48,
+          60
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "face",
+      "opacity": 0.38,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          48,
+          3
+        ],
+        [
+          "L",
+          352,
+          3
+        ],
+        [
+          "L",
+          352,
+          60
+        ],
+        [
+          "L",
+          48,
+          60
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "ink"
+    }
+  ],
+  "anchors": {
+    "left": [
+      48,
+      31
+    ],
+    "right": [
+      352,
+      31
+    ]
+  }
+}

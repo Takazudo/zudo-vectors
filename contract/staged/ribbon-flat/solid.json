@@ -1,0 +1,203 @@
+{
+  "id": "ribbon-flat",
+  "family": "solid",
+  "author": "Moya V011 (OpenAI Codex)",
+  "origin": "Original solid drawing of Flat banner constructed from the batch 06 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "face": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        36,
+        10,
+        328,
+        {
+          "input": "height",
+          "scale": 1,
+          "offset": -20
+        }
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          0,
+          0
+        ],
+        [
+          "L",
+          400,
+          0
+        ],
+        [
+          "L",
+          400,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          0,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": 0
+          }
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          32,
+          7
+        ],
+        [
+          "L",
+          368,
+          7
+        ],
+        [
+          "L",
+          368,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": -7
+          }
+        ],
+        [
+          "L",
+          32,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": -7
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          0,
+          0
+        ],
+        [
+          "L",
+          400,
+          0
+        ],
+        [
+          "L",
+          400,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          0,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": 0
+          }
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          32,
+          7
+        ],
+        [
+          "L",
+          368,
+          7
+        ],
+        [
+          "L",
+          368,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": -7
+          }
+        ],
+        [
+          "L",
+          32,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": -7
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "face",
+      "opacity": 0.27,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "ink"
+    }
+  ],
+  "anchors": {
+    "left": [
+      0,
+      {
+        "input": "height",
+        "scale": 0.5,
+        "offset": 0
+      }
+    ],
+    "right": [
+      400,
+      {
+        "input": "height",
+        "scale": 0.5,
+        "offset": 0
+      }
+    ]
+  }
+}

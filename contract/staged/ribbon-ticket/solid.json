@@ -1,0 +1,291 @@
+{
+  "id": "ribbon-ticket",
+  "family": "solid",
+  "author": "Moya V011 (OpenAI Codex)",
+  "origin": "Original solid drawing of Ticket banner constructed from the batch 06 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "face": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        55,
+        18,
+        290,
+        64
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          0,
+          {
+            "input": "notchRadius",
+            "scale": -1,
+            "offset": 50
+          }
+        ],
+        [
+          "A",
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 0
+          },
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 0
+          },
+          0,
+          0,
+          1,
+          0,
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 50
+          }
+        ],
+        [
+          "L",
+          0,
+          100
+        ],
+        [
+          "L",
+          400,
+          100
+        ],
+        [
+          "L",
+          400,
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 50
+          }
+        ],
+        [
+          "A",
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 0
+          },
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 0
+          },
+          0,
+          0,
+          1,
+          400,
+          {
+            "input": "notchRadius",
+            "scale": -1,
+            "offset": 50
+          }
+        ],
+        [
+          "L",
+          400,
+          0
+        ],
+        [
+          "L",
+          0,
+          0
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          47,
+          14
+        ],
+        [
+          "L",
+          353,
+          14
+        ],
+        [
+          "L",
+          353,
+          86
+        ],
+        [
+          "L",
+          47,
+          86
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          0,
+          {
+            "input": "notchRadius",
+            "scale": -1,
+            "offset": 50
+          }
+        ],
+        [
+          "A",
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 0
+          },
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 0
+          },
+          0,
+          0,
+          1,
+          0,
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 50
+          }
+        ],
+        [
+          "L",
+          0,
+          100
+        ],
+        [
+          "L",
+          400,
+          100
+        ],
+        [
+          "L",
+          400,
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 50
+          }
+        ],
+        [
+          "A",
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 0
+          },
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 0
+          },
+          0,
+          0,
+          1,
+          400,
+          {
+            "input": "notchRadius",
+            "scale": -1,
+            "offset": 50
+          }
+        ],
+        [
+          "L",
+          400,
+          0
+        ],
+        [
+          "L",
+          0,
+          0
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          47,
+          14
+        ],
+        [
+          "L",
+          353,
+          14
+        ],
+        [
+          "L",
+          353,
+          86
+        ],
+        [
+          "L",
+          47,
+          86
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "face",
+      "opacity": 0.27,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "ink"
+    }
+  ],
+  "anchors": {
+    "left": [
+      {
+        "input": "notchRadius",
+        "scale": 1,
+        "offset": 0
+      },
+      50
+    ],
+    "right": [
+      {
+        "input": "notchRadius",
+        "scale": -1,
+        "offset": 400
+      },
+      50
+    ]
+  }
+}

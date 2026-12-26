@@ -1,0 +1,423 @@
+{
+  "id": "ribbon-corner",
+  "family": "rounded",
+  "author": "Moya V011 (OpenAI Codex)",
+  "origin": "Original rounded drawing of Diagonal corner ribbon constructed from the batch 06 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "face": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        -53,
+        -15,
+        106,
+        30
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "position",
+            "cases": [
+              -107,
+              -107,
+              -55,
+              -55
+            ]
+          },
+          -26
+        ],
+        [
+          "L",
+          {
+            "input": "position",
+            "cases": [
+              107,
+              107,
+              55,
+              55
+            ]
+          },
+          -26
+        ],
+        [
+          "Q",
+          {
+            "input": "position",
+            "cases": [
+              124,
+              124,
+              72,
+              72
+            ]
+          },
+          -26,
+          {
+            "input": "position",
+            "cases": [
+              112,
+              112,
+              84,
+              84
+            ]
+          },
+          -14
+        ],
+        [
+          "L",
+          {
+            "input": "position",
+            "cases": [
+              84,
+              84,
+              112,
+              112
+            ]
+          },
+          14
+        ],
+        [
+          "Q",
+          {
+            "input": "position",
+            "cases": [
+              72,
+              72,
+              124,
+              124
+            ]
+          },
+          26,
+          {
+            "input": "position",
+            "cases": [
+              55,
+              55,
+              107,
+              107
+            ]
+          },
+          26
+        ],
+        [
+          "L",
+          {
+            "input": "position",
+            "cases": [
+              -55,
+              -55,
+              -107,
+              -107
+            ]
+          },
+          26
+        ],
+        [
+          "Q",
+          {
+            "input": "position",
+            "cases": [
+              -72,
+              -72,
+              -124,
+              -124
+            ]
+          },
+          26,
+          {
+            "input": "position",
+            "cases": [
+              -84,
+              -84,
+              -112,
+              -112
+            ]
+          },
+          14
+        ],
+        [
+          "L",
+          {
+            "input": "position",
+            "cases": [
+              -112,
+              -112,
+              -84,
+              -84
+            ]
+          },
+          -14
+        ],
+        [
+          "Q",
+          {
+            "input": "position",
+            "cases": [
+              -124,
+              -124,
+              -72,
+              -72
+            ]
+          },
+          -26,
+          {
+            "input": "position",
+            "cases": [
+              -107,
+              -107,
+              -55,
+              -55
+            ]
+          },
+          -26
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "face",
+      "opacity": 0.5,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "position",
+            "cases": [
+              -107,
+              -107,
+              -55,
+              -55
+            ]
+          },
+          -26
+        ],
+        [
+          "L",
+          {
+            "input": "position",
+            "cases": [
+              107,
+              107,
+              55,
+              55
+            ]
+          },
+          -26
+        ],
+        [
+          "Q",
+          {
+            "input": "position",
+            "cases": [
+              124,
+              124,
+              72,
+              72
+            ]
+          },
+          -26,
+          {
+            "input": "position",
+            "cases": [
+              112,
+              112,
+              84,
+              84
+            ]
+          },
+          -14
+        ],
+        [
+          "L",
+          {
+            "input": "position",
+            "cases": [
+              84,
+              84,
+              112,
+              112
+            ]
+          },
+          14
+        ],
+        [
+          "Q",
+          {
+            "input": "position",
+            "cases": [
+              72,
+              72,
+              124,
+              124
+            ]
+          },
+          26,
+          {
+            "input": "position",
+            "cases": [
+              55,
+              55,
+              107,
+              107
+            ]
+          },
+          26
+        ],
+        [
+          "L",
+          {
+            "input": "position",
+            "cases": [
+              -55,
+              -55,
+              -107,
+              -107
+            ]
+          },
+          26
+        ],
+        [
+          "Q",
+          {
+            "input": "position",
+            "cases": [
+              -72,
+              -72,
+              -124,
+              -124
+            ]
+          },
+          26,
+          {
+            "input": "position",
+            "cases": [
+              -84,
+              -84,
+              -112,
+              -112
+            ]
+          },
+          14
+        ],
+        [
+          "L",
+          {
+            "input": "position",
+            "cases": [
+              -112,
+              -112,
+              -84,
+              -84
+            ]
+          },
+          -14
+        ],
+        [
+          "Q",
+          {
+            "input": "position",
+            "cases": [
+              -124,
+              -124,
+              -72,
+              -72
+            ]
+          },
+          -26,
+          {
+            "input": "position",
+            "cases": [
+              -107,
+              -107,
+              -55,
+              -55
+            ]
+          },
+          -26
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round"
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "fontSize": 20,
+      "content": [
+        "text"
+      ],
+      "fill": "ink"
+    }
+  ],
+  "transform": [
+    0.70710678,
+    {
+      "input": "position",
+      "cases": [
+        0.70710678,
+        -0.70710678,
+        -0.70710678,
+        0.70710678
+      ]
+    },
+    {
+      "input": "position",
+      "cases": [
+        -0.70710678,
+        0.70710678,
+        0.70710678,
+        -0.70710678
+      ]
+    },
+    0.70710678,
+    {
+      "input": "position",
+      "cases": [
+        72,
+        128,
+        72,
+        128
+      ]
+    },
+    {
+      "input": "position",
+      "cases": [
+        128,
+        128,
+        72,
+        72
+      ]
+    }
+  ],
+  "anchors": {
+    "left": [
+      -98,
+      0
+    ],
+    "right": [
+      98,
+      0
+    ]
+  }
+}

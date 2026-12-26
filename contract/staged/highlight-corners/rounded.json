@@ -1,0 +1,193 @@
+{
+  "id": "highlight-corners",
+  "family": "rounded",
+  "author": "Moya V011 (OpenAI Codex)",
+  "origin": "Original rounded drawing of Corner ticks constructed from the batch 06 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "cornerLength",
+            "scale": 1,
+            "offset": 9
+          },
+          9
+        ],
+        [
+          "L",
+          13,
+          9
+        ],
+        [
+          "Q",
+          9,
+          9,
+          9,
+          13
+        ],
+        [
+          "L",
+          9,
+          {
+            "input": "cornerLength",
+            "scale": 1,
+            "offset": 9
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "cornerLength",
+            "scale": 1,
+            "offset": 9
+          },
+          111
+        ],
+        [
+          "L",
+          13,
+          111
+        ],
+        [
+          "Q",
+          9,
+          111,
+          9,
+          107
+        ],
+        [
+          "L",
+          9,
+          {
+            "input": "cornerLength",
+            "scale": -1,
+            "offset": 111
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "cornerLength",
+            "scale": -1,
+            "offset": 151
+          },
+          9
+        ],
+        [
+          "L",
+          147,
+          9
+        ],
+        [
+          "Q",
+          151,
+          9,
+          151,
+          13
+        ],
+        [
+          "L",
+          151,
+          {
+            "input": "cornerLength",
+            "scale": 1,
+            "offset": 9
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "cornerLength",
+            "scale": -1,
+            "offset": 151
+          },
+          111
+        ],
+        [
+          "L",
+          147,
+          111
+        ],
+        [
+          "Q",
+          151,
+          111,
+          151,
+          107
+        ],
+        [
+          "L",
+          151,
+          {
+            "input": "cornerLength",
+            "scale": -1,
+            "offset": 111
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "linecap": "round"
+    }
+  ],
+  "anchors": {
+    "start": [
+      9,
+      9
+    ],
+    "end": [
+      151,
+      111
+    ]
+  }
+}

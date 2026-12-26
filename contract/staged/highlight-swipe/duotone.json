@@ -1,0 +1,121 @@
+{
+  "id": "highlight-swipe",
+  "family": "duotone",
+  "author": "Moya V011 (OpenAI Codex)",
+  "origin": "Original duotone drawing of Marker swipe constructed from the batch 06 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "mark": {
+      "input": "color"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        36,
+        14,
+        166,
+        26
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          6,
+          44
+        ],
+        [
+          "L",
+          22,
+          5
+        ],
+        [
+          "L",
+          238,
+          8
+        ],
+        [
+          "L",
+          219,
+          43
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "mark",
+      "opacity": 0.34
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          6,
+          44
+        ],
+        [
+          "L",
+          219,
+          43
+        ],
+        [
+          "L",
+          224,
+          32
+        ],
+        [
+          "L",
+          232,
+          32
+        ],
+        [
+          "L",
+          222,
+          54
+        ],
+        [
+          "L",
+          2,
+          55
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "mark",
+      "opacity": 0.76
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "ink"
+    }
+  ],
+  "anchors": {
+    "start": [
+      16,
+      30
+    ],
+    "end": [
+      223,
+      30
+    ]
+  }
+}

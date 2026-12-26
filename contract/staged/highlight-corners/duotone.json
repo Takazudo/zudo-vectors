@@ -1,0 +1,413 @@
+{
+  "id": "highlight-corners",
+  "family": "duotone",
+  "author": "Moya V011 (OpenAI Codex)",
+  "origin": "Original duotone drawing of Corner ticks constructed from the batch 06 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "cornerLength",
+            "scale": 1,
+            "offset": 7
+          },
+          7
+        ],
+        [
+          "L",
+          7,
+          7
+        ],
+        [
+          "L",
+          7,
+          {
+            "input": "cornerLength",
+            "scale": 1,
+            "offset": 7
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          7,
+          7
+        ],
+        [
+          "L",
+          {
+            "input": "cornerLength",
+            "scale": 1,
+            "offset": 7
+          },
+          7
+        ],
+        [
+          "L",
+          7,
+          {
+            "input": "cornerLength",
+            "scale": 1,
+            "offset": 7
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.4
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          4,
+          4
+        ],
+        [
+          "L",
+          10,
+          4
+        ],
+        [
+          "L",
+          10,
+          10
+        ],
+        [
+          "L",
+          4,
+          10
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "cornerLength",
+            "scale": 1,
+            "offset": 7
+          },
+          113
+        ],
+        [
+          "L",
+          7,
+          113
+        ],
+        [
+          "L",
+          7,
+          {
+            "input": "cornerLength",
+            "scale": -1,
+            "offset": 113
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          7,
+          113
+        ],
+        [
+          "L",
+          {
+            "input": "cornerLength",
+            "scale": 1,
+            "offset": 7
+          },
+          113
+        ],
+        [
+          "L",
+          7,
+          {
+            "input": "cornerLength",
+            "scale": -1,
+            "offset": 113
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.4
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          4,
+          116
+        ],
+        [
+          "L",
+          10,
+          116
+        ],
+        [
+          "L",
+          10,
+          110
+        ],
+        [
+          "L",
+          4,
+          110
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "cornerLength",
+            "scale": -1,
+            "offset": 153
+          },
+          7
+        ],
+        [
+          "L",
+          153,
+          7
+        ],
+        [
+          "L",
+          153,
+          {
+            "input": "cornerLength",
+            "scale": 1,
+            "offset": 7
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          153,
+          7
+        ],
+        [
+          "L",
+          {
+            "input": "cornerLength",
+            "scale": -1,
+            "offset": 153
+          },
+          7
+        ],
+        [
+          "L",
+          153,
+          {
+            "input": "cornerLength",
+            "scale": 1,
+            "offset": 7
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.4
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          156,
+          4
+        ],
+        [
+          "L",
+          150,
+          4
+        ],
+        [
+          "L",
+          150,
+          10
+        ],
+        [
+          "L",
+          156,
+          10
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "cornerLength",
+            "scale": -1,
+            "offset": 153
+          },
+          113
+        ],
+        [
+          "L",
+          153,
+          113
+        ],
+        [
+          "L",
+          153,
+          {
+            "input": "cornerLength",
+            "scale": -1,
+            "offset": 113
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          153,
+          113
+        ],
+        [
+          "L",
+          {
+            "input": "cornerLength",
+            "scale": -1,
+            "offset": 153
+          },
+          113
+        ],
+        [
+          "L",
+          153,
+          {
+            "input": "cornerLength",
+            "scale": -1,
+            "offset": 113
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.4
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          156,
+          116
+        ],
+        [
+          "L",
+          150,
+          116
+        ],
+        [
+          "L",
+          150,
+          110
+        ],
+        [
+          "L",
+          156,
+          110
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1
+    }
+  ],
+  "anchors": {
+    "start": [
+      7,
+      7
+    ],
+    "end": [
+      153,
+      113
+    ]
+  }
+}

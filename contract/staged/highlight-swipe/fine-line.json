@@ -1,0 +1,103 @@
+{
+  "id": "highlight-swipe",
+  "family": "fine-line",
+  "author": "Moya V011 (OpenAI Codex)",
+  "origin": "Original fine-line drawing of Marker swipe constructed from the batch 06 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "mark": {
+      "input": "color"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        36,
+        14,
+        166,
+        26
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          3,
+          49
+        ],
+        [
+          "L",
+          20,
+          12
+        ],
+        [
+          "L",
+          237,
+          6
+        ],
+        [
+          "L",
+          221,
+          43
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "mark",
+      "opacity": 0.34
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          6,
+          54
+        ],
+        [
+          "L",
+          224,
+          48
+        ],
+        [
+          "L",
+          237,
+          18
+        ]
+      ],
+      "stroke": "mark",
+      "strokeWidth": 2
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "ink"
+    }
+  ],
+  "anchors": {
+    "start": [
+      16,
+      30
+    ],
+    "end": [
+      223,
+      30
+    ]
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "id": "ribbon-double",
+  "family": "fine-line",
+  "author": "Moya V011 (OpenAI Codex)",
+  "origin": "Original fine-line drawing of Two-tier ribbon constructed from the batch 06 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "top": {
+      "input": "primaryBg"
+    },
+    "base": {
+      "input": "secondaryBg"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "regions": {
+    "primary": {
+      "kind": "text",
+      "box": [
+        34,
+        16,
+        332,
+        40
+      ]
+    },
+    "secondary": {
+      "kind": "text",
+      "box": [
+        74,
+        73,
+        252,
+        32
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          4,
+          4
+        ],
+        [
+          "L",
+          396,
+          4
+        ],
+        [
+          "L",
+          396,
+          67
+        ],
+        [
+          "L",
+          4,
+          67
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "top",
+      "opacity": 0.23,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          4,
+          4
+        ],
+        [
+          "L",
+          396,
+          4
+        ],
+        [
+          "L",
+          396,
+          67
+        ],
+        [
+          "L",
+          4,
+          67
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 2,
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          4,
+          12
+        ],
+        [
+          "L",
+          4,
+          59
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 2
+    },
+    {
+      "kind": "text",
+      "region": "primary",
+      "fontSize": 26,
+      "content": [
+        "primary"
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          44,
+          61
+        ],
+        [
+          "L",
+          356,
+          61
+        ],
+        [
+          "L",
+          356,
+          116
+        ],
+        [
+          "L",
+          44,
+          116
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "base",
+      "opacity": 0.23,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          44,
+          61
+        ],
+        [
+          "L",
+          356,
+          61
+        ],
+        [
+          "L",
+          356,
+          116
+        ],
+        [
+          "L",
+          44,
+          116
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 2,
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          44,
+          69
+        ],
+        [
+          "L",
+          44,
+          108
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 2
+    },
+    {
+      "kind": "text",
+      "region": "secondary",
+      "fontSize": 19,
+      "content": [
+        "secondary"
+      ],
+      "fill": "ink"
+    }
+  ],
+  "anchors": {
+    "left": [
+      4,
+      35
+    ],
+    "right": [
+      396,
+      35
+    ]
+  }
+}
