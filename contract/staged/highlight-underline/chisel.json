@@ -37,6 +37,15 @@
           198,
           {
             "input": "thickness",
+            "scale": -0.15,
+            "offset": 19.85
+          }
+        ],
+        [
+          "L",
+          198,
+          {
+            "input": "thickness",
             "scale": 0.5,
             "offset": 20.5
           }
@@ -48,6 +57,15 @@
             "input": "thickness",
             "scale": 0.5,
             "offset": 20.5
+          }
+        ],
+        [
+          "L",
+          2,
+          {
+            "input": "thickness",
+            "scale": 0.15,
+            "offset": 20.15
           }
         ],
         [
@@ -87,6 +105,15 @@
           198,
           {
             "input": "thickness",
+            "scale": -0.15,
+            "offset": 11.85
+          }
+        ],
+        [
+          "L",
+          198,
+          {
+            "input": "thickness",
             "scale": 0.5,
             "offset": 12.5
           }
@@ -98,6 +125,15 @@
             "input": "thickness",
             "scale": 0.5,
             "offset": 12.5
+          }
+        ],
+        [
+          "L",
+          2,
+          {
+            "input": "thickness",
+            "scale": 0.15,
+            "offset": 12.15
           }
         ],
         [
@@ -137,6 +173,15 @@
           198,
           {
             "input": "thickness",
+            "scale": -0.15,
+            "offset": 27.85
+          }
+        ],
+        [
+          "L",
+          198,
+          {
+            "input": "thickness",
             "scale": 0.5,
             "offset": 28.5
           }
@@ -148,6 +193,15 @@
             "input": "thickness",
             "scale": 0.5,
             "offset": 28.5
+          }
+        ],
+        [
+          "L",
+          2,
+          {
+            "input": "thickness",
+            "scale": 0.15,
+            "offset": 28.15
           }
         ],
         [
@@ -346,11 +400,20 @@
         ],
         [
           "L",
-          193,
+          197,
           {
             "input": "thickness",
             "scale": -0.5,
             "offset": 19.5
+          }
+        ],
+        [
+          "L",
+          198,
+          {
+            "input": "thickness",
+            "scale": -0.15,
+            "offset": 19.85
           }
         ],
         [
@@ -535,11 +598,20 @@
         ],
         [
           "L",
-          7,
+          3,
           {
             "input": "thickness",
             "scale": 0.5,
             "offset": 20.5
+          }
+        ],
+        [
+          "L",
+          2,
+          {
+            "input": "thickness",
+            "scale": 0.15,
+            "offset": 20.15
           }
         ],
         [
