@@ -228,13 +228,6 @@
         ]
       ],
       "fillRule": "evenodd",
-      "stroke": "ink",
-      "strokeWidth": {
-        "input": "thickness",
-        "scale": 1,
-        "offset": 0
-      },
-      "linejoin": "round",
       "when": {
         "input": "tailPosition",
         "equals": "bottom-left"
@@ -389,13 +382,6 @@
         ]
       ],
       "fillRule": "evenodd",
-      "stroke": "ink",
-      "strokeWidth": {
-        "input": "thickness",
-        "scale": 1,
-        "offset": 0
-      },
-      "linejoin": "round",
       "when": {
         "input": "tailPosition",
         "equals": "bottom-right"
@@ -550,13 +536,6 @@
         ]
       ],
       "fillRule": "evenodd",
-      "stroke": "ink",
-      "strokeWidth": {
-        "input": "thickness",
-        "scale": 1,
-        "offset": 0
-      },
-      "linejoin": "round",
       "when": {
         "input": "tailPosition",
         "equals": "top-left"
@@ -711,6 +690,356 @@
         ]
       ],
       "fillRule": "evenodd",
+      "when": {
+        "input": "tailPosition",
+        "equals": "top-right"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          44,
+          29
+        ],
+        [
+          "L",
+          236,
+          29
+        ],
+        [
+          "Q",
+          270,
+          29,
+          270,
+          63
+        ],
+        [
+          "L",
+          270,
+          67
+        ],
+        [
+          "Q",
+          270,
+          101,
+          236,
+          101
+        ],
+        [
+          "L",
+          96,
+          101
+        ],
+        [
+          "L",
+          39,
+          123
+        ],
+        [
+          "L",
+          48,
+          101
+        ],
+        [
+          "L",
+          44,
+          101
+        ],
+        [
+          "Q",
+          10,
+          101,
+          10,
+          67
+        ],
+        [
+          "L",
+          10,
+          63
+        ],
+        [
+          "Q",
+          10,
+          29,
+          44,
+          29
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "linejoin": "round",
+      "when": {
+        "input": "tailPosition",
+        "equals": "bottom-left"
+      }
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          236,
+          29
+        ],
+        [
+          "L",
+          44,
+          29
+        ],
+        [
+          "Q",
+          10,
+          29,
+          10,
+          63
+        ],
+        [
+          "L",
+          10,
+          67
+        ],
+        [
+          "Q",
+          10,
+          101,
+          44,
+          101
+        ],
+        [
+          "L",
+          184,
+          101
+        ],
+        [
+          "L",
+          241,
+          123
+        ],
+        [
+          "L",
+          232,
+          101
+        ],
+        [
+          "L",
+          236,
+          101
+        ],
+        [
+          "Q",
+          270,
+          101,
+          270,
+          67
+        ],
+        [
+          "L",
+          270,
+          63
+        ],
+        [
+          "Q",
+          270,
+          29,
+          236,
+          29
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "linejoin": "round",
+      "when": {
+        "input": "tailPosition",
+        "equals": "bottom-right"
+      }
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          44,
+          101
+        ],
+        [
+          "L",
+          236,
+          101
+        ],
+        [
+          "Q",
+          270,
+          101,
+          270,
+          67
+        ],
+        [
+          "L",
+          270,
+          63
+        ],
+        [
+          "Q",
+          270,
+          29,
+          236,
+          29
+        ],
+        [
+          "L",
+          96,
+          29
+        ],
+        [
+          "L",
+          39,
+          7
+        ],
+        [
+          "L",
+          48,
+          29
+        ],
+        [
+          "L",
+          44,
+          29
+        ],
+        [
+          "Q",
+          10,
+          29,
+          10,
+          63
+        ],
+        [
+          "L",
+          10,
+          67
+        ],
+        [
+          "Q",
+          10,
+          101,
+          44,
+          101
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "linejoin": "round",
+      "when": {
+        "input": "tailPosition",
+        "equals": "top-left"
+      }
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          236,
+          101
+        ],
+        [
+          "L",
+          44,
+          101
+        ],
+        [
+          "Q",
+          10,
+          101,
+          10,
+          67
+        ],
+        [
+          "L",
+          10,
+          63
+        ],
+        [
+          "Q",
+          10,
+          29,
+          44,
+          29
+        ],
+        [
+          "L",
+          184,
+          29
+        ],
+        [
+          "L",
+          241,
+          7
+        ],
+        [
+          "L",
+          232,
+          29
+        ],
+        [
+          "L",
+          236,
+          29
+        ],
+        [
+          "Q",
+          270,
+          29,
+          270,
+          63
+        ],
+        [
+          "L",
+          270,
+          67
+        ],
+        [
+          "Q",
+          270,
+          101,
+          236,
+          101
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
       "stroke": "ink",
       "strokeWidth": {
         "input": "thickness",
@@ -721,8 +1050,7 @@
       "when": {
         "input": "tailPosition",
         "equals": "top-right"
-      },
-      "fill": "ink"
+      }
     },
     {
       "kind": "text",
