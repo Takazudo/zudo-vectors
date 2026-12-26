@@ -1,0 +1,175 @@
+{
+  "id": "woven-knot",
+  "family": "rounded",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original rounded vector construction for Interlaced square knot from the batch 17 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "entry": [
+      160.0,
+      22.4
+    ],
+    "exit": [
+      160.0,
+      297.6
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          117.0,
+          93.0
+        ],
+        [
+          "L",
+          117.0,
+          56.0
+        ],
+        [
+          "Q",
+          117.0,
+          22.0,
+          160.0,
+          22.0
+        ],
+        [
+          "Q",
+          203.0,
+          22.0,
+          203.0,
+          56.0
+        ],
+        [
+          "L",
+          203.0,
+          179.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 26,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          227.0,
+          117.0
+        ],
+        [
+          "L",
+          264.0,
+          117.0
+        ],
+        [
+          "Q",
+          298.0,
+          117.0,
+          298.0,
+          160.0
+        ],
+        [
+          "Q",
+          298.0,
+          203.0,
+          264.0,
+          203.0
+        ],
+        [
+          "L",
+          141.0,
+          203.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 26,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          203.0,
+          227.0
+        ],
+        [
+          "L",
+          203.0,
+          264.0
+        ],
+        [
+          "Q",
+          203.0,
+          298.0,
+          160.0,
+          298.0
+        ],
+        [
+          "Q",
+          117.0,
+          298.0,
+          117.0,
+          264.0
+        ],
+        [
+          "L",
+          117.0,
+          141.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 26,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          93.0,
+          203.0
+        ],
+        [
+          "L",
+          56.0,
+          203.0
+        ],
+        [
+          "Q",
+          22.0,
+          203.0,
+          22.0,
+          160.0
+        ],
+        [
+          "Q",
+          22.0,
+          117.0,
+          56.0,
+          117.0
+        ],
+        [
+          "L",
+          179.0,
+          117.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 26,
+      "linecap": "round",
+      "linejoin": "round"
+    }
+  ]
+}

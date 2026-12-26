@@ -1,0 +1,179 @@
+{
+  "id": "woven-knot",
+  "family": "chisel",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original chisel vector construction for Interlaced square knot from the batch 17 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "entry": [
+      160.0,
+      22.4
+    ],
+    "exit": [
+      160.0,
+      297.6
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          115.0,
+          91.0
+        ],
+        [
+          "L",
+          115.0,
+          49.0
+        ],
+        [
+          "L",
+          142.0,
+          22.0
+        ],
+        [
+          "L",
+          178.0,
+          22.0
+        ],
+        [
+          "L",
+          205.0,
+          49.0
+        ],
+        [
+          "L",
+          205.0,
+          181.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 24,
+      "linecap": "butt",
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          229.0,
+          115.0
+        ],
+        [
+          "L",
+          271.0,
+          115.0
+        ],
+        [
+          "L",
+          298.0,
+          142.0
+        ],
+        [
+          "L",
+          298.0,
+          178.0
+        ],
+        [
+          "L",
+          271.0,
+          205.0
+        ],
+        [
+          "L",
+          139.0,
+          205.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 24,
+      "linecap": "butt",
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          205.0,
+          229.0
+        ],
+        [
+          "L",
+          205.0,
+          271.0
+        ],
+        [
+          "L",
+          178.0,
+          298.0
+        ],
+        [
+          "L",
+          142.0,
+          298.0
+        ],
+        [
+          "L",
+          115.0,
+          271.0
+        ],
+        [
+          "L",
+          115.0,
+          139.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 24,
+      "linecap": "butt",
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          91.0,
+          205.0
+        ],
+        [
+          "L",
+          49.0,
+          205.0
+        ],
+        [
+          "L",
+          22.0,
+          178.0
+        ],
+        [
+          "L",
+          22.0,
+          142.0
+        ],
+        [
+          "L",
+          49.0,
+          115.0
+        ],
+        [
+          "L",
+          181.0,
+          115.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 24,
+      "linecap": "butt",
+      "linejoin": "bevel"
+    }
+  ]
+}
