@@ -1,0 +1,611 @@
+{
+  "id": "linocut-scales",
+  "family": "rounded",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V039 rounded drawing of Gouge marks in rows from the batch 20 written brief, constructed with vector primitives.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "first": [
+      35.2,
+      46.75
+    ],
+    "last": [
+      400.4,
+      233.75
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          6,
+          36
+        ],
+        [
+          "Q",
+          35,
+          94,
+          64,
+          36
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          79,
+          36
+        ],
+        [
+          "Q",
+          108,
+          90,
+          137,
+          36
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          152,
+          36
+        ],
+        [
+          "Q",
+          181,
+          90,
+          210,
+          36
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          225,
+          36
+        ],
+        [
+          "Q",
+          254,
+          94,
+          283,
+          36
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          298,
+          36
+        ],
+        [
+          "Q",
+          327,
+          100,
+          356,
+          36
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          371,
+          36
+        ],
+        [
+          "Q",
+          400,
+          98,
+          429,
+          36
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          42,
+          83
+        ],
+        [
+          "Q",
+          71,
+          143,
+          100,
+          83
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          115,
+          83
+        ],
+        [
+          "Q",
+          144,
+          129,
+          173,
+          83
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          188,
+          83
+        ],
+        [
+          "Q",
+          217,
+          137,
+          246,
+          83
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          261,
+          83
+        ],
+        [
+          "Q",
+          290,
+          129,
+          319,
+          83
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          334,
+          83
+        ],
+        [
+          "Q",
+          363,
+          133,
+          392,
+          83
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          6,
+          130
+        ],
+        [
+          "Q",
+          35,
+          176,
+          64,
+          130
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          79,
+          130
+        ],
+        [
+          "Q",
+          108,
+          186,
+          137,
+          130
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          152,
+          130
+        ],
+        [
+          "Q",
+          181,
+          172,
+          210,
+          130
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          225,
+          130
+        ],
+        [
+          "Q",
+          254,
+          196,
+          283,
+          130
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          298,
+          130
+        ],
+        [
+          "Q",
+          327,
+          194,
+          356,
+          130
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          371,
+          130
+        ],
+        [
+          "Q",
+          400,
+          178,
+          429,
+          130
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          42,
+          177
+        ],
+        [
+          "Q",
+          71,
+          241,
+          100,
+          177
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          115,
+          177
+        ],
+        [
+          "Q",
+          144,
+          223,
+          173,
+          177
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          188,
+          177
+        ],
+        [
+          "Q",
+          217,
+          237,
+          246,
+          177
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          261,
+          177
+        ],
+        [
+          "Q",
+          290,
+          225,
+          319,
+          177
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          334,
+          177
+        ],
+        [
+          "Q",
+          363,
+          235,
+          392,
+          177
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          6,
+          224
+        ],
+        [
+          "Q",
+          35,
+          284,
+          64,
+          224
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          79,
+          224
+        ],
+        [
+          "Q",
+          108,
+          284,
+          137,
+          224
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          152,
+          224
+        ],
+        [
+          "Q",
+          181,
+          290,
+          210,
+          224
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          225,
+          224
+        ],
+        [
+          "Q",
+          254,
+          268,
+          283,
+          224
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          298,
+          224
+        ],
+        [
+          "Q",
+          327,
+          264,
+          356,
+          224
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          371,
+          224
+        ],
+        [
+          "Q",
+          400,
+          286,
+          429,
+          224
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linejoin": "round",
+      "linecap": "round"
+    }
+  ]
+}
