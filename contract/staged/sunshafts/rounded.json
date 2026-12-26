@@ -1,0 +1,204 @@
+{
+  "id": "sunshafts",
+  "family": "rounded",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original rounded vector construction for Sunbeams through clouds from the V023 composition brief, batch 12.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "gap": [
+      229.5,
+      68.2
+    ],
+    "foot": [
+      288.0,
+      297.6
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          210.5,
+          68.2
+        ],
+        [
+          "L",
+          80.0,
+          266.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 19.799999999999997,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          229.5,
+          68.2
+        ],
+        [
+          "L",
+          193.0,
+          239.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 24.75,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          243.5,
+          68.2
+        ],
+        [
+          "L",
+          288.0,
+          291.6
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 29.7,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          22.0,
+          110.0
+        ],
+        [
+          "C",
+          -5.0,
+          75.0,
+          42.0,
+          45.0,
+          71.0,
+          66.0
+        ],
+        [
+          "C",
+          76.0,
+          4.0,
+          166.0,
+          -5.0,
+          179.0,
+          56.0
+        ],
+        [
+          "Q",
+          205.0,
+          57.0,
+          198.0,
+          87.0
+        ],
+        [
+          "M",
+          262.0,
+          80.0
+        ],
+        [
+          "C",
+          261.0,
+          12.0,
+          351.0,
+          -9.0,
+          367.0,
+          57.0
+        ],
+        [
+          "C",
+          421.0,
+          30.0,
+          457.0,
+          98.0,
+          419.0,
+          108.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 17,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          22.0,
+          110.0
+        ],
+        [
+          "H",
+          160.0
+        ],
+        [
+          "M",
+          296.0,
+          108.0
+        ],
+        [
+          "H",
+          419.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 17,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          220.86,
+          68.2
+        ],
+        [
+          "A",
+          8.64,
+          8.64,
+          0,
+          1,
+          1,
+          238.14,
+          68.2
+        ],
+        [
+          "A",
+          8.64,
+          8.64,
+          0,
+          1,
+          1,
+          220.86,
+          68.2
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    }
+  ]
+}
