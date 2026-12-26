@@ -59,9 +59,9 @@
     {
       "kind": "circle",
       "opacity": 1,
-      "cx": 80,
-      "cy": 151,
-      "r": 10,
+      "cx": 82,
+      "cy": 155,
+      "r": 9,
       "when": {
         "input": "tailDirection",
         "equals": "bottom-left"
@@ -71,8 +71,8 @@
     {
       "kind": "circle",
       "opacity": 1,
-      "cx": 54,
-      "cy": 166,
+      "cx": 55,
+      "cy": 167,
       "r": 6,
       "when": {
         "input": "tailDirection",
@@ -95,9 +95,9 @@
     {
       "kind": "circle",
       "opacity": 1,
-      "cx": 200,
-      "cy": 151,
-      "r": 10,
+      "cx": 198,
+      "cy": 155,
+      "r": 9,
       "when": {
         "input": "tailDirection",
         "equals": "bottom-right"
@@ -107,8 +107,8 @@
     {
       "kind": "circle",
       "opacity": 1,
-      "cx": 226,
-      "cy": 166,
+      "cx": 225,
+      "cy": 167,
       "r": 6,
       "when": {
         "input": "tailDirection",
@@ -131,9 +131,9 @@
     {
       "kind": "circle",
       "opacity": 1,
-      "cx": 80,
-      "cy": 29,
-      "r": 10,
+      "cx": 82,
+      "cy": 25,
+      "r": 9,
       "when": {
         "input": "tailDirection",
         "equals": "top-left"
@@ -143,8 +143,8 @@
     {
       "kind": "circle",
       "opacity": 1,
-      "cx": 54,
-      "cy": 14,
+      "cx": 55,
+      "cy": 13,
       "r": 6,
       "when": {
         "input": "tailDirection",
@@ -167,9 +167,9 @@
     {
       "kind": "circle",
       "opacity": 1,
-      "cx": 200,
-      "cy": 29,
-      "r": 10,
+      "cx": 198,
+      "cy": 25,
+      "r": 9,
       "when": {
         "input": "tailDirection",
         "equals": "top-right"
@@ -179,8 +179,8 @@
     {
       "kind": "circle",
       "opacity": 1,
-      "cx": 226,
-      "cy": 14,
+      "cx": 225,
+      "cy": 13,
       "r": 6,
       "when": {
         "input": "tailDirection",
