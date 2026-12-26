@@ -30,6 +30,9 @@ def probes():
                 cell['palette']['label'] = dict(input='color')
                 cell['regions']['label'] = dict(kind='text', box=[12, 2, 100, dict(input='height', offset=-4)])
                 nodes.append(dict(kind='text', region='label', fontSize=12, content=['label'], fill='label'))
+                # Exercise multiline default replay and a rotated numeric transform.
+                if family == 'copper':
+                    nodes[-1].update(tilt=-45, content=['label', 'label', 'label'])
             else:
                 nodes.append(dict(kind='path', d=[['M', 12, 10], ['L', 100, 120]], stroke='ink',
                                   strokeWidth=2, linecap='round', dash=[2, 4], opacity=.8))

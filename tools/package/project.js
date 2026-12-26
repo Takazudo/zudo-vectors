@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { resolve, families } from "../contract/geometry.js";
 import { validate } from "../contract/validate.js";
 import { scene } from "../review/render.js";
+import { reviewedOutlines } from "./glyphs.js";
 
 const data = JSON.parse(readFileSync(0, "utf8"));
 if (process.argv[2] === "fixture") {
@@ -25,17 +26,7 @@ for (const subject of data.subjects) {
       cell = entries.get(id + "/" + family + ".json");
     const r = resolve(subject, cell);
     assert.equal(r.family, family);
-    // Store only reviewed glyph geometry. Browser default exports require no fonts.
-    const outlines = [];
-    for (const n of r.nodes) {
-      if (n.kind !== "text" || !n.text.trim()) continue;
-      const svg = scene({ ...r, nodes: [n] }, "light", "color");
-      const match = svg.match(
-        /<g fill="[^"]+" stroke="[^"]+" stroke-width="[^"]+" opacity="[^"]+" (transform=.*<\/g>)<\/g><\/svg>$/s,
-      );
-      assert(match, "Review text projection changed");
-      outlines.push([JSON.stringify([n, r.regions[n.region].box]), match[1]]);
-    }
+    const outlines = reviewedOutlines(subject, r);
     const leaf = { id, family, subject, cell, viewBox: r.viewBox, outlines };
     const svg = scene(r, "light", "color").replace(
       "<svg ",

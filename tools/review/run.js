@@ -15,8 +15,15 @@ import {
 } from "../contract/geometry.js";
 import { validate } from "../contract/validate.js";
 import { fixtures } from "./fixtures.js";
-import { layers, grammar, silhouette, compare, casesFor } from "./checks.js";
-import { scene, raster, optics, papers } from "./render.js";
+import {
+  visibility,
+  layers,
+  grammar,
+  silhouette,
+  compare,
+  casesFor,
+} from "./checks.js";
+import { checkText, scene, raster, optics, papers } from "./render.js";
 
 const [mode, out] = process.argv.slice(2);
 check(
@@ -83,7 +90,8 @@ for (const [s, c] of cells) {
         masks.set(c.family, mask);
       }
       const results = [];
-      const hasText = r.nodes.some((n) => n.kind === "text" && n.text.trim());
+      checkText(r);
+      const labels = r.nodes.filter((n) => n.kind === "text" && n.text.trim());
       for (const theme of Object.keys(papers))
         for (const paint of ["color", "mono"]) {
           const svg = scene(r, theme, paint);
@@ -104,30 +112,14 @@ for (const [s, c] of cells) {
                 surface === "transparent" ? optics(r, image) : null;
               const pixels = image.pixels;
               const hash = digest(pixels);
-              if (surface === theme && size === 160 && hasText) {
-                const blank = scene(
-                  { ...r, nodes: r.nodes.filter((n) => n.kind !== "text") },
-                  theme,
-                  paint,
-                );
-                const before = raster(blank, w, papers[theme], false).pixels;
-                let change = 0;
-                for (let i = 0; i < pixels.length; i += 4) {
-                  if (
-                    Math.max(
-                      ...[0, 1, 2].map((k) =>
-                        Math.abs(pixels[i + k] - before[i + k]),
-                      ),
-                    ) >= 24
-                  )
-                    change++;
-                }
-                if (change < 4)
+              if (surface === theme && size === 160 && labels.length) {
+                for (const region of visibility(r, theme, paint, pixels))
                   summary.warnings.push({
                     key,
                     label,
                     theme,
                     paint,
+                    region,
                     error: "Text barely visible at 160",
                   });
               }

@@ -260,3 +260,33 @@ test("painted bounds include conditional geometry at current 2 and total 7", () 
   c.nodes[1].linecap = "butt";
   run();
 });
+
+test("Pixel free anchors and region boxes stay integral before placement", () => {
+  const [s, c] = strip("pixel");
+  c.anchors.end = [45.5, 25];
+  assert.throws(() => resolve(s, c), /Pixel anchor grid end/);
+  c.anchors.end = [45, 25];
+  c.regions.label.box = resolve(s, c).regions.label.box;
+  for (const k of ["eye", "label"]) {
+    for (let i = 0; i < 4; i++) {
+      c.regions[k].box[i] += 0.5;
+      assert.throws(() => resolve(s, c), /Pixel region grid/);
+      c.regions[k].box[i] -= 0.5;
+    }
+  }
+  const width = c.regions.label.box[2];
+  c.regions.label.box[2] = {
+    input: "tiles",
+    cases: [width, 42.5, width, width, width],
+  };
+  assert.throws(() => resolve(s, c, { tiles: 4 }), /Pixel region grid label/);
+  c.regions.label.box[2] = width;
+  s.connections.push(["fixed", 33, 33]);
+  c.anchors.fixed = [39.6, 13.2];
+  const r = resolve(s, c, {}, [1, 0, 0, 1, 0.5, 0.5]);
+  assert.deepEqual(r.anchors.fixed, [40.1, 13.7]);
+  assert.deepEqual(r.anchors.end, [45.5, 25.5]);
+  grammar(r);
+  c.anchors.fixed = [40, 13];
+  assert.throws(() => resolve(s, c), /Fixed anchor/);
+});

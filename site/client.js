@@ -1,3 +1,4 @@
+import * as pkg from "#editor";
 // An open tab keeps its digests when the site is updated. Only a new page load
 // brings the matching ones.
 class Outdated extends Error {}
@@ -112,6 +113,7 @@ async function navigate(target, onError, { toolbar }) {
 addEventListener("pagehide", cancelNavigation);
 addEventListener("popstate", cancelNavigation);
 window.r04 = {
+  pkg,
   // Only a reloaded or revisited entry has a state before the router starts.
   revisited: history.state,
   navigate,

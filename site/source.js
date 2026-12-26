@@ -1,9 +1,10 @@
+import { reviewedOutlines } from "../tools/package/glyphs.js";
 import { readFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
 import subjects from "../contract/subjects.json" with { type: "json" };
 import { families, resolve } from "../tools/contract/geometry.js";
-import { scene } from "../tools/review/render.js";
+import { scene, textLines } from "../tools/review/render.js";
 import design from "./design.json" with { type: "json" };
 
 export { subjects };
@@ -32,24 +33,26 @@ export function project(r, fixture = false) {
   const nodes = r.nodes.flatMap((n) => {
     if (n.kind !== "text") return [n];
     if (!n.text.trim()) return [];
-    const svg = scene({ ...r, nodes: [n] }, "light", "color");
-    const transform = svg.match(
-      /transform="(translate\([-+.0-9e ]+\) scale\([-+.0-9e]+\))"/,
-    )?.[1];
-    const paths = Array.from(
-      svg.matchAll(/<path +d="([MLCQZ0-9e+. -]+)"\/>/g),
-      (m) => m[1],
-    );
-    assert(
-      transform &&
-        paths.length &&
-        paths.length === svg.split("<path").length - 1,
-      "Unexpected text geometry",
-    );
-    const { fill, stroke, strokeWidth, opacity } = n;
-    return [
-      { kind: "glyphs", transform, paths, fill, stroke, strokeWidth, opacity },
-    ];
+    return textLines(n, r).map(({ transform, ink }) => {
+      const paths = Array.from(
+        ink.outlines.matchAll(/<path +d="([MLCQZ0-9e+. -]+)"\/>/g),
+        (m) => m[1],
+      );
+      assert(
+        paths.length && paths.length === ink.outlines.split("<path").length - 1,
+        "Unexpected text geometry",
+      );
+      const { fill, stroke, strokeWidth, opacity } = n;
+      return {
+        kind: "glyphs",
+        transform,
+        paths,
+        fill,
+        stroke,
+        strokeWidth,
+        opacity,
+      };
+    });
   });
   return {
     id,
@@ -76,27 +79,33 @@ export async function catalog(fixture) {
           const k = Math.min(width / proof.width, height / proof.height);
           const example =
             id === "label-price-tag" ? resolve(...strip(family)) : proof;
-          return [
-            id,
-            project(
-              {
-                ...example,
-                id,
-                width,
-                height,
-                viewBox: [0, 0, width, height],
-                matrix: [
-                  k,
-                  0,
-                  0,
-                  k,
-                  (width - proof.width * k) / 2,
-                  (height - proof.height * k) / 2,
-                ],
-              },
-              true,
-            ),
-          ];
+          const drawing = project(
+            {
+              ...example,
+              id,
+              width,
+              height,
+              viewBox: [0, 0, width, height],
+              matrix: [
+                k,
+                0,
+                0,
+                k,
+                (width - proof.width * k) / 2,
+                (height - proof.height * k) / 2,
+              ],
+            },
+            true,
+          );
+          if (id === "label-price-tag") {
+            const [subject, cell] = strip(family);
+            drawing.editable = {
+              subject: { ...subject, width, height },
+              cell: { ...cell, transform: drawing.matrix },
+              outlines: reviewedOutlines(subject, example),
+            };
+          }
+          return [id, drawing];
         }),
       );
     } else {
@@ -140,7 +149,10 @@ export async function catalog(fixture) {
           ),
           svg,
         );
-        registry[subject.id] = project(drawing);
+        const projected = project(drawing);
+        if (Object.values(subject.parameters).some((p) => p.type === "text"))
+          projected.editable = leaf;
+        registry[subject.id] = projected;
       }
       result[family] = registry;
     }

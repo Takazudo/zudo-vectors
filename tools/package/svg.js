@@ -39,7 +39,7 @@ export function toSVG(leaf, options = {}) {
 export function toJSX(leaf, options) {
   return toSVG(leaf, options)
     .replace(
-      /\b(fill-rule|stroke-width|stroke-linecap|stroke-linejoin|stroke-dasharray|font-family|font-size|xml:space)(?==")/g,
+      /\b(fill-rule|stroke-width|stroke-linecap|stroke-linejoin|stroke-dasharray|font-family|font-size|text-rendering|xml:space)(?==")/g,
       (name) => name.replace(/[-:](.)/, (_, c) => c.toUpperCase()),
     )
     .replaceAll("{", "&#123;")

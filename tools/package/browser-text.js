@@ -1,22 +1,81 @@
-// Edited text uses actual browser font metrics. The nested viewport also clips
-// after a font swap or when opening a download on a different system.
+// Edited browser text uses locally available fonts. The inner viewport is a
+// guard against font substitution when a saved SVG moves to a different host.
 function measure(n, r, paint) {
-  const [x, y, w, h] = r.regions[n.region].box;
-  const font = n.fontFamily ?? "sans-serif";
+  const box = r.regions[n.region].box;
+  const [x, y, w, h] = box;
+  // Match the reviewer's default Noto face explicitly. Generic fallback
+  // can initially report placeholder metrics even after document.fonts.ready.
+  const family = n.fontFamily ?? "sans-serif";
+  const font = pinnedFace(family) + ", " + family;
   const ctx = document.createElement("canvas").getContext("2d");
   ctx.font = n.fontSize + "px " + font;
-  const m = ctx.measureText(n.text);
-  const left = m.actualBoundingBoxLeft,
-    top = m.actualBoundingBoxAscent;
-  const width = left + m.actualBoundingBoxRight,
-    height = top + m.actualBoundingBoxDescent;
-  const pad = 4 * (n.strokeWidth ?? 0);
-  const scale = Math.min(
-    1,
-    (0.96 * w) / (width + pad),
-    (0.96 * h) / (height + pad),
-  );
-  const tx = w / 2 + scale * (left - width / 2),
-    ty = h / 2 + scale * (top - height / 2);
-  return `<svg x="${x}" y="${y}" width="${w}" height="${h}" overflow="hidden"><text ${paint} transform="translate(${tx} ${ty}) scale(${scale})" font-family="${escapeXML(font)}" font-size="${n.fontSize}" xml:space="preserve">${escapeXML(n.text)}</text></svg>`;
+  const measureInk = (text) => {
+    const m = ctx.measureText(text.replaceAll("\t", " "));
+    return {
+      x: -m.actualBoundingBoxLeft,
+      y: -m.actualBoundingBoxAscent,
+      width: m.actualBoundingBoxLeft + m.actualBoundingBoxRight,
+      height: m.actualBoundingBoxAscent + m.actualBoundingBoxDescent,
+    };
+  };
+  const initial = layout(n, box, measureInk);
+  let { lines } = initial;
+  const [a, b, c, d, e, f] = r.matrix;
+  const multi = lines.length > 1;
+  const refit = multi || initial.scale < 1;
+  // Canvas measures ink before SVG baseline hinting. At the smallest
+  // thumbnail, convert one device pixel back through the drawing transform.
+  // The same SVG is used at 160px and above where each pixel costs less.
+  const pixelY = r.width / (64 * Math.hypot(c, d));
+  const upright = !b && !c && d > 0 && !n.tilt;
+  const shallow = upright && h < 8 * pixelY;
+  if (shallow || refit) {
+    const dx = refit
+      ? Math.min(w * 0.12, r.width / (64 * Math.hypot(a, b)))
+      : 0;
+    // Keep the existing fit on large and rotated labels. On shallow rows
+    // reserve up to one hinting pixel plus half a pixel of aspect rounding,
+    // even if the requested single line fitted the unhinted box.
+    const pair = shallow && lines.length === 2 && h < 3.5 * pixelY;
+    const dy = shallow
+      ? Math.min(h * (pair ? 0.26 : 0.3), 1.5 * pixelY)
+      : multi
+        ? Math.min(h * 0.18, 1.5 * pixelY)
+        : Math.min(h * 0.12, pixelY);
+    let shift = 0,
+      shiftX = 0;
+    if (pair) {
+      // At the 160px visibility check, a narrow run can straddle the
+      // pixel grid with too little contrast. Align the center of the
+      // block to a pixel boundary, using only the horizontal inset.
+      const pixel = r.width / 160;
+      const mid = (a * (x + w / 2) + e) / pixel;
+      const offset = ((Math.round(mid) - mid) * pixel) / a;
+      shiftX = Math.max(-dx / 2, Math.min(dx / 2, offset));
+      // At under 1.75 pixels per line, reducing scale alone can snap the
+      // first baseline out of the clip. Bias the block toward a pixel
+      // center plus 1/8px for ascent. These empirical limits keep both
+      // rows within the inset budget and taper the adjustment as height grows.
+      const center = ((d * (y + h / 2) + f) * 64) / r.width;
+      const delta = (Math.floor(center) + 0.625 - center) * pixelY;
+      shift = Math.max(
+        -dy / 2,
+        Math.min(delta, 0.625 * dy, 2.1 * pixelY - h / 2),
+      );
+    }
+    lines = layout(
+      n,
+      [x + dx + shiftX, y + dy + shift, w - 2 * dx, h - 2 * dy],
+      measureInk,
+    ).lines;
+  }
+  const prefix = n.tilt ? `rotate(${n.tilt} ${w / 2} ${h / 2}) ` : "";
+  const body = lines
+    .filter((l) => l.ink)
+    .map(
+      ({ tx, ty, scale, text }) =>
+        `<text ${paint} text-rendering="geometricPrecision" transform="${prefix}translate(${tx - x} ${ty - y}) scale(${scale})" font-family="${escapeXML(font)}" font-size="${n.fontSize}" xml:space="preserve">${escapeXML(text)}</text>`,
+    )
+    .join("");
+  return `<svg x="${x}" y="${y}" width="${w}" height="${h}" overflow="hidden">${body}</svg>`;
 }

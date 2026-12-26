@@ -124,6 +124,7 @@ export function resolve(subject, cell, overrides = {}, placement = identity) {
   string(cell.origin);
   check(cell.license === "MIT", "License");
   const used = new Set();
+  const displayed = new Set();
   function input(name, ...types) {
     check(
       typeof name === "string" &&
@@ -204,6 +205,10 @@ export function resolve(subject, cell, overrides = {}, placement = identity) {
   fields(cell.anchors, subject.connections.map(([key]) => key).join(" "));
   for (const [key, px, py] of subject.connections) {
     const args = tuple(cell.anchors[key], 2).map(scalar);
+    // Inspect local coordinates before the caller's placement. Fixed anchors
+    // must retain the exact percentages checked in drawing space below.
+    if (pixel && px === undefined)
+      check(args.every(Number.isInteger), "Pixel anchor grid " + key);
     anchors[key] = point(...args);
     const [x, y] = project(matrix, ...args);
     if (px !== undefined)
@@ -222,7 +227,9 @@ export function resolve(subject, cell, overrides = {}, placement = identity) {
     fields(r, "kind box");
     check(["inner", "text", "negative"].includes(r.kind), "Region kind");
     kinds.add(r.kind);
-    const [x, y, w, h] = tuple(r.box, 4).map(scalar);
+    const box = tuple(r.box, 4).map(scalar);
+    if (pixel) check(box.every(Number.isInteger), "Pixel region grid " + key);
+    const [x, y, w, h] = box;
     number(w, 0.001);
     number(h, 0.001);
     regions[key] = {
@@ -318,7 +325,7 @@ export function resolve(subject, cell, overrides = {}, placement = identity) {
       n,
       "kind " + shape[n.kind],
       "fill stroke strokeWidth opacity when" +
-        (n.kind === "text" ? " fontFamily uppercase" : "") +
+        (n.kind === "text" ? " fontFamily uppercase tilt" : "") +
         (n.kind === "path" ? " fillRule linecap linejoin dash" : ""),
     );
     let visible = true;
@@ -404,6 +411,21 @@ export function resolve(subject, cell, overrides = {}, placement = identity) {
         "Unsafe text region",
       );
       node.region = n.region;
+      if (Object.hasOwn(n, "tilt")) {
+        // Only a literal diagonal or a position-selected diagonal. Never
+        // change the cell matrix, anchors, nontext grid or parameter schema.
+        if (typeof n.tilt !== "number") {
+          fields(n.tilt, "input cases");
+          check(
+            n.tilt.input === "position" &&
+              Array.isArray(n.tilt.cases) &&
+              n.tilt.cases.every((a) => a === 45 || a === -45),
+            "Text tilt",
+          );
+        }
+        node.tilt = scalar(n.tilt);
+        check(node.tilt === 45 || node.tilt === -45, "Text tilt");
+      }
       node.fontSize = number(scalar(n.fontSize, "font"), 1, 256);
       if (Object.hasOwn(n, "fontFamily")) {
         check(n.fontFamily === "fontFamily", "Font");
@@ -421,6 +443,7 @@ export function resolve(subject, cell, overrides = {}, placement = identity) {
       if (Object.hasOwn(n, "uppercase") && input(n.uppercase, "boolean"))
         text = text.toUpperCase();
       node.text = string(text, 0, 4096);
+      if (visible) for (const key of n.content) displayed.add(key);
     } else {
       for (const k of shape[n.kind].split(" ")) node[k] = scalar(n[k]);
       if (n.kind === "circle") number(node.r, 0.001);
@@ -450,7 +473,11 @@ export function resolve(subject, cell, overrides = {}, placement = identity) {
   );
   for (const role of keys(palette))
     check(roles.has(role), "Unused paint " + role);
-  for (const k of names) check(used.has(k), "Unused input " + k);
+  for (const k of names) {
+    check(used.has(k), "Unused input " + k);
+    if (spec[k].type === "text" && values[k].trim())
+      check(displayed.has(k), "Missing text span " + k);
+  }
   return {
     id,
     family: cell.family,

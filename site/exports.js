@@ -1,3 +1,4 @@
+import { labelEditor } from "./label-editor.js";
 import { icon, dom } from "../tools/consumer/render.js";
 import { markup } from "./markup.js";
 import ui from "./ui.json";
@@ -18,20 +19,24 @@ function art(resource, family, size) {
   return svg;
 }
 
-function snippet(resource, family, id, format) {
+function snippet(resource, family, id, format, edited) {
   if (format === "Import")
     return `import vector from "@takazudo/zudo-vectors/styles/${family}/vectors/${id}";`;
   if (format === "ID") return id;
   if (format === "Link") return gallery(family, id);
-  let source = markup(
-    resource.drawings[family],
-    mono() ? "mono" : root.dataset.theme || "light",
-  );
+  let source =
+    edited?.svg ??
+    markup(
+      resource.drawings[family],
+      mono() ? "mono" : root.dataset.theme || "light",
+    );
   if (format === "SVG") return source;
-  source = source.replace(
-    /\b(stroke|fill|font|text|dominant)-([a-z])(?=[a-z]*=)/g,
-    (_, prefix, c) => prefix + c.toUpperCase(),
-  );
+  source =
+    edited?.jsx() ??
+    source.replace(
+      /\b(stroke|fill|font|text|dominant)-([a-z])(?=[a-z]*=)/g,
+      (_, prefix, c) => prefix + c.toUpperCase(),
+    );
   if (format === "JSX") return source;
   const name =
     "Vector" +
@@ -99,7 +104,32 @@ function controls(resource, family, id, compact = false) {
     "選択したテキストを手動でコピーしてください。",
   );
   fallback.setAttribute("aria-label", manual);
-  const text = (format) => snippet(resource, family, id, format);
+  const parameters = {};
+  let edited,
+    renderEditor,
+    renderCode = () => {};
+  const text = (format) =>
+    edited === null ? "" : snippet(resource, family, id, format, edited);
+  function redraw() {
+    edited = renderEditor?.();
+    for (const button of box.querySelectorAll("[data-act]"))
+      button.disabled = edited === null;
+    renderCode();
+    updateFallback();
+  }
+  function attach() {
+    box.querySelector(".label-editor")?.remove();
+    const leaf = resource.drawings[family].editable;
+    renderEditor =
+      leaf && window.r04.pkg
+        ? labelEditor(box, leaf, parameters, t, () => {
+            revision++;
+            status.textContent = "";
+            redraw();
+          })
+        : undefined;
+    redraw();
+  }
   let timer;
   let manualFormat,
     revision = 0;
@@ -174,7 +204,7 @@ function controls(resource, family, id, compact = false) {
     major.append(open);
     refresh.set(box, () => {
       open.href = gallery(family, id);
-      updateFallback();
+      redraw();
     });
     minor.append(
       element("b", "plain", design.families[family]),
@@ -195,9 +225,9 @@ function controls(resource, family, id, compact = false) {
     code.tabIndex = 0;
     let formatChoice = "SVG";
     const copyCode = action(formatChoice);
-    function renderCode() {
+    renderCode = () => {
       if (details.open) code.textContent = text(formatChoice);
-    }
+    };
     new MutationObserver(renderCode).observe(details, {
       attributes: true,
       attributeFilter: ["open"],
@@ -231,16 +261,13 @@ function controls(resource, family, id, compact = false) {
       resource = nextResource;
       family = nextFamily;
       status.textContent = "";
-      renderCode();
-      updateFallback();
+      attach();
     };
-    refresh.set(box, () => {
-      renderCode();
-      updateFallback();
-    });
+    refresh.set(box, redraw);
     box.append(details);
   }
   box.append(status, fallback);
+  attach();
   return box;
 }
 Object.assign((window.r04 ??= {}), { art, controls, snippet });

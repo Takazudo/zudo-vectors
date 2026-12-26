@@ -39,3 +39,35 @@ html.mono svg {
     overflow-wrap: anywhere;
   }
 }
+.label-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-block: 12px;
+}
+.label-editor textarea {
+  display: block;
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--edge);
+  padding: 6px;
+}
+.label-editor output {
+  font-size: 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.label-preview {
+  overflow: auto;
+  max-height: 60vh;
+}
+.label-preview > svg {
+  margin-inline: auto;
+  width: 160px;
+  height: auto;
+}
+.label-preview.large > svg {
+  width: 960px;
+}
