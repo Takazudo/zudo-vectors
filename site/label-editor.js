@@ -116,13 +116,14 @@ export function labelEditor(box, leaf, parameters, t, changed) {
         .filter((n) => n.kind === "text")
         .map((n) => n.text)
         .join("\n");
-      const opts = {
+      const options = () => ({
         parameters,
         mode: document.documentElement.classList.contains("mono")
           ? "mono"
           : "color",
         theme: document.documentElement.dataset.theme || "light",
-      };
+      });
+      const opts = options();
 
       if (!arc)
         return show(pkg.toSVG(leaf, opts), () => pkg.toJSX(leaf, opts), full);
@@ -152,7 +153,23 @@ export function labelEditor(box, leaf, parameters, t, changed) {
             const { plan, svg, jsx } = await pkg.prepareSVG(leaf, opts, signal);
             if (signal.aborted || !panel.isConnected) return resolve(null);
             if (!svg) throw Error(plan.field + " · " + plan.reason);
-            resolve(show(svg, () => jsx, full, plan));
+            // Palette changes only affect serialization, never shaping.
+            const prepared = { ...leaf, lettering: plan };
+            function repaint() {
+              const current = options();
+              const same =
+                current.mode === opts.mode && current.theme === opts.theme;
+              return {
+                ...show(
+                  same ? svg : pkg.toSVG(prepared, current),
+                  () => (same ? jsx : pkg.toJSX(prepared, current)),
+                  full,
+                  plan,
+                ),
+                repaint,
+              };
+            }
+            resolve(repaint());
           } catch (error) {
             if (!signal.aborted) {
               panel.dataset.layout = "unrenderable";

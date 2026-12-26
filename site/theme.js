@@ -31,7 +31,7 @@
   // Styles hold the final layout until the deferred client.js has run. If it
   // fails or stalls, the layout for browsers without scripts returns.
   function settle() {
-    root.classList.remove("pending");
+    if (root.classList.contains("pending")) root.classList.remove("pending");
   }
   root.classList.add("pending");
   addEventListener("DOMContentLoaded", settle);
