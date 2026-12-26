@@ -29,6 +29,7 @@ function measure(n, r, paint) {
   const pixelY = r.width / (64 * Math.hypot(c, d));
   const upright = !b && !c && d > 0 && !n.tilt;
   const shallow = upright && h < 8 * pixelY;
+  let fullInset = false;
   if (shallow || refit) {
     const dx = refit
       ? Math.min(w * 0.12, r.width / (64 * Math.hypot(a, b)))
@@ -68,6 +69,14 @@ function measure(n, r, paint) {
       [x + dx + shiftX, y + dy + shift, w - 2 * dx, h - 2 * dy],
       measureInk,
     ).lines;
+    // Preserve the original viewport for an unscaled single line
+    // that already fits with the full raster inset on both sides.
+    fullInset =
+      shallow &&
+      !multi &&
+      lines.length === 1 &&
+      lines[0].scale === 1 &&
+      dy === 1.5 * pixelY;
   }
   // A variable-height band can have less than a pixel of paper above or below
   // its text at 64px. Fractional viewport cuts then discard a whole
@@ -76,6 +85,7 @@ function measure(n, r, paint) {
   // past the drawing or into another label.
   const band =
     Object.hasOwn(r.values, "height") &&
+    !fullInset &&
     upright &&
     d === 1 &&
     f === 0 &&

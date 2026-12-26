@@ -306,9 +306,20 @@ try {
         }
       }
     }
+    // The full inset already fits this unscaled Pixel edit. Moving
+    // its viewport can shift a hinted row at 160px in Chromium.
+    strip.cell.family = "pixel";
+    strip.cell.regions.header.box = [22, 2, 256, 37];
+    strip.cell.nodes[1].fontSize = 27.445;
+    const single = pkg.toSVG(strip, {
+      parameters: { height: 41.5, header: "Hi" },
+      size: 160,
+    });
+    await checkClip(single, 160, 22, "unscaled strip");
+    results.push(160);
     return results.length;
   }, sample);
-  assert.equal(edits, 110);
+  assert.equal(edits, 111);
   console.log("Browser edited text clip comparisons", edits);
   const faces = structuredClone(sample);
   const values = ["sans-serif", "serif", "monospace"];
