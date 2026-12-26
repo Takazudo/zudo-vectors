@@ -77,6 +77,11 @@ export function plan(subjects) {
     return [id, category, width, height, Object.keys(parameters), connections];
   });
   check(digest(rows) === planDigest, "Fixed plan mismatch");
+  check(
+    digest(subjects) ===
+      "3cb37018a67870bdda060adac5cb37831480d994f5ef54dc6d3910a42f4127e2",
+    "Catalog registration mismatch",
+  );
   return subjects;
 }
 

@@ -7,7 +7,7 @@
     "build": "python3 -B tools/generate.py",
     "format:md": "mdx-formatter --write \"**/*.{md,mdx}\"",
     "format:md:check": "mdx-formatter --check \"**/*.{md,mdx}\"",
-    "test": "node --test tools/bootstrap.test.js tools/contract/contract.test.js tools/review/review.test.js && node site/deploy-test.js",
+    "test": "node --test tools/bootstrap.test.js tools/contract/contract.test.js tools/contract/catalog.test.js tools/review/review.test.js && node site/deploy-test.js",
     "test:package": "python3 -B tools/check.py && python3 -B tools/test_package.py && node tools/verify.js"
   },
   "devDependencies": {

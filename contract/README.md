@@ -1,10 +1,10 @@
 # Vector source contract v1
 
-Run `node --test tools/contract/contract.test.js` or `npm test` from the root. The fixtures are synthetic schema probes. This change registers no subjects, artwork or approvals.
+Run `node --test tools/contract/contract.test.js` or `npm test` from the root. The fixtures are synthetic schema probes. The [catalog audit](../docs/catalog-audit.md) covers 200 planned subjects. Registration grants no artwork approvals.
 
 ## Trusted plan
 
-Task 06 owns `contract/subjects.json`, a JSON array in fixed production order. Use [inputs](../tools/contract/inputs.js) at registration to obtain `parameters` with `inputs(id, width, height)`. Preserve input order. Each subject has exactly these fields.
+Task 06 registers [subjects.json](subjects.json), a JSON array in fixed production order. Use [inputs](../tools/contract/inputs.js) at registration to obtain `parameters` with `inputs(id, width, height)`. Preserve input order. Each subject has exactly these fields.
 
 | Field | Meaning |
 | --- | --- |
@@ -15,7 +15,7 @@ Task 06 owns `contract/subjects.json`, a JSON array in fixed production order. U
 | connections | Ordered list of [name] for a functional anchor or [name, xPercent, yPercent] for a fixed point. Split paired names into separate entries. Preserve inner-corners as one named point at the safe window origin |
 | parameters | Ordered map of input names to type and default, with min and max for numeric values or UTF-16 lengths, values for enums, boolean or six-digit hex color otherwise |
 
-[plan](../tools/contract/validate.js) checks the SHA-256 of UTF-8 JSON.stringify over the 200 ordered arrays `[id, category, width, height, Object.keys(parameters), connections]`. Leave this independently pinned expectation in the trusted checkout. Review names, translation, composition and search quality separately. For the first 72 IDs the specified input names and dimensions are fixed. Types, presets, ranges, enum spellings and interpretation of percentage anchors are public v1 design decisions. Private renderer equivalence and migration remain untested.
+[plan](../tools/contract/validate.js) checks the SHA-256 of UTF-8 JSON.stringify over the 200 ordered arrays `[id, category, width, height, Object.keys(parameters), connections]`. Leave this independently pinned expectation in the trusted checkout. A second digest covers the complete ordered registration, including localized copy and all parameter descriptors. Keep the canonical two-space JSON formatting with one final newline. Review translations and search quality independently. For the first 72 IDs the specified input names and dimensions are fixed. Types, presets, ranges, enum spellings and interpretation of percentage anchors are public v1 design decisions. Private renderer equivalence and migration remain untested.
 
 ## Staging and admission
 
