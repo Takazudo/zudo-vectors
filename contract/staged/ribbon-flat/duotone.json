@@ -1,0 +1,187 @@
+{
+  "id": "ribbon-flat",
+  "family": "duotone",
+  "author": "Moya V011 (OpenAI Codex)",
+  "origin": "Original duotone drawing of Flat banner constructed from the batch 06 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "face": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        36,
+        10,
+        328,
+        {
+          "input": "height",
+          "scale": 1,
+          "offset": -20
+        }
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          14,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": -8
+          }
+        ],
+        [
+          "L",
+          388,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": -8
+          }
+        ],
+        [
+          "L",
+          388,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          14,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": 0
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.45
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          3,
+          2
+        ],
+        [
+          "L",
+          397,
+          2
+        ],
+        [
+          "L",
+          397,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": -8
+          }
+        ],
+        [
+          "L",
+          3,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": -8
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "face",
+      "opacity": 0.38,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          3,
+          2
+        ],
+        [
+          "L",
+          397,
+          2
+        ],
+        [
+          "L",
+          397,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": -8
+          }
+        ],
+        [
+          "L",
+          3,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": -8
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "ink"
+    }
+  ],
+  "anchors": {
+    "left": [
+      3,
+      {
+        "input": "height",
+        "scale": 0.5,
+        "offset": 0
+      }
+    ],
+    "right": [
+      397,
+      {
+        "input": "height",
+        "scale": 0.5,
+        "offset": 0
+      }
+    ]
+  }
+}

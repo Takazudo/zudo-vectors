@@ -1,0 +1,169 @@
+{
+  "id": "ribbon-bookmark-tab",
+  "family": "chisel",
+  "author": "Moya V011 (OpenAI Codex)",
+  "origin": "Original chisel drawing of Bookmark pennant constructed from the batch 06 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "face": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        13,
+        23,
+        54,
+        74
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          4,
+          17
+        ],
+        [
+          "L",
+          18,
+          3
+        ],
+        [
+          "L",
+          62,
+          3
+        ],
+        [
+          "L",
+          76,
+          17
+        ],
+        [
+          "L",
+          76,
+          156
+        ],
+        [
+          "L",
+          45,
+          {
+            "input": "pointDepth",
+            "scale": -1,
+            "offset": 156
+          }
+        ],
+        [
+          "L",
+          35,
+          {
+            "input": "pointDepth",
+            "scale": -1,
+            "offset": 156
+          }
+        ],
+        [
+          "L",
+          4,
+          156
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "face",
+      "opacity": 0.42,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          4,
+          17
+        ],
+        [
+          "L",
+          18,
+          3
+        ],
+        [
+          "L",
+          62,
+          3
+        ],
+        [
+          "L",
+          76,
+          17
+        ],
+        [
+          "L",
+          76,
+          156
+        ],
+        [
+          "L",
+          45,
+          {
+            "input": "pointDepth",
+            "scale": -1,
+            "offset": 156
+          }
+        ],
+        [
+          "L",
+          35,
+          {
+            "input": "pointDepth",
+            "scale": -1,
+            "offset": 156
+          }
+        ],
+        [
+          "L",
+          4,
+          156
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "ink"
+    }
+  ],
+  "anchors": {
+    "left": [
+      4,
+      60
+    ],
+    "right": [
+      76,
+      60
+    ]
+  }
+}

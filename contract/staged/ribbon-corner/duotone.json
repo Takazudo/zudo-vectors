@@ -1,0 +1,275 @@
+{
+  "id": "ribbon-corner",
+  "family": "duotone",
+  "author": "Moya V011 (OpenAI Codex)",
+  "origin": "Original duotone drawing of Diagonal corner ribbon constructed from the batch 06 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "face": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        -53,
+        -15,
+        106,
+        30
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "position",
+            "cases": [
+              -75,
+              -75,
+              -121,
+              -121
+            ]
+          },
+          23
+        ],
+        [
+          "L",
+          {
+            "input": "position",
+            "cases": [
+              75,
+              75,
+              121,
+              121
+            ]
+          },
+          23
+        ],
+        [
+          "L",
+          {
+            "input": "position",
+            "cases": [
+              64,
+              64,
+              132,
+              132
+            ]
+          },
+          34
+        ],
+        [
+          "L",
+          {
+            "input": "position",
+            "cases": [
+              -64,
+              -64,
+              -132,
+              -132
+            ]
+          },
+          34
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.5
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "position",
+            "cases": [
+              -121,
+              -121,
+              -75,
+              -75
+            ]
+          },
+          -23
+        ],
+        [
+          "L",
+          {
+            "input": "position",
+            "cases": [
+              121,
+              121,
+              75,
+              75
+            ]
+          },
+          -23
+        ],
+        [
+          "L",
+          {
+            "input": "position",
+            "cases": [
+              75,
+              75,
+              121,
+              121
+            ]
+          },
+          23
+        ],
+        [
+          "L",
+          {
+            "input": "position",
+            "cases": [
+              -75,
+              -75,
+              -121,
+              -121
+            ]
+          },
+          23
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "face",
+      "opacity": 0.38,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "position",
+            "cases": [
+              -121,
+              -121,
+              -75,
+              -75
+            ]
+          },
+          -23
+        ],
+        [
+          "L",
+          {
+            "input": "position",
+            "cases": [
+              121,
+              121,
+              75,
+              75
+            ]
+          },
+          -23
+        ],
+        [
+          "L",
+          {
+            "input": "position",
+            "cases": [
+              75,
+              75,
+              121,
+              121
+            ]
+          },
+          23
+        ],
+        [
+          "L",
+          {
+            "input": "position",
+            "cases": [
+              -75,
+              -75,
+              -121,
+              -121
+            ]
+          },
+          23
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "fontSize": 20,
+      "content": [
+        "text"
+      ],
+      "fill": "ink"
+    }
+  ],
+  "transform": [
+    0.70710678,
+    {
+      "input": "position",
+      "cases": [
+        0.70710678,
+        -0.70710678,
+        -0.70710678,
+        0.70710678
+      ]
+    },
+    {
+      "input": "position",
+      "cases": [
+        -0.70710678,
+        0.70710678,
+        0.70710678,
+        -0.70710678
+      ]
+    },
+    0.70710678,
+    {
+      "input": "position",
+      "cases": [
+        72,
+        128,
+        72,
+        128
+      ]
+    },
+    {
+      "input": "position",
+      "cases": [
+        128,
+        128,
+        72,
+        72
+      ]
+    }
+  ],
+  "anchors": {
+    "left": [
+      -98,
+      0
+    ],
+    "right": [
+      98,
+      0
+    ]
+  }
+}

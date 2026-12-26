@@ -1,0 +1,159 @@
+{
+  "id": "ribbon-flat",
+  "family": "fine-line",
+  "author": "Moya V011 (OpenAI Codex)",
+  "origin": "Original fine-line drawing of Flat banner constructed from the batch 06 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "face": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        36,
+        10,
+        328,
+        {
+          "input": "height",
+          "scale": 1,
+          "offset": -20
+        }
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          2,
+          2
+        ],
+        [
+          "L",
+          398,
+          2
+        ],
+        [
+          "L",
+          398,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": -2
+          }
+        ],
+        [
+          "L",
+          2,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": -2
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "face",
+      "opacity": 0.23,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          2,
+          2
+        ],
+        [
+          "L",
+          398,
+          2
+        ],
+        [
+          "L",
+          398,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": -2
+          }
+        ],
+        [
+          "L",
+          2,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": -2
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 2,
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          2,
+          7
+        ],
+        [
+          "L",
+          2,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": -7
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 2
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "ink"
+    }
+  ],
+  "anchors": {
+    "left": [
+      2,
+      {
+        "input": "height",
+        "scale": 0.5,
+        "offset": 0
+      }
+    ],
+    "right": [
+      398,
+      {
+        "input": "height",
+        "scale": 0.5,
+        "offset": 0
+      }
+    ]
+  }
+}

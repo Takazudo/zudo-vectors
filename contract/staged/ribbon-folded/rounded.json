@@ -1,0 +1,316 @@
+{
+  "id": "ribbon-folded",
+  "family": "rounded",
+  "author": "Moya V011 (OpenAI Codex)",
+  "origin": "Original rounded drawing of Turned ribbon constructed from the batch 06 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "face": {
+      "input": "bg"
+    },
+    "shade": {
+      "input": "shadowColor"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        72,
+        11,
+        256,
+        38
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          12,
+          22
+        ],
+        [
+          "L",
+          68,
+          22
+        ],
+        [
+          "L",
+          68,
+          77
+        ],
+        [
+          "L",
+          12,
+          77
+        ],
+        [
+          "Q",
+          1,
+          77,
+          7,
+          67
+        ],
+        [
+          "L",
+          15,
+          54
+        ],
+        [
+          "Q",
+          18,
+          49,
+          15,
+          44
+        ],
+        [
+          "L",
+          7,
+          32
+        ],
+        [
+          "Q",
+          1,
+          22,
+          12,
+          22
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "shade",
+      "opacity": 0.55
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          50,
+          60
+        ],
+        [
+          "L",
+          68,
+          60
+        ],
+        [
+          "L",
+          68,
+          77
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "shade",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          388,
+          22
+        ],
+        [
+          "L",
+          332,
+          22
+        ],
+        [
+          "L",
+          332,
+          77
+        ],
+        [
+          "L",
+          388,
+          77
+        ],
+        [
+          "Q",
+          399,
+          77,
+          393,
+          67
+        ],
+        [
+          "L",
+          385,
+          54
+        ],
+        [
+          "Q",
+          382,
+          49,
+          385,
+          44
+        ],
+        [
+          "L",
+          393,
+          32
+        ],
+        [
+          "Q",
+          399,
+          22,
+          388,
+          22
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "shade",
+      "opacity": 0.55
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          350,
+          60
+        ],
+        [
+          "L",
+          332,
+          60
+        ],
+        [
+          "L",
+          332,
+          77
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "shade",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          50,
+          60
+        ],
+        [
+          "L",
+          50,
+          15
+        ],
+        [
+          "Q",
+          50,
+          3,
+          62,
+          3
+        ],
+        [
+          "L",
+          338,
+          3
+        ],
+        [
+          "Q",
+          350,
+          3,
+          350,
+          15
+        ],
+        [
+          "L",
+          350,
+          60
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "face",
+      "opacity": 0.5,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          50,
+          60
+        ],
+        [
+          "L",
+          50,
+          15
+        ],
+        [
+          "Q",
+          50,
+          3,
+          62,
+          3
+        ],
+        [
+          "L",
+          338,
+          3
+        ],
+        [
+          "Q",
+          350,
+          3,
+          350,
+          15
+        ],
+        [
+          "L",
+          350,
+          60
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round"
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "ink"
+    }
+  ],
+  "anchors": {
+    "left": [
+      50,
+      31
+    ],
+    "right": [
+      350,
+      31
+    ]
+  }
+}

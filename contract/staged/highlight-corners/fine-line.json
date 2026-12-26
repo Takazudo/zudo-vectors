@@ -1,0 +1,161 @@
+{
+  "id": "highlight-corners",
+  "family": "fine-line",
+  "author": "Moya V011 (OpenAI Codex)",
+  "origin": "Original fine-line drawing of Corner ticks constructed from the batch 06 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "cornerLength",
+            "scale": 1,
+            "offset": 7
+          },
+          7
+        ],
+        [
+          "L",
+          7,
+          7
+        ],
+        [
+          "L",
+          7,
+          {
+            "input": "cornerLength",
+            "scale": 1,
+            "offset": 7
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.85,
+        "offset": 0
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "cornerLength",
+            "scale": 1,
+            "offset": 7
+          },
+          113
+        ],
+        [
+          "L",
+          7,
+          113
+        ],
+        [
+          "L",
+          7,
+          {
+            "input": "cornerLength",
+            "scale": -1,
+            "offset": 113
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.85,
+        "offset": 0
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "cornerLength",
+            "scale": -1,
+            "offset": 153
+          },
+          7
+        ],
+        [
+          "L",
+          153,
+          7
+        ],
+        [
+          "L",
+          153,
+          {
+            "input": "cornerLength",
+            "scale": 1,
+            "offset": 7
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.85,
+        "offset": 0
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "cornerLength",
+            "scale": -1,
+            "offset": 153
+          },
+          113
+        ],
+        [
+          "L",
+          153,
+          113
+        ],
+        [
+          "L",
+          153,
+          {
+            "input": "cornerLength",
+            "scale": -1,
+            "offset": 113
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.85,
+        "offset": 0
+      }
+    }
+  ],
+  "anchors": {
+    "start": [
+      7,
+      7
+    ],
+    "end": [
+      153,
+      113
+    ]
+  }
+}

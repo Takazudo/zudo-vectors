@@ -1,0 +1,243 @@
+{
+  "id": "ribbon-corner",
+  "family": "fine-line",
+  "author": "Moya V011 (OpenAI Codex)",
+  "origin": "Original fine-line drawing of Diagonal corner ribbon constructed from the batch 06 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "face": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        -53,
+        -15,
+        106,
+        30
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "position",
+            "cases": [
+              -119,
+              -119,
+              -77,
+              -77
+            ]
+          },
+          -21
+        ],
+        [
+          "L",
+          {
+            "input": "position",
+            "cases": [
+              119,
+              119,
+              77,
+              77
+            ]
+          },
+          -21
+        ],
+        [
+          "L",
+          {
+            "input": "position",
+            "cases": [
+              77,
+              77,
+              119,
+              119
+            ]
+          },
+          21
+        ],
+        [
+          "L",
+          {
+            "input": "position",
+            "cases": [
+              -77,
+              -77,
+              -119,
+              -119
+            ]
+          },
+          21
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "face",
+      "opacity": 0.23,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "position",
+            "cases": [
+              -119,
+              -119,
+              -77,
+              -77
+            ]
+          },
+          -21
+        ],
+        [
+          "L",
+          {
+            "input": "position",
+            "cases": [
+              119,
+              119,
+              77,
+              77
+            ]
+          },
+          -21
+        ],
+        [
+          "L",
+          {
+            "input": "position",
+            "cases": [
+              77,
+              77,
+              119,
+              119
+            ]
+          },
+          21
+        ],
+        [
+          "L",
+          {
+            "input": "position",
+            "cases": [
+              -77,
+              -77,
+              -119,
+              -119
+            ]
+          },
+          21
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 2,
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "position",
+            "cases": [
+              -114,
+              -114,
+              -82,
+              -82
+            ]
+          },
+          -16
+        ],
+        [
+          "L",
+          {
+            "input": "position",
+            "cases": [
+              -82,
+              -82,
+              -114,
+              -114
+            ]
+          },
+          16
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 2
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "fontSize": 20,
+      "content": [
+        "text"
+      ],
+      "fill": "ink"
+    }
+  ],
+  "transform": [
+    0.70710678,
+    {
+      "input": "position",
+      "cases": [
+        0.70710678,
+        -0.70710678,
+        -0.70710678,
+        0.70710678
+      ]
+    },
+    {
+      "input": "position",
+      "cases": [
+        -0.70710678,
+        0.70710678,
+        0.70710678,
+        -0.70710678
+      ]
+    },
+    0.70710678,
+    {
+      "input": "position",
+      "cases": [
+        72,
+        128,
+        72,
+        128
+      ]
+    },
+    {
+      "input": "position",
+      "cases": [
+        128,
+        128,
+        72,
+        72
+      ]
+    }
+  ],
+  "anchors": {
+    "left": [
+      -98,
+      0
+    ],
+    "right": [
+      98,
+      0
+    ]
+  }
+}

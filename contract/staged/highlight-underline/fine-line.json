@@ -1,0 +1,256 @@
+{
+  "id": "highlight-underline",
+  "family": "fine-line",
+  "author": "Moya V011 (OpenAI Codex)",
+  "origin": "Original fine-line drawing of Emphasis underline constructed from the batch 06 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          3,
+          {
+            "input": "thickness",
+            "scale": 0,
+            "offset": 20
+          }
+        ],
+        [
+          "L",
+          197.0,
+          {
+            "input": "thickness",
+            "scale": 0,
+            "offset": 20
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.75,
+        "offset": 0
+      },
+      "linecap": "butt",
+      "when": {
+        "input": "style",
+        "equals": "straight"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          3,
+          {
+            "input": "thickness",
+            "scale": 0,
+            "offset": 12
+          }
+        ],
+        [
+          "L",
+          197.0,
+          {
+            "input": "thickness",
+            "scale": 0,
+            "offset": 12
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.75,
+        "offset": 0
+      },
+      "linecap": "butt",
+      "when": {
+        "input": "style",
+        "equals": "double"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          3,
+          {
+            "input": "thickness",
+            "scale": 0,
+            "offset": 28
+          }
+        ],
+        [
+          "L",
+          197.0,
+          {
+            "input": "thickness",
+            "scale": 0,
+            "offset": 28
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.75,
+        "offset": 0
+      },
+      "linecap": "butt",
+      "when": {
+        "input": "style",
+        "equals": "double"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          3,
+          {
+            "input": "thickness",
+            "scale": 0,
+            "offset": 20
+          }
+        ],
+        [
+          "Q",
+          19.166666666666668,
+          {
+            "input": "thickness",
+            "scale": 0,
+            "offset": 32
+          },
+          35.333333333333336,
+          {
+            "input": "thickness",
+            "scale": 0,
+            "offset": 20
+          }
+        ],
+        [
+          "Q",
+          51.5,
+          {
+            "input": "thickness",
+            "scale": 0,
+            "offset": 8
+          },
+          67.66666666666667,
+          {
+            "input": "thickness",
+            "scale": 0,
+            "offset": 20
+          }
+        ],
+        [
+          "Q",
+          83.83333333333334,
+          {
+            "input": "thickness",
+            "scale": 0,
+            "offset": 32
+          },
+          100.0,
+          {
+            "input": "thickness",
+            "scale": 0,
+            "offset": 20
+          }
+        ],
+        [
+          "Q",
+          116.16666666666667,
+          {
+            "input": "thickness",
+            "scale": 0,
+            "offset": 8
+          },
+          132.33333333333334,
+          {
+            "input": "thickness",
+            "scale": 0,
+            "offset": 20
+          }
+        ],
+        [
+          "Q",
+          148.5,
+          {
+            "input": "thickness",
+            "scale": 0,
+            "offset": 32
+          },
+          164.66666666666669,
+          {
+            "input": "thickness",
+            "scale": 0,
+            "offset": 20
+          }
+        ],
+        [
+          "Q",
+          180.83333333333334,
+          {
+            "input": "thickness",
+            "scale": 0,
+            "offset": 8
+          },
+          197.0,
+          {
+            "input": "thickness",
+            "scale": 0,
+            "offset": 20
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.75,
+        "offset": 0
+      },
+      "linecap": "butt",
+      "when": {
+        "input": "style",
+        "equals": "wave"
+      }
+    }
+  ],
+  "anchors": {
+    "start": [
+      3,
+      {
+        "input": "style",
+        "cases": [
+          20,
+          20,
+          12
+        ]
+      }
+    ],
+    "end": [
+      197,
+      {
+        "input": "style",
+        "cases": [
+          20,
+          20,
+          12
+        ]
+      }
+    ]
+  }
+}

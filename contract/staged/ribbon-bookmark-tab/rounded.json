@@ -1,0 +1,217 @@
+{
+  "id": "ribbon-bookmark-tab",
+  "family": "rounded",
+  "author": "Moya V011 (OpenAI Codex)",
+  "origin": "Original rounded drawing of Bookmark pennant constructed from the batch 06 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "face": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        13,
+        23,
+        54,
+        74
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          4,
+          15
+        ],
+        [
+          "Q",
+          4,
+          3,
+          16,
+          3
+        ],
+        [
+          "L",
+          64,
+          3
+        ],
+        [
+          "Q",
+          76,
+          3,
+          76,
+          15
+        ],
+        [
+          "L",
+          76,
+          146
+        ],
+        [
+          "Q",
+          76,
+          155,
+          68,
+          155
+        ],
+        [
+          "L",
+          46,
+          {
+            "input": "pointDepth",
+            "scale": -1,
+            "offset": 155
+          }
+        ],
+        [
+          "Q",
+          40,
+          {
+            "input": "pointDepth",
+            "scale": -1,
+            "offset": 152
+          },
+          34,
+          {
+            "input": "pointDepth",
+            "scale": -1,
+            "offset": 155
+          }
+        ],
+        [
+          "L",
+          12,
+          155
+        ],
+        [
+          "Q",
+          4,
+          155,
+          4,
+          146
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "face",
+      "opacity": 0.5,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          4,
+          15
+        ],
+        [
+          "Q",
+          4,
+          3,
+          16,
+          3
+        ],
+        [
+          "L",
+          64,
+          3
+        ],
+        [
+          "Q",
+          76,
+          3,
+          76,
+          15
+        ],
+        [
+          "L",
+          76,
+          146
+        ],
+        [
+          "Q",
+          76,
+          155,
+          68,
+          155
+        ],
+        [
+          "L",
+          46,
+          {
+            "input": "pointDepth",
+            "scale": -1,
+            "offset": 155
+          }
+        ],
+        [
+          "Q",
+          40,
+          {
+            "input": "pointDepth",
+            "scale": -1,
+            "offset": 152
+          },
+          34,
+          {
+            "input": "pointDepth",
+            "scale": -1,
+            "offset": 155
+          }
+        ],
+        [
+          "L",
+          12,
+          155
+        ],
+        [
+          "Q",
+          4,
+          155,
+          4,
+          146
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round"
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "ink"
+    }
+  ],
+  "anchors": {
+    "left": [
+      4,
+      60
+    ],
+    "right": [
+      76,
+      60
+    ]
+  }
+}
