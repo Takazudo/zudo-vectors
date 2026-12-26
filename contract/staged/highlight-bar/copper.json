@@ -62,8 +62,26 @@
         "scale": 1,
         "offset": 0
       },
+      "fill": "ink",
+      "opacity": 0.25
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 0,
+      "width": 300,
+      "height": {
+        "input": "height",
+        "scale": 1,
+        "offset": 0
+      },
+      "rx": {
+        "input": "borderRadius",
+        "scale": 1,
+        "offset": 0
+      },
       "fill": "base",
-      "opacity": 0.19
+      "opacity": 0.48
     },
     {
       "kind": "rect",

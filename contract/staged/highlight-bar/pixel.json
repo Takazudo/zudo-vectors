@@ -79,8 +79,44 @@
       },
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "borderRadius",
+        "cases": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          3,
+          4,
+          4,
+          5
+        ]
+      },
+      "y": 0,
+      "width": {
+        "input": "borderRadius",
+        "cases": [
+          300,
+          300,
+          298,
+          298,
+          296,
+          294,
+          292,
+          292,
+          290
+        ]
+      },
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18
+      "opacity": 0.48
     },
     {
       "kind": "rect",
@@ -163,8 +199,48 @@
       },
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "borderRadius",
+        "cases": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          3,
+          4,
+          4,
+          5
+        ]
+      },
+      "y": {
+        "input": "height",
+        "scale": 1,
+        "offset": -1
+      },
+      "width": {
+        "input": "borderRadius",
+        "cases": [
+          300,
+          300,
+          298,
+          298,
+          296,
+          294,
+          292,
+          292,
+          290
+        ]
+      },
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18
+      "opacity": 0.48
     },
     {
       "kind": "rect",
@@ -251,8 +327,44 @@
       },
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "borderRadius",
+        "cases": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          3,
+          3
+        ]
+      },
+      "y": 1,
+      "width": {
+        "input": "borderRadius",
+        "cases": [
+          300,
+          300,
+          300,
+          300,
+          298,
+          298,
+          296,
+          294,
+          294
+        ]
+      },
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18
+      "opacity": 0.48
     },
     {
       "kind": "rect",
@@ -335,8 +447,48 @@
       },
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "borderRadius",
+        "cases": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          3,
+          3
+        ]
+      },
+      "y": {
+        "input": "height",
+        "scale": 1,
+        "offset": -2
+      },
+      "width": {
+        "input": "borderRadius",
+        "cases": [
+          300,
+          300,
+          300,
+          300,
+          298,
+          298,
+          296,
+          294,
+          294
+        ]
+      },
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18
+      "opacity": 0.48
     },
     {
       "kind": "rect",
@@ -423,8 +575,44 @@
       },
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "borderRadius",
+        "cases": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ]
+      },
+      "y": 2,
+      "width": {
+        "input": "borderRadius",
+        "cases": [
+          300,
+          300,
+          300,
+          300,
+          300,
+          298,
+          298,
+          296,
+          296
+        ]
+      },
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18
+      "opacity": 0.48
     },
     {
       "kind": "rect",
@@ -507,8 +695,48 @@
       },
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "borderRadius",
+        "cases": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ]
+      },
+      "y": {
+        "input": "height",
+        "scale": 1,
+        "offset": -3
+      },
+      "width": {
+        "input": "borderRadius",
+        "cases": [
+          300,
+          300,
+          300,
+          300,
+          300,
+          298,
+          298,
+          296,
+          296
+        ]
+      },
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18
+      "opacity": 0.48
     },
     {
       "kind": "rect",
@@ -595,8 +823,44 @@
       },
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "borderRadius",
+        "cases": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "y": 3,
+      "width": {
+        "input": "borderRadius",
+        "cases": [
+          300,
+          300,
+          300,
+          300,
+          300,
+          300,
+          298,
+          298,
+          298
+        ]
+      },
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18
+      "opacity": 0.48
     },
     {
       "kind": "rect",
@@ -679,8 +943,48 @@
       },
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "borderRadius",
+        "cases": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "y": {
+        "input": "height",
+        "scale": 1,
+        "offset": -4
+      },
+      "width": {
+        "input": "borderRadius",
+        "cases": [
+          300,
+          300,
+          300,
+          300,
+          300,
+          300,
+          298,
+          298,
+          298
+        ]
+      },
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18
+      "opacity": 0.48
     },
     {
       "kind": "rect",
@@ -767,8 +1071,44 @@
       },
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "borderRadius",
+        "cases": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "y": 4,
+      "width": {
+        "input": "borderRadius",
+        "cases": [
+          300,
+          300,
+          300,
+          300,
+          300,
+          300,
+          300,
+          300,
+          298
+        ]
+      },
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18
+      "opacity": 0.48
     },
     {
       "kind": "rect",
@@ -851,8 +1191,48 @@
       },
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "borderRadius",
+        "cases": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "y": {
+        "input": "height",
+        "scale": 1,
+        "offset": -5
+      },
+      "width": {
+        "input": "borderRadius",
+        "cases": [
+          300,
+          300,
+          300,
+          300,
+          300,
+          300,
+          300,
+          300,
+          298
+        ]
+      },
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18
+      "opacity": 0.48
     },
     {
       "kind": "rect",
@@ -939,8 +1319,44 @@
       },
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "borderRadius",
+        "cases": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "y": 5,
+      "width": {
+        "input": "borderRadius",
+        "cases": [
+          300,
+          300,
+          300,
+          300,
+          300,
+          300,
+          300,
+          300,
+          300
+        ]
+      },
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18
+      "opacity": 0.48
     },
     {
       "kind": "rect",
@@ -1023,8 +1439,48 @@
       },
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "borderRadius",
+        "cases": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "y": {
+        "input": "height",
+        "scale": 1,
+        "offset": -6
+      },
+      "width": {
+        "input": "borderRadius",
+        "cases": [
+          300,
+          300,
+          300,
+          300,
+          300,
+          300,
+          300,
+          300,
+          300
+        ]
+      },
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18
+      "opacity": 0.48
     },
     {
       "kind": "rect",
@@ -1111,8 +1567,44 @@
       },
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "borderRadius",
+        "cases": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "y": 6,
+      "width": {
+        "input": "borderRadius",
+        "cases": [
+          300,
+          300,
+          300,
+          300,
+          300,
+          300,
+          300,
+          300,
+          300
+        ]
+      },
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18
+      "opacity": 0.48
     },
     {
       "kind": "rect",
@@ -1195,8 +1687,48 @@
       },
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "borderRadius",
+        "cases": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "y": {
+        "input": "height",
+        "scale": 1,
+        "offset": -7
+      },
+      "width": {
+        "input": "borderRadius",
+        "cases": [
+          300,
+          300,
+          300,
+          300,
+          300,
+          300,
+          300,
+          300,
+          300
+        ]
+      },
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18
+      "opacity": 0.48
     },
     {
       "kind": "rect",
@@ -1283,8 +1815,44 @@
       },
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "borderRadius",
+        "cases": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "y": 7,
+      "width": {
+        "input": "borderRadius",
+        "cases": [
+          300,
+          300,
+          300,
+          300,
+          300,
+          300,
+          300,
+          300,
+          300
+        ]
+      },
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18
+      "opacity": 0.48
     },
     {
       "kind": "rect",
@@ -1367,8 +1935,48 @@
       },
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "borderRadius",
+        "cases": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "y": {
+        "input": "height",
+        "scale": 1,
+        "offset": -8
+      },
+      "width": {
+        "input": "borderRadius",
+        "cases": [
+          300,
+          300,
+          300,
+          300,
+          300,
+          300,
+          300,
+          300,
+          300
+        ]
+      },
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18
+      "opacity": 0.48
     },
     {
       "kind": "rect",
@@ -1429,8 +2037,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 17
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 8,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 17
@@ -1471,8 +2093,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 18
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 9,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 18
@@ -1513,8 +2149,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 19
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 10,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 19
@@ -1555,8 +2205,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 20
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 11,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 20
@@ -1597,8 +2261,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 21
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 12,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 21
@@ -1639,8 +2317,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 22
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 13,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 22
@@ -1681,8 +2373,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 23
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 14,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 23
@@ -1723,8 +2429,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 24
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 15,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 24
@@ -1765,8 +2485,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 25
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 16,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 25
@@ -1807,8 +2541,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 26
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 17,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 26
@@ -1849,8 +2597,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 27
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 18,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 27
@@ -1891,8 +2653,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 28
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 19,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 28
@@ -1933,8 +2709,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 29
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 20,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 29
@@ -1975,8 +2765,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 30
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 21,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 30
@@ -2017,8 +2821,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 31
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 22,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 31
@@ -2059,8 +2877,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 32
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 23,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 32
@@ -2101,8 +2933,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 33
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 24,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 33
@@ -2143,8 +2989,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 34
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 25,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 34
@@ -2185,8 +3045,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 35
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 26,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 35
@@ -2227,8 +3101,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 36
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 27,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 36
@@ -2269,8 +3157,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 37
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 28,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 37
@@ -2311,8 +3213,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 38
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 29,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 38
@@ -2353,8 +3269,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 39
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 30,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 39
@@ -2395,8 +3325,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 40
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 31,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 40
@@ -2437,8 +3381,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 41
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 32,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 41
@@ -2479,8 +3437,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 42
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 33,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 42
@@ -2521,8 +3493,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 43
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 34,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 43
@@ -2563,8 +3549,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 44
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 35,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 44
@@ -2605,8 +3605,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 45
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 36,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 45
@@ -2647,8 +3661,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 46
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 37,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 46
@@ -2689,8 +3717,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 47
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 38,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 47
@@ -2731,8 +3773,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 48
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 39,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 48
@@ -2773,8 +3829,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 49
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 40,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 49
@@ -2815,8 +3885,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 50
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 41,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 50
@@ -2857,8 +3941,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 51
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 42,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 51
@@ -2899,8 +3997,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 52
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 43,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 52
@@ -2941,8 +4053,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 53
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 44,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 53
@@ -2983,8 +4109,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 54
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 45,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 54
@@ -3025,8 +4165,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 55
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 46,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 55
@@ -3067,8 +4221,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 56
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 47,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 56
@@ -3109,8 +4277,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 57
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 48,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 57
@@ -3151,8 +4333,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 58
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 49,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 58
@@ -3193,8 +4389,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 59
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 50,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 59
@@ -3235,8 +4445,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 60
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 51,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 60
@@ -3277,8 +4501,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 61
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 52,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 61
@@ -3319,8 +4557,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 62
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 53,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 62
@@ -3361,8 +4613,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 63
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 54,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 63
@@ -3403,8 +4669,22 @@
       "width": 300,
       "height": 1,
       "rx": 0,
+      "fill": "ink",
+      "opacity": 0.25,
+      "when": {
+        "input": "height",
+        "atLeast": 64
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 55,
+      "width": 300,
+      "height": 1,
+      "rx": 0,
       "fill": "base",
-      "opacity": 0.18,
+      "opacity": 0.48,
       "when": {
         "input": "height",
         "atLeast": 64

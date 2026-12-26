@@ -67,6 +67,31 @@
       "x": {
         "input": "direction",
         "cases": [
+          -89,
+          -34,
+          -89,
+          -34
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": -1
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
           -87,
           -34,
           -87,
@@ -92,9 +117,34 @@
       "x": {
         "input": "direction",
         "cases": [
-          -84,
+          -85,
+          -33,
+          -85,
+          -33
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": -1
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          -83,
           -32,
-          -84,
+          -83,
           -32
         ]
       },
@@ -117,9 +167,34 @@
       "x": {
         "input": "direction",
         "cases": [
-          -80,
+          -81,
+          -32,
+          -81,
+          -32
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": 0
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          -79,
           -31,
-          -80,
+          -79,
           -31
         ]
       },
@@ -142,9 +217,9 @@
       "x": {
         "input": "direction",
         "cases": [
-          -76,
+          -77,
           -30,
-          -76,
+          -77,
           -30
         ]
       },
@@ -167,9 +242,34 @@
       "x": {
         "input": "direction",
         "cases": [
-          -72,
+          -75,
+          -30,
+          -75,
+          -30
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": 1
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          -73,
           -29,
-          -72,
+          -73,
           -29
         ]
       },
@@ -192,10 +292,60 @@
       "x": {
         "input": "direction",
         "cases": [
-          -68,
+          -71,
           -28,
-          -68,
+          -71,
           -28
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": 2
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          -69,
+          -28,
+          -69,
+          -28
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": 2
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          -67,
+          -27,
+          -67,
+          -27
         ]
       },
       "y": {
@@ -242,9 +392,34 @@
       "x": {
         "input": "direction",
         "cases": [
-          -61,
+          -64,
+          -26,
+          -64,
+          -26
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": 2
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          -62,
           -25,
-          -61,
+          -62,
           -25
         ]
       },
@@ -267,9 +442,34 @@
       "x": {
         "input": "direction",
         "cases": [
-          -57,
+          -60,
+          -25,
+          -60,
+          -25
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": 2
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          -58,
           -24,
-          -57,
+          -58,
           -24
         ]
       },
@@ -292,9 +492,59 @@
       "x": {
         "input": "direction",
         "cases": [
+          -56,
+          -23,
+          -56,
+          -23
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": 1
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
           -54,
+          -23,
+          -54,
+          -23
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": 0
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          -52,
           -22,
-          -54,
+          -52,
           -22
         ]
       },
@@ -342,6 +592,31 @@
       "x": {
         "input": "direction",
         "cases": [
+          -48,
+          -21,
+          -48,
+          -21
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": -2
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
           -46,
           -20,
           -46,
@@ -351,7 +626,32 @@
       "y": {
         "input": "thickness",
         "scale": -0.5,
-        "offset": -2
+        "offset": -3
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          -44,
+          -19,
+          -44,
+          -19
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": -3
       },
       "width": 5,
       "height": {
@@ -392,9 +692,9 @@
       "x": {
         "input": "direction",
         "cases": [
-          -38,
+          -40,
           -18,
-          -38,
+          -40,
           -18
         ]
       },
@@ -417,9 +717,59 @@
       "x": {
         "input": "direction",
         "cases": [
-          -35,
+          -38,
+          -17,
+          -38,
+          -17
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": -6
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          -36,
+          -17,
+          -36,
+          -17
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": -6
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          -34,
           -16,
-          -35,
+          -34,
           -16
         ]
       },
@@ -442,9 +792,9 @@
       "x": {
         "input": "direction",
         "cases": [
-          -31,
+          -32,
           -15,
-          -31,
+          -32,
           -15
         ]
       },
@@ -467,9 +817,34 @@
       "x": {
         "input": "direction",
         "cases": [
-          -27,
+          -30,
+          -15,
+          -30,
+          -15
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": -7
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          -28,
           -14,
-          -27,
+          -28,
           -14
         ]
       },
@@ -492,9 +867,59 @@
       "x": {
         "input": "direction",
         "cases": [
+          -26,
+          -13,
+          -26,
+          -13
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": -7
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
           -24,
+          -13,
+          -24,
+          -13
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": -7
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          -22,
           -12,
-          -24,
+          -22,
           -12
         ]
       },
@@ -542,6 +967,31 @@
       "x": {
         "input": "direction",
         "cases": [
+          -18,
+          -11,
+          -18,
+          -11
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": -6
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
           -16,
           -10,
           -16,
@@ -552,6 +1002,31 @@
         "input": "thickness",
         "scale": -0.5,
         "offset": -5
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          -14,
+          -9,
+          -14,
+          -9
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": -4
       },
       "width": 5,
       "height": {
@@ -592,6 +1067,31 @@
       "x": {
         "input": "direction",
         "cases": [
+          -10,
+          -8,
+          -10,
+          -8
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": -2
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
           -8,
           -8,
           -8,
@@ -602,6 +1102,31 @@
         "input": "thickness",
         "scale": -0.5,
         "offset": -1
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          -7,
+          -7,
+          -7,
+          -7
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": 0
       },
       "width": 5,
       "height": {
@@ -642,6 +1167,31 @@
       "x": {
         "input": "direction",
         "cases": [
+          -3,
+          -6,
+          -3,
+          -6
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": 2
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
           -1,
           -5,
           -1,
@@ -652,6 +1202,31 @@
         "input": "thickness",
         "scale": -0.5,
         "offset": 3
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          1,
+          -4,
+          1,
+          -4
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": 4
       },
       "width": 5,
       "height": {
@@ -692,9 +1267,34 @@
       "x": {
         "input": "direction",
         "cases": [
-          6,
+          5,
+          -3,
+          5,
+          -3
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": 5
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          7,
           -2,
-          6,
+          7,
           -2
         ]
       },
@@ -717,9 +1317,34 @@
       "x": {
         "input": "direction",
         "cases": [
-          10,
+          9,
+          -2,
+          9,
+          -2
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": 5
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          11,
           -1,
-          10,
+          11,
           -1
         ]
       },
@@ -742,9 +1367,9 @@
       "x": {
         "input": "direction",
         "cases": [
-          14,
+          13,
           0,
-          14,
+          13,
           0
         ]
       },
@@ -767,9 +1392,34 @@
       "x": {
         "input": "direction",
         "cases": [
-          18,
+          15,
+          0,
+          15,
+          0
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": 5
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          17,
           1,
-          18,
+          17,
           1
         ]
       },
@@ -792,10 +1442,60 @@
       "x": {
         "input": "direction",
         "cases": [
+          19,
+          2,
+          19,
+          2
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": 4
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
           21,
           2,
           21,
           2
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": 4
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          23,
+          3,
+          23,
+          3
         ]
       },
       "y": {
@@ -842,10 +1542,60 @@
       "x": {
         "input": "direction",
         "cases": [
+          27,
+          4,
+          27,
+          4
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": 1
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
           29,
           5,
           29,
           5
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": 1
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          31,
+          6,
+          31,
+          6
         ]
       },
       "y": {
@@ -892,9 +1642,34 @@
       "x": {
         "input": "direction",
         "cases": [
-          36,
+          35,
+          7,
+          35,
+          7
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": -2
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          37,
           8,
-          36,
+          37,
           8
         ]
       },
@@ -917,9 +1692,34 @@
       "x": {
         "input": "direction",
         "cases": [
-          40,
+          39,
+          8,
+          39,
+          8
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": -3
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          41,
           9,
-          40,
+          41,
           9
         ]
       },
@@ -942,10 +1742,60 @@
       "x": {
         "input": "direction",
         "cases": [
-          44,
+          43,
           10,
-          44,
+          43,
           10
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": -4
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          45,
+          10,
+          45,
+          10
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": -4
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          46,
+          11,
+          46,
+          11
         ]
       },
       "y": {
@@ -992,9 +1842,9 @@
       "x": {
         "input": "direction",
         "cases": [
-          52,
+          50,
           12,
-          52,
+          50,
           12
         ]
       },
@@ -1017,9 +1867,59 @@
       "x": {
         "input": "direction",
         "cases": [
-          55,
+          52,
+          13,
+          52,
+          13
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": -4
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          54,
+          13,
+          54,
+          13
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": -4
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          56,
           14,
-          55,
+          56,
           14
         ]
       },
@@ -1042,9 +1942,9 @@
       "x": {
         "input": "direction",
         "cases": [
-          59,
+          58,
           15,
-          59,
+          58,
           15
         ]
       },
@@ -1067,9 +1967,34 @@
       "x": {
         "input": "direction",
         "cases": [
-          63,
+          60,
+          15,
+          60,
+          15
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": -3
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          62,
           16,
-          63,
+          62,
           16
         ]
       },
@@ -1092,10 +2017,10 @@
       "x": {
         "input": "direction",
         "cases": [
-          66,
-          18,
-          66,
-          18
+          64,
+          17,
+          64,
+          17
         ]
       },
       "y": {
@@ -1117,9 +2042,84 @@
       "x": {
         "input": "direction",
         "cases": [
+          66,
+          17,
+          66,
+          17
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": -2
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          68,
+          18,
+          68,
+          18
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": -1
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
           70,
           19,
           70,
+          19
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": -1
+      },
+      "width": 5,
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          72,
+          19,
+          72,
           19
         ]
       },

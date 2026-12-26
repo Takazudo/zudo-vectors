@@ -23,7 +23,11 @@
           -53
         ]
       },
-      -19
+      {
+        "input": "thickness",
+        "scale": -1,
+        "offset": -16
+      }
     ],
     "tip": [
       {
