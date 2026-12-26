@@ -19,14 +19,14 @@
         21,
         {
           "input": "height",
-          "scale": 0.1875,
-          "offset": -2
+          "scale": 0.21875,
+          "offset": -3
         },
         258,
         {
           "input": "height",
-          "scale": 0.625,
-          "offset": 4
+          "scale": 0.5625,
+          "offset": 6
         }
       ]
     }
