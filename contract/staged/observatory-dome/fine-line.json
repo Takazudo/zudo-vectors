@@ -1,0 +1,417 @@
+{
+  "id": "observatory-dome",
+  "family": "fine-line",
+  "author": "OpenAI Codex (Moya V029)",
+  "origin": "Original fine-line architectural drawing of Open observatory dome from the batch 15 written brief.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "base": [
+      180.0,
+      291.4
+    ],
+    "lens": [
+      291.6,
+      24.8
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          147,
+          159
+        ],
+        [
+          "L",
+          227,
+          91
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 8,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          180.0,
+          104.0
+        ],
+        [
+          "L",
+          274.0,
+          12.0
+        ],
+        [
+          "L",
+          310.0,
+          46.0
+        ],
+        [
+          "L",
+          205.0,
+          126.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          261.0,
+          25.0
+        ],
+        [
+          "L",
+          278.0,
+          7.0
+        ],
+        [
+          "L",
+          321.0,
+          49.0
+        ],
+        [
+          "L",
+          304.0,
+          66.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          233,
+          57
+        ],
+        [
+          "L",
+          264,
+          88
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          37,
+          180
+        ],
+        [
+          "Q",
+          43,
+          63,
+          147,
+          47
+        ],
+        [
+          "L",
+          154,
+          180
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          197,
+          180
+        ],
+        [
+          "L",
+          263,
+          102
+        ],
+        [
+          "Q",
+          315,
+          123,
+          322,
+          180
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          84,
+          178
+        ],
+        [
+          "Q",
+          94,
+          99,
+          134,
+          68
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          39.0,
+          193.0
+        ],
+        [
+          "L",
+          321.0,
+          193.0
+        ],
+        [
+          "L",
+          321.0,
+          292.0
+        ],
+        [
+          "L",
+          39.0,
+          292.0
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          154,
+          297
+        ],
+        [
+          "L",
+          154,
+          244.48
+        ],
+        [
+          "C",
+          154,
+          210.68,
+          206,
+          210.68,
+          206,
+          244.48
+        ],
+        [
+          "L",
+          206,
+          297
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          70.0,
+          218.0
+        ],
+        [
+          "L",
+          95.0,
+          218.0
+        ],
+        [
+          "L",
+          95.0,
+          258.0
+        ],
+        [
+          "L",
+          70.0,
+          258.0
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          111.0,
+          218.0
+        ],
+        [
+          "L",
+          136.0,
+          218.0
+        ],
+        [
+          "L",
+          136.0,
+          258.0
+        ],
+        [
+          "L",
+          111.0,
+          258.0
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          224.0,
+          218.0
+        ],
+        [
+          "L",
+          249.0,
+          218.0
+        ],
+        [
+          "L",
+          249.0,
+          258.0
+        ],
+        [
+          "L",
+          224.0,
+          258.0
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          265.0,
+          218.0
+        ],
+        [
+          "L",
+          290.0,
+          218.0
+        ],
+        [
+          "L",
+          290.0,
+          258.0
+        ],
+        [
+          "L",
+          265.0,
+          258.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          25.0,
+          179.0
+        ],
+        [
+          "L",
+          335.0,
+          179.0
+        ],
+        [
+          "L",
+          335.0,
+          197.0
+        ],
+        [
+          "L",
+          25.0,
+          197.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          24.0,
+          285.0
+        ],
+        [
+          "L",
+          336.0,
+          285.0
+        ],
+        [
+          "L",
+          336.0,
+          298.0
+        ],
+        [
+          "L",
+          24.0,
+          298.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    }
+  ]
+}

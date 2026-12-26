@@ -1,0 +1,557 @@
+{
+  "id": "water-tower",
+  "family": "rounded",
+  "author": "OpenAI Codex (Moya V029)",
+  "origin": "Original rounded architectural drawing of Elevated water tank from the batch 15 written brief.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "foot": [
+      130.0,
+      401.8
+    ],
+    "tank": [
+      132.6,
+      98.4
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          28,
+          394
+        ],
+        [
+          "L",
+          65.0,
+          160
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 12.6,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          91,
+          394
+        ],
+        [
+          "L",
+          105.32,
+          160
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 12.6,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          169,
+          394
+        ],
+        [
+          "L",
+          155.24,
+          160
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 12.6,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          232,
+          394
+        ],
+        [
+          "L",
+          195.56,
+          160
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 12.6,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          58,
+          176
+        ],
+        [
+          "L",
+          215,
+          282
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 9,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          202,
+          176
+        ],
+        [
+          "L",
+          45,
+          282
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 9,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          45,
+          282
+        ],
+        [
+          "L",
+          230,
+          388
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 9,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          215,
+          282
+        ],
+        [
+          "L",
+          30,
+          388
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 9,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          14.0,
+          398.94
+        ],
+        [
+          "Q",
+          14,
+          394,
+          28.0,
+          394.0
+        ],
+        [
+          "L",
+          232.0,
+          394.0
+        ],
+        [
+          "Q",
+          246,
+          394,
+          246.0,
+          398.94
+        ],
+        [
+          "L",
+          246.0,
+          402.06
+        ],
+        [
+          "Q",
+          246,
+          407,
+          232.0,
+          407.0
+        ],
+        [
+          "L",
+          28.0,
+          407.0
+        ],
+        [
+          "Q",
+          14,
+          407,
+          14.0,
+          402.06
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          46.0,
+          54.0
+        ],
+        [
+          "Q",
+          32,
+          54,
+          44.72,
+          48.16
+        ],
+        [
+          "L",
+          117.28,
+          14.84
+        ],
+        [
+          "Q",
+          130,
+          9,
+          142.72,
+          14.84
+        ],
+        [
+          "L",
+          215.28,
+          48.16
+        ],
+        [
+          "Q",
+          228,
+          54,
+          214.0,
+          54.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 9,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          34.0,
+          78.0
+        ],
+        [
+          "Q",
+          34,
+          64,
+          48.0,
+          64.0
+        ],
+        [
+          "L",
+          212.0,
+          64.0
+        ],
+        [
+          "Q",
+          226,
+          64,
+          226.0,
+          78.0
+        ],
+        [
+          "L",
+          226.0,
+          131.0
+        ],
+        [
+          "Q",
+          226,
+          145,
+          214.56,
+          153.07
+        ],
+        [
+          "L",
+          186.44,
+          172.93
+        ],
+        [
+          "Q",
+          175,
+          181,
+          161.0,
+          181.0
+        ],
+        [
+          "L",
+          99.0,
+          181.0
+        ],
+        [
+          "Q",
+          85,
+          181,
+          73.56,
+          172.93
+        ],
+        [
+          "L",
+          45.44,
+          153.07
+        ],
+        [
+          "Q",
+          34,
+          145,
+          34.0,
+          131.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 9,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          24.0,
+          65.56
+        ],
+        [
+          "Q",
+          24,
+          61,
+          38.0,
+          61.0
+        ],
+        [
+          "L",
+          222.0,
+          61.0
+        ],
+        [
+          "Q",
+          236,
+          61,
+          236.0,
+          65.56
+        ],
+        [
+          "L",
+          236.0,
+          68.44
+        ],
+        [
+          "Q",
+          236,
+          73,
+          222.0,
+          73.0
+        ],
+        [
+          "L",
+          38.0,
+          73.0
+        ],
+        [
+          "Q",
+          24,
+          73,
+          24.0,
+          68.44
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          24.0,
+          144.56
+        ],
+        [
+          "Q",
+          24,
+          140,
+          38.0,
+          140.0
+        ],
+        [
+          "L",
+          222.0,
+          140.0
+        ],
+        [
+          "Q",
+          236,
+          140,
+          236.0,
+          144.56
+        ],
+        [
+          "L",
+          236.0,
+          147.44
+        ],
+        [
+          "Q",
+          236,
+          152,
+          222.0,
+          152.0
+        ],
+        [
+          "L",
+          38.0,
+          152.0
+        ],
+        [
+          "Q",
+          24,
+          152,
+          24.0,
+          147.44
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          58,
+          77
+        ],
+        [
+          "L",
+          58,
+          136
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 9,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          106,
+          77
+        ],
+        [
+          "L",
+          106,
+          136
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 9,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          154,
+          77
+        ],
+        [
+          "L",
+          154,
+          136
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 9,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          202,
+          77
+        ],
+        [
+          "L",
+          202,
+          136
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 9,
+      "linejoin": "round",
+      "linecap": "round"
+    }
+  ]
+}
