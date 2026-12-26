@@ -30,6 +30,10 @@ def scenes():
     # Share the exact review scene and palette. Omit raster and optical checks.
     source = (TOOLS / 'review/render.js').read_text().split('// A transformed stroke')[0]
     source = source.replace('../contract/geometry.js', './geometry.js')
+    replay = 'import { glyphMarkup, validatePlan } from "./lettering-replay.js";\n'
+    source = source.replace('import { reviewLettering } from "./lettering/node.js";\n', '')
+    source = source.replace('./lettering/replay.js', './lettering-replay.js')
+    source = source[:source.index('export function checkText')] + source[source.index('export function scene'):]
     layout = (TOOLS / 'review/layout.js').read_text()
     source = source.replace('import { layout, pinnedFace } from "./layout.js";', layout)
     palette = source[source.index('const darkColors'):source.index('const bare')]
@@ -37,7 +41,7 @@ def scenes():
     scene = source[source.index('export function scene'):]
     outlines = (TEMPLATES / 'outlines.js').read_text()
     source = source.replace('function type(', 'function measure(') + outlines
-    browser = ('import {escapeXML} from "./geometry.js";\n' + layout + palette + wrap +
+    browser = ('import {escapeXML} from "./geometry.js";\n' + replay + layout + palette + wrap +
                (TEMPLATES / 'browser-text.js').read_text() + outlines + scene)
     return {'node-scene.js': source, 'browser-scene.js': browser}
 
@@ -60,6 +64,17 @@ def compile_package(probe=None):
     files, exports = scenes(), {}
     for name in ('geometry.js', 'controls.js'):
         files[name] = (TOOLS / 'contract' / name).read_text()
+    files.update(json.loads(subprocess.check_output(['node', 'tools/review/lettering/build.js'], cwd=ROOT)))
+    files['lettering-replay.js'] = (TOOLS / 'review/lettering/replay.js').read_text()
+    files['browser-prepare.js'] = (TEMPLATES / 'browser-prepare.js').read_text()
+    files['node-prepare.js'] = """let engine;
+export async function shape(r, signal) {
+  const {load} = await import('./lettering-worker.js');
+  const ready = await (engine ??= load());
+  signal?.throwIfAborted();
+  return ready(r);
+}
+"""
     files['search.js'] = (ROOT / 'site/search.js').read_text()
 
     def module(path, js, types):
@@ -75,6 +90,10 @@ def compile_package(probe=None):
     module('build', (TEMPLATES / 'build.js').read_text(), (TEMPLATES / 'build.d.ts').read_text())
     module('svg', (TEMPLATES / 'svg.js').read_text()
            .replace('../review/render.js', '#scene').replace('../contract/geometry.js', './geometry.js'), (TEMPLATES / 'svg.d.ts').read_text())
+    module('lettering', (TEMPLATES / 'lettering.js').read_text()
+           .replace('./node-prepare.js', '#prepare').replace('../review/lettering/replay.js', './lettering-replay.js'),
+           (TEMPLATES / 'lettering.d.ts').read_text())
+    exports['./lettering-worker.js'] = './lettering-worker.js'
     # Only Node build tools should resolve the graph of all promoted leaves.
     exports['./build'] = {'node': exports['./build']}
     loaders = ['export const loaders = {']
@@ -106,9 +125,10 @@ def compile_package(probe=None):
                     bugs=dict(url='https://github.com/Takazudo/zudo-vectors/issues'),
                     type='module', license='MIT', sideEffects=False,
                     dependencies={'@resvg/resvg-js': '2.6.2'},
-                    imports={'#scene': {'node': './node-scene.js', 'default': './browser-scene.js'}},
+                    imports={'#prepare': {'node': './node-prepare.js', 'default': './browser-prepare.js'},
+                             '#scene': {'node': './node-scene.js', 'default': './browser-scene.js'}},
                     # npm evaluates each entry against the whole tree: over 7,000 literal paths took over a minute.
-                    files=['*.js', '*.d.ts', 'styles'], exports=dict(sorted(exports.items())))
+                    files=['*.js', '*.d.ts', 'styles', 'lettering-*.txt', 'lettering-PROVENANCE.json'], exports=dict(sorted(exports.items())))
     if probe is not None:
         manifest.update(version='0.0.0-fixture.0', description='Synthetic consumer test only')
     files['package.json'] = json.dumps(manifest, indent=2) + '\n'

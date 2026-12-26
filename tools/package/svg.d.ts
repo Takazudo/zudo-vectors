@@ -32,6 +32,21 @@ export type Geometry = {
       {
         readonly kind: "inner" | "negative" | "text";
         readonly box: Box;
+        readonly arc?: {
+          readonly center: Point;
+          readonly inner: number;
+          readonly outer: number;
+          readonly start: number;
+          readonly sweep: number;
+          readonly direction: "cw" | "ccw";
+          readonly padding: number;
+          readonly tracks: 1 | 2 | 3;
+        };
+        readonly placedArc?: {
+          readonly origin: Point;
+          readonly xAxis: Point;
+          readonly yAxis: Point;
+        };
         readonly corners: readonly Point[];
       }
     >

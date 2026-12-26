@@ -331,6 +331,13 @@ import family from "@takazudo/zudo-vectors/styles/rounded/registry"`),
   mkdirSync(out + "fonts/jost", { recursive: true });
   for (const name of ["jost-variable.woff2", "PROVENANCE.json", "OFL.txt"])
     copyFileSync("site/fonts/jost/" + name, out + "fonts/jost/" + name);
+  for (const name of [
+    "lettering-worker.js",
+    "lettering-OFL.txt",
+    "lettering-PROVENANCE.json",
+    "lettering-NOTICES.txt",
+  ])
+    copyFileSync(moduleDir + "/" + name, out + name);
   copyFileSync("site/brand.svg", out + "brand.svg");
   copyFileSync("site/theme.js", out + "theme.js");
   writeFileSync(
@@ -346,7 +353,10 @@ import family from "@takazudo/zudo-vectors/styles/rounded/registry"`),
           .join("\n"),
         resolveDir: absolute("site"),
       },
-      alias: { "#editor": absolute(moduleDir, "svg.js") },
+      alias: {
+        "#lettering": absolute(moduleDir, "lettering.js"),
+        "#editor": absolute(moduleDir, "svg.js"),
+      },
       bundle: true,
       write: false,
       format: "iife",

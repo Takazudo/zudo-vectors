@@ -1,3 +1,6 @@
+function selectPlan(r) {
+  return r.lettering;
+}
 // Both hosts replay the reviewed default glyphs. Accept only the numeric
 // translate/scale and plain path groups emitted by the pinned renderer.
 function type(n, r, paint) {

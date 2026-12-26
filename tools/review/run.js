@@ -96,7 +96,7 @@ for (const [s, c] of cells) {
         masks.set(c.family, mask);
       }
       const results = [];
-      checkText(r);
+      const lettering = checkText(r);
       const labels = r.nodes.filter((n) => n.kind === "text" && n.text.trim());
       for (const theme of Object.keys(papers))
         for (const paint of ["color", "mono"]) {
@@ -167,6 +167,15 @@ for (const [s, c] of cells) {
           viewBox: r.viewBox,
           anchors: r.anchors,
           regions: r.regions,
+          ...(lettering
+            ? {
+                lettering: {
+                  mode: lettering.mode,
+                  text: lettering.text.fittedSize,
+                  innerText: lettering.innerText.fittedSize,
+                },
+              }
+            : {}),
           results,
         }) + "\n",
       );

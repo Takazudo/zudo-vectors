@@ -80,6 +80,8 @@ function vector(h, leaf, mode) {
         "stroke-width": n.strokeWidth,
       });
     if (n.opacity !== undefined) attrs.opacity = n.opacity;
+    if (n.kind === "glyphs" && n.stroke && n.transform.startsWith("matrix("))
+      attrs["stroke-linejoin"] = "round";
     if (n.kind === "glyphs")
       return h(
         "g",

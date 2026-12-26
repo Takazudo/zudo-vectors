@@ -242,7 +242,9 @@ export function visibility(r, theme, paint, pixels) {
       omitted ? n !== omitted : n.kind !== "text",
     );
     const before = raster(
-      scene({ ...r, nodes }, theme, paint),
+      r.regions.text?.arc
+        ? scene(r, theme, paint, omitted ?? true)
+        : scene({ ...r, nodes }, theme, paint),
       160,
       papers[theme],
       false,

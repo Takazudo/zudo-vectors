@@ -4,7 +4,9 @@ import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
 import subjects from "../contract/subjects.json" with { type: "json" };
 import { families, resolve } from "../tools/contract/geometry.js";
-import { scene, textLines } from "../tools/review/render.js";
+import { arcLeaf } from "../tools/contract/arc-fixture.js";
+import { projectLabel } from "../tools/review/lettering/replay.js";
+import { scene, textLines, checkText } from "../tools/review/render.js";
 import design from "./design.json" with { type: "json" };
 
 export { subjects };
@@ -30,8 +32,10 @@ export function requireAdmission() {
 // never HTML. The renderer accepts only numeric transforms and path strings.
 export function project(r, fixture = false) {
   const { id, family, width, height, viewBox, matrix, palette } = r;
+  const plan = r.regions.text?.arc ? checkText(r) : null;
   const nodes = r.nodes.flatMap((n) => {
     if (n.kind !== "text") return [n];
+    if (plan) return projectLabel(n, plan);
     if (!n.text.trim()) return [];
     return textLines(n, r).map(({ transform, ink }) => {
       const paths = Array.from(
@@ -76,6 +80,16 @@ export async function catalog(fixture) {
       const proof = resolve(...strip(family), { label: "" });
       result[family] = Object.fromEntries(
         subjects.map(({ id, width, height }) => {
+          if (id === "stamp-circular" && process.argv.includes("--arc")) {
+            const leaf = arcLeaf(family);
+            return [
+              id,
+              {
+                ...project(resolve(leaf.subject, leaf.cell), true),
+                editable: leaf,
+              },
+            ];
+          }
           const k = Math.min(width / proof.width, height / proof.height);
           const example =
             id === "label-price-tag" ? resolve(...strip(family)) : proof;

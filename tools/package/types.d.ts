@@ -13,6 +13,7 @@ export type Leaf<F extends Family = Family, K extends Drawable = Drawable> = {
   readonly id: K;
   readonly family: F;
   readonly viewBox: Box;
+  readonly lettering?: import("./lettering.js").LetteringPlan;
   readonly subject: import("./metadata.js").Subject & { readonly id: K };
   readonly cell: {
     readonly id: K;

@@ -110,14 +110,25 @@ function controls(resource, family, id, compact = false) {
     renderCode = () => {};
   const text = (format) =>
     edited === null ? "" : snippet(resource, family, id, format, edited);
-  function redraw() {
-    edited = renderEditor?.();
+  let generation = 0;
+  function display(value) {
+    edited = value;
     for (const button of box.querySelectorAll("[data-act]"))
       button.disabled = edited === null;
     renderCode();
     updateFallback();
   }
+  function redraw() {
+    const token = ++generation;
+    const result = renderEditor?.();
+    if (!result?.then) return display(result);
+    display(null);
+    result.then((value) => {
+      if (token === generation) display(value);
+    });
+  }
   function attach() {
+    renderEditor?.cancel?.();
     box.querySelector(".label-editor")?.remove();
     const leaf = resource.drawings[family].editable;
     renderEditor =

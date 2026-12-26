@@ -11,6 +11,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { families, resolve } from "./contract/geometry.js";
+import { arcLeaf } from "./contract/arc-fixture.js";
 import { repeatFixture } from "./contract/repeat-fixture.js";
 import { scene } from "./review/render.js";
 
@@ -99,6 +100,10 @@ try {
     "types.ts",
   ]);
   run("node", ["browser.js"]);
+  if (fixture && process.env.VECTORS_ARC_BROWSERS === "1") {
+    writeFileSync(join(cwd, "arc.json"), JSON.stringify(families.map(arcLeaf)));
+    run("node", ["arc.js"]);
+  }
   if (fixture && process.env.VECTORS_REPEAT_BROWSERS === "1") {
     writeFileSync(join(cwd, "repeat.json"), JSON.stringify(repeatFixture()));
     run("node", ["repeat.js"]);

@@ -26,7 +26,14 @@ for (const subject of subjects) {
     assert(search(word).includes(subject));
 }
 const manifest = JSON.parse(readFileSync(dir + "/package.json"));
-const paths = ["./build", "./validate", "./metadata", "./svg"];
+const paths = [
+  "./build",
+  "./validate",
+  "./metadata",
+  "./svg",
+  "./lettering",
+  "./lettering-worker.js",
+];
 assert(manifest.private && manifest.sideEffects === false);
 for (const family of families) {
   assert(isFamily(family));

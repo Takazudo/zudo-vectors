@@ -2,7 +2,8 @@ import { reviewedOutlines } from "../tools/package/glyphs.js";
 // Exercise the sibling package task's isolated probes. Never read staged art
 // or use the fixture to satisfy package, gallery or deployment admission.
 import { buildSync } from "esbuild";
-import { chromium, firefox, webkit } from "playwright";
+import { arcBrowser, launch } from "../tools/consumer/arc.js";
+import { arcLeaf } from "../tools/contract/arc-fixture.js";
 import assert from "node:assert/strict";
 import { Resvg } from "@resvg/resvg-js";
 import { resolve } from "node:path";
@@ -49,15 +50,33 @@ for (const family of Object.keys(names)) {
       }
   }
 }
+for (const family of Object.keys(names)) {
+  const leaf = arcLeaf(family);
+  const projected = project(geometry(leaf), true);
+  for (const theme of ["light", "dark"])
+    for (const mode of ["mono", "color"]) {
+      const svg = markup(
+        projected,
+        mode === "mono" ? "mono" : theme,
+      ).replaceAll("currentColor", theme === "light" ? "#332e28" : "#faf7f1");
+      assert(pixels(svg).equals(pixels(toSVG(leaf, { theme, mode }))), family);
+    }
+}
 assert.equal(cases, 80);
 console.log("Package probe raster comparisons", cases);
 
 // A default export must use the measured paths even in a browser that has
 // no Noto installation. Deliberately make canvas measurement unavailable.
 const engine = process.argv[3] ?? "chromium";
-const browser = await { chromium, firefox, webkit }[engine].launch();
+const browser = await launch(engine);
 console.log(engine, browser.version());
 try {
+  await arcBrowser(
+    browser,
+    dist,
+    Object.keys(names).map(arcLeaf),
+    readFileSync("site/_headers", "utf8").split("\n")[1].split(": ")[1],
+  );
   const p = await browser.newPage();
   // Let Firefox resolve Japanese fallback before comparing ink. Cold
   // canvas metrics can describe a placeholder instead of the loaded face.

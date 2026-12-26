@@ -243,6 +243,112 @@ function repeatPlan(nodes, d, g) {
   return plans;
 }
 
+// Domain deliberately restricted to the two horizontal labels on a circular stamp.
+function letteringProfile(subject, cell, arc, point) {
+  const spec = subject.parameters;
+  check(
+    subject.id === "stamp-circular" &&
+      subject.category === "stickers" &&
+      subject.width === 160 &&
+      subject.height === 160 &&
+      JSON.stringify(subject.connections) === '[["center"]]',
+    "Arc profile",
+  );
+  fields(spec, "text innerText color fontSize");
+  for (const k of ["text", "innerText"]) {
+    fields(spec[k], "type min max default");
+    check(
+      spec[k].type === "text" &&
+        spec[k].min === 0 &&
+        spec[k].max === 96 &&
+        spec[k].default === (k === "text" ? "Hi" : ""),
+      "Arc label",
+    );
+  }
+  fields(spec.fontSize, "type min max default");
+  fields(spec.color, "type default");
+  check(
+    spec.fontSize.type === "number" &&
+      spec.fontSize.min === 8 &&
+      spec.fontSize.max === 48 &&
+      spec.fontSize.default === 14 &&
+      spec.color.type === "color" &&
+      spec.color.default === "#332e28",
+    "Arc controls",
+  );
+  check(
+    !Object.hasOwn(cell, "transform") ||
+      tuple(cell.transform, 6).every((v, i) => v === identity[i]),
+    "Arc transform",
+  );
+  fields(arc, "center inner outer start sweep direction padding tracks");
+  const { center, inner, outer, start, sweep, direction, padding, tracks } =
+    arc;
+  tuple(center, 2);
+  check(
+    center.every((v, i) => v === 80 && v === cell.anchors.center[i]),
+    "Arc center",
+  );
+  number(inner, 0.001, 80);
+  number(outer, 0.001, 80);
+  number(padding, 0, 40);
+  number(start, 0, 360);
+  number(sweep, 0.001, 360);
+  check(
+    start < 360 &&
+      outer - inner - 2 * padding >= 0.001 &&
+      (direction === "cw" || direction === "ccw") &&
+      Number.isInteger(tracks) &&
+      tracks >= 1 &&
+      tracks <= 3,
+    "Arc dimensions",
+  );
+  const labels = cell.nodes.filter((n) => n.kind === "text");
+  check(
+    labels.length === 2 &&
+      cell.nodes.length <= 128 &&
+      keys(cell.regions).length <= 8,
+    "Arc complexity",
+  );
+  for (const key of ["text", "innerText"]) {
+    const n = labels.find((n) => n.region === key);
+    check(n && cell.regions[key]?.kind === "text", "Arc binding");
+    fields(
+      n,
+      "kind region content fontSize fill",
+      "opacity stroke strokeWidth",
+    );
+    fields(n.fontSize, "input", "scale offset");
+    check(
+      tuple(n.content, 1)[0] === key &&
+        n.fontSize.input === "fontSize" &&
+        (!Object.hasOwn(n.fontSize, "scale") || n.fontSize.scale === 1) &&
+        (!Object.hasOwn(n.fontSize, "offset") || n.fontSize.offset === 0),
+      "Arc label binding",
+    );
+  }
+  // External affine placement sends the unit circle to the ellipse spanned by these two basis vectors.
+  const origin = point(...center),
+    delta = (p) => p.map((v, i) => v - origin[i]);
+  return {
+    arc: {
+      center: [...center],
+      inner,
+      outer,
+      start,
+      sweep,
+      direction,
+      padding,
+      tracks,
+    },
+    placedArc: {
+      origin,
+      xAxis: delta(point(81, 80)),
+      yAxis: delta(point(80, 81)),
+    },
+  };
+}
+
 // subject is trusted, validated planned metadata. A cell never declares its own input schema.
 export function resolve(subject, cell, overrides = {}, placement = identity) {
   const { id, width, parameters: spec } = subject;
@@ -377,7 +483,7 @@ export function resolve(subject, cell, overrides = {}, placement = identity) {
   check(keys(cell.regions).length <= 128, "Region count");
   for (const key of keys(cell.regions)) {
     const r = cell.regions[key];
-    fields(r, "kind box");
+    fields(r, "kind box", key === "text" ? "arc" : "");
     check(["inner", "text", "negative"].includes(r.kind), "Region kind");
     kinds.add(r.kind);
     const box = tuple(r.box, 4).map(scalar);
@@ -387,6 +493,9 @@ export function resolve(subject, cell, overrides = {}, placement = identity) {
     number(h, 0.001);
     regions[key] = {
       kind: r.kind,
+      ...(Object.hasOwn(r, "arc")
+        ? letteringProfile(subject, cell, r.arc, point)
+        : {}),
       box: [x, y, w, h],
       corners: [
         point(x, y),
@@ -395,6 +504,20 @@ export function resolve(subject, cell, overrides = {}, placement = identity) {
         point(x, y + h),
       ],
     };
+  }
+  if (regions.text?.arc) {
+    for (const [k, r] of Object.entries(regions))
+      check(
+        k === "text" || k === "innerText" || r.kind === "negative",
+        "Arc region",
+      );
+    check(
+      cell.nodes.reduce(
+        (s, n) => s + (n.kind === "path" ? n.d.length : 1),
+        0,
+      ) <= 2048,
+      "Arc obstacle budget",
+    );
   }
   if (id.startsWith("frame-")) check(kinds.has("inner"), "Missing window");
   if (anchors["inner-corners"]) {

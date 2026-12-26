@@ -52,7 +52,7 @@ An upright role box 14 units high on a 260-unit drawing spans only 3.45 pixels a
 
 After integration and independent admission of all 2,000 cells, run `npm run build`, `node site/build.js`, `node site/test.js` and the engine and paired tests without the fixture flag. The production builder requires the committed ledger via tools/check.py. It loads the generated metadata, build resolver and SVG module, compares resolved geometry to the contract, and checks default SVG bytes against the review renderer and each package file. Text-bearing details also include the typed package leaf for editing, enlargement and export. Edited mono labels use the package theme foreground. Static projections inherit currentColor in mono. The UI uses square thumbnail slots with the original viewBox. Saved drawings retain their natural dimensions.
 
-The expected tree has 44 HTML documents, 200 comparison JSON files and ten shared assets. Production admission checks the clean tree, full catalog and inventory before preparing the 255-file handoff with _headers. Only then can the production admission test and deployment rehearsal use a receipt. The site has no live deployment step.
+The expected tree has 44 HTML documents, 200 comparison JSON files and fourteen shared assets. Production admission checks the clean tree, full catalog and inventory before preparing the 259-file handoff with _headers. Only then can the production admission test and deployment rehearsal use a receipt. The site has no live deployment step.
 
 ## Source and attribution
 
@@ -60,3 +60,21 @@ The expected tree has 44 HTML documents, 200 comparison JSON files and ten share
 - ui.json contains 21 rounded interface glyphs extracted from the pinned MIT build. The controls, brand mark and GitHub mark stay separate from the catalog. See the [MIT notice](../LICENSE), [Jost provenance](fonts/jost/PROVENANCE.json) and [OFL](fonts/jost/OFL.txt).
 - design.json keeps the reference family names, sample sizes and theme accents. categories.json localizes the thirteen catalog categories. The guide recipes follow the [drawing review](../docs/drawing-review.md) and link to staged examples on main for use after integration.
 - The progressive 1200 × 630 JPEG uses the existing brand mark and bundled Jost with the vectors name. social.js pins its digest. No icons catalog artwork or prior release receipt is used.
+
+## Circular stamp fixture
+
+The optional arc fixture replaces only the ten synthetic stamp examples. Use a matching build and test flag. The ordinary fixture stays available for the existing rectangular suite.
+
+```sh
+VECTORS_ARC_BROWSERS=1 npm run test:package:fixture
+node site/build.js --fixture --arc
+node site/test.js --fixture --arc
+node site/admission-test.js --fixture
+for engine in chromium firefox webkit
+do
+  node site/package-test.js evidence/package-probe/dist "$engine" || exit 1
+  ARC_ENGINE="$engine" node site/label-test.js --fixture --arc || exit 1
+done
+```
+
+Generate the private package probes in the fresh destination described above before running the loop. The isolated install and site tests verify both existing content security policies. Default previews require no worker request. A changed label loads the same-origin worker once per active editing session. The editor cancels superseded work, clears stale previews, disables export during preparation or failure, shows both actual sizes and labels rectangular fallback. Full input and a 960 px enlargement are available for small print. The worker and three accompanying notices count toward the exact site inventory and the 25 MiB per-file limit. Neither fixture can pass production admission.

@@ -1,11 +1,12 @@
-import { chromium } from "playwright";
+import { launch } from "../tools/consumer/arc.js";
 import { preview } from "./preview.js";
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 
-const server = preview();
+const hits = [];
+const server = preview(hits);
 await new Promise((done) => server.listen(0, "127.0.0.1", done));
-const browser = await chromium.launch();
+const browser = await launch(process.env.ARC_ENGINE || "chromium");
 try {
   const p = await browser.newPage();
   const errors = [];
@@ -47,6 +48,77 @@ try {
     }, source),
   );
   await input.fill("");
+  if (process.argv.includes("--arc")) {
+    await p.goto(
+      `http://127.0.0.1:${server.address().port}/demo/browse/rounded/?vector=stamp-circular#vector-stamp-circular`,
+    );
+    const panel = p.locator("article:visible .label-editor");
+    await panel.locator(".label-preview svg").waitFor();
+    assert(!hits.some((path) => path.endsWith("lettering-worker.js")));
+    const save = p.locator("article:visible [data-act=save]");
+    const first = panel.locator("[name=text]"),
+      second = panel.locator("[name=innerText]");
+    const cold = p.waitForRequest((r) =>
+      r.url().endsWith("/lettering-worker.js"),
+    );
+    await first.fill("cancelled");
+    await cold;
+    await first.fill("夏の特別販売".repeat(16));
+    await second.fill("office AV か\u3099");
+    assert(await save.isDisabled());
+    async function wait(mode) {
+      await p.waitForFunction(
+        (mode) =>
+          [...document.querySelectorAll(".label-editor")].some(
+            (e) => e.offsetWidth && e.dataset.layout === mode,
+          ),
+        mode,
+      );
+    }
+    await wait("tracks");
+    await panel.getByRole("button").click();
+    assert.equal(
+      await panel
+        .locator(".label-preview svg")
+        .evaluate((e) => e.getBoundingClientRect().width),
+      960,
+    );
+    const [download] = await Promise.all([
+      p.waitForEvent("download"),
+      save.click(),
+    ]);
+    const svg = readFileSync(await download.path(), "utf8");
+    assert(!/<text|<clipPath/.test(svg));
+    assert(
+      await panel.evaluate(
+        (e, s) =>
+          new DOMParser()
+            .parseFromString(s, "image/svg+xml")
+            .documentElement.isEqualNode(e.querySelector(".label-preview svg")),
+        svg,
+      ),
+    );
+    await first.fill("1\n2\n3\n4");
+    await wait("box-fallback");
+    assert.match(
+      await panel.locator("small").first().textContent(),
+      /hard-breaks/,
+    );
+    await second.fill("👋");
+    await wait("unrenderable");
+    assert(await save.isDisabled());
+    assert.match(await panel.locator("output").textContent(), /👋/);
+    await second.fill("OK");
+    await wait("box-fallback");
+    assert.equal(
+      hits.filter((path) => path.endsWith("lettering-worker.js")).length,
+      1,
+    );
+    console.log(
+      "Arc editor loading, cancellation, native download, fallback and disabled export",
+      browser.version(),
+    );
+  }
   assert.deepEqual(errors, []);
   console.log(
     "Edited multiline preview, enlargement, literal content and native download agree",

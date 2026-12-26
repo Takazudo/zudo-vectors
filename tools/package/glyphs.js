@@ -3,6 +3,7 @@ import { textLines } from "../review/render.js";
 // Replay every declared face for the unedited label even without local fonts.
 // Edited strings and boxes continue through the host's measurement adapter.
 export function reviewedOutlines(subject, r) {
+  if (r.regions.text?.arc) return [];
   const outlines = [];
   for (const node of r.nodes) {
     if (node.kind !== "text" || !node.text.trim()) continue;
