@@ -23,7 +23,20 @@
         26,
         68,
         14
-      ]
+      ],
+      "arc": {
+        "center": [
+          80,
+          80
+        ],
+        "inner": 42,
+        "outer": 67,
+        "start": 191,
+        "sweep": 158,
+        "direction": "cw",
+        "padding": 1,
+        "tracks": 3
+      }
     },
     "innerText": {
       "kind": "text",
