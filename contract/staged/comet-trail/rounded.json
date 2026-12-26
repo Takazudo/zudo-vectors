@@ -1,0 +1,59 @@
+{
+  "id": "comet-trail",
+  "family": "rounded",
+  "author": "Moya V021 (OpenAI Codex)",
+  "origin": "Original rounded vector drawn from the batch 11 composition brief for Twin-tailed comet.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#196fa1"
+  },
+  "anchors": {
+    "nucleus": [
+      416.5,
+      185
+    ],
+    "dust": [
+      14.7,
+      45
+    ],
+    "ion": [
+      73.5,
+      12.5
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        ["M", 15, 45],
+        ["Q", 153, 192, 411, 208],
+        ["M", 74, 13],
+        ["L", 411, 165],
+        ["M", 107, 76],
+        ["Q", 200, 141, 325, 151],
+        ["M", 205, 197],
+        ["L", 318, 225]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 14,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        ["M", 363, 185],
+        ["A", 54, 54, 0, 1, 1, 471, 185],
+        ["A", 54, 54, 0, 1, 1, 363, 185],
+        ["Z"],
+        ["M", 388, 169],
+        ["A", 13, 13, 0, 1, 1, 414, 169],
+        ["A", 13, 13, 0, 1, 1, 388, 169],
+        ["Z"]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    }
+  ]
+}

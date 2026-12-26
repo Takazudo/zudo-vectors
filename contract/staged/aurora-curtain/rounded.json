@@ -1,0 +1,66 @@
+{
+  "id": "aurora-curtain",
+  "family": "rounded",
+  "author": "Moya V021 (OpenAI Codex)",
+  "origin": "Original rounded vector drawn from the batch 11 composition brief for Aurora curtain.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#167462"
+  },
+  "anchors": {
+    "left": [
+      11.2,
+      132.6
+    ],
+    "right": [
+      548.8,
+      83.2
+    ],
+    "fold": [
+      347.2,
+      187.2
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        ["M", 13, 133],
+        ["C", 179, 268, 205, 6, 319, 54],
+        ["C", 412, 96, 218, 235, 348, 187],
+        ["Q", 470, 114, 547, 83],
+        ["M", 47, 105],
+        ["V", 40],
+        ["M", 80, 130],
+        ["V", 29],
+        ["M", 114, 124],
+        ["V", 64],
+        ["M", 149, 105],
+        ["V", 27],
+        ["M", 184, 80],
+        ["V", 41],
+        ["M", 244, 115],
+        ["V", 170],
+        ["M", 277, 98],
+        ["V", 188],
+        ["M", 312, 97],
+        ["V", 137],
+        ["M", 372, 142],
+        ["V", 60],
+        ["M", 411, 116],
+        ["V", 31],
+        ["M", 449, 93],
+        ["V", 48],
+        ["M", 485, 75],
+        ["V", 23],
+        ["M", 351, 221],
+        ["V", 241]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 17,
+      "linejoin": "round",
+      "linecap": "round"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "double-rainbow",
+  "family": "solid",
+  "author": "Moya V021 (OpenAI Codex)",
+  "origin": "Original solid vector drawn from the batch 11 composition brief for Double rainbow.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#ab3b6c"
+  },
+  "anchors": {
+    "left": [
+      21.6,
+      289.75
+    ],
+    "right": [
+      518.4,
+      289.75
+    ],
+    "apex": [
+      270,
+      12.2
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        ["M", 9, 290],
+        ["A", 261, 284, 0, 0, 1, 531, 290],
+        ["L", 505, 290],
+        ["A", 235, 257, 0, 0, 0, 35, 290],
+        ["Z"],
+        ["M", 54, 290],
+        ["A", 216, 238, 0, 0, 1, 486, 290],
+        ["L", 389, 290],
+        ["A", 119, 137, 0, 0, 0, 151, 290],
+        ["Z"],
+        ["M", 173, 290],
+        ["A", 97, 115, 0, 0, 1, 367, 290],
+        ["L", 347, 290],
+        ["A", 77, 95, 0, 0, 0, 193, 290],
+        ["Z"]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    }
+  ]
+}
