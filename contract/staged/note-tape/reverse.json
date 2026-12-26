@@ -1,0 +1,311 @@
+{
+  "id": "note-tape",
+  "family": "reverse",
+  "author": "Moya (OpenAI Codex)",
+  "license": "MIT",
+  "origin": "Original V014 Taped memo construction with punched negative space, drawn from the batch 07 brief.",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "tapeColor": {
+      "input": "tapeColor"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "top-center": [
+      120,
+      26
+    ]
+  },
+  "regions": {
+    "opening": {
+      "kind": "negative",
+      "box": [
+        23,
+        35,
+        26,
+        7
+      ]
+    },
+    "text": {
+      "kind": "text",
+      "box": [
+        29,
+        64,
+        182,
+        88
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          5,
+          26
+        ],
+        [
+          "H",
+          235
+        ],
+        [
+          "V",
+          195
+        ],
+        [
+          "H",
+          5
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          19,
+          32
+        ],
+        [
+          "H",
+          55
+        ],
+        [
+          "V",
+          45
+        ],
+        [
+          "H",
+          19
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          67,
+          32
+        ],
+        [
+          "H",
+          103
+        ],
+        [
+          "V",
+          45
+        ],
+        [
+          "H",
+          67
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          115,
+          32
+        ],
+        [
+          "H",
+          151
+        ],
+        [
+          "V",
+          45
+        ],
+        [
+          "H",
+          115
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          163,
+          32
+        ],
+        [
+          "H",
+          199
+        ],
+        [
+          "V",
+          45
+        ],
+        [
+          "H",
+          163
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.34,
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          5,
+          26
+        ],
+        [
+          "H",
+          235
+        ],
+        [
+          "V",
+          195
+        ],
+        [
+          "H",
+          5
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          19,
+          32
+        ],
+        [
+          "H",
+          55
+        ],
+        [
+          "V",
+          45
+        ],
+        [
+          "H",
+          19
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          67,
+          32
+        ],
+        [
+          "H",
+          103
+        ],
+        [
+          "V",
+          45
+        ],
+        [
+          "H",
+          67
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          115,
+          32
+        ],
+        [
+          "H",
+          151
+        ],
+        [
+          "V",
+          45
+        ],
+        [
+          "H",
+          115
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          163,
+          32
+        ],
+        [
+          "H",
+          199
+        ],
+        [
+          "V",
+          45
+        ],
+        [
+          "H",
+          163
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.13,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "rect",
+      "x": 5,
+      "y": 182,
+      "width": 230,
+      "height": 13,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.84
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          61,
+          22
+        ],
+        [
+          "L",
+          174,
+          3
+        ],
+        [
+          "L",
+          179,
+          32
+        ],
+        [
+          "L",
+          66,
+          51
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.65,
+      "fill": "tapeColor"
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "fontSize": 32,
+      "content": [
+        "text"
+      ],
+      "fill": "ink"
+    }
+  ]
+}

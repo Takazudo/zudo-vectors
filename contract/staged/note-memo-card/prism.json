@@ -1,0 +1,303 @@
+{
+  "id": "note-memo-card",
+  "family": "prism",
+  "author": "Moya (OpenAI Codex)",
+  "license": "MIT",
+  "origin": "Original V014 Headed notecard construction with overlapping translucent facets, drawn from the batch 07 brief.",
+  "palette": {
+    "headerBg": {
+      "input": "headerBg"
+    },
+    "bg": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "textColor"
+    },
+    "sea": "#196fa1",
+    "iris": "#6649ac"
+  },
+  "anchors": {
+    "top-center": [
+      140,
+      12
+    ]
+  },
+  "regions": {
+    "header": {
+      "kind": "text",
+      "box": [
+        28,
+        23,
+        224,
+        39
+      ]
+    },
+    "body": {
+      "kind": "text",
+      "box": [
+        24,
+        90,
+        232,
+        67
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          31,
+          12
+        ],
+        [
+          "L",
+          272,
+          12
+        ],
+        [
+          "L",
+          272,
+          160
+        ],
+        [
+          "L",
+          245,
+          192
+        ],
+        [
+          "L",
+          8,
+          192
+        ],
+        [
+          "L",
+          8,
+          44
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.21,
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          31,
+          12
+        ],
+        [
+          "L",
+          272,
+          12
+        ],
+        [
+          "L",
+          272,
+          160
+        ],
+        [
+          "L",
+          245,
+          192
+        ],
+        [
+          "L",
+          8,
+          192
+        ],
+        [
+          "L",
+          8,
+          44
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.18,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          8,
+          44
+        ],
+        [
+          "L",
+          31,
+          12
+        ],
+        [
+          "L",
+          61,
+          12
+        ],
+        [
+          "L",
+          8,
+          182
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.42,
+      "fill": "sea"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          8,
+          44
+        ],
+        [
+          "L",
+          61,
+          12
+        ],
+        [
+          "L",
+          23,
+          81
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.58,
+      "fill": "iris"
+    },
+    {
+      "kind": "rect",
+      "x": 22,
+      "y": 21,
+      "width": 236,
+      "height": 43,
+      "rx": 0,
+      "fill": "headerBg",
+      "opacity": 0.32
+    },
+    {
+      "kind": "rect",
+      "x": 26,
+      "y": 81,
+      "width": 228,
+      "height": 3,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.72
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          177,
+          166.04
+        ],
+        [
+          "L",
+          221.1,
+          155
+        ],
+        [
+          "L",
+          240,
+          172.25
+        ],
+        [
+          "L",
+          195.9,
+          178
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.74,
+      "fill": "sea"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          183.3,
+          155
+        ],
+        [
+          "L",
+          232.44,
+          160.75
+        ],
+        [
+          "L",
+          219.21,
+          178
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.68,
+      "fill": "iris"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          195.9,
+          167.42000000000002
+        ],
+        [
+          "L",
+          232.44,
+          160.75
+        ],
+        [
+          "L",
+          219.21,
+          178
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.58,
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "region": "header",
+      "fontSize": 23,
+      "content": [
+        "header"
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "region": "body",
+      "fontSize": 25,
+      "content": [
+        "body"
+      ],
+      "fill": "ink"
+    }
+  ]
+}

@@ -1,0 +1,394 @@
+{
+  "id": "note-folded-corner",
+  "family": "reverse",
+  "author": "Moya (OpenAI Codex)",
+  "license": "MIT",
+  "origin": "Original V014 Folded paper note construction with punched negative space, drawn from the batch 07 brief.",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "top-center": [
+      120,
+      12
+    ]
+  },
+  "regions": {
+    "opening": {
+      "kind": "negative",
+      "box": [
+        23,
+        21,
+        26,
+        7
+      ]
+    },
+    "text": {
+      "kind": "text",
+      "box": [
+        29,
+        64,
+        182,
+        68
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          5,
+          12
+        ],
+        [
+          "H",
+          235
+        ],
+        [
+          "V",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 235
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 235
+          },
+          235
+        ],
+        [
+          "H",
+          5
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          19,
+          18
+        ],
+        [
+          "H",
+          55
+        ],
+        [
+          "V",
+          31
+        ],
+        [
+          "H",
+          19
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          67,
+          18
+        ],
+        [
+          "H",
+          103
+        ],
+        [
+          "V",
+          31
+        ],
+        [
+          "H",
+          67
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          115,
+          18
+        ],
+        [
+          "H",
+          151
+        ],
+        [
+          "V",
+          31
+        ],
+        [
+          "H",
+          115
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          163,
+          18
+        ],
+        [
+          "H",
+          199
+        ],
+        [
+          "V",
+          31
+        ],
+        [
+          "H",
+          163
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.34,
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          5,
+          12
+        ],
+        [
+          "H",
+          235
+        ],
+        [
+          "V",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 235
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 235
+          },
+          235
+        ],
+        [
+          "H",
+          5
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          19,
+          18
+        ],
+        [
+          "H",
+          55
+        ],
+        [
+          "V",
+          31
+        ],
+        [
+          "H",
+          19
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          67,
+          18
+        ],
+        [
+          "H",
+          103
+        ],
+        [
+          "V",
+          31
+        ],
+        [
+          "H",
+          67
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          115,
+          18
+        ],
+        [
+          "H",
+          151
+        ],
+        [
+          "V",
+          31
+        ],
+        [
+          "H",
+          115
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          163,
+          18
+        ],
+        [
+          "H",
+          199
+        ],
+        [
+          "V",
+          31
+        ],
+        [
+          "H",
+          163
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.13,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "rect",
+      "x": 5,
+      "y": 12,
+      "width": 10,
+      "height": 223,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.84
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 235
+          },
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 235
+          }
+        ],
+        [
+          "L",
+          235,
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 235
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 235
+          },
+          235
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.9,
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 235
+          },
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 235
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "foldSize",
+            "scale": -0.2,
+            "offset": 235
+          },
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 235
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 235
+          },
+          {
+            "input": "foldSize",
+            "scale": -0.3,
+            "offset": 235
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.55,
+      "fill": "bg"
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "fontSize": 32,
+      "content": [
+        "text"
+      ],
+      "fill": "ink"
+    }
+  ]
+}

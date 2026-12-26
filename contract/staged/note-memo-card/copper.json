@@ -1,0 +1,185 @@
+{
+  "id": "note-memo-card",
+  "family": "copper",
+  "author": "Moya (OpenAI Codex)",
+  "license": "MIT",
+  "origin": "Original V014 Headed notecard construction with a metal binding, drawn from the batch 07 brief.",
+  "palette": {
+    "headerBg": {
+      "input": "headerBg"
+    },
+    "bg": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "textColor"
+    },
+    "spot": "#9a4919"
+  },
+  "anchors": {
+    "top-center": [
+      140,
+      12
+    ]
+  },
+  "regions": {
+    "header": {
+      "kind": "text",
+      "box": [
+        28,
+        23,
+        224,
+        39
+      ]
+    },
+    "body": {
+      "kind": "text",
+      "box": [
+        24,
+        90,
+        232,
+        67
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          14,
+          12
+        ],
+        [
+          "H",
+          266
+        ],
+        [
+          "V",
+          152
+        ],
+        [
+          "Q",
+          266,
+          186,
+          232,
+          186
+        ],
+        [
+          "H",
+          14
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.21,
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          14,
+          12
+        ],
+        [
+          "H",
+          266
+        ],
+        [
+          "V",
+          152
+        ],
+        [
+          "Q",
+          266,
+          186,
+          232,
+          186
+        ],
+        [
+          "H",
+          14
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.18,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "rect",
+      "x": 14,
+      "y": 12,
+      "width": 4,
+      "height": 174,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "rect",
+      "x": 22,
+      "y": 21,
+      "width": 236,
+      "height": 43,
+      "rx": 0,
+      "fill": "headerBg",
+      "opacity": 0.32
+    },
+    {
+      "kind": "rect",
+      "x": 26,
+      "y": 81,
+      "width": 228,
+      "height": 3,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.72
+    },
+    {
+      "kind": "rect",
+      "x": 177,
+      "y": 155,
+      "width": 63,
+      "height": 23,
+      "rx": 11.5,
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "rect",
+      "x": 190.86,
+      "y": 158.68,
+      "width": 35.28,
+      "height": 15.64,
+      "rx": 7.590000000000001,
+      "fill": "spot",
+      "opacity": 1
+    },
+    {
+      "kind": "text",
+      "region": "header",
+      "fontSize": 23,
+      "content": [
+        "header"
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "region": "body",
+      "fontSize": 25,
+      "content": [
+        "body"
+      ],
+      "fill": "ink"
+    }
+  ]
+}

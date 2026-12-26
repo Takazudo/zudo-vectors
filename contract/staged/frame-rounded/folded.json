@@ -1,0 +1,302 @@
+{
+  "id": "frame-rounded",
+  "family": "folded",
+  "author": "Moya (OpenAI Codex)",
+  "license": "MIT",
+  "origin": "Original V014 Rounded frame construction with creased paper returns, drawn from the batch 07 brief.",
+  "palette": {
+    "ink": {
+      "input": "color"
+    },
+    "warm": "#ad4924"
+  },
+  "anchors": {
+    "inner-corners": [
+      52,
+      52
+    ]
+  },
+  "regions": {
+    "window": {
+      "kind": "inner",
+      "box": [
+        52,
+        52,
+        296,
+        196
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 19
+          },
+          19
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 381
+          }
+        ],
+        [
+          "Q",
+          381,
+          19,
+          381,
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 19
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 281
+          }
+        ],
+        [
+          "Q",
+          381,
+          281,
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 381
+          },
+          281
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 19
+          }
+        ],
+        [
+          "Q",
+          19,
+          281,
+          19,
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 281
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 19
+          }
+        ],
+        [
+          "Q",
+          19,
+          19,
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 19
+          },
+          19
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          52,
+          6
+        ],
+        [
+          "L",
+          129,
+          6
+        ],
+        [
+          "L",
+          110.52000000000001,
+          31
+        ],
+        [
+          "L",
+          70.48,
+          31
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.4,
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          52,
+          6
+        ],
+        [
+          "L",
+          109.75,
+          6
+        ],
+        [
+          "L",
+          129,
+          23.5
+        ],
+        [
+          "L",
+          71.25,
+          23.5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          71.25,
+          23.5
+        ],
+        [
+          "L",
+          129,
+          23.5
+        ],
+        [
+          "L",
+          110.52000000000001,
+          31
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.88,
+      "fill": "warm"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          271,
+          269
+        ],
+        [
+          "L",
+          348,
+          269
+        ],
+        [
+          "L",
+          329.52,
+          294
+        ],
+        [
+          "L",
+          289.48,
+          294
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.4,
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          271,
+          269
+        ],
+        [
+          "L",
+          328.75,
+          269
+        ],
+        [
+          "L",
+          348,
+          286.5
+        ],
+        [
+          "L",
+          290.25,
+          286.5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          290.25,
+          286.5
+        ],
+        [
+          "L",
+          348,
+          286.5
+        ],
+        [
+          "L",
+          329.52,
+          294
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.88,
+      "fill": "warm"
+    }
+  ]
+}

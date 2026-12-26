@@ -1,0 +1,359 @@
+{
+  "id": "note-memo-card",
+  "family": "reverse",
+  "author": "Moya (OpenAI Codex)",
+  "license": "MIT",
+  "origin": "Original V014 Headed notecard construction with punched negative space, drawn from the batch 07 brief.",
+  "palette": {
+    "headerBg": {
+      "input": "headerBg"
+    },
+    "bg": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "top-center": [
+      140,
+      12
+    ]
+  },
+  "regions": {
+    "opening": {
+      "kind": "negative",
+      "box": [
+        23,
+        21,
+        26,
+        7
+      ]
+    },
+    "header": {
+      "kind": "text",
+      "box": [
+        28,
+        36,
+        224,
+        39
+      ]
+    },
+    "body": {
+      "kind": "text",
+      "box": [
+        24,
+        90,
+        232,
+        67
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          5,
+          12
+        ],
+        [
+          "H",
+          275
+        ],
+        [
+          "V",
+          195
+        ],
+        [
+          "H",
+          5
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          19,
+          18
+        ],
+        [
+          "H",
+          55
+        ],
+        [
+          "V",
+          31
+        ],
+        [
+          "H",
+          19
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          67,
+          18
+        ],
+        [
+          "H",
+          103
+        ],
+        [
+          "V",
+          31
+        ],
+        [
+          "H",
+          67
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          115,
+          18
+        ],
+        [
+          "H",
+          151
+        ],
+        [
+          "V",
+          31
+        ],
+        [
+          "H",
+          115
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          163,
+          18
+        ],
+        [
+          "H",
+          199
+        ],
+        [
+          "V",
+          31
+        ],
+        [
+          "H",
+          163
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          211,
+          18
+        ],
+        [
+          "H",
+          247
+        ],
+        [
+          "V",
+          31
+        ],
+        [
+          "H",
+          211
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.34,
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          5,
+          12
+        ],
+        [
+          "H",
+          275
+        ],
+        [
+          "V",
+          195
+        ],
+        [
+          "H",
+          5
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          19,
+          18
+        ],
+        [
+          "H",
+          55
+        ],
+        [
+          "V",
+          31
+        ],
+        [
+          "H",
+          19
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          67,
+          18
+        ],
+        [
+          "H",
+          103
+        ],
+        [
+          "V",
+          31
+        ],
+        [
+          "H",
+          67
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          115,
+          18
+        ],
+        [
+          "H",
+          151
+        ],
+        [
+          "V",
+          31
+        ],
+        [
+          "H",
+          115
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          163,
+          18
+        ],
+        [
+          "H",
+          199
+        ],
+        [
+          "V",
+          31
+        ],
+        [
+          "H",
+          163
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          211,
+          18
+        ],
+        [
+          "H",
+          247
+        ],
+        [
+          "V",
+          31
+        ],
+        [
+          "H",
+          211
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.13,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "rect",
+      "x": 5,
+      "y": 182,
+      "width": 270,
+      "height": 13,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.84
+    },
+    {
+      "kind": "rect",
+      "x": 22,
+      "y": 35,
+      "width": 236,
+      "height": 43,
+      "rx": 0,
+      "fill": "headerBg",
+      "opacity": 0.32
+    },
+    {
+      "kind": "rect",
+      "x": 26,
+      "y": 81,
+      "width": 228,
+      "height": 3,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.72
+    },
+    {
+      "kind": "text",
+      "region": "header",
+      "fontSize": 23,
+      "content": [
+        "header"
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "region": "body",
+      "fontSize": 25,
+      "content": [
+        "body"
+      ],
+      "fill": "ink"
+    }
+  ]
+}
