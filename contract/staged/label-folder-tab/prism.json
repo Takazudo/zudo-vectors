@@ -2,7 +2,7 @@
   "id": "label-folder-tab",
   "family": "prism",
   "author": "Moya (Codex)",
-  "origin": "Original V002 drawing for Folder tab with overlapping lake and violet facets. Drawn from the catalog brief without source artwork.",
+  "origin": "Original V002 drawing from the catalog brief. An articulated violet shoulder overlaps a lake blue pleat. The top and halfway joints follow the tab angle.",
   "license": "MIT",
   "palette": {
     "ink": {
@@ -266,18 +266,35 @@
       "d": [
         [
           "M",
-          104,
+          {
+            "input": "angle",
+            "scale": -0.27,
+            "offset": 114
+          },
           1
         ],
         [
           "L",
-          116,
-          1
+          {
+            "input": "angle",
+            "scale": -0.75,
+            "offset": 133.5
+          },
+          0.5
         ],
         [
           "L",
-          129,
-          37
+          133.5,
+          36
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": -0.375,
+            "offset": 120
+          },
+          18.25
         ],
         [
           "Z"
@@ -292,18 +309,31 @@
       "d": [
         [
           "M",
-          116,
-          1
+          {
+            "input": "angle",
+            "scale": -0.75,
+            "offset": 133.5
+          },
+          0.5
         ],
         [
           "L",
-          129,
-          37
+          133.5,
+          36
         ],
         [
           "L",
-          116,
+          109,
           43
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": -0.375,
+            "offset": 120
+          },
+          18.25
         ],
         [
           "Z"
@@ -318,18 +348,35 @@
       "d": [
         [
           "M",
-          116,
-          1
+          {
+            "input": "angle",
+            "scale": -0.75,
+            "offset": 133.5
+          },
+          0.5
         ],
         [
           "L",
-          129,
-          37
+          {
+            "input": "angle",
+            "scale": -0.375,
+            "offset": 125
+          },
+          18.25
         ],
         [
           "L",
-          116,
-          19
+          133.5,
+          36
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": -0.375,
+            "offset": 120
+          },
+          18.25
         ],
         [
           "Z"
