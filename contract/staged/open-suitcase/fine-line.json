@@ -1,0 +1,524 @@
+{
+  "id": "open-suitcase",
+  "family": "fine-line",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V031 vector drawing of Packed open suitcase in fine-line from the written batch 16 brief.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "handle": [
+      218.4,
+      300.8
+    ],
+    "hinge": [
+      193.2,
+      147.2
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          57,
+          19
+        ],
+        [
+          "L",
+          363,
+          19
+        ],
+        [
+          "L",
+          363,
+          149
+        ],
+        [
+          "L",
+          57,
+          149
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          57,
+          149
+        ],
+        [
+          "L",
+          57.0,
+          42.4
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          110,
+          125
+        ],
+        [
+          "L",
+          101,
+          59
+        ],
+        [
+          "L",
+          166,
+          48
+        ],
+        [
+          "L",
+          226,
+          62
+        ],
+        [
+          "L",
+          294,
+          45
+        ],
+        [
+          "L",
+          306,
+          124
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          306,
+          124
+        ],
+        [
+          "L",
+          145.28,
+          124.82
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          166,
+          63
+        ],
+        [
+          "L",
+          173,
+          119
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          226,
+          63
+        ],
+        [
+          "L",
+          233,
+          119
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 2.6,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          103,
+          144
+        ],
+        [
+          "L",
+          103,
+          157
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 5.04,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          193,
+          144
+        ],
+        [
+          "L",
+          193,
+          157
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 5.04,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          302,
+          144
+        ],
+        [
+          "L",
+          302,
+          157
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 5.04,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          55,
+          159
+        ],
+        [
+          "L",
+          365,
+          159
+        ],
+        [
+          "L",
+          401,
+          243
+        ],
+        [
+          "L",
+          392,
+          281
+        ],
+        [
+          "L",
+          27,
+          281
+        ],
+        [
+          "L",
+          19,
+          243
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          19,
+          243
+        ],
+        [
+          "L",
+          48.52,
+          174.12
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          23,
+          246
+        ],
+        [
+          "L",
+          398,
+          246
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          85,
+          182
+        ],
+        [
+          "L",
+          200,
+          182
+        ],
+        [
+          "L",
+          200,
+          230
+        ],
+        [
+          "L",
+          85,
+          230
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          85,
+          230
+        ],
+        [
+          "L",
+          85.0,
+          190.64
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          214,
+          182
+        ],
+        [
+          "L",
+          329,
+          182
+        ],
+        [
+          "L",
+          329,
+          230
+        ],
+        [
+          "L",
+          214,
+          230
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          214,
+          230
+        ],
+        [
+          "L",
+          214.0,
+          190.64
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          83,
+          166
+        ],
+        [
+          "L",
+          340,
+          238
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4.4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          337,
+          166
+        ],
+        [
+          "L",
+          80,
+          238
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4.4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          163,
+          278
+        ],
+        [
+          "L",
+          163,
+          301
+        ],
+        [
+          "L",
+          271,
+          301
+        ],
+        [
+          "L",
+          271,
+          278
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          74,
+          251
+        ],
+        [
+          "L",
+          95,
+          251
+        ],
+        [
+          "L",
+          95,
+          272
+        ],
+        [
+          "L",
+          74,
+          272
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          337,
+          251
+        ],
+        [
+          "L",
+          358,
+          251
+        ],
+        [
+          "L",
+          358,
+          272
+        ],
+        [
+          "L",
+          337,
+          272
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    }
+  ]
+}
