@@ -111,6 +111,138 @@ function checkPath(d, point) {
 const arities = { M: 2, L: 2, H: 1, V: 1, C: 6, Q: 4, A: 7, Z: 0 };
 const identity = [1, 0, 0, 1, 0, 0];
 
+// The proof in validate.js relies on this closed profile. Keep the browser
+// resolver equally strict even when a caller supplies an untrusted leaf.
+function repeatProfile(subject, cell) {
+  const spec = subject.parameters;
+  check(
+    subject.id === "frame-dashed" &&
+      cell.family === "pixel" &&
+      subject.width === 400 &&
+      subject.height === 300 &&
+      subject.category === "frames" &&
+      JSON.stringify(subject.connections) === '[["inner-corners"]]',
+    "Repeat profile",
+  );
+  fields(spec, "color thickness radius dashLength gapLength");
+  fields(spec.color, "type default");
+  check(
+    spec.color.type === "color" && spec.color.default === "#332e28",
+    "Repeat color",
+  );
+  for (const [key, min, def, max] of [
+    ["thickness", 1, 3, 12],
+    ["radius", 0, 8, 40],
+    ["dashLength", 1, 8, 32],
+    ["gapLength", 1, 4, 32],
+  ]) {
+    const p = spec[key];
+    fields(p, "type min default max");
+    check(
+      p.type === "number" &&
+        p.min === min &&
+        p.default === def &&
+        p.max === max,
+      "Repeat parameters",
+    );
+  }
+  check(
+    cell.transform === undefined ||
+      tuple(cell.transform, 6).every((x, i) => x === identity[i]),
+    "Repeat transform",
+  );
+  fields(cell.regions, "window");
+  check(
+    cell.regions.window.kind === "inner" &&
+      tuple(cell.regions.window.box, 4).every(
+        (x, i) => x === [52, 52, 296, 196][i],
+      ),
+    "Repeat window",
+  );
+  check(
+    tuple(cell.anchors["inner-corners"], 2).every((x) => x === 52),
+    "Repeat anchor",
+  );
+  fields(cell.palette, "ink");
+  fields(cell.palette.ink, "input");
+  check(cell.palette.ink.input === "color", "Repeat paint");
+}
+
+function repeatPlan(nodes, d, g) {
+  for (const v of [d, g])
+    check(Number.isInteger(v) && v >= 1 && v <= 32, "Repeat grid");
+  const plans = new Map(),
+    sides = new Set();
+  let total = 0;
+  for (const n of nodes) {
+    check(n.fill === "ink", "Repeat fill");
+    if (!Object.hasOwn(n, "repeat")) {
+      fields(n, "kind d fill");
+      check(
+        n.kind === "path" && Array.isArray(n.d) && n.d.length <= 160,
+        "Repeat corner",
+      );
+      total++;
+    } else {
+      fields(n, "kind x y width height rx fill repeat");
+      check(n.kind === "rect" && n.rx === 0, "Repeat rectangle");
+      fields(n.repeat, "axis length gap");
+      const { axis, length, gap } = n.repeat;
+      fields(length, "input");
+      fields(gap, "input");
+      check(
+        length.input === "dashLength" &&
+          gap.input === "gapLength" &&
+          (axis === "x" || axis === "y"),
+        "Repeat binding",
+      );
+      const horizontal = axis === "x",
+        size = horizontal ? "width" : "height",
+        cross = horizontal ? "y" : "x";
+      const span = n[size],
+        origin = n[axis];
+      check(
+        Number.isInteger(origin) &&
+          Number.isInteger(span) &&
+          span >= 96 &&
+          span >= d + 2 * g,
+        "Repeat span",
+      );
+      const near = n[cross] === 14,
+        far = horizontal ? 286 : 386;
+      if (!near) {
+        fields(n[cross], "input scale offset");
+        check(
+          n[cross].input === "thickness" &&
+            n[cross].scale === -1 &&
+            n[cross].offset === far,
+          "Repeat offset",
+        );
+      }
+      const depth = n[horizontal ? "height" : "width"];
+      fields(depth, "input");
+      check(
+        depth.input === "thickness" &&
+          origin === (horizontal ? 42 : 40) &&
+          span === (horizontal ? 316 : 220),
+        "Repeat envelope",
+      );
+      sides.add(axis + near);
+      const count = Math.floor((span - g) / (d + g));
+      const first = origin + g + Math.floor((span - g - count * (d + g)) / 2);
+      check(count >= 1, "Repeat count");
+      total += count;
+      plans.set(n, { axis, size, count, first, step: d + g, d });
+    }
+    check(total <= 4096, "Expanded node count");
+  }
+  check(
+    nodes.length === 8 && plans.size === 4 && sides.size === 4,
+    "Four repeat edges and corners",
+  );
+  return plans;
+}
+
 // subject is trusted, validated planned metadata. A cell never declares its own input schema.
 export function resolve(subject, cell, overrides = {}, placement = identity) {
   const { id, width, parameters: spec } = subject;
@@ -123,6 +255,14 @@ export function resolve(subject, cell, overrides = {}, placement = identity) {
   string(cell.author);
   string(cell.origin);
   check(cell.license === "MIT", "License");
+  check(
+    Array.isArray(cell.nodes) &&
+      cell.nodes.length > 0 &&
+      cell.nodes.length <= 4096,
+    "Node count",
+  );
+  const repeating = cell.nodes.some((n) => Object.hasOwn(n, "repeat"));
+  if (repeating) repeatProfile(subject, cell);
   const used = new Set();
   const displayed = new Set();
   function input(name, ...types) {
@@ -154,8 +294,21 @@ export function resolve(subject, cell, overrides = {}, placement = identity) {
         effective[k] = quantize(k, values[k]);
       }
     }
+  let plans;
+  if (repeating) {
+    plans = repeatPlan(
+      cell.nodes,
+      input("dashLength", "number"),
+      input("gapLength", "number"),
+    );
+  }
   const height = effective.height ?? subject.height;
   function scalar(v, context) {
+    if (repeating)
+      check(
+        v?.input !== "dashLength" && v?.input !== "gapLength",
+        "Repeat dependency",
+      );
     if (pixel && v?.input === "fontSize")
       check(context === "font", "Pixel fontSize is typographic");
     if (typeof v === "number") return number(v);
@@ -303,14 +456,9 @@ export function resolve(subject, cell, overrides = {}, placement = identity) {
     roles.add(role);
     return role;
   }
-  check(
-    Array.isArray(cell.nodes) &&
-      cell.nodes.length > 0 &&
-      cell.nodes.length <= 4096,
-    "Node count",
-  );
   const nodes = [];
   for (const n of cell.nodes) {
+    const plan = plans?.get(n);
     const shape = {
       circle: "cx cy r",
       rect: "x y width height rx",
@@ -325,6 +473,7 @@ export function resolve(subject, cell, overrides = {}, placement = identity) {
       n,
       "kind " + shape[n.kind],
       "fill stroke strokeWidth opacity when" +
+        (plan ? " repeat" : "") +
         (n.kind === "text" ? " fontFamily uppercase tilt" : "") +
         (n.kind === "path" ? " fillRule linecap linejoin dash" : ""),
     );
@@ -467,6 +616,11 @@ export function resolve(subject, cell, overrides = {}, placement = identity) {
       nodes.push(node);
     }
   }
+  if (repeating)
+    checkCorners(
+      nodes.filter((n) => n.kind === "path"),
+      effective.thickness,
+    );
   check(
     nodes.some((n) => n.kind !== "text" && (n.fill || n.strokeWidth > 0)),
     "Empty drawing",
@@ -478,6 +632,21 @@ export function resolve(subject, cell, overrides = {}, placement = identity) {
     if (spec[k].type === "text" && values[k].trim())
       check(displayed.has(k), "Missing text span " + k);
   }
+  // All envelope vertices passed point(). Every dash is inside its
+  // convex envelope, including under independent affine placement.
+  const expanded = repeating ? [] : nodes;
+  if (repeating)
+    for (const [i, node] of nodes.entries()) {
+      const plan = plans.get(cell.nodes[i]);
+      if (!plan) expanded.push(node);
+      else
+        for (let j = 0; j < plan.count; j++)
+          expanded.push({
+            ...node,
+            [plan.axis]: plan.first + j * plan.step,
+            [plan.size]: plan.d,
+          });
+    }
   return {
     id,
     family: cell.family,
@@ -490,8 +659,63 @@ export function resolve(subject, cell, overrides = {}, placement = identity) {
     palette,
     anchors,
     regions,
-    nodes,
+    nodes: expanded,
     matrix,
     placement: [...placement],
   };
+}
+
+// Reflect each reserved 28 x 26 corner into the upper-left quadrant.
+// Same winding makes the nonzero fill exactly the union of the boxes.
+function checkCorners(paths, t) {
+  const seen = new Set();
+  for (const { d } of paths) {
+    check(d.length % 5 === 0, "Corner components");
+    const right = d[0][1] > 200,
+      bottom = d[0][2] > 150;
+    seen.add(right + ":" + bottom);
+    const x = (v) => (right ? 386 - v : v - 14),
+      y = (v) => (bottom ? 286 - v : v - 14);
+    const boxes = [];
+    for (let i = 0; i < d.length; i += 5) {
+      const ops = d.slice(i, i + 5);
+      check(ops.map((op) => op[0]).join("") === "MHVHZ", "Corner rectangle");
+      const [m, h, v, end] = ops;
+      const a = x(m[1]),
+        b = y(m[2]),
+        c = x(h[1]),
+        e = y(v[1]);
+      check(
+        [a, b, c, e].every(Number.isInteger) &&
+          end[1] === m[1] &&
+          0 <= a &&
+          a < c &&
+          c <= 28 &&
+          0 <= b &&
+          b < e &&
+          e <= 26,
+        "Corner grid or containment",
+      );
+      boxes.push([a, b, c, e]);
+    }
+    // Each edge must meet exactly the thickness-wide terminal strip.
+    for (let i = 0; i < 28; i++) {
+      const touches = i < t;
+      check(
+        boxes.some(([a, b, c, e]) => c === 28 && b <= i && i < e) === touches &&
+          boxes.some(([a, b, c, e]) => e === 26 && a <= i && i < c) === touches,
+        "Corner contact",
+      );
+    }
+    const connected = new Set([boxes[0]]);
+    for (const [a, b, c, e] of connected)
+      for (const box of boxes) {
+        const [u, v, w, h] = box;
+        const dx = Math.min(c, w) - Math.max(a, u),
+          dy = Math.min(e, h) - Math.max(b, v);
+        if (dx >= 0 && dy >= 0 && dx + dy > 0) connected.add(box);
+      }
+    check(connected.size === boxes.length, "Disconnected corner");
+  }
+  check(seen.size === 4, "Four distinct corners");
 }
