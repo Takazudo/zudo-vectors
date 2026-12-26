@@ -50,8 +50,10 @@ const leaves = await resolve({
 
 Selection deduplicates and sorts IDs. Disabled or omitted selections return an empty list. The build entry is Node-only. For browsers generate individual imports from the selection.
 
+For an opted-in Pixel dashed frame, edit dashLength and gapLength through parameters. Geometry retains the requested values and returns ordinary rectangles at effective integer lengths and gaps. The source repeat instructions never reach SVG or resolved nodes.
+
 ## Workbench verification
 
-Run `npm ci --ignore-scripts` and `npm run test:package:fixture` with Chromium available to Playwright or set CHROMIUM_PATH. The temporary consumer uses the warmed npm cache offline. Fixture results grant zero admissions and write no production files.
+Run `npm ci --ignore-scripts` and `npm run test:package:fixture` with Chromium available to Playwright or set CHROMIUM_PATH. The temporary consumer uses the warmed npm cache offline. Set `VECTORS_REPEAT_BROWSERS=1` with Chromium, Firefox and WebKit installed to compare the synthetic dashed frame’s resolved geometry, SVG bytes and DOM rectangles across engines. Fixture results grant zero admissions and write no production files.
 
 Only after independent approval and a committed complete ledger, run `npm run build` and `npm run test:package` from the clean trusted repository. Recheck all 2,000 cells whenever checker inputs change. The ledger comparison verifies binding and receipts. Review authorization, provenance and publication remain separate decisions. See LICENSE for the MIT terms.

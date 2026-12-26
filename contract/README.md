@@ -51,6 +51,35 @@ Pixel accepts the same user ranges. Requested values remain in values. For effec
 
 Intake and optical preflight cross every integer, enum, boolean and Pixel grid state with all other geometric axes. Continuous non-Pixel axes and font sizes use min, default and max. This covers finite branch interactions, not an analytic proof for arbitrary continuous interiors. Every resolve checks the actual overrides. Rendered evidence covers individual integer choices and targeted extremes.
 
+## Pixel dashed frame repetition
+
+Only the registered 400×300 Pixel `frame-dashed` may opt in. The [synthetic fixture](../tools/contract/repeat-fixture.js) shows the complete profile. Use identity or omit transform. Placement is independent. Use only palette role `ink` bound to color, an inner `window` at [52,52,296,196] and `inner-corners` at [52,52]. Supply four filled corner paths and exactly four square-ended filled repeat rectangles. Omit all other node options, including stroke, opacity and when.
+
+```json
+{
+  "kind": "rect",
+  "x": 42,
+  "y": 14,
+  "width": 316,
+  "height": { "input": "thickness" },
+  "rx": 0,
+  "fill": "ink",
+  "repeat": {
+    "axis": "x",
+    "length": { "input": "dashLength" },
+    "gap": { "input": "gapLength" }
+  }
+}
+```
+
+Horizontal spans start at 42 and run 316 units. Vertical spans use axis y, start at 40 and run 220 units. Bind the cross dimension directly to thickness. Start it at 14 on near sides or use a thickness binding with scale −1 and offset 286 (bottom) or 386 (right). Both spans exceed the 96 units needed for the largest dash and two gaps.
+
+Each corner occupies a 28×26 box inset 14 units from both canvas edges. Reflect the top-left construction horizontally or vertically for the other corners. Use 1–32 connected, positive-area rectangular subpaths per corner in M H V H Z order, starting at the local outermost vertex and moving inward then back. Overlap or share an edge to connect. Contact each adjoining span over exactly the thickness at its outer edge. Only thickness and radius can affect these paths.
+
+Length and gap accept only the direct bindings shown above. For effective integers d and g from 1 through 32 and span L, emit n = floor((L − g)/(d + g)) ordinary rectangles of length d, separated by g. Reserve g at both ends and divide leftover units evenly, putting any odd unit at the far end. Validate entire envelopes before expansion. Count ordinary nodes and all copies before allocating output. Both source and expanded limits are 4,096 nodes.
+
+The checker proves independence by construction. The four corner boxes and four strips have disjoint interiors and stay outside the window even at maximum thickness. Only corner geometry and cross dimensions vary across the 492 thickness/radius states. Only the in-span intervals vary across the 1,024 length/gap pairs. Check both factors with the other at defaults, including integer boundaries, connected corners, envelope contacts, exact gaps, maximal counts and paint checks. These 1,516 visits cover 503,808 combinations. The default occurs in both loops. Override probes and the expanded fingerprint run separately. Other cells keep the existing enumeration. Re-run optical review when a drawing opts in.
+
 ## Integration
 
 Task 03 can copy the [geometry module](../tools/contract/geometry.js) and its sibling controls.js into the package. Pass one validated subject and its reviewed cell to `resolve(subject, cell, overrides, placement)`. Only the build checker needs the complete plan or the 72 input definitions. Use the returned viewBox, width and height. Draw local nodes with the returned matrix, then external placement, both in SVG [a,b,c,d,e,f] order. Anchor positions and region corners already include both transforms. Region box stays local. Map roles through palette or the mono override. Escape strings once with escapeXML for SVG, or use textContent. Expose source author, origin and license alongside subject metadata.

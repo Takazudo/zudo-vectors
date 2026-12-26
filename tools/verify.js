@@ -11,6 +11,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { families, resolve } from "./contract/geometry.js";
+import { repeatFixture } from "./contract/repeat-fixture.js";
 import { scene } from "./review/render.js";
 
 const fixture = process.argv[2];
@@ -98,6 +99,10 @@ try {
     "types.ts",
   ]);
   run("node", ["browser.js"]);
+  if (fixture && process.env.VECTORS_REPEAT_BROWSERS === "1") {
+    writeFileSync(join(cwd, "repeat.json"), JSON.stringify(repeatFixture()));
+    run("node", ["repeat.js"]);
+  }
   for (const file of ["browser.json", "imports.json"])
     cpSync(join(cwd, file), join(evidence, file));
 } finally {

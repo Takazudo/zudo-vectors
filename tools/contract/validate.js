@@ -124,7 +124,99 @@ function samples(spec) {
   }
   return edges.concat([min, max]);
 }
-export function inspect(expectedCells, entries, checkGeometry) {
+// The profile fixes the four disjoint strips and corner boxes, all outside
+// [52,348] x [52,248]. Only the cross coordinate and depth can vary with t.
+// Check the actual expanded output independently of the writer's formula.
+function verifyEdges({ nodes, effective, regions, anchors }) {
+  const window = regions.window.box;
+  check(
+    isDeepStrictEqual(window, [52, 52, 296, 196]) &&
+      isDeepStrictEqual(anchors["inner-corners"], window.slice(0, 2)),
+    "Repeat window alignment",
+  );
+  const reserved = [window];
+  for (const x of [14, 358])
+    for (const y of [14, 260]) reserved.push([x, y, 28, 26]);
+  const { thickness: t, dashLength: d, gapLength: g } = effective;
+  const rectangles = nodes.filter((n) => n.kind === "rect");
+  let checked = 4;
+  for (const [axis, origin, span, offset] of [
+    ["x", 42, 316, 14],
+    ["x", 42, 316, 286 - t],
+    ["y", 40, 220, 14],
+    ["y", 40, 220, 386 - t],
+  ]) {
+    const horizontal = axis === "x";
+    const [x, y, w, h] = horizontal
+      ? [origin, offset, span, t]
+      : [offset, origin, t, span];
+    for (const [a, b, c, e] of reserved)
+      check(
+        x + w <= a || a + c <= x || y + h <= b || b + e <= y,
+        "Repeat envelope collision",
+      );
+    reserved.push([x, y, w, h]);
+    const row = rectangles.filter(
+      (n) =>
+        n[horizontal ? "y" : "x"] === offset &&
+        n[axis] >= origin &&
+        n[axis] < origin + span,
+    );
+    check(row.length > 0, "Missing dashes");
+    let end = origin;
+    for (const n of row) {
+      check(
+        n[horizontal ? "height" : "width"] === t &&
+          n[horizontal ? "width" : "height"] === d &&
+          (n === row[0] || n[axis] - end === g),
+        "Dash size or spacing",
+      );
+      end = n[axis] + d;
+      checked++;
+    }
+    const left = row[0][axis] - origin,
+      right = origin + span - end;
+    check(
+      left >= g &&
+        right >= left &&
+        right - left <= 1 &&
+        left + right - 2 * g < d + g,
+      "Dash margins or count",
+    );
+  }
+  check(checked === nodes.length && checked <= 4096, "Expanded budget");
+  return checked;
+}
+
+function proveRepeat(s, visit) {
+  metadata(s);
+  const { thickness, radius, dashLength, gapLength } = s.parameters;
+  let envelopes = 0,
+    patterns = 0,
+    minNodes = Infinity,
+    maxNodes = 0;
+  for (const values of combinations({ thickness, radius }, true)) {
+    verifyEdges(visit(values));
+    envelopes++;
+  }
+  for (const values of combinations({ dashLength, gapLength }, true)) {
+    const count = verifyEdges(visit(values));
+    patterns++;
+    minNodes = Math.min(minNodes, count);
+    maxNodes = Math.max(maxNodes, count);
+  }
+  check(envelopes === 492 && patterns === 1024, "Incomplete repeat proof");
+  return {
+    envelopes,
+    patterns,
+    preflight: envelopes + patterns,
+    equivalent: envelopes * patterns,
+    minNodes,
+    maxNodes,
+  };
+}
+
+export function inspect(expectedCells, entries, checkGeometry, reportProof) {
   const remaining = new Map(expectedCells),
     seen = new Set(),
     review = [];
@@ -136,7 +228,7 @@ export function inspect(expectedCells, entries, checkGeometry) {
       check(cell.family === f, "Wrong family");
       for (const values of samples(s.parameters)) resolve(s, cell, values);
       const paint = paintCheck();
-      for (const values of combinations(s.parameters, f === "pixel")) {
+      function visit(values) {
         const result = resolve(s, cell, values);
         if (f === "pixel") gridCheck(result);
         try {
@@ -147,7 +239,14 @@ export function inspect(expectedCells, entries, checkGeometry) {
           });
         }
         checkGeometry?.(result);
+        return result;
       }
+      if (cell.nodes.some((n) => Object.hasOwn(n, "repeat"))) {
+        const proof = proveRepeat(s, visit);
+        reportProof?.(path, proof);
+      } else
+        for (const values of combinations(s.parameters, f === "pixel"))
+          visit(values);
       const geometry = resolve(s, cell)
         .nodes.filter((n) => n.kind !== "text")
         .map(({ fill, stroke, strokeWidth, opacity, ...shape }) => shape);
@@ -178,9 +277,15 @@ export function checkAdmission(admitted, binding, receipts) {
 export function validate(
   { subjects, assignment, entries, binding, admitted = [] },
   checkGeometry,
+  reportProof,
 ) {
   const full = plan(subjects);
-  const receipts = inspect(expected(full, assignment), entries, checkGeometry);
+  const receipts = inspect(
+    expected(full, assignment),
+    entries,
+    checkGeometry,
+    reportProof,
+  );
   if (!Array.isArray(admitted) || admitted.length) {
     check(!assignment, "Partial admission");
     checkAdmission(admitted, binding, receipts);
@@ -212,7 +317,17 @@ if (
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
   const payload = JSON.parse(readFileSync(0, "utf8"));
+  const proofs = {};
+  const status = validate(
+    payload,
+    undefined,
+    (path, proof) => (proofs[path] = proof),
+  );
   console.log(
-    JSON.stringify({ ...validate(payload), binding: payload.binding }),
+    JSON.stringify({
+      ...status,
+      ...(Object.keys(proofs).length ? { proofs } : {}),
+      binding: payload.binding,
+    }),
   );
 }
