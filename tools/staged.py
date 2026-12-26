@@ -1,38 +1,69 @@
-"""Local-only batch intake. Never edits the promotion ledger or generated package."""
+"""Offline intake. Run the trusted checker against an isolated submission tree."""
 import argparse
+import json
+import math
+import subprocess
+from pathlib import Path
 
-from check import FAMILIES, read_json
-from art import validate
+ROOT = Path(__file__).resolve().parents[1]
 
 
-def inspect(directory, subjects, batch, promoted):
-    key = directory.name
-    assert batch != '00' and subjects[key]['batch'] == batch, key
-    assert not directory.is_symlink() and not directory.parent.is_symlink()
-    assert {p.name for p in directory.iterdir()} == {f + '.json' for f in FAMILIES}
-    for family in FAMILIES:
-        path = directory / (family + '.json')
-        assert path.is_file() and not path.is_symlink(), path
-        row = read_json(path.read_bytes())
-        assert set(row) == {'id', 'family', 'author', 'origin', 'license', 'nodes'}
-        assert (row['id'], row['family'], row['license']) == (key, family, 'MIT')
-        for field in ('author', 'origin'):
-            assert isinstance(row[field], str) and row[field].strip(), field
-        validate(row['nodes'], family)
-        pair = family, key
-        assert pair not in promoted
-        promoted[pair] = row['nodes']
+def unique(pairs):
+    data = {}
+    for key, value in pairs:
+        if key in data:
+            raise ValueError(f'duplicate key {key}')
+        data[key] = value
+    return data
+
+
+def finite(token):
+    value = float(token)
+    if not math.isfinite(value) or (value.is_integer() and abs(value) > 2**53 - 1):
+        raise ValueError('non-finite or unsafe number')
+    return value
+
+
+def read(path, limit):
+    if path.is_symlink() or not path.is_file() or path.stat().st_size > limit:
+        raise ValueError(f'invalid file {path}')
+    return json.loads(path.read_bytes().decode('utf8'), object_pairs_hook=unique,
+                      parse_float=finite, parse_int=finite, parse_constant=finite)
+
+
+def children(path):
+    if path.is_symlink() or not path.is_dir():
+        raise ValueError(f'invalid directory {path}')
+    result = sorted(path.iterdir())
+    if not result:
+        raise ValueError(f'empty directory {path}')
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('scope', choices=['full'] + [f'V{i:03}' for i in range(1, 41)])
+    parser.add_argument('directory', type=Path, help='isolated staged root')
+    args = parser.parse_args()
+    contract = ROOT / 'contract'
+    payload = {'subjects': read(contract / 'subjects.json', 4_000_000), 'entries': []}
+    if args.scope != 'full':
+        payload['assignment'] = args.scope
+    else:
+        ledger = contract / 'admitted.json'
+        if ledger.exists() or ledger.is_symlink():
+            payload['admitted'] = read(ledger, 1_000_000)
+    size = 0
+    for directory in children(args.directory):
+        for path in children(directory):
+            cell = read(path, 512_000)
+            size += path.stat().st_size
+            if size > 128_000_000:
+                raise ValueError('submission too large')
+            payload['entries'].append([path.relative_to(args.directory).as_posix(), cell])
+    subprocess.run(['node', str(ROOT / 'tools/contract/validate.js')],
+                   input=json.dumps(payload).encode(), check=True)
 
 
 if __name__ == '__main__':
-    from generate import admit, audit, catalog, svg
-    parser = argparse.ArgumentParser()
-    parser.add_argument('batch', choices=[f'{n:02}' for n in range(1, 21)])
-    parser.add_argument('ids', nargs='*')
-    args = parser.parse_args()
-    subjects = catalog()
-    cells = admit(subjects)
-    for key in args.ids:
-        assert subjects[key]['batch'] == args.batch
-    audit({f'{f}/{k}': svg(nodes) for (f, k), nodes in cells.items()})
-    print('Checked the entire catalog including batch', args.batch)
+    main()
