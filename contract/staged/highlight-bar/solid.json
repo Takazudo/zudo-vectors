@@ -17,12 +17,16 @@
       "kind": "text",
       "box": [
         21,
-        4,
+        {
+          "input": "height",
+          "scale": 0.125,
+          "offset": 0
+        },
         258,
         {
           "input": "height",
-          "scale": 1,
-          "offset": -8
+          "scale": 0.75,
+          "offset": 0
         }
       ]
     }
@@ -105,11 +109,15 @@
       "x": 9,
       "y": {
         "input": "height",
-        "scale": 1,
-        "offset": -4
+        "scale": 0.875,
+        "offset": 0
       },
       "width": 282,
-      "height": 4,
+      "height": {
+        "input": "height",
+        "scale": 0.125,
+        "offset": 0
+      },
       "rx": 0,
       "fill": "ink",
       "opacity": 1
