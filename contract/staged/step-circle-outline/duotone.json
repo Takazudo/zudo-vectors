@@ -76,7 +76,8 @@
         "input": "thickness",
         "scale": 1,
         "offset": 0
-      }
+      },
+      "opacity": 0.67
     },
     {
       "kind": "text",
