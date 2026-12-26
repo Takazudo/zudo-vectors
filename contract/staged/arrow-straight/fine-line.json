@@ -1,0 +1,133 @@
+{
+  "id": "arrow-straight",
+  "family": "fine-line",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V009 construction for Straight arrow with open pen contours.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          10,
+          40
+        ],
+        [
+          "L",
+          190,
+          40
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.38,
+        "offset": 1.2
+      },
+      "linecap": "round",
+      "linejoin": "round",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          163,
+          31
+        ],
+        [
+          "L",
+          190,
+          40
+        ],
+        [
+          "L",
+          166.24,
+          49
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.38,
+        "offset": 1.2
+      },
+      "linecap": "round",
+      "linejoin": "round"
+    }
+  ],
+  "transform": [
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        0.4,
+        0,
+        -0.4
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        -0.4,
+        0,
+        0.4
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        116.0,
+        200,
+        84.0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        0,
+        80,
+        80
+      ]
+    }
+  ],
+  "anchors": {
+    "start": [
+      10,
+      40
+    ],
+    "tip": [
+      190,
+      40
+    ]
+  }
+}

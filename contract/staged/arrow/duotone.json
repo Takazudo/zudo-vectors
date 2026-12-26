@@ -1,0 +1,163 @@
+{
+  "id": "arrow",
+  "family": "duotone",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V009 construction for Directional pointer with layered value planes.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          10,
+          20
+        ],
+        [
+          "L",
+          91.64,
+          20
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.66,
+        "offset": 4
+      },
+      "linecap": "butt",
+      "linejoin": "round",
+      "opacity": 0.47
+    },
+    {
+      "kind": "circle",
+      "cx": 10,
+      "cy": 20,
+      "r": 6,
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          110,
+          20
+        ],
+        [
+          "L",
+          71.24000000000001,
+          35
+        ],
+        [
+          "L",
+          86.88,
+          16.7
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.43
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          110,
+          20
+        ],
+        [
+          "L",
+          79.06,
+          5
+        ],
+        [
+          "L",
+          83.82,
+          20
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1
+    }
+  ],
+  "transform": [
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        0.3333333333333333,
+        0,
+        -0.3333333333333333
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        -0.3333333333333333,
+        0,
+        0.3333333333333333
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        66.66666666666667,
+        120,
+        53.333333333333336
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        0,
+        40,
+        40
+      ]
+    }
+  ],
+  "anchors": {
+    "start": [
+      10,
+      20
+    ],
+    "tip": [
+      110,
+      20
+    ]
+  }
+}

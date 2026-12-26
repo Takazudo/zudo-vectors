@@ -1,0 +1,496 @@
+{
+  "id": "highlight-circle",
+  "family": "rounded",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V009 construction for Circular emphasis ring with radiused transitions.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "regions": {
+    "window": {
+      "kind": "negative",
+      "box": [
+        36,
+        43,
+        48,
+        34
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          108,
+          60
+        ],
+        [
+          "A",
+          48,
+          48,
+          0,
+          1,
+          1,
+          12,
+          60
+        ],
+        [
+          "A",
+          48,
+          48,
+          0,
+          1,
+          1,
+          108,
+          60
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "when": {
+        "input": "dashed",
+        "equals": false
+      },
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.72,
+        "offset": 3
+      },
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "circle",
+      "cx": 12,
+      "cy": 60,
+      "r": {
+        "input": "thickness",
+        "scale": 0.38,
+        "offset": 5
+      },
+      "fill": "ink",
+      "opacity": 1,
+      "when": {
+        "input": "dashed",
+        "equals": false
+      }
+    },
+    {
+      "kind": "circle",
+      "cx": 108,
+      "cy": 60,
+      "r": {
+        "input": "thickness",
+        "scale": 0.38,
+        "offset": 5
+      },
+      "fill": "ink",
+      "opacity": 1,
+      "when": {
+        "input": "dashed",
+        "equals": false
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          107.6012,
+          53.8252
+        ],
+        [
+          "A",
+          48,
+          48,
+          0,
+          0,
+          1,
+          107.6012,
+          66.1748
+        ]
+      ],
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.72,
+        "offset": 3
+      },
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          104.3112,
+          78.453
+        ],
+        [
+          "A",
+          48,
+          48,
+          0,
+          0,
+          1,
+          98.1364,
+          89.1482
+        ]
+      ],
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.72,
+        "offset": 3
+      },
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          89.1482,
+          98.1364
+        ],
+        [
+          "A",
+          48,
+          48,
+          0,
+          0,
+          1,
+          78.453,
+          104.3112
+        ]
+      ],
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.72,
+        "offset": 3
+      },
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          66.1748,
+          107.6012
+        ],
+        [
+          "A",
+          48,
+          48,
+          0,
+          0,
+          1,
+          53.8252,
+          107.6012
+        ]
+      ],
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.72,
+        "offset": 3
+      },
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          41.547,
+          104.3112
+        ],
+        [
+          "A",
+          48,
+          48,
+          0,
+          0,
+          1,
+          30.8518,
+          98.1364
+        ]
+      ],
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.72,
+        "offset": 3
+      },
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          21.8636,
+          89.1482
+        ],
+        [
+          "A",
+          48,
+          48,
+          0,
+          0,
+          1,
+          15.6888,
+          78.453
+        ]
+      ],
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.72,
+        "offset": 3
+      },
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          12.3988,
+          66.1748
+        ],
+        [
+          "A",
+          48,
+          48,
+          0,
+          0,
+          1,
+          12.3988,
+          53.8252
+        ]
+      ],
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.72,
+        "offset": 3
+      },
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          15.6888,
+          41.547
+        ],
+        [
+          "A",
+          48,
+          48,
+          0,
+          0,
+          1,
+          21.8636,
+          30.8518
+        ]
+      ],
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.72,
+        "offset": 3
+      },
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          30.8518,
+          21.8636
+        ],
+        [
+          "A",
+          48,
+          48,
+          0,
+          0,
+          1,
+          41.547,
+          15.6888
+        ]
+      ],
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.72,
+        "offset": 3
+      },
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          53.8252,
+          12.3988
+        ],
+        [
+          "A",
+          48,
+          48,
+          0,
+          0,
+          1,
+          66.1748,
+          12.3988
+        ]
+      ],
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.72,
+        "offset": 3
+      },
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          78.453,
+          15.6888
+        ],
+        [
+          "A",
+          48,
+          48,
+          0,
+          0,
+          1,
+          89.1482,
+          21.8636
+        ]
+      ],
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.72,
+        "offset": 3
+      },
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          98.1364,
+          30.8518
+        ],
+        [
+          "A",
+          48,
+          48,
+          0,
+          0,
+          1,
+          104.3112,
+          41.547
+        ]
+      ],
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.72,
+        "offset": 3
+      },
+      "linecap": "round",
+      "linejoin": "round"
+    }
+  ],
+  "anchors": {
+    "start": [
+      12,
+      60
+    ],
+    "end": [
+      108,
+      60
+    ]
+  }
+}

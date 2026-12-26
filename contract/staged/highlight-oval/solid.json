@@ -1,0 +1,127 @@
+{
+  "id": "highlight-oval",
+  "family": "solid",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V009 construction for Oval emphasis ring with bold block forms.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "regions": {
+    "window": {
+      "kind": "negative",
+      "box": [
+        56,
+        33,
+        48,
+        34
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          156,
+          50
+        ],
+        [
+          "A",
+          76,
+          46,
+          0,
+          1,
+          1,
+          4,
+          50
+        ],
+        [
+          "A",
+          76,
+          46,
+          0,
+          1,
+          1,
+          156,
+          50
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          {
+            "input": "thickness",
+            "scale": -0.66,
+            "offset": 145
+          },
+          50
+        ],
+        [
+          "A",
+          {
+            "input": "thickness",
+            "scale": -0.66,
+            "offset": 65
+          },
+          {
+            "input": "thickness",
+            "scale": -0.66,
+            "offset": 35
+          },
+          0,
+          1,
+          1,
+          {
+            "input": "thickness",
+            "scale": 0.66,
+            "offset": 15
+          },
+          50
+        ],
+        [
+          "A",
+          {
+            "input": "thickness",
+            "scale": -0.66,
+            "offset": 65
+          },
+          {
+            "input": "thickness",
+            "scale": -0.66,
+            "offset": 35
+          },
+          0,
+          1,
+          1,
+          {
+            "input": "thickness",
+            "scale": -0.66,
+            "offset": 145
+          },
+          50
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd",
+      "opacity": 1
+    }
+  ],
+  "anchors": {
+    "start": [
+      11,
+      50
+    ],
+    "end": [
+      149,
+      50
+    ]
+  }
+}

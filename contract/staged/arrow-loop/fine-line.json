@@ -1,0 +1,163 @@
+{
+  "id": "arrow-loop",
+  "family": "fine-line",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V009 construction for Looping arrow with open pen contours.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "regions": {
+    "eye": {
+      "kind": "negative",
+      "box": [
+        43,
+        46,
+        32,
+        30
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          76,
+          19
+        ],
+        [
+          "C",
+          114,
+          34,
+          118,
+          88,
+          77,
+          102
+        ],
+        [
+          "C",
+          23,
+          121,
+          -4,
+          43,
+          35,
+          23
+        ],
+        [
+          "Q",
+          40,
+          19,
+          48,
+          16
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.38,
+        "offset": 1.2
+      },
+      "linecap": "round",
+      "linejoin": "round",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          23,
+          3
+        ],
+        [
+          "L",
+          48,
+          16
+        ],
+        [
+          "L",
+          26.0,
+          29
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.38,
+        "offset": 1.2
+      },
+      "linecap": "round",
+      "linejoin": "round"
+    }
+  ],
+  "transform": [
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        1.0,
+        0,
+        -1.0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        -1.0,
+        0,
+        1.0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        120.0,
+        120,
+        0.0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        0,
+        120,
+        120
+      ]
+    }
+  ],
+  "anchors": {
+    "start": [
+      76,
+      19
+    ],
+    "tip": [
+      48,
+      16
+    ]
+  }
+}
