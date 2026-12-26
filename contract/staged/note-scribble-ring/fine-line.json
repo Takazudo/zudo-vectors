@@ -11,18 +11,22 @@
   },
   "anchors": {
     "top-center": [
-      100.0,
-      12
+      100,
+      {
+        "input": "jitter",
+        "offset": 16,
+        "scale": 0.42
+      }
     ]
   },
   "regions": {
     "window": {
       "kind": "inner",
       "box": [
-        58,
-        52,
-        84,
-        36
+        66,
+        57,
+        68,
+        26
       ]
     }
   },

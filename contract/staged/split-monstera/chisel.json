@@ -300,6 +300,24 @@
         ],
         [
           "Z"
+        ],
+        [
+          "M",
+          102.0,
+          265.0
+        ],
+        [
+          "L",
+          227.0,
+          71.0
+        ],
+        [
+          "L",
+          164.0,
+          182.0
+        ],
+        [
+          "Z"
         ]
       ],
       "fill": "ink",
@@ -327,7 +345,7 @@
         ]
       ],
       "stroke": "ink",
-      "strokeWidth": 6,
+      "strokeWidth": 3,
       "linecap": "square",
       "linejoin": "bevel"
     }
