@@ -1,0 +1,171 @@
+{
+  "id": "river-delta",
+  "family": "prism",
+  "author": "OpenAI Codex (Moya V026)",
+  "origin": "Original prism landscape drawn for Braided river delta from the batch 13 written brief.",
+  "license": "MIT",
+  "palette": {
+    "blue": "#196fa1",
+    "violet": "#6649ac",
+    "jade": "#167462",
+    "rose": "#ab3b6c"
+  },
+  "anchors": {
+    "inlet": [
+      225.4,
+      14.0
+    ],
+    "outlet": [
+      352.8,
+      339.5
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "fill": "blue",
+      "opacity": 0.65,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          176.4,
+          10.5
+        ],
+        [
+          "L",
+          269.5,
+          10.5
+        ],
+        [
+          "L",
+          245.0,
+          150.5
+        ],
+        [
+          "L",
+          14.7,
+          339.5
+        ],
+        [
+          "L",
+          73.5,
+          136.5
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "violet",
+      "opacity": 0.55,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          225.4,
+          10.5
+        ],
+        [
+          "L",
+          308.7,
+          339.5
+        ],
+        [
+          "L",
+          161.7,
+          325.5
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "jade",
+      "opacity": 0.55,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          191.1,
+          87.5
+        ],
+        [
+          "L",
+          269.5,
+          80.5
+        ],
+        [
+          "L",
+          480.2,
+          325.5
+        ],
+        [
+          "L",
+          347.9,
+          343.0
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "rose",
+      "opacity": 0.85,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          225.4,
+          126.0
+        ],
+        [
+          "L",
+          367.5,
+          203.0
+        ],
+        [
+          "L",
+          352.8,
+          339.5
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "blue",
+      "opacity": 0.75,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          191.1,
+          87.5
+        ],
+        [
+          "L",
+          245.0,
+          220.5
+        ],
+        [
+          "L",
+          161.7,
+          325.5
+        ],
+        [
+          "Z"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "id": "sand-dunes",
+  "family": "prism",
+  "author": "OpenAI Codex (Moya V026)",
+  "origin": "Original prism landscape drawn for Wind-carved dunes from the batch 13 written brief.",
+  "license": "MIT",
+  "palette": {
+    "gold": "#946207",
+    "rose": "#ab3b6c",
+    "violet": "#6649ac",
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "crest": [
+      224.2,
+      65.25
+    ],
+    "basin": [
+      424.8,
+      162.0
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "fill": "gold",
+      "opacity": 0.55,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          17.7,
+          144.0
+        ],
+        [
+          "L",
+          224.2,
+          65.25
+        ],
+        [
+          "L",
+          554.6,
+          204.75
+        ],
+        [
+          "L",
+          53.1,
+          198.0
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "rose",
+      "opacity": 0.55,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          41.3,
+          173.25
+        ],
+        [
+          "L",
+          483.8,
+          69.75
+        ],
+        [
+          "L",
+          578.2,
+          110.25
+        ],
+        [
+          "L",
+          507.4,
+          211.5
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "violet",
+      "opacity": 0.55,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          11.8,
+          209.25
+        ],
+        [
+          "L",
+          159.3,
+          108.0
+        ],
+        [
+          "L",
+          572.3,
+          189.0
+        ],
+        [
+          "L",
+          371.7,
+          216.0
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "gold",
+      "opacity": 0.7,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          159.3,
+          108.0
+        ],
+        [
+          "L",
+          253.7,
+          191.25
+        ],
+        [
+          "L",
+          371.7,
+          216.0
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "opacity": 1.0,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          41.3,
+          200.25
+        ],
+        [
+          "L",
+          123.9,
+          135.0
+        ],
+        [
+          "L",
+          106.2,
+          180.0
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          112.1,
+          200.25
+        ],
+        [
+          "L",
+          159.3,
+          153.0
+        ],
+        [
+          "L",
+          171.1,
+          193.5
+        ],
+        [
+          "Z"
+        ]
+      ]
+    }
+  ]
+}

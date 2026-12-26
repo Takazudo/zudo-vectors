@@ -1,0 +1,191 @@
+{
+  "id": "alpine-pass",
+  "family": "prism",
+  "author": "OpenAI Codex (Moya V026)",
+  "origin": "Original prism landscape drawn for Winding alpine pass from the batch 13 written brief.",
+  "license": "MIT",
+  "palette": {
+    "blue": "#196fa1",
+    "violet": "#6649ac",
+    "jade": "#167462",
+    "rose": "#ab3b6c",
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "trail": [
+      89.6,
+      294.0
+    ],
+    "pass": [
+      302.4,
+      111.0
+    ],
+    "peak": [
+      425.6,
+      21.0
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "fill": "blue",
+      "opacity": 0.55,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          11.2,
+          231.0
+        ],
+        [
+          "L",
+          162.4,
+          30.0
+        ],
+        [
+          "L",
+          436.8,
+          270.0
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "violet",
+      "opacity": 0.55,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          123.2,
+          234.0
+        ],
+        [
+          "L",
+          425.6,
+          21.0
+        ],
+        [
+          "L",
+          548.8,
+          219.0
+        ],
+        [
+          "L",
+          492.8,
+          294.0
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "jade",
+      "opacity": 0.55,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          16.8,
+          294.0
+        ],
+        [
+          "L",
+          156.8,
+          120.0
+        ],
+        [
+          "L",
+          543.2,
+          174.0
+        ],
+        [
+          "L",
+          459.2,
+          294.0
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "rose",
+      "opacity": 0.75,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          425.6,
+          21.0
+        ],
+        [
+          "L",
+          375.2,
+          150.0
+        ],
+        [
+          "L",
+          302.4,
+          111.0
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "opacity": 1.0,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          56.0,
+          294.0
+        ],
+        [
+          "L",
+          291.2,
+          243.0
+        ],
+        [
+          "L",
+          95.2,
+          177.0
+        ],
+        [
+          "L",
+          302.4,
+          111.0
+        ],
+        [
+          "L",
+          173.6,
+          174.0
+        ],
+        [
+          "L",
+          386.4,
+          249.0
+        ],
+        [
+          "L",
+          134.4,
+          294.0
+        ],
+        [
+          "Z"
+        ]
+      ]
+    }
+  ]
+}
