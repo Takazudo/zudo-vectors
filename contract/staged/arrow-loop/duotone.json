@@ -1,0 +1,186 @@
+{
+  "id": "arrow-loop",
+  "family": "duotone",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V009 construction for Looping arrow with layered value planes.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "regions": {
+    "eye": {
+      "kind": "negative",
+      "box": [
+        43,
+        46,
+        32,
+        30
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          76,
+          19
+        ],
+        [
+          "C",
+          114,
+          34,
+          118,
+          88,
+          77,
+          102
+        ],
+        [
+          "C",
+          23,
+          121,
+          -4,
+          43,
+          34,
+          18
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.66,
+        "offset": 4
+      },
+      "linecap": "butt",
+      "linejoin": "round",
+      "opacity": 0.47
+    },
+    {
+      "kind": "circle",
+      "cx": 76,
+      "cy": 19,
+      "r": 6,
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          48,
+          16
+        ],
+        [
+          "L",
+          19.5,
+          29
+        ],
+        [
+          "L",
+          31.0,
+          13.14
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.43
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          48,
+          16
+        ],
+        [
+          "L",
+          25.25,
+          3
+        ],
+        [
+          "L",
+          28.75,
+          16
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1
+    }
+  ],
+  "transform": [
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        1.0,
+        0,
+        -1.0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        -1.0,
+        0,
+        1.0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        120.0,
+        120,
+        0.0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        0,
+        120,
+        120
+      ]
+    }
+  ],
+  "anchors": {
+    "start": [
+      76,
+      19
+    ],
+    "tip": [
+      48,
+      16
+    ]
+  }
+}

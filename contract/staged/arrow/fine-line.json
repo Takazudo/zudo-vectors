@@ -1,0 +1,133 @@
+{
+  "id": "arrow",
+  "family": "fine-line",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V009 construction for Directional pointer with open pen contours.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          10,
+          20
+        ],
+        [
+          "L",
+          110,
+          20
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.38,
+        "offset": 1.2
+      },
+      "linecap": "round",
+      "linejoin": "round",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          76,
+          5
+        ],
+        [
+          "L",
+          110,
+          20
+        ],
+        [
+          "L",
+          80.08,
+          35
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.38,
+        "offset": 1.2
+      },
+      "linecap": "round",
+      "linejoin": "round"
+    }
+  ],
+  "transform": [
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        0.3333333333333333,
+        0,
+        -0.3333333333333333
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        -0.3333333333333333,
+        0,
+        0.3333333333333333
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        66.66666666666667,
+        120,
+        53.333333333333336
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        0,
+        40,
+        40
+      ]
+    }
+  ],
+  "anchors": {
+    "start": [
+      10,
+      20
+    ],
+    "tip": [
+      110,
+      20
+    ]
+  }
+}

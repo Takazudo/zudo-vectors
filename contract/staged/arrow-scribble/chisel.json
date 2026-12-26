@@ -1,0 +1,197 @@
+{
+  "id": "arrow-scribble",
+  "family": "chisel",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V009 construction for Scribbled arrow with cut facets.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          10,
+          40
+        ],
+        [
+          "C",
+          37,
+          18,
+          46,
+          64,
+          81,
+          43
+        ],
+        [
+          "C",
+          103,
+          29,
+          57,
+          25,
+          84,
+          51
+        ],
+        [
+          "C",
+          103,
+          69,
+          126,
+          21,
+          174.16,
+          40
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.6,
+        "offset": 3
+      },
+      "linecap": "butt",
+      "linejoin": "bevel",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          5,
+          45
+        ],
+        [
+          "L",
+          8,
+          35
+        ],
+        [
+          "L",
+          19,
+          35
+        ],
+        [
+          "L",
+          15,
+          45
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          190,
+          40
+        ],
+        [
+          "L",
+          161.29,
+          23
+        ],
+        [
+          "L",
+          157,
+          27.08
+        ],
+        [
+          "L",
+          167.89,
+          40
+        ],
+        [
+          "L",
+          157,
+          52.92
+        ],
+        [
+          "L",
+          161.29,
+          57
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1
+    }
+  ],
+  "transform": [
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        0.4,
+        0,
+        -0.4
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        -0.4,
+        0,
+        0.4
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        116.0,
+        200,
+        84.0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        0,
+        80,
+        80
+      ]
+    }
+  ],
+  "anchors": {
+    "start": [
+      10,
+      40
+    ],
+    "tip": [
+      190,
+      40
+    ]
+  }
+}

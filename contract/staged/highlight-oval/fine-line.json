@@ -1,0 +1,76 @@
+{
+  "id": "highlight-oval",
+  "family": "fine-line",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V009 construction for Oval emphasis ring with open pen contours.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "regions": {
+    "window": {
+      "kind": "negative",
+      "box": [
+        56,
+        33,
+        48,
+        34
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          152,
+          50
+        ],
+        [
+          "A",
+          72,
+          42,
+          0,
+          1,
+          1,
+          8,
+          50
+        ],
+        [
+          "A",
+          72,
+          42,
+          0,
+          1,
+          1,
+          152,
+          50
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.38,
+        "offset": 1.2
+      },
+      "linecap": "round",
+      "linejoin": "round"
+    }
+  ],
+  "anchors": {
+    "start": [
+      8,
+      50
+    ],
+    "end": [
+      152,
+      50
+    ]
+  }
+}

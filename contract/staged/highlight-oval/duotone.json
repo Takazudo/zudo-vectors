@@ -1,0 +1,191 @@
+{
+  "id": "highlight-oval",
+  "family": "duotone",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V009 construction for Oval emphasis ring with layered value planes.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "regions": {
+    "window": {
+      "kind": "negative",
+      "box": [
+        56,
+        33,
+        48,
+        34
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          156,
+          50
+        ],
+        [
+          "A",
+          76,
+          46,
+          0,
+          1,
+          1,
+          4,
+          50
+        ],
+        [
+          "A",
+          76,
+          46,
+          0,
+          1,
+          1,
+          156,
+          50
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          147,
+          50
+        ],
+        [
+          "A",
+          67,
+          37,
+          0,
+          1,
+          1,
+          13,
+          50
+        ],
+        [
+          "A",
+          67,
+          37,
+          0,
+          1,
+          1,
+          147,
+          50
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd",
+      "opacity": 0.38
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          147,
+          50
+        ],
+        [
+          "A",
+          67,
+          37,
+          0,
+          1,
+          1,
+          13,
+          50
+        ],
+        [
+          "A",
+          67,
+          37,
+          0,
+          1,
+          1,
+          147,
+          50
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          {
+            "input": "thickness",
+            "scale": -0.58,
+            "offset": 144
+          },
+          50
+        ],
+        [
+          "A",
+          {
+            "input": "thickness",
+            "scale": -0.58,
+            "offset": 64
+          },
+          {
+            "input": "thickness",
+            "scale": -0.58,
+            "offset": 34
+          },
+          0,
+          1,
+          1,
+          {
+            "input": "thickness",
+            "scale": 0.58,
+            "offset": 16
+          },
+          50
+        ],
+        [
+          "A",
+          {
+            "input": "thickness",
+            "scale": -0.58,
+            "offset": 64
+          },
+          {
+            "input": "thickness",
+            "scale": -0.58,
+            "offset": 34
+          },
+          0,
+          1,
+          1,
+          {
+            "input": "thickness",
+            "scale": -0.58,
+            "offset": 144
+          },
+          50
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd",
+      "opacity": 1
+    }
+  ],
+  "anchors": {
+    "start": [
+      13,
+      50
+    ],
+    "end": [
+      147,
+      50
+    ]
+  }
+}

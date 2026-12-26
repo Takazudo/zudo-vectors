@@ -1,0 +1,185 @@
+{
+  "id": "arrow-scribble",
+  "family": "duotone",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V009 construction for Scribbled arrow with layered value planes.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          10,
+          40
+        ],
+        [
+          "C",
+          37,
+          18,
+          46,
+          64,
+          81,
+          43
+        ],
+        [
+          "C",
+          103,
+          29,
+          57,
+          25,
+          84,
+          51
+        ],
+        [
+          "C",
+          103,
+          69,
+          126,
+          21,
+          172.18,
+          40
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.66,
+        "offset": 4
+      },
+      "linecap": "butt",
+      "linejoin": "round",
+      "opacity": 0.47
+    },
+    {
+      "kind": "circle",
+      "cx": 10,
+      "cy": 40,
+      "r": 6,
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          190,
+          40
+        ],
+        [
+          "L",
+          152.38,
+          57
+        ],
+        [
+          "L",
+          167.56,
+          36.26
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.43
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          190,
+          40
+        ],
+        [
+          "L",
+          159.97,
+          23
+        ],
+        [
+          "L",
+          164.59,
+          40
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1
+    }
+  ],
+  "transform": [
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        0.4,
+        0,
+        -0.4
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        -0.4,
+        0,
+        0.4
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        116.0,
+        200,
+        84.0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        0,
+        80,
+        80
+      ]
+    }
+  ],
+  "anchors": {
+    "start": [
+      10,
+      40
+    ],
+    "tip": [
+      190,
+      40
+    ]
+  }
+}

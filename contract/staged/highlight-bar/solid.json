@@ -1,0 +1,131 @@
+{
+  "id": "highlight-bar",
+  "family": "solid",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V009 construction for Highlight strip with bold block forms.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "fg"
+    },
+    "paper": {
+      "input": "bg"
+    }
+  },
+  "regions": {
+    "label": {
+      "kind": "text",
+      "box": [
+        20,
+        3,
+        260,
+        {
+          "input": "height",
+          "scale": 1,
+          "offset": -6
+        }
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 0,
+      "width": 300,
+      "height": {
+        "input": "height",
+        "scale": 1,
+        "offset": 0
+      },
+      "rx": {
+        "input": "borderRadius",
+        "scale": 1,
+        "offset": 0
+      },
+      "fill": "paper",
+      "opacity": 0.5
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 0,
+      "width": 14,
+      "height": {
+        "input": "height",
+        "scale": 1,
+        "offset": 0
+      },
+      "rx": {
+        "input": "borderRadius",
+        "scale": 0.5,
+        "offset": 0
+      },
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "rect",
+      "x": 286,
+      "y": 0,
+      "width": 14,
+      "height": {
+        "input": "height",
+        "scale": 1,
+        "offset": 0
+      },
+      "rx": {
+        "input": "borderRadius",
+        "scale": 0.5,
+        "offset": 0
+      },
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "rect",
+      "x": 9,
+      "y": {
+        "input": "height",
+        "scale": 1,
+        "offset": -4
+      },
+      "width": 282,
+      "height": 4,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "text",
+      "region": "label",
+      "fontSize": {
+        "input": "height",
+        "scale": 0.64,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "ink"
+    }
+  ],
+  "anchors": {
+    "start": [
+      2,
+      {
+        "input": "height",
+        "scale": 0.5,
+        "offset": 0
+      }
+    ],
+    "end": [
+      298,
+      {
+        "input": "height",
+        "scale": 0.5,
+        "offset": 0
+      }
+    ]
+  }
+}

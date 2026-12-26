@@ -1,0 +1,195 @@
+{
+  "id": "highlight-bar",
+  "family": "duotone",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V009 construction for Highlight strip with layered value planes.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "fg"
+    },
+    "paper": {
+      "input": "bg"
+    }
+  },
+  "regions": {
+    "label": {
+      "kind": "text",
+      "box": [
+        20,
+        3,
+        260,
+        {
+          "input": "height",
+          "scale": 1,
+          "offset": -6
+        }
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 0,
+      "width": 300,
+      "height": {
+        "input": "height",
+        "scale": 1,
+        "offset": 0
+      },
+      "rx": {
+        "input": "borderRadius",
+        "scale": 1,
+        "offset": 0
+      },
+      "fill": "paper",
+      "opacity": 0.5
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          0,
+          4
+        ],
+        [
+          "L",
+          292,
+          4
+        ],
+        [
+          "L",
+          300,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          8,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": 0
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.2
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          0,
+          0
+        ],
+        [
+          "L",
+          19,
+          0
+        ],
+        [
+          "L",
+          11,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          0,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": 0
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.68
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          281,
+          0
+        ],
+        [
+          "L",
+          300,
+          0
+        ],
+        [
+          "L",
+          292,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          281,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": 0
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.68
+    },
+    {
+      "kind": "text",
+      "region": "label",
+      "fontSize": {
+        "input": "height",
+        "scale": 0.64,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "ink"
+    }
+  ],
+  "anchors": {
+    "start": [
+      2,
+      {
+        "input": "height",
+        "scale": 0.5,
+        "offset": 0
+      }
+    ],
+    "end": [
+      298,
+      {
+        "input": "height",
+        "scale": 0.5,
+        "offset": 0
+      }
+    ]
+  }
+}
