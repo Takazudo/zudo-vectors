@@ -1,0 +1,427 @@
+{
+  "id": "label-corner-tag",
+  "family": "solid",
+  "author": "OpenAI Codex",
+  "origin": "Original geometric drawing for zudo-vectors V003, solid label-corner-tag from the written brief. No traced or imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "textColor": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      0,
+      0
+    ]
+  },
+  "regions": {
+    "label": {
+      "kind": "text",
+      "box": [
+        -23,
+        {
+          "input": "position",
+          "cases": [
+            10,
+            10,
+            -26,
+            -26
+          ]
+        },
+        46,
+        16
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -49,
+          5
+        ],
+        [
+          "L",
+          49,
+          5
+        ],
+        [
+          "L",
+          0,
+          54
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "bg",
+      "opacity": 0.42,
+      "when": {
+        "input": "position",
+        "equals": "bottom-left"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -49,
+          5
+        ],
+        [
+          "L",
+          49,
+          5
+        ],
+        [
+          "L",
+          0,
+          54
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "textColor",
+      "strokeWidth": 6,
+      "linejoin": "bevel",
+      "when": {
+        "input": "position",
+        "equals": "bottom-left"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -23,
+          32
+        ],
+        [
+          "L",
+          23,
+          32
+        ],
+        [
+          "L",
+          0,
+          55
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "textColor",
+      "opacity": 1,
+      "when": {
+        "input": "position",
+        "equals": "bottom-left"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -49,
+          5
+        ],
+        [
+          "L",
+          49,
+          5
+        ],
+        [
+          "L",
+          0,
+          54
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "bg",
+      "opacity": 0.42,
+      "when": {
+        "input": "position",
+        "equals": "bottom-right"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -49,
+          5
+        ],
+        [
+          "L",
+          49,
+          5
+        ],
+        [
+          "L",
+          0,
+          54
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "textColor",
+      "strokeWidth": 6,
+      "linejoin": "bevel",
+      "when": {
+        "input": "position",
+        "equals": "bottom-right"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -23,
+          32
+        ],
+        [
+          "L",
+          23,
+          32
+        ],
+        [
+          "L",
+          0,
+          55
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "textColor",
+      "opacity": 1,
+      "when": {
+        "input": "position",
+        "equals": "bottom-right"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -49,
+          -5
+        ],
+        [
+          "L",
+          49,
+          -5
+        ],
+        [
+          "L",
+          0,
+          -54
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "bg",
+      "opacity": 0.42,
+      "when": {
+        "input": "position",
+        "equals": "top-left"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -49,
+          -5
+        ],
+        [
+          "L",
+          49,
+          -5
+        ],
+        [
+          "L",
+          0,
+          -54
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "textColor",
+      "strokeWidth": 6,
+      "linejoin": "bevel",
+      "when": {
+        "input": "position",
+        "equals": "top-left"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -23,
+          -32
+        ],
+        [
+          "L",
+          23,
+          -32
+        ],
+        [
+          "L",
+          0,
+          -55
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "textColor",
+      "opacity": 1,
+      "when": {
+        "input": "position",
+        "equals": "top-left"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -49,
+          -5
+        ],
+        [
+          "L",
+          49,
+          -5
+        ],
+        [
+          "L",
+          0,
+          -54
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "bg",
+      "opacity": 0.42,
+      "when": {
+        "input": "position",
+        "equals": "top-right"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -49,
+          -5
+        ],
+        [
+          "L",
+          49,
+          -5
+        ],
+        [
+          "L",
+          0,
+          -54
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "textColor",
+      "strokeWidth": 6,
+      "linejoin": "bevel",
+      "when": {
+        "input": "position",
+        "equals": "top-right"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -23,
+          -32
+        ],
+        [
+          "L",
+          23,
+          -32
+        ],
+        [
+          "L",
+          0,
+          -55
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "textColor",
+      "opacity": 1,
+      "when": {
+        "input": "position",
+        "equals": "top-right"
+      }
+    },
+    {
+      "kind": "text",
+      "region": "label",
+      "content": [
+        "label"
+      ],
+      "fontSize": 15,
+      "fill": "textColor"
+    }
+  ],
+  "transform": [
+    0.7071067811865476,
+    {
+      "input": "position",
+      "cases": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        -0.7071067811865476,
+        0.7071067811865476
+      ]
+    },
+    {
+      "input": "position",
+      "cases": [
+        -0.7071067811865476,
+        0.7071067811865476,
+        0.7071067811865476,
+        -0.7071067811865476
+      ]
+    },
+    0.7071067811865476,
+    45,
+    45
+  ]
+}

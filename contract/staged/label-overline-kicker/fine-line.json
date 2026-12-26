@@ -1,0 +1,89 @@
+{
+  "id": "label-overline-kicker",
+  "family": "fine-line",
+  "author": "OpenAI Codex",
+  "origin": "Original geometric drawing for zudo-vectors V003, fine-line label-overline-kicker from the written brief. No traced or imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "color": {
+      "input": "color"
+    }
+  },
+  "anchors": {
+    "center": [
+      100,
+      14
+    ]
+  },
+  "regions": {
+    "label": {
+      "kind": "text",
+      "box": [
+        2,
+        2,
+        {
+          "input": "lineLength",
+          "scale": -1,
+          "offset": 184
+        },
+        24
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineLength",
+            "scale": -1,
+            "offset": 198
+          },
+          14
+        ],
+        [
+          "H",
+          198
+        ]
+      ],
+      "linecap": "butt",
+      "stroke": "color",
+      "strokeWidth": 1.4
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineLength",
+            "scale": -1,
+            "offset": 198
+          },
+          10
+        ],
+        [
+          "V",
+          18
+        ]
+      ],
+      "stroke": "color",
+      "strokeWidth": 1.6
+    },
+    {
+      "kind": "text",
+      "region": "label",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "fill": "color"
+    }
+  ]
+}
