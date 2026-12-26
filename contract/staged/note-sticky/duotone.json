@@ -1,0 +1,292 @@
+{
+  "id": "note-sticky",
+  "family": "duotone",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V013 note-sticky drawing from the batch 07 brief, offset translucent planes.",
+  "license": "MIT",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "textColor": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "top-center": [
+      120.0,
+      18
+    ]
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        29,
+        59,
+        182,
+        135
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          26,
+          27
+        ],
+        [
+          "L",
+          237,
+          27
+        ],
+        [
+          "L",
+          237,
+          237
+        ],
+        [
+          "L",
+          26,
+          237
+        ],
+        [
+          "L",
+          26,
+          237
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.29,
+      "fill": "textColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          27,
+          18
+        ],
+        [
+          "H",
+          213
+        ],
+        [
+          "Q",
+          222,
+          18,
+          222,
+          27
+        ],
+        [
+          "V",
+          213
+        ],
+        [
+          "Q",
+          222,
+          222,
+          213,
+          222
+        ],
+        [
+          "H",
+          27
+        ],
+        [
+          "Q",
+          18,
+          222,
+          18,
+          213
+        ],
+        [
+          "V",
+          27
+        ],
+        [
+          "Q",
+          18,
+          18,
+          27,
+          18
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.24,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          27,
+          18
+        ],
+        [
+          "H",
+          213
+        ],
+        [
+          "Q",
+          222,
+          18,
+          222,
+          27
+        ],
+        [
+          "V",
+          213
+        ],
+        [
+          "Q",
+          222,
+          222,
+          213,
+          222
+        ],
+        [
+          "H",
+          27
+        ],
+        [
+          "Q",
+          18,
+          222,
+          18,
+          213
+        ],
+        [
+          "V",
+          27
+        ],
+        [
+          "Q",
+          18,
+          18,
+          27,
+          18
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "textColor",
+      "strokeWidth": 5,
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          47,
+          21
+        ],
+        [
+          "H",
+          193
+        ],
+        [
+          "Q",
+          198,
+          21,
+          198,
+          26
+        ],
+        [
+          "V",
+          44
+        ],
+        [
+          "Q",
+          198,
+          49,
+          193,
+          49
+        ],
+        [
+          "H",
+          47
+        ],
+        [
+          "Q",
+          42,
+          49,
+          42,
+          44
+        ],
+        [
+          "V",
+          26
+        ],
+        [
+          "Q",
+          42,
+          21,
+          47,
+          21
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.35,
+      "fill": "textColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          94,
+          18
+        ],
+        [
+          "L",
+          146,
+          18
+        ],
+        [
+          "L",
+          146,
+          28
+        ],
+        [
+          "L",
+          94,
+          28
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "textColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "content": [
+        "text"
+      ],
+      "fill": "textColor",
+      "fontSize": 36,
+      "fontFamily": "fontFamily"
+    }
+  ]
+}

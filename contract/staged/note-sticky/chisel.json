@@ -1,0 +1,232 @@
+{
+  "id": "note-sticky",
+  "family": "chisel",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V013 note-sticky drawing from the batch 07 brief, faceted cut edges.",
+  "license": "MIT",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "textColor": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "top-center": [
+      120.0,
+      9
+    ]
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        29,
+        59,
+        182,
+        135
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          26,
+          9
+        ],
+        [
+          "H",
+          214
+        ],
+        [
+          "L",
+          231,
+          26
+        ],
+        [
+          "V",
+          214
+        ],
+        [
+          "L",
+          214,
+          231
+        ],
+        [
+          "H",
+          26
+        ],
+        [
+          "L",
+          9,
+          214
+        ],
+        [
+          "V",
+          26
+        ],
+        [
+          "L",
+          26,
+          9
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.24,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          26,
+          9
+        ],
+        [
+          "H",
+          214
+        ],
+        [
+          "L",
+          231,
+          26
+        ],
+        [
+          "V",
+          214
+        ],
+        [
+          "L",
+          214,
+          231
+        ],
+        [
+          "H",
+          26
+        ],
+        [
+          "L",
+          9,
+          214
+        ],
+        [
+          "V",
+          26
+        ],
+        [
+          "L",
+          26,
+          9
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "textColor",
+      "strokeWidth": 6,
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          51,
+          12
+        ],
+        [
+          "H",
+          189
+        ],
+        [
+          "L",
+          198,
+          21
+        ],
+        [
+          "V",
+          31
+        ],
+        [
+          "L",
+          189,
+          40
+        ],
+        [
+          "H",
+          51
+        ],
+        [
+          "L",
+          42,
+          31
+        ],
+        [
+          "V",
+          21
+        ],
+        [
+          "L",
+          51,
+          12
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.35,
+      "fill": "textColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          94,
+          9
+        ],
+        [
+          "L",
+          146,
+          9
+        ],
+        [
+          "L",
+          146,
+          19
+        ],
+        [
+          "L",
+          94,
+          19
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "textColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "content": [
+        "text"
+      ],
+      "fill": "textColor",
+      "fontSize": 36,
+      "fontFamily": "fontFamily"
+    }
+  ]
+}

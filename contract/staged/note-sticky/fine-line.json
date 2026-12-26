@@ -1,0 +1,257 @@
+{
+  "id": "note-sticky",
+  "family": "fine-line",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V013 note-sticky drawing from the batch 07 brief, open pen contours.",
+  "license": "MIT",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "textColor": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "top-center": [
+      120.0,
+      12
+    ]
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        29,
+        59,
+        182,
+        135
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          16,
+          12
+        ],
+        [
+          "H",
+          224
+        ],
+        [
+          "Q",
+          228,
+          12,
+          228,
+          16
+        ],
+        [
+          "V",
+          224
+        ],
+        [
+          "Q",
+          228,
+          228,
+          224,
+          228
+        ],
+        [
+          "H",
+          16
+        ],
+        [
+          "Q",
+          12,
+          228,
+          12,
+          224
+        ],
+        [
+          "V",
+          16
+        ],
+        [
+          "Q",
+          12,
+          12,
+          16,
+          12
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.24,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          134.4,
+          12
+        ],
+        [
+          "H",
+          224
+        ],
+        [
+          "Q",
+          228,
+          12,
+          228,
+          16
+        ],
+        [
+          "V",
+          224
+        ],
+        [
+          "Q",
+          228,
+          228,
+          224,
+          228
+        ],
+        [
+          "H",
+          16
+        ],
+        [
+          "Q",
+          12,
+          228,
+          12,
+          224
+        ],
+        [
+          "V",
+          16
+        ],
+        [
+          "Q",
+          12,
+          12,
+          16,
+          12
+        ],
+        [
+          "H",
+          105.6
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "textColor",
+      "strokeWidth": 3,
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          43,
+          15
+        ],
+        [
+          "H",
+          197
+        ],
+        [
+          "Q",
+          198,
+          15,
+          198,
+          16
+        ],
+        [
+          "V",
+          42
+        ],
+        [
+          "Q",
+          198,
+          43,
+          197,
+          43
+        ],
+        [
+          "H",
+          43
+        ],
+        [
+          "Q",
+          42,
+          43,
+          42,
+          42
+        ],
+        [
+          "V",
+          16
+        ],
+        [
+          "Q",
+          42,
+          15,
+          43,
+          15
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.35,
+      "fill": "textColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          94,
+          12
+        ],
+        [
+          "L",
+          146,
+          12
+        ],
+        [
+          "L",
+          146,
+          22
+        ],
+        [
+          "L",
+          94,
+          22
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "textColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "content": [
+        "text"
+      ],
+      "fill": "textColor",
+      "fontSize": 36,
+      "fontFamily": "fontFamily"
+    }
+  ]
+}

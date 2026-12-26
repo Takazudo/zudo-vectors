@@ -1,0 +1,248 @@
+{
+  "id": "note-folded-corner",
+  "family": "rounded",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V013 note-folded-corner drawing from the batch 07 brief, soft radiused turns.",
+  "license": "MIT",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "textColor": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "top-center": [
+      120.0,
+      10
+    ]
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        29,
+        37,
+        182,
+        89
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          36,
+          10
+        ],
+        [
+          "H",
+          204
+        ],
+        [
+          "Q",
+          230,
+          10,
+          230,
+          36
+        ],
+        [
+          "V",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 230
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 230
+          },
+          230
+        ],
+        [
+          "H",
+          36
+        ],
+        [
+          "Q",
+          10,
+          230,
+          10,
+          204
+        ],
+        [
+          "V",
+          36
+        ],
+        [
+          "Q",
+          10,
+          10,
+          36,
+          10
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.24,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          36,
+          10
+        ],
+        [
+          "H",
+          204
+        ],
+        [
+          "Q",
+          230,
+          10,
+          230,
+          36
+        ],
+        [
+          "V",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 230
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 230
+          },
+          230
+        ],
+        [
+          "H",
+          36
+        ],
+        [
+          "Q",
+          10,
+          230,
+          10,
+          204
+        ],
+        [
+          "V",
+          36
+        ],
+        [
+          "Q",
+          10,
+          10,
+          36,
+          10
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "textColor",
+      "strokeWidth": 8,
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 230
+          },
+          230
+        ],
+        [
+          "L",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 230
+          },
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 230
+          }
+        ],
+        [
+          "L",
+          230,
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 230
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.42,
+      "fill": "textColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 230
+          },
+          230
+        ],
+        [
+          "V",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 230
+          }
+        ],
+        [
+          "H",
+          230
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "textColor",
+      "strokeWidth": 5,
+      "linejoin": "round"
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "content": [
+        "text"
+      ],
+      "fill": "textColor",
+      "fontSize": 35
+    }
+  ]
+}

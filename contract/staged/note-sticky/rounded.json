@@ -1,0 +1,285 @@
+{
+  "id": "note-sticky",
+  "family": "rounded",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V013 note-sticky drawing from the batch 07 brief, soft radiused turns.",
+  "license": "MIT",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "textColor": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "top-center": [
+      120.0,
+      10
+    ]
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        29,
+        59,
+        182,
+        135
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          36,
+          10
+        ],
+        [
+          "H",
+          204
+        ],
+        [
+          "Q",
+          230,
+          10,
+          230,
+          36
+        ],
+        [
+          "V",
+          204
+        ],
+        [
+          "Q",
+          230,
+          230,
+          204,
+          230
+        ],
+        [
+          "H",
+          36
+        ],
+        [
+          "Q",
+          10,
+          230,
+          10,
+          204
+        ],
+        [
+          "V",
+          36
+        ],
+        [
+          "Q",
+          10,
+          10,
+          36,
+          10
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.24,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          36,
+          10
+        ],
+        [
+          "H",
+          204
+        ],
+        [
+          "Q",
+          230,
+          10,
+          230,
+          36
+        ],
+        [
+          "V",
+          204
+        ],
+        [
+          "Q",
+          230,
+          230,
+          204,
+          230
+        ],
+        [
+          "H",
+          36
+        ],
+        [
+          "Q",
+          10,
+          230,
+          10,
+          204
+        ],
+        [
+          "V",
+          36
+        ],
+        [
+          "Q",
+          10,
+          10,
+          36,
+          10
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "textColor",
+      "strokeWidth": 8,
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          56,
+          13
+        ],
+        [
+          "H",
+          184
+        ],
+        [
+          "Q",
+          198,
+          13,
+          198,
+          27
+        ],
+        [
+          "V",
+          27
+        ],
+        [
+          "Q",
+          198,
+          41,
+          184,
+          41
+        ],
+        [
+          "H",
+          56
+        ],
+        [
+          "Q",
+          42,
+          41,
+          42,
+          27
+        ],
+        [
+          "V",
+          27
+        ],
+        [
+          "Q",
+          42,
+          13,
+          56,
+          13
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.35,
+      "fill": "textColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          99,
+          10
+        ],
+        [
+          "H",
+          141
+        ],
+        [
+          "Q",
+          146,
+          10,
+          146,
+          15
+        ],
+        [
+          "V",
+          15
+        ],
+        [
+          "Q",
+          146,
+          20,
+          141,
+          20
+        ],
+        [
+          "H",
+          99
+        ],
+        [
+          "Q",
+          94,
+          20,
+          94,
+          15
+        ],
+        [
+          "V",
+          15
+        ],
+        [
+          "Q",
+          94,
+          10,
+          99,
+          10
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "textColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "content": [
+        "text"
+      ],
+      "fill": "textColor",
+      "fontSize": 36,
+      "fontFamily": "fontFamily"
+    }
+  ]
+}

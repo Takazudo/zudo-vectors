@@ -1,0 +1,221 @@
+{
+  "id": "note-tape",
+  "family": "rounded",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V013 note-tape drawing from the batch 07 brief, soft radiused turns.",
+  "license": "MIT",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "tapeColor": {
+      "input": "tapeColor"
+    },
+    "textColor": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "top-center": [
+      120.0,
+      32
+    ]
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        30,
+        67,
+        180,
+        89
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          36,
+          32
+        ],
+        [
+          "H",
+          204
+        ],
+        [
+          "Q",
+          230,
+          32,
+          230,
+          58
+        ],
+        [
+          "V",
+          164
+        ],
+        [
+          "Q",
+          230,
+          190,
+          204,
+          190
+        ],
+        [
+          "H",
+          36
+        ],
+        [
+          "Q",
+          10,
+          190,
+          10,
+          164
+        ],
+        [
+          "V",
+          58
+        ],
+        [
+          "Q",
+          10,
+          32,
+          36,
+          32
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.24,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          36,
+          32
+        ],
+        [
+          "H",
+          204
+        ],
+        [
+          "Q",
+          230,
+          32,
+          230,
+          58
+        ],
+        [
+          "V",
+          164
+        ],
+        [
+          "Q",
+          230,
+          190,
+          204,
+          190
+        ],
+        [
+          "H",
+          36
+        ],
+        [
+          "Q",
+          10,
+          190,
+          10,
+          164
+        ],
+        [
+          "V",
+          58
+        ],
+        [
+          "Q",
+          10,
+          32,
+          36,
+          32
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "textColor",
+      "strokeWidth": 8,
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          78,
+          18
+        ],
+        [
+          "L",
+          156,
+          7
+        ],
+        [
+          "Q",
+          186,
+          3,
+          181,
+          36
+        ],
+        [
+          "Q",
+          179,
+          44,
+          163,
+          46
+        ],
+        [
+          "L",
+          83,
+          58
+        ],
+        [
+          "Q",
+          55,
+          62,
+          59,
+          32
+        ],
+        [
+          "Q",
+          61,
+          20,
+          78,
+          18
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.62,
+      "fill": "tapeColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "content": [
+        "text"
+      ],
+      "fill": "textColor",
+      "fontSize": 32
+    }
+  ]
+}

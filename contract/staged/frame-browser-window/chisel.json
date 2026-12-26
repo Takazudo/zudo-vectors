@@ -1,0 +1,637 @@
+{
+  "id": "frame-browser-window",
+  "family": "chisel",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V013 frame-browser-window drawing from the batch 07 brief, faceted cut edges.",
+  "license": "MIT",
+  "palette": {
+    "chromeColor": {
+      "input": "chromeColor"
+    },
+    "bg": {
+      "input": "bg"
+    },
+    "red": "#ad4924",
+    "gold": "#946207",
+    "green": "#167462"
+  },
+  "anchors": {
+    "inner-corners": [
+      40,
+      86
+    ]
+  },
+  "regions": {
+    "window": {
+      "kind": "inner",
+      "box": [
+        40,
+        86,
+        400,
+        194
+      ]
+    },
+    "url": {
+      "kind": "text",
+      "box": [
+        117,
+        30,
+        310,
+        24
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          26,
+          9
+        ],
+        [
+          "H",
+          454
+        ],
+        [
+          "L",
+          471,
+          26
+        ],
+        [
+          "V",
+          294
+        ],
+        [
+          "L",
+          454,
+          311
+        ],
+        [
+          "H",
+          26
+        ],
+        [
+          "L",
+          9,
+          294
+        ],
+        [
+          "V",
+          26
+        ],
+        [
+          "L",
+          26,
+          9
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          40,
+          74
+        ],
+        [
+          "H",
+          440
+        ],
+        [
+          "L",
+          452,
+          86
+        ],
+        [
+          "V",
+          280
+        ],
+        [
+          "L",
+          440,
+          292
+        ],
+        [
+          "H",
+          40
+        ],
+        [
+          "L",
+          28,
+          280
+        ],
+        [
+          "V",
+          86
+        ],
+        [
+          "L",
+          40,
+          74
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.24,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          26,
+          9
+        ],
+        [
+          "H",
+          454
+        ],
+        [
+          "L",
+          471,
+          26
+        ],
+        [
+          "V",
+          294
+        ],
+        [
+          "L",
+          454,
+          311
+        ],
+        [
+          "H",
+          26
+        ],
+        [
+          "L",
+          9,
+          294
+        ],
+        [
+          "V",
+          26
+        ],
+        [
+          "L",
+          26,
+          9
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          40,
+          74
+        ],
+        [
+          "H",
+          440
+        ],
+        [
+          "L",
+          452,
+          86
+        ],
+        [
+          "V",
+          280
+        ],
+        [
+          "L",
+          440,
+          292
+        ],
+        [
+          "H",
+          40
+        ],
+        [
+          "L",
+          28,
+          280
+        ],
+        [
+          "V",
+          86
+        ],
+        [
+          "L",
+          40,
+          74
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "chromeColor",
+      "strokeWidth": 6,
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          114,
+          27
+        ],
+        [
+          "H",
+          430
+        ],
+        [
+          "L",
+          439,
+          36
+        ],
+        [
+          "V",
+          48
+        ],
+        [
+          "L",
+          430,
+          57
+        ],
+        [
+          "H",
+          114
+        ],
+        [
+          "L",
+          105,
+          48
+        ],
+        [
+          "V",
+          36
+        ],
+        [
+          "L",
+          114,
+          27
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "chromeColor",
+      "strokeWidth": 3,
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "text",
+      "region": "url",
+      "content": [
+        "url"
+      ],
+      "fill": "chromeColor",
+      "fontSize": 17
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          40,
+          35
+        ],
+        [
+          "H",
+          46
+        ],
+        [
+          "L",
+          50,
+          39
+        ],
+        [
+          "V",
+          45
+        ],
+        [
+          "L",
+          46,
+          49
+        ],
+        [
+          "H",
+          40
+        ],
+        [
+          "L",
+          36,
+          45
+        ],
+        [
+          "V",
+          39
+        ],
+        [
+          "L",
+          40,
+          35
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "when": {
+        "input": "dotsStyle",
+        "equals": "mono"
+      },
+      "fill": "chromeColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          40,
+          35
+        ],
+        [
+          "H",
+          46
+        ],
+        [
+          "L",
+          50,
+          39
+        ],
+        [
+          "V",
+          45
+        ],
+        [
+          "L",
+          46,
+          49
+        ],
+        [
+          "H",
+          40
+        ],
+        [
+          "L",
+          36,
+          45
+        ],
+        [
+          "V",
+          39
+        ],
+        [
+          "L",
+          40,
+          35
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "when": {
+        "input": "dotsStyle",
+        "equals": "color"
+      },
+      "fill": "red",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          61,
+          35
+        ],
+        [
+          "H",
+          67
+        ],
+        [
+          "L",
+          71,
+          39
+        ],
+        [
+          "V",
+          45
+        ],
+        [
+          "L",
+          67,
+          49
+        ],
+        [
+          "H",
+          61
+        ],
+        [
+          "L",
+          57,
+          45
+        ],
+        [
+          "V",
+          39
+        ],
+        [
+          "L",
+          61,
+          35
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "when": {
+        "input": "dotsStyle",
+        "equals": "mono"
+      },
+      "fill": "chromeColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          61,
+          35
+        ],
+        [
+          "H",
+          67
+        ],
+        [
+          "L",
+          71,
+          39
+        ],
+        [
+          "V",
+          45
+        ],
+        [
+          "L",
+          67,
+          49
+        ],
+        [
+          "H",
+          61
+        ],
+        [
+          "L",
+          57,
+          45
+        ],
+        [
+          "V",
+          39
+        ],
+        [
+          "L",
+          61,
+          35
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "when": {
+        "input": "dotsStyle",
+        "equals": "color"
+      },
+      "fill": "gold",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          82,
+          35
+        ],
+        [
+          "H",
+          88
+        ],
+        [
+          "L",
+          92,
+          39
+        ],
+        [
+          "V",
+          45
+        ],
+        [
+          "L",
+          88,
+          49
+        ],
+        [
+          "H",
+          82
+        ],
+        [
+          "L",
+          78,
+          45
+        ],
+        [
+          "V",
+          39
+        ],
+        [
+          "L",
+          82,
+          35
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "when": {
+        "input": "dotsStyle",
+        "equals": "mono"
+      },
+      "fill": "chromeColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          82,
+          35
+        ],
+        [
+          "H",
+          88
+        ],
+        [
+          "L",
+          92,
+          39
+        ],
+        [
+          "V",
+          45
+        ],
+        [
+          "L",
+          88,
+          49
+        ],
+        [
+          "H",
+          82
+        ],
+        [
+          "L",
+          78,
+          45
+        ],
+        [
+          "V",
+          39
+        ],
+        [
+          "L",
+          82,
+          35
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "when": {
+        "input": "dotsStyle",
+        "equals": "color"
+      },
+      "fill": "green",
+      "fillRule": "evenodd"
+    }
+  ]
+}
