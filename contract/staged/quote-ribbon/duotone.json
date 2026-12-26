@@ -26,7 +26,7 @@
       "kind": "text",
       "box": [
         57,
-        35,
+        36,
         386,
         70
       ]
@@ -41,7 +41,7 @@
       "height": 125,
       "rx": 13,
       "fill": "borderColor",
-      "opacity": 0.33
+      "opacity": 0.19
     },
     {
       "kind": "rect",
@@ -51,7 +51,7 @@
       "height": 120,
       "rx": 13,
       "fill": "bg",
-      "opacity": 0.52
+      "opacity": 0.16
     },
     {
       "kind": "path",
@@ -118,7 +118,9 @@
       "content": [
         "quote"
       ],
-      "fill": "textColor"
+      "fill": "textColor",
+      "stroke": "textColor",
+      "strokeWidth": 1.5
     }
   ]
 }

@@ -50,7 +50,7 @@
       "height": 145,
       "rx": 13,
       "fill": "accentColor",
-      "opacity": 0.33
+      "opacity": 0.19
     },
     {
       "kind": "rect",
@@ -60,7 +60,7 @@
       "height": 140,
       "rx": 13,
       "fill": "bg",
-      "opacity": 0.52
+      "opacity": 0.16
     },
     {
       "kind": "path",

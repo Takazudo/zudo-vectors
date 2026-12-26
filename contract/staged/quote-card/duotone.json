@@ -34,9 +34,9 @@
     "attribution": {
       "kind": "text",
       "box": [
-        202,
+        196,
         155,
-        164,
+        177,
         28
       ]
     }
@@ -50,7 +50,7 @@
       "height": 205,
       "rx": 13,
       "fill": "accentColor",
-      "opacity": 0.33
+      "opacity": 0.19
     },
     {
       "kind": "rect",
@@ -60,7 +60,7 @@
       "height": 200,
       "rx": 13,
       "fill": "bg",
-      "opacity": 0.52
+      "opacity": 0.16
     },
     {
       "kind": "path",
