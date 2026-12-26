@@ -1,0 +1,137 @@
+{
+  "id": "comet-trail",
+  "family": "reverse",
+  "author": "Moya (Codex, V022)",
+  "origin": "Original reverse drawing of Twin-tailed comet from the batch 11 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "nucleus": [
+      416.5,
+      185.0
+    ],
+    "dust": [
+      14.7,
+      45.0
+    ],
+    "ion": [
+      73.5,
+      12.5
+    ]
+  },
+  "regions": {
+    "opening": {
+      "kind": "negative",
+      "box": [
+        413,
+        143,
+        4,
+        4
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          2,
+          2
+        ],
+        [
+          "L",
+          488,
+          2
+        ],
+        [
+          "L",
+          488,
+          248
+        ],
+        [
+          "L",
+          2,
+          248
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          10,
+          43
+        ],
+        [
+          "Q",
+          173,
+          21,
+          343,
+          125
+        ],
+        [
+          "L",
+          67,
+          7
+        ],
+        [
+          "L",
+          425,
+          132
+        ],
+        [
+          "C",
+          509,
+          143,
+          473,
+          278,
+          388,
+          228
+        ],
+        [
+          "Q",
+          261,
+          100,
+          10,
+          43
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          391,
+          182
+        ],
+        [
+          "A",
+          27,
+          27,
+          0,
+          1,
+          1,
+          445,
+          182
+        ],
+        [
+          "A",
+          27,
+          27,
+          0,
+          1,
+          1,
+          391,
+          182
+        ],
+        [
+          "Z"
+        ]
+      ]
+    }
+  ]
+}
