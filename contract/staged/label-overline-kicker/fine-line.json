@@ -53,6 +53,26 @@
       "strokeWidth": 1.4
     },
     {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineLength",
+            "scale": -1,
+            "offset": 198
+          },
+          10
+        ],
+        [
+          "V",
+          18
+        ]
+      ],
+      "stroke": "color",
+      "strokeWidth": 1.6
+    },
+    {
       "kind": "text",
       "region": "label",
       "content": [

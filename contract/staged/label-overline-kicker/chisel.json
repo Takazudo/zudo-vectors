@@ -39,6 +39,43 @@
           {
             "input": "lineLength",
             "scale": -1,
+            "offset": 194
+          },
+          17
+        ],
+        [
+          "L",
+          {
+            "input": "lineLength",
+            "scale": -1,
+            "offset": 198
+          },
+          10
+        ],
+        [
+          "L",
+          {
+            "input": "lineLength",
+            "scale": -1,
+            "offset": 198
+          },
+          17
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "color",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineLength",
+            "scale": -1,
             "offset": 198
           },
           17
