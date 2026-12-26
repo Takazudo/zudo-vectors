@@ -1,0 +1,340 @@
+{
+  "id": "frame-polaroid",
+  "family": "pixel",
+  "author": "Moya (OpenAI Codex)",
+  "license": "MIT",
+  "origin": "Original V014 Instant photo mat construction with orthogonal steps, drawn from the batch 07 brief.",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "accentColor"
+    }
+  },
+  "anchors": {
+    "inner-corners": [
+      33,
+      34
+    ]
+  },
+  "regions": {
+    "window": {
+      "kind": "inner",
+      "box": [
+        33,
+        34,
+        254,
+        247
+      ]
+    },
+    "caption": {
+      "kind": "text",
+      "box": [
+        29,
+        295,
+        262,
+        42
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          18,
+          9
+        ],
+        [
+          "H",
+          302
+        ],
+        [
+          "V",
+          18
+        ],
+        [
+          "H",
+          311
+        ],
+        [
+          "V",
+          342
+        ],
+        [
+          "H",
+          302
+        ],
+        [
+          "V",
+          351
+        ],
+        [
+          "H",
+          18
+        ],
+        [
+          "V",
+          342
+        ],
+        [
+          "H",
+          9
+        ],
+        [
+          "V",
+          18
+        ],
+        [
+          "H",
+          18
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          29,
+          30
+        ],
+        [
+          "H",
+          291
+        ],
+        [
+          "V",
+          285
+        ],
+        [
+          "H",
+          29
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          23,
+          292
+        ],
+        [
+          "H",
+          297
+        ],
+        [
+          "V",
+          341
+        ],
+        [
+          "H",
+          23
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.82,
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          13,
+          13
+        ],
+        [
+          "H",
+          307
+        ],
+        [
+          "V",
+          347
+        ],
+        [
+          "H",
+          13
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          26,
+          27
+        ],
+        [
+          "H",
+          294
+        ],
+        [
+          "V",
+          288
+        ],
+        [
+          "H",
+          26
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          23,
+          292
+        ],
+        [
+          "H",
+          297
+        ],
+        [
+          "V",
+          341
+        ],
+        [
+          "H",
+          23
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.9,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "rect",
+      "x": 23,
+      "y": 292,
+      "width": 274,
+      "height": 49,
+      "rx": 0,
+      "fill": "bg",
+      "opacity": 0.19
+    },
+    {
+      "kind": "rect",
+      "x": 32,
+      "y": 14,
+      "width": 12,
+      "height": 8,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "rect",
+      "x": 56,
+      "y": 14,
+      "width": 12,
+      "height": 8,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "rect",
+      "x": 80,
+      "y": 14,
+      "width": 12,
+      "height": 8,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "rect",
+      "x": 104,
+      "y": 14,
+      "width": 12,
+      "height": 8,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "rect",
+      "x": 128,
+      "y": 14,
+      "width": 12,
+      "height": 8,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "rect",
+      "x": 152,
+      "y": 14,
+      "width": 12,
+      "height": 8,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "rect",
+      "x": 176,
+      "y": 14,
+      "width": 12,
+      "height": 8,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "rect",
+      "x": 200,
+      "y": 14,
+      "width": 12,
+      "height": 8,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "rect",
+      "x": 224,
+      "y": 14,
+      "width": 12,
+      "height": 8,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "rect",
+      "x": 248,
+      "y": 14,
+      "width": 12,
+      "height": 8,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "rect",
+      "x": 272,
+      "y": 14,
+      "width": 12,
+      "height": 8,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "text",
+      "region": "caption",
+      "fontSize": 22,
+      "content": [
+        "caption"
+      ],
+      "fill": "ink"
+    }
+  ]
+}

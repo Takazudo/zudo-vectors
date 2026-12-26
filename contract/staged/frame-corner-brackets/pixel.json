@@ -1,0 +1,759 @@
+{
+  "id": "frame-corner-brackets",
+  "family": "pixel",
+  "author": "Moya (OpenAI Codex)",
+  "license": "MIT",
+  "origin": "Original V014 Viewfinder brackets construction with orthogonal steps, drawn from the batch 07 brief.",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "anchors": {
+    "inner-corners": [
+      49,
+      49
+    ]
+  },
+  "regions": {
+    "window": {
+      "kind": "inner",
+      "box": [
+        49,
+        49,
+        302,
+        202
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "radius",
+            "scale": 0.225,
+            "offset": 17
+          },
+          17
+        ],
+        [
+          "H",
+          {
+            "input": "bracketLength",
+            "scale": 0.875,
+            "offset": 37
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 19
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 0.225,
+            "offset": 17
+          }
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          17,
+          {
+            "input": "radius",
+            "scale": 0.225,
+            "offset": 17
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 19
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "bracketLength",
+            "scale": 0.875,
+            "offset": 37
+          }
+        ],
+        [
+          "H",
+          17
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          {
+            "input": "radius",
+            "scale": 0.125,
+            "offset": 17
+          },
+          {
+            "input": "radius",
+            "scale": 0.125,
+            "offset": 17
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 0.225,
+            "offset": 20
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": 0.225,
+            "offset": 20
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 0.125,
+            "offset": 17
+          }
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          {
+            "input": "radius",
+            "scale": 0.225,
+            "offset": 17
+          },
+          17
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 0.225,
+            "offset": 20
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": 0.125,
+            "offset": 20
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 0.225,
+            "offset": 17
+          }
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          17,
+          {
+            "input": "radius",
+            "scale": 0.225,
+            "offset": 17
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 0.125,
+            "offset": 20
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": 0.225,
+            "offset": 20
+          }
+        ],
+        [
+          "H",
+          17
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "radius",
+            "scale": 0.225,
+            "offset": 17
+          },
+          283
+        ],
+        [
+          "H",
+          {
+            "input": "bracketLength",
+            "scale": 0.875,
+            "offset": 37
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": 281
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 0.225,
+            "offset": 17
+          }
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          17,
+          {
+            "input": "radius",
+            "scale": -0.225,
+            "offset": 283
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 19
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "bracketLength",
+            "scale": -0.875,
+            "offset": 263
+          }
+        ],
+        [
+          "H",
+          17
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          {
+            "input": "radius",
+            "scale": 0.125,
+            "offset": 17
+          },
+          {
+            "input": "radius",
+            "scale": -0.125,
+            "offset": 283
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 0.225,
+            "offset": 20
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": -0.225,
+            "offset": 280
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 0.125,
+            "offset": 17
+          }
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          {
+            "input": "radius",
+            "scale": 0.225,
+            "offset": 17
+          },
+          283
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 0.225,
+            "offset": 20
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": -0.125,
+            "offset": 280
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 0.225,
+            "offset": 17
+          }
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          17,
+          {
+            "input": "radius",
+            "scale": -0.225,
+            "offset": 283
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 0.125,
+            "offset": 20
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": -0.225,
+            "offset": 280
+          }
+        ],
+        [
+          "H",
+          17
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "radius",
+            "scale": -0.225,
+            "offset": 383
+          },
+          17
+        ],
+        [
+          "H",
+          {
+            "input": "bracketLength",
+            "scale": -0.875,
+            "offset": 363
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 19
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -0.225,
+            "offset": 383
+          }
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          383,
+          {
+            "input": "radius",
+            "scale": 0.225,
+            "offset": 17
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": 381
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "bracketLength",
+            "scale": 0.875,
+            "offset": 37
+          }
+        ],
+        [
+          "H",
+          383
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          {
+            "input": "radius",
+            "scale": -0.125,
+            "offset": 383
+          },
+          {
+            "input": "radius",
+            "scale": 0.125,
+            "offset": 17
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -0.225,
+            "offset": 380
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": 0.225,
+            "offset": 20
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -0.125,
+            "offset": 383
+          }
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          {
+            "input": "radius",
+            "scale": -0.225,
+            "offset": 383
+          },
+          17
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -0.225,
+            "offset": 380
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": 0.125,
+            "offset": 20
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -0.225,
+            "offset": 383
+          }
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          383,
+          {
+            "input": "radius",
+            "scale": 0.225,
+            "offset": 17
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -0.125,
+            "offset": 380
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": 0.225,
+            "offset": 20
+          }
+        ],
+        [
+          "H",
+          383
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "radius",
+            "scale": -0.225,
+            "offset": 383
+          },
+          283
+        ],
+        [
+          "H",
+          {
+            "input": "bracketLength",
+            "scale": -0.875,
+            "offset": 363
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": 281
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -0.225,
+            "offset": 383
+          }
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          383,
+          {
+            "input": "radius",
+            "scale": -0.225,
+            "offset": 283
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": 381
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "bracketLength",
+            "scale": -0.875,
+            "offset": 263
+          }
+        ],
+        [
+          "H",
+          383
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          {
+            "input": "radius",
+            "scale": -0.125,
+            "offset": 383
+          },
+          {
+            "input": "radius",
+            "scale": -0.125,
+            "offset": 283
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -0.225,
+            "offset": 380
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": -0.225,
+            "offset": 280
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -0.125,
+            "offset": 383
+          }
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          {
+            "input": "radius",
+            "scale": -0.225,
+            "offset": 383
+          },
+          283
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -0.225,
+            "offset": 380
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": -0.125,
+            "offset": 280
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -0.225,
+            "offset": 383
+          }
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          383,
+          {
+            "input": "radius",
+            "scale": -0.225,
+            "offset": 283
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -0.125,
+            "offset": 380
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": -0.225,
+            "offset": 280
+          }
+        ],
+        [
+          "H",
+          383
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    }
+  ]
+}

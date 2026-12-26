@@ -1,0 +1,219 @@
+{
+  "id": "frame-polaroid",
+  "family": "copper",
+  "author": "Moya (OpenAI Codex)",
+  "license": "MIT",
+  "origin": "Original V014 Instant photo mat construction with a metal binding, drawn from the batch 07 brief.",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "accentColor"
+    },
+    "spot": "#9a4919"
+  },
+  "anchors": {
+    "inner-corners": [
+      33,
+      34
+    ]
+  },
+  "regions": {
+    "window": {
+      "kind": "inner",
+      "box": [
+        33,
+        34,
+        254,
+        247
+      ]
+    },
+    "caption": {
+      "kind": "text",
+      "box": [
+        29,
+        295,
+        262,
+        42
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          14,
+          14
+        ],
+        [
+          "H",
+          306
+        ],
+        [
+          "V",
+          346
+        ],
+        [
+          "H",
+          14
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          29,
+          30
+        ],
+        [
+          "H",
+          291
+        ],
+        [
+          "V",
+          285
+        ],
+        [
+          "H",
+          29
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          23,
+          292
+        ],
+        [
+          "H",
+          297
+        ],
+        [
+          "V",
+          341
+        ],
+        [
+          "H",
+          23
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.82,
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          18,
+          18
+        ],
+        [
+          "H",
+          302
+        ],
+        [
+          "V",
+          342
+        ],
+        [
+          "H",
+          18
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          26,
+          27
+        ],
+        [
+          "H",
+          294
+        ],
+        [
+          "V",
+          288
+        ],
+        [
+          "H",
+          26
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          23,
+          292
+        ],
+        [
+          "H",
+          297
+        ],
+        [
+          "V",
+          341
+        ],
+        [
+          "H",
+          23
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.9,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "rect",
+      "x": 23,
+      "y": 292,
+      "width": 274,
+      "height": 49,
+      "rx": 0,
+      "fill": "bg",
+      "opacity": 0.19
+    },
+    {
+      "kind": "rect",
+      "x": 217,
+      "y": 6,
+      "width": 60,
+      "height": 21,
+      "rx": 10.5,
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "rect",
+      "x": 230.2,
+      "y": 9.36,
+      "width": 33.6,
+      "height": 14.280000000000001,
+      "rx": 6.930000000000001,
+      "fill": "spot",
+      "opacity": 1
+    },
+    {
+      "kind": "text",
+      "region": "caption",
+      "fontSize": 22,
+      "content": [
+        "caption"
+      ],
+      "fill": "ink"
+    }
+  ]
+}

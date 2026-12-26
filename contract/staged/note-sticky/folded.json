@@ -1,0 +1,272 @@
+{
+  "id": "note-sticky",
+  "family": "folded",
+  "author": "Moya (OpenAI Codex)",
+  "license": "MIT",
+  "origin": "Original V014 Sticky note construction with creased paper returns, drawn from the batch 07 brief.",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "textColor"
+    },
+    "warm": "#ad4924"
+  },
+  "anchors": {
+    "top-center": [
+      120,
+      12
+    ]
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        29,
+        64,
+        182,
+        88
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          12,
+          12
+        ],
+        [
+          "L",
+          228,
+          12
+        ],
+        [
+          "L",
+          228,
+          228
+        ],
+        [
+          "L",
+          44,
+          228
+        ],
+        [
+          "L",
+          12,
+          196
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.21,
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          12,
+          12
+        ],
+        [
+          "L",
+          228,
+          12
+        ],
+        [
+          "L",
+          228,
+          228
+        ],
+        [
+          "L",
+          44,
+          228
+        ],
+        [
+          "L",
+          12,
+          196
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.18,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          12,
+          196
+        ],
+        [
+          "L",
+          44,
+          196
+        ],
+        [
+          "L",
+          44,
+          228
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.84,
+      "fill": "warm"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          44,
+          196
+        ],
+        [
+          "L",
+          56,
+          228
+        ],
+        [
+          "L",
+          44,
+          228
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.5,
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          82,
+          5
+        ],
+        [
+          "L",
+          158,
+          5
+        ],
+        [
+          "L",
+          139.76,
+          36
+        ],
+        [
+          "L",
+          100.24,
+          36
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.4,
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          82,
+          5
+        ],
+        [
+          "L",
+          139.0,
+          5
+        ],
+        [
+          "L",
+          158,
+          26.7
+        ],
+        [
+          "L",
+          101.0,
+          26.7
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          101.0,
+          26.7
+        ],
+        [
+          "L",
+          158,
+          26.7
+        ],
+        [
+          "L",
+          139.76,
+          36
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.88,
+      "fill": "warm"
+    },
+    {
+      "kind": "rect",
+      "x": 30,
+      "y": 166,
+      "width": 180,
+      "height": 3,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.48
+    },
+    {
+      "kind": "rect",
+      "x": 30,
+      "y": 181,
+      "width": 123,
+      "height": 3,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.48
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "fontSize": 32,
+      "content": [
+        "text"
+      ],
+      "fill": "ink",
+      "fontFamily": "fontFamily"
+    }
+  ]
+}

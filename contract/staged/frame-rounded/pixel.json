@@ -1,0 +1,441 @@
+{
+  "id": "frame-rounded",
+  "family": "pixel",
+  "author": "Moya (OpenAI Codex)",
+  "license": "MIT",
+  "origin": "Original V014 Rounded frame construction with orthogonal steps, drawn from the batch 07 brief.",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "anchors": {
+    "inner-corners": [
+      52,
+      52
+    ]
+  },
+  "regions": {
+    "window": {
+      "kind": "inner",
+      "box": [
+        52,
+        52,
+        296,
+        196
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          40,
+          14
+        ],
+        [
+          "H",
+          360
+        ],
+        [
+          "V",
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 14
+          }
+        ],
+        [
+          "H",
+          40
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          14,
+          40
+        ],
+        [
+          "H",
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 14
+          }
+        ],
+        [
+          "V",
+          260
+        ],
+        [
+          "H",
+          14
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          14,
+          40
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": 0.45,
+            "offset": 14
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 0.45,
+            "offset": 14
+          }
+        ],
+        [
+          "V",
+          14
+        ],
+        [
+          "H",
+          40
+        ],
+        [
+          "V",
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 14
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 0.45,
+            "offset": 22
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": 0.45,
+            "offset": 22
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 14
+          }
+        ],
+        [
+          "V",
+          40
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          386,
+          40
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": 0.45,
+            "offset": 14
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -0.45,
+            "offset": 386
+          }
+        ],
+        [
+          "V",
+          14
+        ],
+        [
+          "H",
+          360
+        ],
+        [
+          "V",
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 14
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -0.45,
+            "offset": 378
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": 0.45,
+            "offset": 22
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": 386
+          }
+        ],
+        [
+          "V",
+          40
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          40,
+          286
+        ],
+        [
+          "H",
+          360
+        ],
+        [
+          "V",
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": 286
+          }
+        ],
+        [
+          "H",
+          40
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          386,
+          40
+        ],
+        [
+          "H",
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": 386
+          }
+        ],
+        [
+          "V",
+          260
+        ],
+        [
+          "H",
+          386
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          14,
+          260
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": -0.45,
+            "offset": 286
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 0.45,
+            "offset": 14
+          }
+        ],
+        [
+          "V",
+          286
+        ],
+        [
+          "H",
+          40
+        ],
+        [
+          "V",
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": 286
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 0.45,
+            "offset": 22
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": -0.45,
+            "offset": 278
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 14
+          }
+        ],
+        [
+          "V",
+          260
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          386,
+          260
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": -0.45,
+            "offset": 286
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -0.45,
+            "offset": 386
+          }
+        ],
+        [
+          "V",
+          286
+        ],
+        [
+          "H",
+          360
+        ],
+        [
+          "V",
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": 286
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -0.45,
+            "offset": 378
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": -0.45,
+            "offset": 278
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": 386
+          }
+        ],
+        [
+          "V",
+          260
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "ink"
+    }
+  ]
+}

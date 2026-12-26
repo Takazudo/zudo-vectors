@@ -1,0 +1,414 @@
+{
+  "id": "frame-speech-bubble",
+  "family": "pixel",
+  "author": "Moya (OpenAI Codex)",
+  "license": "MIT",
+  "origin": "Original V014 Speech balloon frame construction with orthogonal steps, drawn from the batch 07 brief.",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "borderColor"
+    }
+  },
+  "anchors": {
+    "tail": [
+      {
+        "input": "tailPosition",
+        "cases": [
+          56,
+          264,
+          56,
+          264
+        ]
+      },
+      {
+        "input": "tailPosition",
+        "cases": [
+          232,
+          232,
+          8,
+          8
+        ]
+      }
+    ]
+  },
+  "regions": {
+    "window": {
+      "kind": "inner",
+      "box": [
+        35,
+        65,
+        250,
+        110
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          56,
+          197
+        ],
+        [
+          "L",
+          56,
+          232
+        ],
+        [
+          "L",
+          71,
+          232
+        ],
+        [
+          "L",
+          71,
+          221
+        ],
+        [
+          "L",
+          86,
+          221
+        ],
+        [
+          "L",
+          86,
+          210
+        ],
+        [
+          "L",
+          101,
+          210
+        ],
+        [
+          "L",
+          101,
+          197
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "ink",
+      "when": {
+        "input": "tailPosition",
+        "equals": "bottom-left"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          264,
+          197
+        ],
+        [
+          "L",
+          264,
+          232
+        ],
+        [
+          "L",
+          249,
+          232
+        ],
+        [
+          "L",
+          249,
+          221
+        ],
+        [
+          "L",
+          234,
+          221
+        ],
+        [
+          "L",
+          234,
+          210
+        ],
+        [
+          "L",
+          219,
+          210
+        ],
+        [
+          "L",
+          219,
+          197
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "ink",
+      "when": {
+        "input": "tailPosition",
+        "equals": "bottom-right"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          56,
+          43
+        ],
+        [
+          "L",
+          56,
+          8
+        ],
+        [
+          "L",
+          71,
+          8
+        ],
+        [
+          "L",
+          71,
+          19
+        ],
+        [
+          "L",
+          86,
+          19
+        ],
+        [
+          "L",
+          86,
+          30
+        ],
+        [
+          "L",
+          101,
+          30
+        ],
+        [
+          "L",
+          101,
+          43
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "ink",
+      "when": {
+        "input": "tailPosition",
+        "equals": "top-left"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          264,
+          43
+        ],
+        [
+          "L",
+          264,
+          8
+        ],
+        [
+          "L",
+          249,
+          8
+        ],
+        [
+          "L",
+          249,
+          19
+        ],
+        [
+          "L",
+          234,
+          19
+        ],
+        [
+          "L",
+          234,
+          30
+        ],
+        [
+          "L",
+          219,
+          30
+        ],
+        [
+          "L",
+          219,
+          43
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "ink",
+      "when": {
+        "input": "tailPosition",
+        "equals": "top-right"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          18,
+          40
+        ],
+        [
+          "H",
+          302
+        ],
+        [
+          "V",
+          49
+        ],
+        [
+          "H",
+          311
+        ],
+        [
+          "V",
+          191
+        ],
+        [
+          "H",
+          302
+        ],
+        [
+          "V",
+          200
+        ],
+        [
+          "H",
+          18
+        ],
+        [
+          "V",
+          191
+        ],
+        [
+          "H",
+          9
+        ],
+        [
+          "V",
+          49
+        ],
+        [
+          "H",
+          18
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          31,
+          61
+        ],
+        [
+          "H",
+          289
+        ],
+        [
+          "V",
+          179
+        ],
+        [
+          "H",
+          31
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.82,
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "border",
+            "scale": 1,
+            "offset": 9
+          },
+          {
+            "input": "border",
+            "scale": 1,
+            "offset": 40
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "border",
+            "scale": -1,
+            "offset": 311
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "border",
+            "scale": -1,
+            "offset": 200
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "border",
+            "scale": 1,
+            "offset": 9
+          }
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          29,
+          59
+        ],
+        [
+          "H",
+          291
+        ],
+        [
+          "V",
+          181
+        ],
+        [
+          "H",
+          29
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.84,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+{
+  "id": "note-sticky",
+  "family": "reverse",
+  "author": "Moya (OpenAI Codex)",
+  "license": "MIT",
+  "origin": "Original V014 Sticky note construction with punched negative space, drawn from the batch 07 brief.",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "top-center": [
+      120,
+      12
+    ]
+  },
+  "regions": {
+    "opening": {
+      "kind": "negative",
+      "box": [
+        23,
+        21,
+        26,
+        7
+      ]
+    },
+    "text": {
+      "kind": "text",
+      "box": [
+        29,
+        64,
+        182,
+        88
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          5,
+          12
+        ],
+        [
+          "H",
+          235
+        ],
+        [
+          "V",
+          235
+        ],
+        [
+          "H",
+          5
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          19,
+          18
+        ],
+        [
+          "H",
+          55
+        ],
+        [
+          "V",
+          31
+        ],
+        [
+          "H",
+          19
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          67,
+          18
+        ],
+        [
+          "H",
+          103
+        ],
+        [
+          "V",
+          31
+        ],
+        [
+          "H",
+          67
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          115,
+          18
+        ],
+        [
+          "H",
+          151
+        ],
+        [
+          "V",
+          31
+        ],
+        [
+          "H",
+          115
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          163,
+          18
+        ],
+        [
+          "H",
+          199
+        ],
+        [
+          "V",
+          31
+        ],
+        [
+          "H",
+          163
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.34,
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          5,
+          12
+        ],
+        [
+          "H",
+          235
+        ],
+        [
+          "V",
+          235
+        ],
+        [
+          "H",
+          5
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          19,
+          18
+        ],
+        [
+          "H",
+          55
+        ],
+        [
+          "V",
+          31
+        ],
+        [
+          "H",
+          19
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          67,
+          18
+        ],
+        [
+          "H",
+          103
+        ],
+        [
+          "V",
+          31
+        ],
+        [
+          "H",
+          67
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          115,
+          18
+        ],
+        [
+          "H",
+          151
+        ],
+        [
+          "V",
+          31
+        ],
+        [
+          "H",
+          115
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          163,
+          18
+        ],
+        [
+          "H",
+          199
+        ],
+        [
+          "V",
+          31
+        ],
+        [
+          "H",
+          163
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.13,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "rect",
+      "x": 5,
+      "y": 222,
+      "width": 230,
+      "height": 13,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.84
+    },
+    {
+      "kind": "rect",
+      "x": 30,
+      "y": 166,
+      "width": 180,
+      "height": 3,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.48
+    },
+    {
+      "kind": "rect",
+      "x": 30,
+      "y": 181,
+      "width": 123,
+      "height": 3,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.48
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "fontSize": 32,
+      "content": [
+        "text"
+      ],
+      "fill": "ink",
+      "fontFamily": "fontFamily"
+    }
+  ]
+}

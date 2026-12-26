@@ -1,0 +1,303 @@
+{
+  "id": "frame-speech-bubble",
+  "family": "copper",
+  "author": "Moya (OpenAI Codex)",
+  "license": "MIT",
+  "origin": "Original V014 Speech balloon frame construction with a metal binding, drawn from the batch 07 brief.",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "borderColor"
+    },
+    "spot": "#9a4919"
+  },
+  "anchors": {
+    "tail": [
+      {
+        "input": "tailPosition",
+        "cases": [
+          56,
+          264,
+          56,
+          264
+        ]
+      },
+      {
+        "input": "tailPosition",
+        "cases": [
+          232,
+          232,
+          8,
+          8
+        ]
+      }
+    ]
+  },
+  "regions": {
+    "window": {
+      "kind": "inner",
+      "box": [
+        35,
+        65,
+        250,
+        110
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          62,
+          197
+        ],
+        [
+          "L",
+          56,
+          232
+        ],
+        [
+          "L",
+          99,
+          197
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "ink",
+      "when": {
+        "input": "tailPosition",
+        "equals": "bottom-left"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          258,
+          197
+        ],
+        [
+          "L",
+          264,
+          232
+        ],
+        [
+          "L",
+          221,
+          197
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "ink",
+      "when": {
+        "input": "tailPosition",
+        "equals": "bottom-right"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          62,
+          43
+        ],
+        [
+          "L",
+          56,
+          8
+        ],
+        [
+          "L",
+          99,
+          43
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "ink",
+      "when": {
+        "input": "tailPosition",
+        "equals": "top-left"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          258,
+          43
+        ],
+        [
+          "L",
+          264,
+          8
+        ],
+        [
+          "L",
+          221,
+          43
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "ink",
+      "when": {
+        "input": "tailPosition",
+        "equals": "top-right"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          14,
+          40
+        ],
+        [
+          "H",
+          306
+        ],
+        [
+          "V",
+          200
+        ],
+        [
+          "H",
+          14
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          31,
+          61
+        ],
+        [
+          "H",
+          289
+        ],
+        [
+          "V",
+          179
+        ],
+        [
+          "H",
+          31
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.82,
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "border",
+            "scale": 1,
+            "offset": 14
+          },
+          {
+            "input": "border",
+            "scale": 1,
+            "offset": 40
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "border",
+            "scale": -1,
+            "offset": 306
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "border",
+            "scale": -1,
+            "offset": 200
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "border",
+            "scale": 1,
+            "offset": 14
+          }
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          29,
+          59
+        ],
+        [
+          "H",
+          291
+        ],
+        [
+          "V",
+          181
+        ],
+        [
+          "H",
+          29
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.84,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "rect",
+      "x": 130,
+      "y": 34,
+      "width": 60,
+      "height": 24,
+      "rx": 12.0,
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "rect",
+      "x": 143.2,
+      "y": 37.84,
+      "width": 33.6,
+      "height": 16.32,
+      "rx": 7.92,
+      "fill": "spot",
+      "opacity": 1
+    }
+  ]
+}
