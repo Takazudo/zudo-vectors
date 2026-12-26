@@ -1,0 +1,233 @@
+{
+  "id": "waterfall-pool",
+  "family": "prism",
+  "author": "OpenAI Codex (Moya V026)",
+  "origin": "Original prism landscape drawn for Waterfall and plunge pool from the batch 13 written brief.",
+  "license": "MIT",
+  "palette": {
+    "violet": "#6649ac",
+    "jade": "#167462",
+    "blue": "#196fa1",
+    "rose": "#ab3b6c"
+  },
+  "anchors": {
+    "lip": [
+      149.6,
+      51.6
+    ],
+    "pool": [
+      163.2,
+      369.8
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "fill": "violet",
+      "opacity": 0.55,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          23.8,
+          335.4
+        ],
+        [
+          "L",
+          61.2,
+          30.1
+        ],
+        [
+          "L",
+          166.6,
+          51.6
+        ],
+        [
+          "L",
+          102.0,
+          270.9
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "jade",
+      "opacity": 0.55,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          200.6,
+          38.7
+        ],
+        [
+          "L",
+          316.2,
+          68.8
+        ],
+        [
+          "L",
+          295.8,
+          326.8
+        ],
+        [
+          "L",
+          224.4,
+          305.3
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "blue",
+      "opacity": 0.45,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          125.8,
+          51.6
+        ],
+        [
+          "L",
+          224.4,
+          47.3
+        ],
+        [
+          "L",
+          261.8,
+          339.7
+        ],
+        [
+          "L",
+          71.4,
+          361.2
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "blue",
+      "opacity": 0.7,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          149.6,
+          51.6
+        ],
+        [
+          "L",
+          170.0,
+          296.7
+        ],
+        [
+          "L",
+          112.2,
+          344.0
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "rose",
+      "opacity": 0.65,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          224.4,
+          47.3
+        ],
+        [
+          "L",
+          197.2,
+          318.2
+        ],
+        [
+          "L",
+          261.8,
+          339.7
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "blue",
+      "opacity": 0.55,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          10.2,
+          361.2
+        ],
+        [
+          "L",
+          149.6,
+          301.0
+        ],
+        [
+          "L",
+          333.2,
+          348.3
+        ],
+        [
+          "L",
+          241.4,
+          408.5
+        ],
+        [
+          "L",
+          88.4,
+          408.5
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "violet",
+      "opacity": 1.0,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          81.6,
+          361.2
+        ],
+        [
+          "L",
+          244.8,
+          344.0
+        ],
+        [
+          "L",
+          183.6,
+          382.7
+        ],
+        [
+          "Z"
+        ]
+      ]
+    }
+  ]
+}
