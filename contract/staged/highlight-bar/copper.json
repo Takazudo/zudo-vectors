@@ -49,17 +49,17 @@
   "nodes": [
     {
       "kind": "rect",
-      "x": 0,
-      "y": 0,
-      "width": 300,
+      "x": 7,
+      "y": 3,
+      "width": 286,
       "height": {
         "input": "height",
         "scale": 1,
-        "offset": 0
+        "offset": -6
       },
       "rx": {
         "input": "borderRadius",
-        "scale": 1,
+        "scale": 0.5,
         "offset": 0
       },
       "fill": "ink",
@@ -67,17 +67,17 @@
     },
     {
       "kind": "rect",
-      "x": 0,
-      "y": 0,
-      "width": 300,
+      "x": 7,
+      "y": 3,
+      "width": 286,
       "height": {
         "input": "height",
         "scale": 1,
-        "offset": 0
+        "offset": -6
       },
       "rx": {
         "input": "borderRadius",
-        "scale": 1,
+        "scale": 0.5,
         "offset": 0
       },
       "fill": "base",

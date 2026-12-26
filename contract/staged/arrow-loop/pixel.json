@@ -2158,24 +2158,15 @@
     {
       "kind": "rect",
       "x": -1,
-      "y": -48,
+      "y": -49,
       "width": 4,
-      "height": 8,
+      "height": 10,
       "rx": 0,
       "fill": "ink"
     },
     {
       "kind": "rect",
       "x": -5,
-      "y": -50,
-      "width": 4,
-      "height": 12,
-      "rx": 0,
-      "fill": "ink"
-    },
-    {
-      "kind": "rect",
-      "x": -9,
       "y": -52,
       "width": 4,
       "height": 16,
@@ -2184,10 +2175,19 @@
     },
     {
       "kind": "rect",
-      "x": -13,
-      "y": -54,
+      "x": -9,
+      "y": -55,
       "width": 4,
-      "height": 20,
+      "height": 22,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": -13,
+      "y": -58,
+      "width": 4,
+      "height": 28,
       "rx": 0,
       "fill": "ink"
     }

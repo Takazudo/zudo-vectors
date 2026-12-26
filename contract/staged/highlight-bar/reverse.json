@@ -113,13 +113,17 @@
     },
     {
       "kind": "rect",
-      "x": 24,
+      "x": 28,
       "y": 2,
-      "width": 252,
-      "height": 1,
+      "width": 244,
+      "height": {
+        "input": "height",
+        "scale": 1,
+        "offset": -4
+      },
       "rx": 0,
       "fill": "base",
-      "opacity": 0.65
+      "opacity": 0.24
     },
     {
       "kind": "text",
