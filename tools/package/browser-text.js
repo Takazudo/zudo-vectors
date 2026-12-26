@@ -69,13 +69,33 @@ function measure(n, r, paint) {
       measureInk,
     ).lines;
   }
+  // A variable-height band can have less than a pixel of paper above or below
+  // its text at 64px. Fractional viewport cuts then discard a whole
+  // hinted row. Keep the measured fit inside the original region and
+  // reserve one thumbnail pixel for raster coverage only. Never extend
+  // past the drawing or into another label.
+  const band =
+    Object.hasOwn(r.values, "height") &&
+    upright &&
+    d === 1 &&
+    f === 0 &&
+    w >= 4 * h &&
+    h >= r.height / 2 &&
+    r.nodes.filter((node) => node.kind === "text").length === 1 &&
+    Object.entries(r.regions).every(([key, region]) => {
+      if (key === n.region) return true;
+      const [left, , width] = region.box;
+      return left + width <= x || left >= x + w;
+    });
+  const top = band ? Math.max(0, y - pixelY) : y;
+  const guardHeight = band ? Math.min(r.height, y + h + pixelY) - top : h;
   const prefix = n.tilt ? `rotate(${n.tilt} ${w / 2} ${h / 2}) ` : "";
   const body = lines
     .filter((l) => l.ink)
     .map(
       ({ tx, ty, scale, text }) =>
-        `<text ${paint} text-rendering="geometricPrecision" transform="${prefix}translate(${tx - x} ${ty - y}) scale(${scale})" font-family="${escapeXML(font)}" font-size="${n.fontSize}" xml:space="preserve">${escapeXML(text)}</text>`,
+        `<text ${paint} text-rendering="geometricPrecision" transform="${prefix}translate(${tx - x} ${ty - top}) scale(${scale})" font-family="${escapeXML(font)}" font-size="${n.fontSize}" xml:space="preserve">${escapeXML(text)}</text>`,
     )
     .join("");
-  return `<svg x="${x}" y="${y}" width="${w}" height="${h}" overflow="hidden">${body}</svg>`;
+  return `<svg x="${x}" y="${top}" width="${w}" height="${guardHeight}" overflow="hidden">${body}</svg>`;
 }

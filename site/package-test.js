@@ -244,9 +244,71 @@ try {
         results.push(w);
       }
     }
+    // A 300-unit strip projected to 64px can lose the entire hinted
+    // top row at fractional heights. Check isolated alpha as well as RGB.
+    const strip = structuredClone(memo);
+    strip.subject.width = 300;
+    strip.subject.parameters.height = {
+      type: "number",
+      min: 16,
+      default: 32,
+      max: 64,
+    };
+    Object.assign(strip.cell.nodes[0], {
+      width: 300,
+      height: { input: "height" },
+    });
+    const header = "夏の特別販売".repeat(16);
+    for (const height of [18, 18.5, 22.5, 55]) {
+      const y = height / 8;
+      strip.cell.regions.header.box = [21, y, 258, height - 2 * y];
+      strip.cell.nodes[1].fontSize = 0.64 * height;
+      for (const w of [64, 160, 300, 480, 960]) {
+        const h = Math.round((w * height) / 300);
+        for (const size of [undefined, w]) {
+          const svg = pkg.toSVG(strip, {
+            parameters: { header, height },
+            size,
+          });
+          const doc = new DOMParser().parseFromString(svg, "image/svg+xml");
+          const viewport = doc.querySelector("svg[overflow]");
+          if (
+            viewport?.getAttribute("overflow") !== "hidden" ||
+            [...doc.querySelectorAll("text")]
+              .map((t) => t.textContent)
+              .join("") !== header
+          )
+            throw Error("Missing strip guard or text");
+          const top = Number(viewport.getAttribute("y"));
+          const bottom = top + Number(viewport.getAttribute("height"));
+          if (
+            top < 0 ||
+            top < y - 300 / 64 ||
+            bottom > height ||
+            bottom > height - y + 300 / 64
+          )
+            throw Error("Guard exceeds raster allowance");
+          doc.querySelector("rect").remove();
+          const isolated = new XMLSerializer().serializeToString(doc);
+          await checkClip(isolated, w, h, "strip " + height);
+          if (w === 64 && height === 18.5) {
+            const a = await pixels(isolated, w, h);
+            viewport.setAttribute("height", "0.1");
+            const cut = await pixels(
+              new XMLSerializer().serializeToString(doc),
+              w,
+              h,
+            );
+            if (!a.some((v, i) => i % 4 === 3 && v > cut[i]))
+              throw Error("Strip crop control did not remove ink");
+          }
+          results.push(w);
+        }
+      }
+    }
     return results.length;
   }, sample);
-  assert.equal(edits, 70);
+  assert.equal(edits, 110);
   console.log("Browser edited text clip comparisons", edits);
   const faces = structuredClone(sample);
   const values = ["sans-serif", "serif", "monospace"];
