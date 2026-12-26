@@ -51,16 +51,16 @@
     {
       "kind": "rect",
       "x": 9,
-      "y": 0,
+      "y": 1.5,
       "width": 282,
       "height": {
         "input": "height",
         "scale": 1,
-        "offset": 0
+        "offset": -3
       },
       "rx": {
         "input": "borderRadius",
-        "scale": 1,
+        "scale": 0.8,
         "offset": 0
       },
       "fill": "ink",
@@ -69,16 +69,16 @@
     {
       "kind": "rect",
       "x": 9,
-      "y": 0,
+      "y": 1.5,
       "width": 282,
       "height": {
         "input": "height",
         "scale": 1,
-        "offset": 0
+        "offset": -3
       },
       "rx": {
         "input": "borderRadius",
-        "scale": 1,
+        "scale": 0.8,
         "offset": 0
       },
       "fill": "base",
@@ -192,17 +192,17 @@
       "d": [
         [
           "M",
-          278,
+          300,
           0
         ],
         [
           "L",
-          294,
+          284,
           0
         ],
         [
           "L",
-          283,
+          295,
           {
             "input": "height",
             "scale": 1,
@@ -211,7 +211,7 @@
         ],
         [
           "L",
-          278,
+          300,
           {
             "input": "height",
             "scale": 1,
@@ -231,12 +231,12 @@
       "d": [
         [
           "M",
-          282,
+          296,
           0
         ],
         [
           "L",
-          300,
+          278,
           {
             "input": "height",
             "scale": 1,
@@ -245,7 +245,7 @@
         ],
         [
           "L",
-          285,
+          293,
           {
             "input": "height",
             "scale": 1,
@@ -265,17 +265,17 @@
       "d": [
         [
           "M",
-          282,
+          296,
           0
         ],
         [
           "L",
-          294,
+          284,
           0
         ],
         [
           "L",
-          288,
+          290,
           {
             "input": "height",
             "scale": 0.5,
