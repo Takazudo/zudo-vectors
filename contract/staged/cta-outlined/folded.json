@@ -1,0 +1,136 @@
+{
+  "id": "cta-outlined",
+  "family": "folded",
+  "author": "Moya (Codex)",
+  "origin": "Original V002 drawing for Outlined action button with a turned paper corner. Drawn from the catalog brief without source artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "edge": {
+      "input": "borderColor"
+    },
+    "back": "#167462"
+  },
+  "anchors": {
+    "center": [
+      110,
+      28
+    ]
+  },
+  "regions": {
+    "copy": {
+      "kind": "text",
+      "box": [
+        26,
+        12,
+        168,
+        32
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "x": 5,
+      "y": 5,
+      "width": 210,
+      "height": 46,
+      "rx": 8,
+      "stroke": "edge",
+      "strokeWidth": {
+        "input": "borderWidth"
+      }
+    },
+    {
+      "kind": "path",
+      "fill": "back",
+      "d": [
+        [
+          "M",
+          3,
+          4
+        ],
+        [
+          "L",
+          24,
+          4
+        ],
+        [
+          "L",
+          24,
+          19
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.64
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "d": [
+        [
+          "M",
+          3,
+          4
+        ],
+        [
+          "L",
+          24,
+          19
+        ],
+        [
+          "L",
+          6,
+          21
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.36
+    },
+    {
+      "kind": "path",
+      "fill": "back",
+      "d": [
+        [
+          "M",
+          3,
+          4
+        ],
+        [
+          "L",
+          24,
+          19
+        ],
+        [
+          "L",
+          3,
+          17
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.96
+    },
+    {
+      "kind": "text",
+      "region": "copy",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      },
+      "fill": "ink"
+    }
+  ]
+}

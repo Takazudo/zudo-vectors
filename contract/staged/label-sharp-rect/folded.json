@@ -1,0 +1,349 @@
+{
+  "id": "label-sharp-rect",
+  "family": "folded",
+  "author": "Moya (Codex)",
+  "origin": "Original V002 drawing from the catalog brief. A creased swallowtail return projects from beneath the inset paper face, with a dark triangular tuck.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "stock": {
+      "input": "bg"
+    },
+    "back": "#167462"
+  },
+  "anchors": {
+    "center": [
+      65,
+      18
+    ]
+  },
+  "regions": {
+    "copy": {
+      "kind": "text",
+      "box": [
+        13,
+        6,
+        104,
+        24
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "fill": "back",
+      "d": [
+        [
+          "M",
+          0,
+          9
+        ],
+        [
+          "L",
+          10,
+          9
+        ],
+        [
+          "L",
+          10,
+          35
+        ],
+        [
+          "L",
+          0,
+          35
+        ],
+        [
+          "L",
+          4.5,
+          20
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.74
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "d": [
+        [
+          "M",
+          0,
+          9
+        ],
+        [
+          "L",
+          10,
+          9
+        ],
+        [
+          "L",
+          10,
+          18
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.53
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "d": [
+        [
+          "M",
+          10,
+          18
+        ],
+        [
+          "L",
+          10,
+          31
+        ],
+        [
+          "L",
+          10,
+          35
+        ],
+        [
+          "L",
+          0,
+          35
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.32
+    },
+    {
+      "kind": "path",
+      "fill": "back",
+      "d": [
+        [
+          "M",
+          130,
+          9
+        ],
+        [
+          "L",
+          120,
+          9
+        ],
+        [
+          "L",
+          120,
+          35
+        ],
+        [
+          "L",
+          130,
+          35
+        ],
+        [
+          "L",
+          125.5,
+          20
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.74
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "d": [
+        [
+          "M",
+          130,
+          9
+        ],
+        [
+          "L",
+          120,
+          9
+        ],
+        [
+          "L",
+          120,
+          18
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.53
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "d": [
+        [
+          "M",
+          120,
+          18
+        ],
+        [
+          "L",
+          120,
+          31
+        ],
+        [
+          "L",
+          120,
+          35
+        ],
+        [
+          "L",
+          130,
+          35
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.32
+    },
+    {
+      "kind": "path",
+      "fill": "stock",
+      "d": [
+        [
+          "M",
+          10,
+          3
+        ],
+        [
+          "L",
+          120,
+          3
+        ],
+        [
+          "L",
+          120,
+          33
+        ],
+        [
+          "L",
+          10,
+          33
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.27
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "d": [
+        [
+          "M",
+          10,
+          3
+        ],
+        [
+          "L",
+          120,
+          3
+        ],
+        [
+          "L",
+          120,
+          33
+        ],
+        [
+          "L",
+          10,
+          33
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.13
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "d": [
+        [
+          "M",
+          10,
+          3
+        ],
+        [
+          "L",
+          120,
+          3
+        ],
+        [
+          "L",
+          120,
+          33
+        ],
+        [
+          "L",
+          10,
+          33
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          12,
+          5
+        ],
+        [
+          "L",
+          118,
+          5
+        ],
+        [
+          "L",
+          118,
+          31
+        ],
+        [
+          "L",
+          12,
+          31
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.83
+    },
+    {
+      "kind": "text",
+      "region": "copy",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      },
+      "fill": "ink",
+      "uppercase": "uppercase"
+    }
+  ]
+}

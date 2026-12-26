@@ -1,0 +1,241 @@
+{
+  "id": "label-badge",
+  "family": "prism",
+  "author": "Moya (Codex)",
+  "origin": "Original V002 drawing for Status patch with overlapping lake and violet facets. Drawn from the catalog brief without source artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "fg"
+    },
+    "stock": {
+      "input": "bg"
+    },
+    "lake": "#196fa1",
+    "iris": "#6649ac"
+  },
+  "anchors": {
+    "center": [
+      40,
+      14
+    ]
+  },
+  "regions": {
+    "copy": {
+      "kind": "text",
+      "box": [
+        10,
+        5,
+        60,
+        18
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "fill": "stock",
+      "d": [
+        [
+          "M",
+          0.5,
+          0.5
+        ],
+        [
+          "L",
+          79.5,
+          0.5
+        ],
+        [
+          "L",
+          79.5,
+          27.5
+        ],
+        [
+          "L",
+          0.5,
+          27.5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.27
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "d": [
+        [
+          "M",
+          0.5,
+          0.5
+        ],
+        [
+          "L",
+          79.5,
+          0.5
+        ],
+        [
+          "L",
+          79.5,
+          27.5
+        ],
+        [
+          "L",
+          0.5,
+          27.5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.13
+    },
+    {
+      "kind": "path",
+      "fill": "lake",
+      "d": [
+        [
+          "M",
+          0.5,
+          0.5
+        ],
+        [
+          "L",
+          79.5,
+          0.5
+        ],
+        [
+          "L",
+          79.5,
+          27.5
+        ],
+        [
+          "L",
+          0.5,
+          27.5
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          2.5,
+          2.5
+        ],
+        [
+          "L",
+          77.5,
+          2.5
+        ],
+        [
+          "L",
+          77.5,
+          25.5
+        ],
+        [
+          "L",
+          2.5,
+          25.5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.83
+    },
+    {
+      "kind": "path",
+      "fill": "lake",
+      "d": [
+        [
+          "M",
+          68,
+          0
+        ],
+        [
+          "L",
+          74,
+          0
+        ],
+        [
+          "L",
+          80,
+          16
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.62
+    },
+    {
+      "kind": "path",
+      "fill": "iris",
+      "d": [
+        [
+          "M",
+          74,
+          0
+        ],
+        [
+          "L",
+          80,
+          16
+        ],
+        [
+          "L",
+          74,
+          28
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.64
+    },
+    {
+      "kind": "path",
+      "fill": "lake",
+      "d": [
+        [
+          "M",
+          74,
+          0
+        ],
+        [
+          "L",
+          80,
+          16
+        ],
+        [
+          "L",
+          74,
+          8
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.55
+    },
+    {
+      "kind": "text",
+      "region": "copy",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      },
+      "fill": "ink"
+    }
+  ]
+}

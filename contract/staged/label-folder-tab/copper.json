@@ -1,0 +1,305 @@
+{
+  "id": "label-folder-tab",
+  "family": "copper",
+  "author": "Moya (Codex)",
+  "origin": "Original V002 drawing for Folder tab with a burnished fitting. Drawn from the catalog brief without source artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "stock": {
+      "input": "bg"
+    },
+    "spot": "#9a4919"
+  },
+  "anchors": {
+    "center": [
+      70,
+      22
+    ]
+  },
+  "regions": {
+    "copy": {
+      "kind": "text",
+      "box": [
+        37,
+        6,
+        66,
+        26
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "fill": "stock",
+      "d": [
+        [
+          "M",
+          2,
+          42
+        ],
+        [
+          "L",
+          2,
+          36
+        ],
+        [
+          "L",
+          8,
+          36
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": 0.75,
+            "offset": 8
+          },
+          2
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": -0.75,
+            "offset": 132
+          },
+          2
+        ],
+        [
+          "L",
+          132,
+          36
+        ],
+        [
+          "L",
+          138,
+          36
+        ],
+        [
+          "L",
+          138,
+          42
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.27
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "d": [
+        [
+          "M",
+          2,
+          42
+        ],
+        [
+          "L",
+          2,
+          36
+        ],
+        [
+          "L",
+          8,
+          36
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": 0.75,
+            "offset": 8
+          },
+          2
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": -0.75,
+            "offset": 132
+          },
+          2
+        ],
+        [
+          "L",
+          132,
+          36
+        ],
+        [
+          "L",
+          138,
+          36
+        ],
+        [
+          "L",
+          138,
+          42
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.13
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "d": [
+        [
+          "M",
+          2,
+          42
+        ],
+        [
+          "L",
+          2,
+          36
+        ],
+        [
+          "L",
+          8,
+          36
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": 0.75,
+            "offset": 8
+          },
+          2
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": -0.75,
+            "offset": 132
+          },
+          2
+        ],
+        [
+          "L",
+          132,
+          36
+        ],
+        [
+          "L",
+          138,
+          36
+        ],
+        [
+          "L",
+          138,
+          42
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          3.5,
+          40.5
+        ],
+        [
+          "L",
+          3.5,
+          36
+        ],
+        [
+          "L",
+          9.5,
+          36
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": 0.75,
+            "offset": 9.5
+          },
+          3.5
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": -0.75,
+            "offset": 130.5
+          },
+          3.5
+        ],
+        [
+          "L",
+          130.5,
+          36
+        ],
+        [
+          "L",
+          136.5,
+          36
+        ],
+        [
+          "L",
+          136.5,
+          40.5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.83
+    },
+    {
+      "kind": "path",
+      "fill": "spot",
+      "d": [
+        [
+          "M",
+          45,
+          36
+        ],
+        [
+          "L",
+          95,
+          36
+        ],
+        [
+          "L",
+          90,
+          42
+        ],
+        [
+          "L",
+          50,
+          42
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 1
+    },
+    {
+      "kind": "text",
+      "region": "copy",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      },
+      "fill": "ink"
+    }
+  ]
+}
