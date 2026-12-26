@@ -43,7 +43,7 @@
     }
   },
   "nodes": [
-    {"kind":"path","d":[["M",6,10],["H",394],["V",120],["H",338],["Q",338,172,290,172],["H",110],["Q",62,172,62,120],["H",6],["Z"]],"fill":"paper","opacity":0.15,"fillRule":"evenodd","linejoin":"round"},
+    {"kind":"path","d":[["M",6,10],["H",394],["V",120],["H",338],["Q",338,172,290,172],["H",110],["Q",62,172,62,120],["H",6],["Z"]],"fill":"paper","opacity":0.72,"fillRule":"evenodd","linejoin":"round"},
     {"kind":"path","d":[["M",6,10],["H",394],["V",120],["H",338],["Q",338,172,290,172],["H",110],["Q",62,172,62,120],["H",6],["Z"]],"opacity":0.94,"fillRule":"evenodd","stroke":"ink","strokeWidth":3,"linejoin":"round"},
     {"kind":"rect","x":90,"y":119,"width":235,"height":2,"rx":0,"fill":"ink","opacity":1},
     {"kind":"path","d":[["M",197,113],["H",221],["L",209,128],["Z"]],"fill":"spot","opacity":1,"fillRule":"evenodd"},

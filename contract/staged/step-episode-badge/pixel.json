@@ -41,6 +41,8 @@
   "nodes": [
     {"kind":"path","d":[["M",2,8],["H",48],["V",3],["H",89],["V",8],["H",94],["V",32],["H",89],["V",37],["H",48],["V",32],["H",2],["Z"],["M",6,12],["H",48],["V",28],["H",6],["Z"],["M",53,8],["H",87],["V",32],["H",53],["Z"]],"fill":"ink","opacity":1,"fillRule":"evenodd"},
     {"kind":"rect","x":89,"y":15,"width":5,"height":10,"rx":0,"fill":"paper","opacity":0.15},
+    {"kind":"rect","x":6,"y":12,"width":42,"height":16,"rx":0,"fill":"paper","opacity":0.72},
+    {"kind":"rect","x":53,"y":8,"width":34,"height":24,"rx":0,"fill":"paper","opacity":0.72},
     {"kind":"text","content":["prefix"],"region":"prefix","fontSize":13,"fill":"ink"},
     {"kind":"text","content":["number"],"region":"number","fontSize":25,"fill":"ink"}
   ]

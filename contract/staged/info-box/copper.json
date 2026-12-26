@@ -43,7 +43,7 @@
     }
   },
   "nodes": [
-    {"kind":"path","d":[["M",8,6],["H",392],["V",154],["H",8],["Z"]],"fill":"paper","opacity":0.15,"fillRule":"evenodd","linejoin":"round"},
+    {"kind":"path","d":[["M",8,6],["H",392],["V",154],["H",8],["Z"]],"fill":"paper","opacity":0.72,"fillRule":"evenodd","linejoin":"round"},
     {"kind":"path","d":[["M",8,6],["H",392],["V",154],["H",8],["Z"]],"opacity":0.94,"fillRule":"evenodd","stroke":"ink","strokeWidth":3,"linejoin":"round"},
     {"kind":"rect","x":30,"y":25,"width":5,"height":110,"rx":0,"fill":"accent","opacity":1},
     {"kind":"rect","x":30,"y":64,"width":337,"height":2,"rx":0,"fill":"accent","opacity":1},
