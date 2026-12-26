@@ -1,0 +1,39 @@
+{
+  "id": "step-checklist-row",
+  "family": "pixel",
+  "author": "Moya (Codex)",
+  "origin": "Original V006 Checklist strip construction with orthogonal grid steps drawn for zudo-vectors.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "check": {
+      "input": "checkColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      120,
+      20
+    ]
+  },
+  "regions": {
+    "label": {
+      "kind": "text",
+      "box": [
+        46,
+        7,
+        183,
+        26
+      ]
+    }
+  },
+  "nodes": [
+    {"kind":"path","d":[["M",4,7],["H",30],["V",33],["H",4],["Z"],["M",8,11],["H",26],["V",29],["H",8],["Z"]],"fill":"ink","opacity":1,"fillRule":"evenodd"},
+    {"kind":"rect","x":40,"y":35,"width":196,"height":2,"rx":0,"fill":"ink","opacity":0.55},
+    {"kind":"path","d":[["M",10,18],["H",15],["V",22],["H",19],["V",17],["H",23],["V",12],["H",27],["V",7],["H",31],["V",2],["H",37],["V",8],["H",33],["V",13],["H",29],["V",18],["H",25],["V",23],["H",21],["V",28],["H",14],["V",24],["H",10],["Z"]],"fill":"check","opacity":1,"fillRule":"evenodd","when":{"input":"state","equals":"checked"}},
+    {"kind":"rect","x":11,"y":18,"width":14,"height":5,"rx":0,"fill":"check","opacity":1,"when":{"input":"state","equals":"pending"}},
+    {"kind":"text","content":["label"],"region":"label","fontSize":{"input":"fontSize"},"fill":"ink"}
+  ]
+}

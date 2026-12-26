@@ -1,0 +1,53 @@
+{
+  "id": "step-episode-badge",
+  "family": "prism",
+  "author": "Moya (Codex)",
+  "origin": "Original V006 Episode marker construction with overlapping spectral facets drawn for zudo-vectors.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "paper": {
+      "input": "bg"
+    },
+    "sea": "#196fa1",
+    "rose": "#ab3b6c",
+    "iris": "#6649ac"
+  },
+  "anchors": {
+    "center": [
+      48,
+      20
+    ]
+  },
+  "regions": {
+    "prefix": {
+      "kind": "text",
+      "box": [
+        8,
+        13,
+        36,
+        14
+      ]
+    },
+    "number": {
+      "kind": "text",
+      "box": [
+        57,
+        8,
+        26,
+        24
+      ]
+    }
+  },
+  "nodes": [
+    {"kind":"rect","x":57,"y":8,"width":26,"height":24,"rx":0,"fill":"paper","opacity":0.15},
+    {"kind":"rect","x":8,"y":13,"width":36,"height":14,"rx":0,"fill":"paper","opacity":0.15},
+    {"kind":"path","d":[["M",1,4],["L",63,10],["L",51,31],["L",7,36],["Z"]],"fill":"sea","opacity":0.3906,"fillRule":"evenodd"},
+    {"kind":"path","d":[["M",43,9],["L",82,1],["L",95,24],["L",64,39],["Z"]],"fill":"iris","opacity":0.3534,"fillRule":"evenodd"},
+    {"kind":"path","d":[["M",43,9],["L",63,10],["L",53,27],["Z"]],"fill":"rose","opacity":0.403,"fillRule":"evenodd"},
+    {"kind":"text","content":["prefix"],"region":"prefix","fontSize":13,"fill":"ink"},
+    {"kind":"text","content":["number"],"region":"number","fontSize":25,"fill":"ink"}
+  ]
+}
