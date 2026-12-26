@@ -40,6 +40,20 @@ try {
   rmSync(work, { recursive: true, force: true });
 }
 async function build() {
+  // Bundle the package browser entry in both builds. Synthetic probes live
+  // only in this build's temporary directory and never populate dist/.
+  const moduleDir = fixture ? work + "/probe" : "dist";
+  if (fixture)
+    execFileSync(
+      "python3",
+      [
+        "-B",
+        "-c",
+        "import sys; from pathlib import Path; from generate import compile_package,write_package; from package.probes import probes; write_package(Path(sys.argv[1]), compile_package(probes()))",
+        moduleDir,
+      ],
+      { env: { ...process.env, PYTHONPATH: "tools" } },
+    );
   mkdirSync(work + "/components");
   copyFileSync("site/zfb.config.json", work + "/zfb.config.json");
   copyFileSync("tools/consumer/render.js", work + "/components/render.js");
@@ -332,6 +346,7 @@ import family from "@takazudo/zudo-vectors/styles/rounded/registry"`),
           .join("\n"),
         resolveDir: absolute("site"),
       },
+      alias: { "#editor": absolute(moduleDir, "svg.js") },
       bundle: true,
       write: false,
       format: "iife",

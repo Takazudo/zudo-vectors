@@ -79,27 +79,33 @@ export async function catalog(fixture) {
           const k = Math.min(width / proof.width, height / proof.height);
           const example =
             id === "label-price-tag" ? resolve(...strip(family)) : proof;
-          return [
-            id,
-            project(
-              {
-                ...example,
-                id,
-                width,
-                height,
-                viewBox: [0, 0, width, height],
-                matrix: [
-                  k,
-                  0,
-                  0,
-                  k,
-                  (width - proof.width * k) / 2,
-                  (height - proof.height * k) / 2,
-                ],
-              },
-              true,
-            ),
-          ];
+          const drawing = project(
+            {
+              ...example,
+              id,
+              width,
+              height,
+              viewBox: [0, 0, width, height],
+              matrix: [
+                k,
+                0,
+                0,
+                k,
+                (width - proof.width * k) / 2,
+                (height - proof.height * k) / 2,
+              ],
+            },
+            true,
+          );
+          if (id === "label-price-tag") {
+            const [subject, cell] = strip(family);
+            drawing.editable = {
+              subject: { ...subject, width, height },
+              cell: { ...cell, transform: drawing.matrix },
+              outlines: [],
+            };
+          }
+          return [id, drawing];
         }),
       );
     } else {
@@ -143,7 +149,10 @@ export async function catalog(fixture) {
           ),
           svg,
         );
-        registry[subject.id] = project(drawing);
+        const projected = project(drawing);
+        if (Object.values(subject.parameters).some((p) => p.type === "text"))
+          projected.editable = leaf;
+        registry[subject.id] = projected;
       }
       result[family] = registry;
     }

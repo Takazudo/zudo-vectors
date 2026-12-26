@@ -49,7 +49,14 @@ export async function checkCatalog(
       // comparison resource must agree even when geometry looks similar.
       const leaves = Array.from(
         html.matchAll(/data-leaf="([^"]+)"/g),
-        ([, value]) => JSON.parse(value.replaceAll("&quot;", '"')),
+        ([, value]) =>
+          JSON.parse(
+            value
+              .replaceAll("&quot;", '"')
+              .replaceAll("&lt;", "<")
+              .replaceAll("&gt;", ">")
+              .replaceAll("&amp;", "&"),
+          ),
       );
       assert.equal(leaves.length, 200);
       assert.equal(rows.length, 200);
