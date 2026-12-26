@@ -47,7 +47,15 @@
       "height": 34,
       "rx": 10,
       "fill": "paper",
-      "opacity": 0.23,
+      "opacity": 0.23
+    },
+    {
+      "kind": "rect",
+      "x": 3,
+      "y": 3,
+      "width": 90,
+      "height": 34,
+      "rx": 10,
       "stroke": "ink",
       "strokeWidth": 3
     },

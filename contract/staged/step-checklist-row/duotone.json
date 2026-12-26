@@ -48,7 +48,15 @@
       "height": 28,
       "rx": 4,
       "fill": "accent",
-      "opacity": 0.15,
+      "opacity": 0.15
+    },
+    {
+      "kind": "rect",
+      "x": 2,
+      "y": 5,
+      "width": 28,
+      "height": 28,
+      "rx": 4,
       "stroke": "accent",
       "strokeWidth": 2
     },

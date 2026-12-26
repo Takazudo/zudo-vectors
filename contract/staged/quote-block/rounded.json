@@ -50,7 +50,15 @@
       "height": 170,
       "rx": 40,
       "fill": "paper",
-      "opacity": 0.21,
+      "opacity": 0.21
+    },
+    {
+      "kind": "rect",
+      "x": 5,
+      "y": 5,
+      "width": 390,
+      "height": 170,
+      "rx": 40,
       "stroke": "accent",
       "strokeWidth": 6
     },
