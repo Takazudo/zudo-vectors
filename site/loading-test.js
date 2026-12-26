@@ -43,7 +43,9 @@ export async function checkLoading(browser, base) {
         () => delete Document.prototype.startViewTransition,
       );
     await p.goto(
-      gallery + "prism/?icon=rocket" + (prefix ? "" : "#icon-rocket"),
+      gallery +
+        "prism/?vector=banking-swallow" +
+        (prefix ? "" : "#vector-banking-swallow"),
     );
     await style("solid").waitFor();
     await p.evaluate(() => {
@@ -72,7 +74,7 @@ export async function checkLoading(browser, base) {
             .getAnimations()
             .map((a) => [
               a.animationName,
-              a.effect.target.matches(".sample svg"),
+              a.effect.target.matches(".sample > svg"),
             ]),
         );
       });
@@ -98,7 +100,7 @@ export async function checkLoading(browser, base) {
     await first.seen;
     await loader.waitFor();
     assert.equal(await loader.getAttribute("aria-label"), label);
-    assert.equal(await detail.locator(".sample svg").isVisible(), false);
+    assert.equal(await detail.locator(".sample > svg").isVisible(), false);
     assert.equal(await global.count(), 0);
     assert.deepEqual(await detail.boundingBox(), box);
     assert.equal(
@@ -150,7 +152,7 @@ export async function checkLoading(browser, base) {
     bad.release(true);
     await detail.locator("#error button").waitFor();
     assert.equal(await loader.count(), 0);
-    assert(await detail.locator(".sample svg").isVisible());
+    assert(await detail.locator(".sample > svg").isVisible());
     assert.equal(await style("solid").getAttribute("aria-current"), "page");
     const slow = await hold(p, gallery + "pixel/");
     await detail.locator("#error button").press("Enter");
@@ -162,7 +164,7 @@ export async function checkLoading(browser, base) {
     await detail.locator(".exports .seg button").last().click();
     assert.match(
       await detail.locator(".exports pre").innerText(),
-      /styles\/copper\/icons\/rocket/,
+      /styles\/copper\/vectors\/banking-swallow/,
     );
     await detail.locator(".exports summary").click();
     const closing = await hold(p, gallery + "folded/");
@@ -172,7 +174,7 @@ export async function checkLoading(browser, base) {
     await detail.waitFor({ state: "hidden" });
     await loader.waitFor({ state: "detached" });
     closing.release();
-    await p.waitForSelector("#row-rocket:focus");
+    await p.waitForSelector("#row-banking-swallow:focus");
     // Force a paint after verification, before ZFB can start capture.
     await p.evaluate(() => {
       document.addEventListener(
@@ -290,15 +292,20 @@ export async function checkLoading(browser, base) {
         });
       };
     });
-    await p.goto(base + "browse/prism/?q=rocket&icon=rocket#icon-rocket");
+    await p.goto(
+      base +
+        "browse/prism/?q=banking-swallow&vector=banking-swallow#vector-banking-swallow",
+    );
     await p
       .locator("#gallery-detail .families [data-style=solid]")
       .press("Enter");
     await p.waitForFunction(() => !!window.resumeSwap);
     await p.keyboard.press("Escape");
-    await p.waitForSelector("#row-rocket:focus");
+    await p.waitForSelector("#row-banking-swallow:focus");
     await p.evaluate(() => window.resumeSwap());
-    await p.waitForSelector("main[data-family=solid] #row-rocket:focus");
+    await p.waitForSelector(
+      "main[data-family=solid] #row-banking-swallow:focus",
+    );
     assert.equal(
       await p
         .locator("dialog[open],.preview-loader,.route-loader[data-visible]")

@@ -7,14 +7,19 @@ const examples = {
     "color: #1359ad /* light */\ncolor: #72dbff /* dark */",
   ],
   "api/": [
-    `import {subjects, design} from "@takazudo/zudo-vectors/metadata"
+    `import {subjects, families, search, getSubject} from "@takazudo/zudo-vectors/metadata"
 import {isDrawable, isId, isFamily} from "@takazudo/zudo-vectors/validate"
-import icon from "@takazudo/zudo-vectors/styles/rounded/vectors/rocket"
+import vector from "@takazudo/zudo-vectors/styles/rounded/vectors/banking-swallow"
 import family from "@takazudo/zudo-vectors/styles/rounded/registry"`,
   ],
 };
 for (const family of ["rounded", "folded", "off"]) {
-  const ids = ["rocket", "book-open", "components", "rocket"];
+  const ids = [
+    "banking-swallow",
+    "hanging-wisteria",
+    "sailing-dinghy",
+    "banking-swallow",
+  ];
   const options =
     family === "off" ? { enabled: false } : { enabled: true, family, ids };
   examples[family === "rounded" ? "guide/" : "guide/" + family + "/"] = [
@@ -136,10 +141,10 @@ export async function checkHighlight(browser, base) {
   await palette(page, true);
   await page.emulateMedia({ forcedColors: "none" });
 
-  await page.goto(base + "browse/rounded/#icon-rocket");
+  await page.goto(base + "browse/rounded/#vector-banking-swallow");
   const article = page.locator("article:visible");
   const source =
-    'import icon from "@takazudo/zudo-vectors/styles/rounded/vectors/rocket"';
+    'import vector from "@takazudo/zudo-vectors/styles/rounded/vectors/banking-swallow"';
   const block = article.locator("pre.hi-root > code");
   assert.equal(await block.textContent(), source);
   assert.equal(

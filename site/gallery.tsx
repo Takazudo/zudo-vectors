@@ -1,23 +1,4 @@
-const galleryCategories = {
-  actions: "操作",
-  collaboration: "コラボレーション",
-  design: "デザイン",
-  directions: "方向",
-  engineering: "開発",
-  everyday: "暮らし",
-  graphics: "グラフィック",
-  infrastructure: "インフラ",
-  learning: "学習",
-  media: "メディア",
-  navigation: "ナビゲーション",
-  onboarding: "導入",
-  planning: "計画",
-  publishing: "出版",
-  workspace: "ワークスペース",
-  writing: "執筆",
-};
-
-function Gallery({ rows, family, families, lang, base, t }) {
+function Gallery({ galleryCategories, rows, family, families, lang, base, t }) {
   const prefix = lang === "ja" ? "ja/" : "";
   const category = (key) =>
     t(key[0].toUpperCase() + key.slice(1), galleryCategories[key]);
@@ -25,7 +6,7 @@ function Gallery({ rows, family, families, lang, base, t }) {
     Object.entries(families).map(([key, name]) => (
       <a
         data-style={key}
-        href={"../" + key + "/" + (id ? "#icon-" + id : "")}
+        href={"../" + key + "/" + (id ? "#vector-" + id : "")}
         aria-current={family === key ? "page" : undefined}
       >
         {name}
@@ -55,13 +36,13 @@ function Gallery({ rows, family, families, lang, base, t }) {
         </h1>
         <div class="flex">
           <a href={base + prefix + "guide/using-vectors/"} class="textlink">
-            {t("Using icons", "使い方")}
+            {t("Using vectors", "使い方")}
           </a>
         </div>
       </div>
       <div id="plain">
         <a class="textlink" href={base + prefix + "guide/creating-vectors/"}>
-          {t("Make your own icon", "自分のアイコンを作る")}
+          {t("Make your own vector", "自分のベクターを作る")}
         </a>{" "}
         {t(
           "Use browser Find for names or IDs.",
@@ -138,12 +119,12 @@ function Gallery({ rows, family, families, lang, base, t }) {
         <ul
           class="results"
           role="list"
-          aria-label={t("Icon search results", "アイコンの検索結果")}
+          aria-label={t("Vector search results", "ベクターの検索結果")}
         >
-          {rows.map(({ id, terms, leaf, label, prismSlot }) => (
+          {rows.map(({ id, terms, leaf, label }) => (
             <li data-terms={JSON.stringify(terms)}>
-              <a id={"row-" + id} class="item" href={"#icon-" + id}>
-                {draw(leaf, 36, prismSlot)}
+              <a id={"row-" + id} class="item" href={"#vector-" + id}>
+                {draw(leaf, 36)}
                 <b>{label}</b>
                 <code>{id}</code>
                 <span class="mark current-mark" aria-hidden="true">
@@ -154,124 +135,125 @@ function Gallery({ rows, family, families, lang, base, t }) {
           ))}
         </ul>
         <div class="empty" hidden>
-          <h2>{t("No matching icons", "該当するアイコンはありません")}</h2>
+          <h2>{t("No matching vectors", "該当するベクターはありません")}</h2>
           <button class="btn" id="clear">
             {t("Clear filters", "絞り込みを解除")}
           </button>
         </div>
-        <aside id="details" aria-label={t("Selected icon", "選択したアイコン")}>
-          {rows.map(
-            ({ id, leaf, label, aliases, terms, prismSlot, snippet }) => (
-              <article data-leaf={JSON.stringify(leaf)} data-slot={prismSlot}>
-                <div class="spread">
-                  <div>
-                    <h2 id={"icon-" + id} tabindex="-1">
-                      {label}
-                    </h2>
-                    <small>
-                      <code>{id}</code> · {category(terms[3])}
-                    </small>
-                  </div>
-                  <button
-                    class="square enlarge"
-                    hidden
-                    aria-label={t("Compare all styles", "全スタイルを比較")}
-                    aria-haspopup="dialog"
+        <aside
+          id="details"
+          aria-label={t("Selected vector", "選択したベクター")}
+        >
+          {rows.map(({ id, leaf, label, aliases, terms, snippet }) => (
+            <article data-leaf={JSON.stringify(leaf)}>
+              <div class="spread">
+                <div>
+                  <h2 id={"vector-" + id} tabindex="-1">
+                    {label}
+                  </h2>
+                  <small>
+                    <code>{id}</code> · {category(terms[3])}
+                  </small>
+                </div>
+                <button
+                  class="square enlarge"
+                  hidden
+                  aria-label={t("Compare all styles", "全スタイルを比較")}
+                  aria-haspopup="dialog"
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 18 18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
                   >
-                    <svg
-                      aria-hidden="true"
-                      width="18"
-                      height="18"
-                      viewBox="0 0 18 18"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                    >
-                      <path d="M2 7V2H7M11 2H16V7M16 11V16H11M7 16H2V11" />
-                    </svg>
-                  </button>
-                  <button
-                    class="square dismiss"
-                    hidden
-                    aria-label={t("Close", "閉じる")}
+                    <path d="M2 7V2H7M11 2H16V7M16 11V16H11M7 16H2V11" />
+                  </svg>
+                </button>
+                <button
+                  class="square dismiss"
+                  hidden
+                  aria-label={t("Close", "閉じる")}
+                >
+                  ×
+                </button>
+              </div>
+              <a class="back" href={"#row-" + id}>
+                {t("Back to results", "一覧に戻る")}
+              </a>
+              <div class="inspectArt">
+                <div class="stamp">
+                  <div class="sample">{draw(leaf, 64)}</div>
+                </div>
+                <div class="sizes">
+                  {[14, 16, 18, 24, 32].map((n) => (
+                    <span>
+                      {draw(leaf, n)}
+                      {n}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div class="gallery-actions"></div>
+              <div class="native">
+                {snippet.html ? (
+                  <div rawHtml={snippet.html} />
+                ) : (
+                  <pre>
+                    <code>{snippet.source}</code>
+                  </pre>
+                )}
+                <div class="flex">
+                  <a href={"./#vector-" + id}>{t("Permalink", "固定リンク")}</a>
+                  <a
+                    href={
+                      base +
+                      (lang === "ja" ? "" : "ja/") +
+                      "browse/" +
+                      family +
+                      "/#vector-" +
+                      id
+                    }
                   >
-                    ×
-                  </button>
+                    {lang === "ja" ? "EN" : "日本語"}
+                  </a>
                 </div>
-                <a class="back" href={"#row-" + id}>
-                  {t("Back to results", "一覧に戻る")}
-                </a>
-                <div class="inspectArt">
-                  <div class="stamp">
-                    <div class="sample">{draw(leaf, 64, prismSlot)}</div>
-                  </div>
-                  <div class="sizes">
-                    {[14, 16, 18, 24, 32].map((n) => (
-                      <span>
-                        {draw(leaf, n, prismSlot)}
-                        {n}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <div class="gallery-actions"></div>
-                <div class="native">
-                  {snippet.html ? (
-                    <div rawHtml={snippet.html} />
-                  ) : (
-                    <pre>
-                      <code>{snippet.source}</code>
-                    </pre>
-                  )}
-                  <div class="flex">
-                    <a href={"./#icon-" + id}>{t("Permalink", "固定リンク")}</a>
-                    <a
-                      href={
-                        base +
-                        (lang === "ja" ? "" : "ja/") +
-                        "browse/" +
-                        family +
-                        "/#icon-" +
-                        id
-                      }
-                    >
-                      {lang === "ja" ? "EN" : "日本語"}
-                    </a>
-                  </div>
-                </div>
-                <hr />
-                <div class="spread">
-                  <b>{families[family]}</b>
-                  <button
-                    class="plain compare-styles"
-                    hidden
-                    aria-haspopup="dialog"
+              </div>
+              <hr />
+              <div class="spread">
+                <b>{families[family]}</b>
+                <button
+                  class="plain compare-styles"
+                  hidden
+                  aria-haspopup="dialog"
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 18 18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
                   >
-                    <svg
-                      aria-hidden="true"
-                      width="18"
-                      height="18"
-                      viewBox="0 0 18 18"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                    >
-                      <rect x="2" y="2" width="5" height="5" rx="1.5" />
-                      <rect x="11" y="2" width="5" height="5" rx="1.5" />
-                      <rect x="2" y="11" width="5" height="5" rx="1.5" />
-                      <rect x="11" y="11" width="5" height="5" rx="1.5" />
-                    </svg>
-                    {t("Compare styles", "スタイルを比較")}
-                  </button>
-                </div>
-                <div class="style-links flex">{links(id)}</div>
-                <p class="keywords small sub">
-                  <strong>{t("Keywords", "キーワード")}</strong>{" "}
-                  {aliases.join(" / ")}
-                </p>
-              </article>
-            ),
-          )}
+                    <rect x="2" y="2" width="5" height="5" rx="1.5" />
+                    <rect x="11" y="2" width="5" height="5" rx="1.5" />
+                    <rect x="2" y="11" width="5" height="5" rx="1.5" />
+                    <rect x="11" y="11" width="5" height="5" rx="1.5" />
+                  </svg>
+                  {t("Compare styles", "スタイルを比較")}
+                </button>
+              </div>
+              <div class="style-links flex">{links(id)}</div>
+              <p class="keywords small sub">
+                <strong>{t("Keywords", "キーワード")}</strong>{" "}
+                {aliases.join(" / ")}
+              </p>
+            </article>
+          ))}
         </aside>
       </div>
       <details id="privacy" hidden>

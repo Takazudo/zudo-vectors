@@ -164,16 +164,18 @@ export async function checkShell(browser, base) {
       );
     }
     await page.goto(base + "browse/fine-line/");
-    await page.locator("#row-rocket").press("Enter");
+    await page.locator("#row-banking-swallow").press("Enter");
     // The keyboard goes on in the details. A click keeps its place in the list.
     if (width <= 920) {
-      await page.waitForSelector("#gallery-detail[open] #icon-rocket:focus");
+      await page.waitForSelector(
+        "#gallery-detail[open] #vector-banking-swallow:focus",
+      );
       await page.keyboard.press("Escape");
-      await page.waitForSelector("#row-rocket:focus");
+      await page.waitForSelector("#row-banking-swallow:focus");
     } else {
-      await page.waitForSelector("#details #icon-rocket:focus");
-      await page.locator("#row-heart").click();
-      await page.waitForSelector("#details #icon-heart:not(:focus)");
+      await page.waitForSelector("#details #vector-banking-swallow:focus");
+      await page.locator("#row-ribbon-folded").click();
+      await page.waitForSelector("#details #vector-ribbon-folded:not(:focus)");
       await page.evaluate(() => scrollBy(0, 600));
       const detail = await page.locator("#details").boundingBox();
       assert(

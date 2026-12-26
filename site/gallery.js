@@ -1,7 +1,7 @@
 import { index, match } from "./search.js";
 
-// Selected while the reader has chosen no icon.
-const initial = "brush";
+// Selected while the reader has chosen no vector.
+const initial = "label-price-tag";
 let bindings;
 function initGallery({
   routed = false,
@@ -31,7 +31,7 @@ function initGallery({
     const [id, labels, aliases, key] = JSON.parse(item.dataset.terms);
     const ja = Array.from(category.options).find((o) => o.value === key).dataset
       .ja;
-    const title = document.getElementById("icon-" + id);
+    const title = document.getElementById("vector-" + id);
     return {
       id,
       item,
@@ -59,14 +59,15 @@ function initGallery({
     if (local || traverse) return galleryPreview(target);
   };
   function dialogPreview(target, traverse) {
-    // A direct ?icon= link can open the detail without a fragment. Only
+    // A direct ?vector= link can open the detail without a fragment. Only
     // retain it on traversal if the destination entry also had a modal.
     const subject = target.hash
       ? target.hash.slice(1)
       : traverse && history.state?.galleryOpen
-        ? "icon-" + target.searchParams.get("icon")
+        ? "vector-" + target.searchParams.get("vector")
         : null;
-    if (!dialog.open || !selected || subject !== "icon-" + selected.id) return;
+    if (!dialog.open || !selected || subject !== "vector-" + selected.id)
+      return;
     const { article, id } = selected;
     const art = article.querySelector(".inspectArt");
     return {
@@ -79,7 +80,7 @@ function initGallery({
       commit(page) {
         const incoming = page.querySelector("#gallery");
         const next = incoming
-          .querySelector("#icon-" + CSS.escape(id))
+          .querySelector("#vector-" + CSS.escape(id))
           .closest("article");
         const nextFamily = incoming.dataset.family;
         const scrollTop = dialog.scrollTop;
@@ -105,9 +106,9 @@ function initGallery({
     };
   }
   function galleryPreview(target) {
-    const subject = target.hash.startsWith("#icon-")
-      ? target.hash.slice(6)
-      : target.searchParams.get("icon");
+    const subject = target.hash.startsWith("#vector-")
+      ? target.hash.slice(8)
+      : target.searchParams.get("vector");
     // Keep the visible panel mounted even when a traversal selects another
     // icon; restore() then hides it in the same task.
     const article =
@@ -209,14 +210,14 @@ function initGallery({
       q: search.value,
       category: category.value,
       mono: mono() ? "1" : "",
-      icon: selected?.id,
+      vector: selected?.id,
     })) {
       if (value) url.searchParams.set(key, value);
       else url.searchParams.delete(key);
     }
     if (clearHash) url.hash = "";
-    else if (push || url.hash.startsWith("#icon-"))
-      url.hash = selected ? "icon-" + selected.id : "";
+    else if (push || url.hash.startsWith("#vector-"))
+      url.hash = selected ? "vector-" + selected.id : "";
     const galleryOpen = dialog.open;
     if (
       url.href !== location.href ||
@@ -283,7 +284,6 @@ function initGallery({
     if (!article.classList.contains("ready") || article === retained?.article) {
       const resource = {
         drawings: { [family]: JSON.parse(article.dataset.leaf) },
-        prismSlot: Number(article.dataset.slot),
       };
       const actions = article.querySelector(".gallery-actions");
       if (actions.firstElementChild)
@@ -436,13 +436,13 @@ function initGallery({
     if (find("#details #error")) find("#tools").after(find("#error"));
     const n = results.length;
     find("#count").textContent = t(
-      n === 1 ? "1 icon" : n + " icons",
+      n === 1 ? "1 vector" : n + " vectors",
       n + " 件",
     );
     find("#error").textContent = reset
       ? t("Search reset", "検索をリセットしました")
       : id && !wanted
-        ? t("Icon unavailable", "このアイコンは利用できません")
+        ? t("Vector unavailable", "このベクターは利用できません")
         : "";
     find(".empty").hidden = !!n;
     find(".results").hidden = rail.hidden = !n;
@@ -465,11 +465,11 @@ function initGallery({
     if (event || traverse || params.has("mono"))
       html.classList.toggle("mono", params.get("mono") === "1");
     const fragment =
-      location.hash.startsWith("#icon-") && location.hash.slice(6);
-    const id = fragment || params.get("icon");
+      location.hash.startsWith("#vector-") && location.hash.slice(8);
+    const id = fragment || params.get("vector");
     const filtered = !!(search.value || category.value);
-    // The address always names the selected icon. Only a visit that starts there
-    // with an icon of its own asks for the details. Otherwise a fragment does.
+    // The address always names the selected vector. Only a visit that starts there
+    // with a vector of its own asks for the details. Otherwise a fragment does.
     const direct =
       !routed && !location.hash && !filtered && id && id !== initial;
     const open =

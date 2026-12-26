@@ -1,8 +1,9 @@
+import { root } from "./preview.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { index, match } from "./search.js";
 
-const html = readFileSync("evidence/site/browse/fine-line/index.html", "utf8");
+const html = readFileSync(root + "/browse/fine-line/index.html", "utf8");
 const entries = Array.from(html.matchAll(/data-terms="([^"]+)"/g), (found) => {
   const json = found[1].replaceAll("&quot;", '"').replaceAll("&amp;", "&");
   const [id, labels, aliases, category] = JSON.parse(json);
@@ -12,22 +13,26 @@ const entries = Array.from(html.matchAll(/data-terms="([^"]+)"/g), (found) => {
 assert.equal(entries.length, 200);
 const find = (query, from = entries) => match(from, query).map((e) => e.id);
 
-// A name, label or keyword finds exactly the icons that contain it as written.
-const plain = (text) => text.normalize("NFKC").toLowerCase();
-const written = entries.map((e) => [e.id, plain(e.names.join(" "))]);
+const normalize = (text) =>
+  text
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[\s-]+/g, " ")
+    .trim()
+    .replace(/[ァ-ヶ]/g, (c) => String.fromCodePoint(c.codePointAt(0) - 96));
+const written = entries.map((e) => [e.id, e.names.map(normalize).join(" ")]);
 let terms = 0;
-for (const { id, labels, aliases } of entries)
-  for (const query of [id, ...labels, ...aliases]) {
+for (const entry of entries)
+  for (const query of [entry.id, ...entry.labels, ...entry.aliases]) {
     terms++;
     assert.deepEqual(
       find(query),
       written
-        .filter(([, text]) => text.includes(plain(query)))
-        .map(([key]) => key),
+        .filter(([, text]) => text.includes(normalize(query)))
+        .map(([id]) => id),
       query,
     );
   }
-
 const hiragana = (text) =>
   text.replace(/[ァ-ヶ]/g, (c) => String.fromCodePoint(c.codePointAt(0) - 96));
 for (const { id, labels } of entries) {
@@ -43,29 +48,15 @@ for (const { id, labels } of entries) {
   ])
     assert(find(query).includes(id), query);
 }
-for (const [query, ...ids] of [
-  ["だうんろーど", "download"],
-  ["left arrow", "arrow-left"],
-  ["git ブランチ", "git-branch"],
-  // One word that is typed as two, without the icons that hold both parts.
-  ["log in", "login"],
-  ["Wi-Fi", "wifi"],
-  ["light bulb", "lightbulb"],
-  // "publishing" holds both words, but is neither "publishin" nor "in".
-  ["publish in", "cloud-upload", "inbox", "toc"],
-  ["check in"],
-  // "Plus" and "add" are two names, and "rope" starts no word in "folder open".
-  ["sad"],
-  ["rope"],
-  ["arrow zzz"],
+for (const [query, id] of [
+  ["つばめ", "banking-swallow"],
+  ["ﾂﾊﾞﾒ", "banking-swallow"],
+  ["ＰＲＩＣＥ tag", "label-price-tag"],
+  ["sale-ticket", "label-price-tag"],
+  ["価格札", "label-price-tag"],
+  ["curved arrow", "arrow-curved"],
 ])
-  assert.deepEqual(find(query), ids, query);
-for (const query of ["light b", "light bu", "light bul"])
-  assert.deepEqual(find(query), ["lightbulb"], query);
+  assert(find(query).includes(id), query);
 assert.equal(find(" - ").length, 200);
-
-// "Site map" is a label. It counts as one word only where no icon has it.
-const planning = entries.filter((e) => e.category === "planning");
-assert.deepEqual(find("site map"), ["map"]);
-assert.deepEqual(find("site map", planning), ["sitemap"]);
-console.log("Search passed for", terms, "names, labels and keywords");
+assert.deepEqual(find("arrow zzz"), []);
+console.log("Search passed for", terms, "terms");

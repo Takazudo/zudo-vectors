@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { design } from "../dist/metadata.js";
+import design from "./design.json" with { type: "json" };
 
 export async function checkShowcase(browser, mount) {
   const page = await browser.newPage({
@@ -25,7 +25,7 @@ export async function checkShowcase(browser, mount) {
     assert.equal(await selected.getAttribute("data-style"), style);
     assert.deepEqual(
       await quick
-        .locator(".sizes svg")
+        .locator(".sizes span > svg")
         .evaluateAll((els) =>
           els.map((el) => Number(el.getAttribute("width"))),
         ),
@@ -44,10 +44,10 @@ export async function checkShowcase(browser, mount) {
     requests.length = 0;
     await page.goto(base);
     const subject = page.locator("#subject");
-    const rocket = page.locator(
-      ".mosaic [data-compare=rocket][data-style=solid]",
+    const swallow = page.locator(
+      ".mosaic [data-compare=sailing-dinghy][data-style=solid]",
     );
-    assert(await rocket.isVisible());
+    assert(await swallow.isVisible());
     assert.equal(await page.locator(".comparison a").count(), 10);
     assert.equal(
       await page
@@ -56,17 +56,19 @@ export async function checkShowcase(browser, mount) {
       "https://x.com/Takazudo",
     );
     assert.deepEqual(requests, []);
-    await rocket.press("Enter");
-    await verify("rocket", "solid");
+    await swallow.press("Enter");
+    await verify("sailing-dinghy", "solid");
     await page.keyboard.press("Escape");
     await quick.waitFor({ state: "hidden" });
     await page.waitForFunction(
       () => !new URL(location.href).searchParams.has("compare"),
     );
-    assert(await rocket.evaluate((el) => el === document.activeElement));
-    await rocket.click();
+    assert(await swallow.evaluate((el) => el === document.activeElement));
+    await swallow.click();
     await quick.locator("a.btn").click();
-    await page.waitForURL(base + "browse/solid/?icon=rocket#icon-rocket");
+    await page.waitForURL(
+      base + "browse/solid/?vector=sailing-dinghy#vector-sailing-dinghy",
+    );
     await page.waitForSelector("main[data-family=solid]");
     await page.goBack();
     await subject.waitFor();
@@ -74,22 +76,22 @@ export async function checkShowcase(browser, mount) {
       await page.keyboard.press("Escape");
       await quick.waitFor({ state: "hidden" });
     }
-    await subject.selectOption("headphones");
+    await subject.selectOption("air-balloon");
     await page
-      .locator(".comparison [data-compare=headphones][data-style=pixel]")
+      .locator(".comparison [data-compare=air-balloon][data-style=pixel]")
       .click();
-    await verify("headphones", "pixel");
+    await verify("air-balloon", "pixel");
     await quick.locator("[data-style=folded]").click();
-    await verify("headphones", "folded");
+    await verify("air-balloon", "folded");
     assert.equal(
       await quick.locator("a.btn").evaluate((el) => el.href),
-      base + "browse/folded/?icon=headphones#icon-headphones",
+      base + "browse/folded/?vector=air-balloon#vector-air-balloon",
     );
     await page.mouse.click(1, 1);
     await quick.waitFor({ state: "hidden" });
     assert.deepEqual([...new Set(requests)].sort(), [
-      "headphones.json",
-      "rocket.json",
+      "air-balloon.json",
+      "sailing-dinghy.json",
     ]);
     const before = await page.locator(".tile").first().getAttribute("href");
     await page.locator("#shuffle").click();
@@ -97,24 +99,24 @@ export async function checkShowcase(browser, mount) {
       (href) => document.querySelector(".tile").getAttribute("href") !== href,
       before,
     );
-    await page.goto(base + "concept/?subject=synth");
+    await page.goto(base + "concept/?subject=comet-trail");
     assert.equal(await page.locator(".chapter").count(), 10);
     await page
-      .locator(".comparison [data-compare=synth][data-style=prism]")
+      .locator(".comparison [data-compare=comet-trail][data-style=prism]")
       .click();
-    await verify("synth", "prism");
+    await verify("comet-trail", "prism");
     await page.keyboard.press("Escape");
     assert.equal(
       await page.locator("[data-browse-style=prism]").evaluate((el) => el.href),
-      base + "browse/prism/?icon=synth#icon-synth",
+      base + "browse/prism/?vector=comet-trail#vector-comet-trail",
     );
     for (const [width, height] of [
       [390, 844],
       [320, 740],
     ]) {
       await page.setViewportSize({ width, height });
-      await page.goto(base + "?compare=synth&style=rounded");
-      await verify("synth", "rounded");
+      await page.goto(base + "?compare=comet-trail&style=rounded");
+      await verify("comet-trail", "rounded");
       assert(await quick.evaluate((el) => el.scrollWidth <= el.clientWidth));
       await quick.locator(".seg button").last().click();
       assert.equal(

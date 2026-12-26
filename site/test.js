@@ -26,10 +26,10 @@ import {
   isImportDeclaration,
   SyntaxKind,
 } from "typescript/ast";
-import { design, subjects } from "../dist/metadata.js";
-import { resolve } from "../dist/build.js";
-const root = "evidence/site";
-checkCatalog(root);
+import design from "./design.json" with { type: "json" };
+import { subjects } from "./source.js";
+import { root } from "./preview.js";
+await checkCatalog(root);
 const tsApi = new API();
 function guard(source) {
   const retained = tsApi.createSourceFile("client.js", source);
@@ -67,7 +67,7 @@ assert.deepEqual(
     "brand.svg",
     "client.js",
     "colors.css",
-    "rocket.svg",
+    "banking-swallow.svg",
     "style.css",
     "theme.js",
   ].sort(),
@@ -110,17 +110,25 @@ for (const bad of [
   'import "./proxy.js"',
 ])
   assert.throws(() => guard(bad), /import-free/);
-assert.deepEqual(await resolve({ enabled: false }), []);
-assert.equal(
-  (
-    await resolve({
-      enabled: true,
-      family: "rounded",
-      ids: ["rocket", "rocket", "components", "book-open"],
-    })
-  ).length,
-  3,
-);
+if (!process.argv.includes("--fixture")) {
+  const { resolve } = await import("../dist/build.js");
+  assert.deepEqual(await resolve({ enabled: false }), []);
+  assert.equal(
+    (
+      await resolve({
+        enabled: true,
+        family: "rounded",
+        ids: [
+          "banking-swallow",
+          "banking-swallow",
+          "sailing-dinghy",
+          "hanging-wisteria",
+        ],
+      })
+    ).length,
+    3,
+  );
+}
 const hits = [];
 const server = preview(hits);
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
@@ -131,7 +139,7 @@ const failures = [];
 try {
   function results(page, locale) {
     return page.getByRole("list", {
-      name: locale ? "アイコンの検索結果" : "Icon search results",
+      name: locale ? "ベクターの検索結果" : "Vector search results",
       exact: true,
     });
   }
@@ -214,7 +222,12 @@ try {
           await plain
             .locator(".tree details")
             .evaluateAll((ds) => ds.map((d) => d.dataset.id)),
-          ["rocket", "book-open", "components", "rocket"],
+          [
+            "banking-swallow",
+            "hanging-wisteria",
+            "sailing-dinghy",
+            "banking-swallow",
+          ],
         );
         const rail = await plain.locator(".rail").first().boundingBox();
         baseline ??= rail.x;
@@ -304,7 +317,7 @@ try {
         assert.equal(links.length, 200);
         assert.deepEqual(
           links,
-          subjects.map(({ id }) => "#icon-" + id),
+          subjects.map(({ id }) => "#vector-" + id),
         );
         const keywords = await plain
           .locator("#details article .keywords")
@@ -355,7 +368,7 @@ try {
         }
         console.log(path, total);
       }
-    assert.equal(total, 4800);
+    assert.equal(total, 4000);
     console.log("direct script-free subjects", mount, total);
   }
   const p = await browser.newPage();
@@ -373,7 +386,7 @@ try {
   );
   const start = url + "browse/prism/";
   hits.length = 0;
-  await p.goto(start + "#icon-rocket");
+  await p.goto(start + "#vector-banking-swallow");
   console.log("cold", hits.splice(0));
   await p.locator("article:visible .style-links svg").first().waitFor();
   await p.reload();
@@ -384,8 +397,8 @@ try {
     [...new Set(paths)].sort(),
     [
       "browse/prism/",
-      "browse/prism/?icon=rocket",
-      "compare/rocket.json",
+      "browse/prism/?vector=banking-swallow",
+      "compare/banking-swallow.json",
       "fonts/jost/jost-variable.woff2",
       "brand.svg",
       "theme.js",
@@ -403,8 +416,10 @@ try {
       const browse = url + lang + "browse/prism/";
       await p.goto(browse);
       const list = results(p, lang);
-      const query = lang ? "はじめに" : "rocket";
-      const name = lang ? "開始 rocket" : "Launch rocket";
+      const query = lang ? "つばめ" : "banking-swallow";
+      const name = lang
+        ? "旋回するツバメ banking-swallow"
+        : "Banking swallow banking-swallow";
       const search = p.getByRole("searchbox", {
         name: lang ? "検索" : "Search",
         exact: true,
@@ -425,7 +440,7 @@ try {
       await search.fill(query);
       await p.waitForFunction(
         (text) => document.querySelector("#count").textContent === text,
-        lang ? "1 件" : "1 icon",
+        lang ? "1 件" : "1 vector",
       );
       assert.equal(paths.length, requests);
       assert.equal(new URL(p.url()).searchParams.get("q"), query);
@@ -446,14 +461,14 @@ try {
       await checkCurrent(list, name, "true");
       assert.equal(
         await p.evaluate(() => document.activeElement.id),
-        "icon-rocket",
+        "vector-banking-swallow",
       );
       await p.locator("article:visible .back").press("Enter");
       assert.equal(
         await p.evaluate(() => document.activeElement.id),
-        "row-rocket",
+        "row-banking-swallow",
       );
-      await p.goto(browse + "#icon-rocket");
+      await p.goto(browse + "#vector-banking-swallow");
       await p.evaluate(() => document.fonts.ready);
       const ratios = await p.evaluate(() => {
         function lum(rgb) {
@@ -497,7 +512,7 @@ try {
         await p.setViewportSize({ width, height: 930 });
         await p.evaluate(() => scrollTo(0, 0));
         if (width <= 920 && !(await p.locator("#gallery-detail[open]").count()))
-          await p.locator("#row-rocket").press("Enter");
+          await p.locator("#row-banking-swallow").press("Enter");
         const samples =
           (width <= 920 ? "#gallery-detail" : "#details") +
           " article:visible .sizes svg";
@@ -533,36 +548,41 @@ try {
     const ids = () =>
       p.locator("li a").evaluateAll((as) => as.map((a) => a.id));
     const order = await ids();
-    await p.locator("input[type=search]").fill("start");
-    await p.locator("#row-rocket").press("Enter");
+    await p.locator("input[type=search]").fill("banking");
+    await p.locator("#row-banking-swallow").press("Enter");
     await p.goBack();
-    await p.waitForFunction(() => document.activeElement.id === "row-rocket");
+    await p.waitForFunction(
+      () => document.activeElement.id === "row-banking-swallow",
+    );
     await p.locator("input[type=search]").fill("");
     assert.deepEqual(await ids(), order);
-    await p.locator("#row-rocket").press("Enter");
+    await p.locator("#row-banking-swallow").press("Enter");
     await p.goBack();
-    await p.waitForFunction(() => document.activeElement.id === "row-rocket");
+    await p.waitForFunction(
+      () => document.activeElement.id === "row-banking-swallow",
+    );
     await p.keyboard.press("Tab");
     assert.equal(
       await p.evaluate(() => document.activeElement.id),
-      "row-rotate",
+      "row-leaping-hare",
     );
     console.log("native Back, Tab continuation and canonical order passed");
   }
   async function checkExplicitReturn() {
     await p.goto(start);
-    await p.locator("#row-rocket").press("Enter");
+    await p.locator("#row-banking-swallow").press("Enter");
     await p.locator("article:visible .back").press("Enter");
     assert.equal(
       await p.evaluate(() => document.activeElement.id),
-      "row-rocket",
+      "row-banking-swallow",
     );
     console.log("explicit return passed");
   }
   async function checkDetailSwitches() {
     await p.setViewportSize({ width: 1280, height: 800 });
     await p.goto(
-      start + "?icon=rocket&q=start&category=onboarding#icon-rocket",
+      start +
+        "?vector=banking-swallow&q=banking&category=animals#vector-banking-swallow",
     );
     await p.locator("#mono").click();
     await p.locator("article:visible .style-links [data-style=folded]").click();
@@ -575,15 +595,15 @@ try {
         link.pathname,
         "/demo/" + (locale === "ja" ? "ja/" : "") + "browse/folded/",
       );
-      assert.equal(link.searchParams.get("q"), "start");
-      assert.equal(link.searchParams.get("category"), "onboarding");
+      assert.equal(link.searchParams.get("q"), "banking");
+      assert.equal(link.searchParams.get("category"), "animals");
       assert.equal(link.searchParams.get("mono"), "1");
-      assert.equal(link.searchParams.get("icon"), "rocket");
+      assert.equal(link.searchParams.get("vector"), "banking-swallow");
       assert.equal(
         await p.locator("#mono").getAttribute("aria-pressed"),
         "true",
       );
-      assert(await p.locator("#icon-rocket").isVisible());
+      assert(await p.locator("#vector-banking-swallow").isVisible());
     };
     await checkSelection("en");
     assert.equal(
@@ -611,7 +631,7 @@ try {
       await p
         .locator('article:visible .native a[href^="./"]')
         .getAttribute("href"),
-      "./#icon-rocket",
+      "./#vector-banking-swallow",
     );
     console.log("detail family, locale, reload and clean permalink passed");
   }
@@ -651,7 +671,7 @@ try {
                   body:
                     fault === "malformed"
                       ? "{"
-                      : readFileSync(root + "/compare/brush.json"),
+                      : readFileSync(root + "/compare/label-price-tag.json"),
                 });
           // A failed request is retried in place. For a file that does not
           // match, each Retry reloads the page once.
@@ -667,29 +687,31 @@ try {
             if (!outdated) await retry.press("Enter");
             await done.waitFor();
           }
-          const synth = mount + "compare/synth.json";
+          const comet = mount + "compare/comet-trail.json";
           const options = outdated ? {} : { times: 1 };
-          await page.route(synth, fail, options);
+          await page.route(comet, fail, options);
           await subject.focus();
-          await subject.selectOption("synth");
+          await subject.selectOption("comet-trail");
           const retry = page.locator("#comparison-status .retry");
           await retry.waitFor();
           assert.deepEqual(await snapshot(), before);
-          assert.equal(await subject.inputValue(), "rocket");
+          assert.equal(await subject.inputValue(), "banking-swallow");
           assert(await subject.evaluate((el) => el === document.activeElement));
           await recover(
-            synth,
+            comet,
             retry,
-            page.locator(".comparison [data-compare=synth]").first(),
+            page.locator(".comparison [data-compare=comet-trail]").first(),
           );
           assert.equal(
-            await page.locator(".comparison [data-compare=synth]").count(),
+            await page
+              .locator(".comparison [data-compare=comet-trail]")
+              .count(),
             10,
           );
-          assert.equal(await subject.inputValue(), "synth");
-          const headphones = mount + "compare/headphones.json";
-          await page.route(headphones, fail, options);
-          await page.goto(mount + lang + "?compare=headphones&style=rounded");
+          assert.equal(await subject.inputValue(), "comet-trail");
+          const balloon = mount + "compare/air-balloon.json";
+          await page.route(balloon, fail, options);
+          await page.goto(mount + lang + "?compare=air-balloon&style=rounded");
           const dialog = page.locator("#quick[open]");
           await dialog.locator(".retry").waitFor();
           assert.equal(
@@ -701,7 +723,9 @@ try {
           );
           assert.equal(
             fallback.href,
-            mount + lang + "browse/rounded/?icon=headphones#icon-headphones",
+            mount +
+              lang +
+              "browse/rounded/?vector=air-balloon#vector-air-balloon",
           );
           if (fault === "substitution")
             await page.screenshot({
@@ -713,7 +737,7 @@ try {
                 ".png",
             });
           await recover(
-            headphones,
+            balloon,
             dialog.locator(".retry"),
             dialog.locator(".choice[data-style=rounded][aria-pressed=true]"),
           );
@@ -726,8 +750,9 @@ try {
     await page.goto(url + "concept/");
     let copies = 0;
     const serve = (request, response) => {
-      if (!request.url.endsWith("/compare/book-open.json") || copies++) return;
-      request.url = "/compare/brush.json";
+      if (!request.url.endsWith("/compare/hanging-wisteria.json") || copies++)
+        return;
+      request.url = "/compare/label-price-tag.json";
       const { writeHead } = response;
       response.writeHead = (status, headers) =>
         writeHead.call(response, status, {
@@ -736,9 +761,9 @@ try {
         });
     };
     server.prependListener("request", serve);
-    await page.locator("#subject").selectOption("book-open");
+    await page.locator("#subject").selectOption("hanging-wisteria");
     await page
-      .locator(".comparison [data-compare=book-open]")
+      .locator(".comparison [data-compare=hanging-wisteria]")
       .first()
       .waitFor();
     server.off("request", serve);
@@ -748,7 +773,7 @@ try {
     const barrier = new Promise((r) => {
       release = r;
     });
-    const delayed = url + "compare/brush.json";
+    const delayed = url + "compare/label-price-tag.json";
     await page.route(
       delayed,
       async (route) => {
@@ -760,10 +785,13 @@ try {
     const subject = page.locator("#subject");
     await Promise.all([
       page.waitForRequest(delayed),
-      subject.selectOption("brush"),
+      subject.selectOption("label-price-tag"),
     ]);
-    await subject.selectOption("synth");
-    await page.locator(".comparison [data-compare=synth]").first().waitFor();
+    await subject.selectOption("comet-trail");
+    await page
+      .locator(".comparison [data-compare=comet-trail]")
+      .first()
+      .waitFor();
     const received = page.waitForResponse(delayed);
     release();
     await (await received).finished();
@@ -773,12 +801,15 @@ try {
           requestAnimationFrame(() => requestAnimationFrame(resolve)),
         ),
     );
-    assert.equal(await subject.inputValue(), "synth");
+    assert.equal(await subject.inputValue(), "comet-trail");
     assert.equal(
-      await page.locator(".comparison [data-compare=synth]").count(),
+      await page.locator(".comparison [data-compare=comet-trail]").count(),
       10,
     );
-    assert.equal(new URL(page.url()).searchParams.get("subject"), "synth");
+    assert.equal(
+      new URL(page.url()).searchParams.get("subject"),
+      "comet-trail",
+    );
     await page.close();
     console.log(
       "verified comparisons: network failure, corrupt bytes, wrong drawing, retry and stale response passed",
@@ -808,7 +839,7 @@ try {
             contentType: "text/html",
             body: "<main>unavailable</main>",
           });
-    await page.goto(start + "?q=start&mono=1#icon-rocket");
+    await page.goto(start + "?q=banking&mono=1#vector-banking-swallow");
     await page.locator("article:visible .style-links svg").first().waitFor();
     await family.focus();
     await page.evaluate(() => scrollTo(0, 80));
@@ -831,11 +862,11 @@ try {
         sessionStorage.setItem("left", JSON.stringify([family, heading?.id]));
       });
     });
-    await page.goto(start + "?q=start&mono=1#icon-rocket");
+    await page.goto(start + "?q=banking&mono=1#vector-banking-swallow");
     for (const [index, marker] of [
       'id="locale"',
-      "row-rocket",
-      "icon-rocket",
+      "row-banking-swallow",
+      "vector-banking-swallow",
       "data-style=",
       "data-terms",
       "data-family",
@@ -858,11 +889,12 @@ try {
       assert.equal(requests, 2);
       assert.equal(
         await page.evaluate(() => sessionStorage.getItem("left")),
-        JSON.stringify([from, "icon-rocket"]),
+        JSON.stringify([from, "vector-banking-swallow"]),
       );
       assert.equal(
         page.url(),
-        url + `browse/${to}/?q=start&mono=1&icon=rocket#icon-rocket`,
+        url +
+          `browse/${to}/?q=banking&mono=1&vector=banking-swallow#vector-banking-swallow`,
       );
     }
     for (const [mount, width] of [
@@ -877,7 +909,7 @@ try {
           await page.route(route + "solid/", fail(fault), { times: 1 });
           const previous = await page.evaluate(() => {
             const input = document.querySelector("#search");
-            input.value = "rocket";
+            input.value = "banking-swallow";
             input.dispatchEvent(new Event("input", { bubbles: true }));
             const select = document.querySelector("#family-filter");
             select.focus();
@@ -888,7 +920,7 @@ try {
           await failed.waitFor();
           assert.equal(
             await page.locator("#count").textContent(),
-            lang ? "1 件" : "1 icon",
+            lang ? "1 件" : "1 vector",
           );
           assert.equal(await page.locator("li[data-terms]:visible").count(), 1);
           assert.equal(await family.inputValue(), "prism");
@@ -911,8 +943,14 @@ try {
           assert(await page.locator("#error button:focus").count());
           await page.keyboard.press("Enter");
           await page.waitForSelector("main[data-family=solid]");
-          assert.equal(new URL(page.url()).searchParams.get("q"), "rocket");
-          assert.equal(new URL(page.url()).searchParams.get("icon"), "rocket");
+          assert.equal(
+            new URL(page.url()).searchParams.get("q"),
+            "banking-swallow",
+          );
+          assert.equal(
+            new URL(page.url()).searchParams.get("vector"),
+            "banking-swallow",
+          );
         }
     }
     // A tab left open across a site update loads the new page in full. It keeps
@@ -942,19 +980,19 @@ try {
     ]) {
       const phone = width === 390;
       await page.setViewportSize({ width, height: 844 });
-      const query = "/?q=arrow&category=directions&mono=1&icon=arrow-up";
+      const query = "/?q=arrow&category=annotations&mono=1&vector=arrow-curved";
       await page.goto(url + lang + "browse/prism" + query);
       await page.route(updated, update);
       documents = 0;
       await family.selectOption("solid");
       await page.waitForURL(url + lang + "browse/solid" + query);
       await page.waitForSelector("#gallery.interactive");
-      const kept = ["arrow", "directions", true, "row-arrow-up"];
+      const kept = ["arrow", "annotations", true, "row-arrow-curved"];
       assert.deepEqual(await state(), [...kept, false]);
-      if (phone) await page.locator("#row-arrow-up").click();
+      if (phone) await page.locator("#row-arrow-curved").click();
       await page.locator("article:visible [data-style=pixel]").click();
       await page.waitForURL(
-        url + lang + "browse/pixel" + query + "#icon-arrow-up",
+        url + lang + "browse/pixel" + query + "#vector-arrow-curved",
       );
       await page.waitForSelector("#gallery.interactive");
       assert.deepEqual(await state(), [...kept, phone]);
@@ -968,7 +1006,13 @@ try {
     await family.selectOption("solid");
     await page.waitForURL("**/browse/solid/**");
     await page.waitForSelector("#gallery.interactive");
-    assert.deepEqual(await state(), ["", "", true, "row-brush", false]);
+    assert.deepEqual(await state(), [
+      "",
+      "",
+      true,
+      "row-label-price-tag",
+      false,
+    ]);
     assert(Math.abs((await page.evaluate(() => scrollY)) - 900) < 10);
     await page.unroute(updated);
     await page.goto(start);
@@ -1004,7 +1048,7 @@ try {
         await p.goto(
           mount +
             lang +
-            "browse/fine-line/?icon=brush&compare=brush&style=rounded#icon-brush",
+            "browse/fine-line/?vector=label-price-tag&compare=label-price-tag&style=rounded#vector-label-price-tag",
         );
         if (reload) await p.reload();
         await p
@@ -1013,7 +1057,9 @@ try {
           )
           .waitFor();
         assert(
-          await p.locator("#gallery-detail[open] #icon-brush").isVisible(),
+          await p
+            .locator("#gallery-detail[open] #vector-label-price-tag")
+            .isVisible(),
         );
         await p.locator("#quick:focus-within").waitFor();
         await p.keyboard.press("Escape");
@@ -1023,9 +1069,12 @@ try {
           () => !new URL(location.href).searchParams.has("compare"),
         );
         await p.keyboard.press("Escape");
-        await p.locator("#row-brush:focus").waitFor();
+        await p.locator("#row-label-price-tag:focus").waitFor();
         assert.equal(await p.locator("dialog[open]").count(), 0);
-        assert.equal(new URL(p.url()).searchParams.get("icon"), "brush");
+        assert.equal(
+          new URL(p.url()).searchParams.get("vector"),
+          "label-price-tag",
+        );
         assert(!new URL(p.url()).searchParams.has("compare"));
       }
     }
@@ -1042,21 +1091,19 @@ try {
       await p.emulateMedia({ reducedMotion });
       for (const lang of ["", "ja/"]) {
         const route = mount + lang + "browse/";
-        await p.goto(route + "rounded/#icon-accessibility");
-        const target = p.locator("#icon-accessibility");
+        await p.goto(route + "rounded/#vector-cta-pill");
+        const target = p.locator("#vector-cta-pill");
         assert(await target.evaluate((el) => document.activeElement === el));
         assert.equal(
           await p.locator("article:visible .keywords").textContent(),
-          lang
-            ? "キーワード 支援 · 使いやすさ · 配慮"
-            : "Keywords inclusive · assistive · a11y",
+          lang ? "キーワード 誘導ボタン" : "Keywords call to action",
         );
         if (width === 390) {
           assert(await p.locator("#gallery-detail[open]").isVisible());
           const rect = await target.boundingBox();
           assert(rect.y >= 0 && rect.y + rect.height <= height);
           await p.keyboard.press("Escape");
-          await p.locator("#row-accessibility:focus").waitFor();
+          await p.locator("#row-cta-pill:focus").waitFor();
         }
         const family = p.locator("#family-filter");
         for (const name of ["chisel", "solid"]) {
@@ -1078,10 +1125,7 @@ try {
           await p.locator("#family-filter:focus").waitFor();
           assert.equal(await p.evaluate(() => scrollY), scroll);
           assert.equal(await p.locator("#gallery-detail[open]").count(), 0);
-          assert.equal(
-            new URL(p.url()).searchParams.get("icon"),
-            "accessibility",
-          );
+          assert.equal(new URL(p.url()).searchParams.get("vector"), "cta-pill");
           assert.equal(
             paths
               .slice(before)
@@ -1104,20 +1148,22 @@ try {
   async function checkFilters() {
     for (const lang of ["", "ja/"]) {
       await p.setViewportSize({ width: 1440, height: 960 });
-      await p.goto(url + lang + "browse/pixel/#icon-headphones");
-      await p.locator("#category").selectOption("media");
+      await p.goto(url + lang + "browse/pixel/#vector-air-balloon");
+      await p.locator("#category").selectOption("journeys");
       await p.locator("#mono").click();
-      assert(await p.locator("#icon-headphones").isVisible());
+      assert(await p.locator("#vector-air-balloon").isVisible());
       await p.setViewportSize({ width: 920, height: 960 });
       if (!(await p.locator("#gallery-detail[open]").count()))
-        await p.locator("#row-headphones").press("Enter");
-      await p.locator("#gallery-detail #icon-headphones:visible").waitFor();
+        await p.locator("#row-air-balloon").press("Enter");
+      await p.locator("#gallery-detail #vector-air-balloon:visible").waitFor();
       await p.setViewportSize({ width: 921, height: 960 });
-      await p.locator(".catalog > #details #icon-headphones:visible").waitFor();
-      await p.locator("#category").selectOption("writing");
+      await p
+        .locator(".catalog > #details #vector-air-balloon:visible")
+        .waitFor();
+      await p.locator("#category").selectOption("print");
       assert.equal(new URL(p.url()).hash, "");
-      assert(await p.locator("#icon-headphones").isHidden());
-      await p.locator("#search").fill("synth");
+      assert(await p.locator("#vector-air-balloon").isHidden());
+      await p.locator("#search").fill("comet-trail");
       await p.locator("#clear").waitFor();
       assert.equal(await p.locator("li[data-terms]:visible").count(), 0);
       await p.locator("#clear").click();
@@ -1127,15 +1173,14 @@ try {
           200,
       );
       assert.equal(await p.inputValue("#category"), "");
-      await p.locator("#search").fill("synth");
-      await p.locator("#row-synth").waitFor();
+      await p.locator("#search").fill("comet-trail");
+      await p.locator("#row-comet-trail").waitFor();
       assert.equal(await p.locator("li[data-terms]:visible").count(), 1);
-      // "Site map" is the label of an icon in another category.
       const visible = p.locator("li[data-terms]:visible code");
-      await p.locator("#search").fill("site map");
-      assert.deepEqual(await visible.allTextContents(), ["map"]);
-      await p.locator("#category").selectOption("planning");
-      assert.deepEqual(await visible.allTextContents(), ["sitemap"]);
+      await p.locator("#search").fill("comet trail");
+      assert.deepEqual(await visible.allTextContents(), ["comet-trail"]);
+      await p.locator("#category").selectOption("sky");
+      assert.deepEqual(await visible.allTextContents(), ["comet-trail"]);
       for (const width of [320, 390, 760, 761, 920, 921, 1100, 1440]) {
         await p.setViewportSize({ width, height: 960 });
         const [text, room] = await p.locator("#category").evaluate((menu) => {
@@ -1192,16 +1237,18 @@ try {
   });
   console.log(await cdp.send("CSS.getPlatformFontsForNode", { nodeId }));
   assert(
-    (await p.locator("#row-book-open").ariaSnapshot()).includes("Open book"),
+    (await p.locator("#row-hanging-wisteria").ariaSnapshot()).includes(
+      "Hanging wisteria",
+    ),
   );
   const input = p.locator("input[type=search]");
   await input.dispatchEvent("compositionstart");
-  await input.fill("はじめ");
+  await input.fill("つば");
   assert.equal(await p.locator("li[data-terms]:visible").count(), 200);
   await input.dispatchEvent("compositionend");
-  await input.fill("はじめに");
+  await input.fill("つばめ");
   assert.equal(await p.locator("li[data-terms]:visible").count(), 1);
-  await p.locator("#row-rocket").press("Enter");
+  await p.locator("#row-banking-swallow").press("Enter");
   await p.evaluate(() =>
     Object.defineProperty(navigator, "clipboard", {
       value: { writeText: () => Promise.reject(Error("denied")) },
@@ -1219,23 +1266,26 @@ try {
         el.selectionEnd,
         el === document.activeElement,
       ]),
-    ["rocket", 0, 6, true],
+    ["banking-swallow", 0, 15, true],
   );
   await p.evaluate(() => delete navigator.clipboard);
-  assert.equal(await p.inputValue(".manual-copy:visible"), "rocket");
+  assert.equal(await p.inputValue(".manual-copy:visible"), "banking-swallow");
   await p.locator("article:visible .back").press("Enter");
-  assert.equal(await p.evaluate(() => document.activeElement.id), "row-rocket");
-  await p.locator("#row-rocket").click();
+  assert.equal(
+    await p.evaluate(() => document.activeElement.id),
+    "row-banking-swallow",
+  );
+  await p.locator("#row-banking-swallow").click();
   await p.selectOption("#family-filter", "folded");
   await p.waitForURL("**/folded/**");
   await p.waitForSelector("main[data-family=folded]");
-  assert.equal(new URL(p.url()).hash, "#icon-rocket");
+  assert.equal(new URL(p.url()).hash, "#vector-banking-swallow");
   await p.goBack();
   await p.waitForSelector("main[data-family=prism]");
-  assert(await p.locator("#icon-rocket").isVisible());
+  assert(await p.locator("#vector-banking-swallow").isVisible());
   await p.goForward();
   await p.waitForSelector("main[data-family=folded]");
-  assert(await p.locator("#icon-rocket").isVisible());
+  assert(await p.locator("#vector-banking-swallow").isVisible());
   await p.emulateMedia({ forcedColors: "active" });
   for (const family of ["prism", "copper"]) {
     // Mono from an earlier check would hide an accent color that is left.
@@ -1258,7 +1308,9 @@ try {
   }
   await p.goto(base + "ja/browse/rounded/");
   assert(
-    (await p.locator("#row-book-open").ariaSnapshot()).includes("開いた本"),
+    (await p.locator("#row-hanging-wisteria").ariaSnapshot()).includes(
+      "藤棚の花房",
+    ),
   );
   const jaDoc = await cdp.send("DOM.getDocument");
   const jaNode = await cdp.send("DOM.querySelector", {
@@ -1266,13 +1318,13 @@ try {
     selector: "h1",
   });
   console.log(await cdp.send("CSS.getPlatformFontsForNode", jaNode));
-  await p.goto(base + "ja/browse/rounded/#icon-rocket");
+  await p.goto(base + "ja/browse/rounded/#vector-banking-swallow");
   await p.context().grantPermissions(["clipboard-read", "clipboard-write"]);
   await p.locator('.exports .action [data-act="copy:Import"]:visible').click();
   await p.locator(".exports .export-status:visible").waitFor();
   assert.equal(
     await p.evaluate(() => navigator.clipboard.readText()),
-    'import icon from "@takazudo/zudo-vectors/styles/rounded/vectors/rocket";',
+    'import vector from "@takazudo/zudo-vectors/styles/rounded/vectors/banking-swallow";',
   );
   await p.goto(base + "guide/");
   await p.locator(".tree summary").first().click();

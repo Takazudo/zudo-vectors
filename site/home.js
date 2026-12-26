@@ -1,5 +1,5 @@
-import closeIcon from "../dist/styles/rounded/vectors/close.js";
-import checkIcon from "../dist/styles/rounded/vectors/check.js";
+import ui from "./ui.json";
+const { close: closeIcon, check: checkIcon } = ui;
 
 window.r04.initHome = (signal) => {
   const api = window.r04;
@@ -13,10 +13,10 @@ window.r04.initHome = (signal) => {
     root +
     "browse/" +
     family +
-    "/?icon=" +
+    "/?vector=" +
     id +
     (mono() ? "&mono=1" : "") +
-    "#icon-" +
+    "#vector-" +
     id;
 
   function params(changes) {
@@ -40,12 +40,12 @@ window.r04.initHome = (signal) => {
     el.addEventListener("click", handler);
     return el;
   };
-  const loading = t("Loading drawings…", "アイコンを読み込み中…");
+  const loading = t("Loading drawings…", "ベクターを読み込み中…");
   // Only the reader may reload the page for an outdated file. The dialog
   // reopens from the URL, so an automatic reload could repeat forever.
   function failed(container, error, retry, changes = {}) {
     container.replaceChildren(
-      t("Could not load drawings. ", "アイコンを読み込めませんでした。"),
+      t("Could not load drawings. ", "ベクターを読み込めませんでした。"),
       button("btn retry", t("Retry", "再試行"), () => {
         if (!api.outdated(error)) return retry();
         params(changes);
@@ -222,7 +222,7 @@ window.r04.initHome = (signal) => {
     link.setAttribute("aria-label", caption);
     const first = link.querySelector("svg");
     const art = api.art(resource, family, Number(first.getAttribute("width")));
-    for (const svg of link.querySelectorAll("svg"))
+    for (const svg of link.querySelectorAll("svg[viewBox]"))
       svg.replaceWith(art.cloneNode(true));
   }
   const url = new URL(location.href);
@@ -259,7 +259,7 @@ window.r04.initHome = (signal) => {
     document.getElementById("subject-label").hidden = false;
     subject.addEventListener("change", () => choose(subject.value));
     const requested = url.searchParams.get("subject");
-    if (requested && byId.has(requested) && requested !== "rocket")
+    if (requested && byId.has(requested) && requested !== "banking-swallow")
       choose(requested);
   }
 
@@ -317,7 +317,7 @@ window.r04.initHome = (signal) => {
     dialog.remove();
   });
   api.restoreComparison = restoreComparison;
-  // A cold fragment navigation can focus the underlying #icon-* after the
+  // A cold fragment navigation can focus the underlying #vector-* after the
   // native dialog opens. Restore focus only when it escaped the active modal.
   addEventListener(
     "load",

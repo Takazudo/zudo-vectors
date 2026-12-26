@@ -1,10 +1,8 @@
 import { icon, dom } from "../tools/consumer/render.js";
-import { design } from "../dist/metadata.js";
 import { markup } from "./markup.js";
-import copy from "../dist/styles/rounded/vectors/copy.js";
-import download from "../dist/styles/rounded/vectors/download.js";
-import link from "../dist/styles/rounded/vectors/link.js";
-
+import ui from "./ui.json";
+const { copy, download, link } = ui;
+import design from "./design.json";
 const root = document.documentElement;
 const ja = () => root.lang === "ja";
 const t = (en, jp) => (ja() ? jp : en);
@@ -13,12 +11,7 @@ const formats = ["SVG", "JSX", "TSX", "Import"];
 
 // Keep previews live across palette changes. Only exported accents are frozen.
 function art(resource, family, size) {
-  const name = family === "prism" ? "p" + resource.prismSlot : "spot";
-  const svg = icon(
-    dom,
-    resource.drawings[family],
-    `var(--${name},currentColor)`,
-  );
+  const svg = icon(dom, resource.drawings[family]);
   svg.setAttribute("width", size);
   svg.setAttribute("height", size);
   svg.setAttribute("focusable", "false");
@@ -27,26 +20,21 @@ function art(resource, family, size) {
 
 function snippet(resource, family, id, format) {
   if (format === "Import")
-    return `import icon from "@takazudo/zudo-vectors/styles/${family}/vectors/${id}";`;
+    return `import vector from "@takazudo/zudo-vectors/styles/${family}/vectors/${id}";`;
   if (format === "ID") return id;
   if (format === "Link") return gallery(family, id);
-  const palette =
-    family === "prism" ? design.prism[resource.prismSlot] : design.copper;
-  // Never parse a snippet into the page.
   let source = markup(
     resource.drawings[family],
-    mono()
-      ? "currentColor"
-      : palette[root.dataset.theme === "dark" ? "dark" : "light"],
+    mono() ? "mono" : root.dataset.theme || "light",
   );
   if (format === "SVG") return source;
   source = source.replace(
-    /(stroke|fill)-([a-z])/g,
+    /\b(stroke|fill|font|text|dominant)-([a-z])(?=[a-z]*=)/g,
     (_, prefix, c) => prefix + c.toUpperCase(),
   );
   if (format === "JSX") return source;
   const name =
-    "Icon" +
+    "Vector" +
     (id + "-" + family)
       .split(/[^a-z0-9]+/i)
       .map((part) => part.slice(0, 1).toUpperCase() + part.slice(1))
@@ -64,7 +52,7 @@ export function ${name}(props: SVGProps<SVGSVGElement>) {
 function gallery(family, id) {
   const base = new URL(document.body.dataset.base, location.href);
   const url = new URL((ja() ? "ja/" : "") + "browse/" + family + "/", base);
-  url.searchParams.set("icon", id);
+  url.searchParams.set("vector", id);
   if (document.body.dataset.family) {
     const current = new URL(location.href);
     for (const key of ["q", "category"])
@@ -72,7 +60,7 @@ function gallery(family, id) {
         url.searchParams.set(key, current.searchParams.get(key));
   }
   if (mono()) url.searchParams.set("mono", "1");
-  url.hash = "icon-" + id;
+  url.hash = "vector-" + id;
   return url.href;
 }
 

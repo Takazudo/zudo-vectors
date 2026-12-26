@@ -99,8 +99,8 @@ window.r04.initArticles = (signal) => {
     find("[data-copy-idea]").addEventListener("click", () => {
       if (!idea.value.trim()) {
         status.textContent = t(
-          "Describe your icon first.",
-          "作りたいアイコンの説明を入力してください。",
+          "Describe your vector first.",
+          "作りたいベクターの説明を入力してください。",
         );
         idea.focus();
         return;
@@ -166,13 +166,13 @@ window.r04.initArticles = (signal) => {
     if (resource) {
       setExample(
         find('[data-example="SVG"]'),
-        "HTML · rocket / " + api.families[family],
-        api.snippet(resource, family, "rocket", "SVG"),
+        "HTML · banking-swallow / " + api.families[family],
+        api.snippet(resource, family, "banking-swallow", "SVG"),
       );
       setExample(
         find('[data-example="Import"]'),
         "JavaScript",
-        api.snippet(resource, family, "rocket", "Import"),
+        api.snippet(resource, family, "banking-swallow", "Import"),
       );
     }
   }
@@ -191,7 +191,7 @@ window.r04.initArticles = (signal) => {
       field.hidden = false;
       enable();
     } else {
-      reveal(field, "rocket", (result) => {
+      reveal(field, "banking-swallow", (result) => {
         resource = result;
         enable();
       });
@@ -205,16 +205,16 @@ window.r04.initArticles = (signal) => {
     }
   }
 
-  const brush = find('[data-example="brush"]');
-  if (brush) {
+  const tagExample = find('[data-example="label-price-tag"]');
+  if (tagExample) {
     const buttons = all("[data-syntax]");
-    reveal(buttons[0].parentElement, "brush", (result) => {
+    reveal(buttons[0].parentElement, "label-price-tag", (result) => {
       let format = "SVG";
       function refresh() {
         setExample(
-          brush,
-          format + " · brush / " + api.families["fine-line"],
-          api.snippet(result, "fine-line", "brush", format),
+          tagExample,
+          format + " · label-price-tag / " + api.families["fine-line"],
+          api.snippet(result, "fine-line", "label-price-tag", format),
         );
         for (const b of buttons)
           b.setAttribute("aria-pressed", String(b.dataset.syntax === format));

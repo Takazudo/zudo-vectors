@@ -9,7 +9,7 @@ import {
   readdirSync,
   writeFileSync,
 } from "node:fs";
-import { subjects } from "../dist/metadata.js";
+import { subjects, requireAdmission } from "./source.js";
 const families =
   "fine-line rounded chisel solid duotone folded pixel reverse copper prism".split(
     " ",
@@ -41,7 +41,7 @@ const names = [
   "fonts/jost/jost-variable.woff2",
   "fonts/jost/OFL.txt",
   "fonts/jost/PROVENANCE.json",
-  "rocket.svg",
+  "banking-swallow.svg",
   "style.css",
   "colors.css",
   "client.js",
@@ -78,6 +78,15 @@ export function inventory(root, packaged = false) {
   return Object.fromEntries(
     files.map((name) => {
       const bytes = readFileSync(root + "/" + name);
+      if (name.startsWith("compare/")) {
+        const { drawings } = JSON.parse(bytes);
+        assert.deepEqual(Object.keys(drawings), families);
+        for (const [family, drawing] of Object.entries(drawings)) {
+          assert(!drawing.fixture, "HOLD: synthetic preview");
+          assert.equal(drawing.family, family);
+          assert.equal(name, "compare/" + drawing.id + ".json");
+        }
+      }
       if (name === imagePath) assert.equal(hash(bytes), imageDigest);
       assert(bytes.length && bytes.length <= 25 * 1024 * 1024, name);
       return [name, { bytes: bytes.length, sha256: hash(bytes) }];
@@ -85,7 +94,8 @@ export function inventory(root, packaged = false) {
   );
 }
 
-function prepare() {
+async function prepare() {
+  requireAdmission();
   assert.equal(
     execFileSync("git", ["status", "--porcelain", "--untracked-files=all"], {
       encoding: "utf8",
@@ -95,6 +105,8 @@ function prepare() {
   );
   const source = "evidence/site";
   inventory(source);
+  const { checkCatalog } = await import("./catalog-test.js");
+  await checkCatalog(source, false);
   const out = folder + "/assets";
   // Never reuse an earlier upload tree, even after an interrupted build.
   mkdirSync(folder);
@@ -171,4 +183,7 @@ function prepare() {
   writeFileSync(folder + "/receipt.json", receipt, { flag: "wx" });
   console.log("I07 receipt", manifest.commit, manifest.tree, hash(receipt));
 }
-if (import.meta.main) prepare();
+if (import.meta.main) {
+  assert.equal(process.argv.length, 2, "No preview input allowed");
+  await prepare();
+}

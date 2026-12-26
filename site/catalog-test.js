@@ -2,10 +2,11 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { Resvg } from "@resvg/resvg-js";
-import { subjects, design } from "../dist/metadata.js";
+import design from "./design.json" with { type: "json" };
+import { subjects, catalog } from "./source.js";
+import { markup } from "./markup.js";
 
-// Compare static projections with standalone assets in one ink. Keep the
-// per-subject Prism slot check separate so monochrome cannot hide a swap.
+// Compare every static projection in one ink, then verify the full palette and geometry.
 function pixels(svg) {
   return new Resvg(svg, {
     fitTo: { mode: "width", value: 96 },
@@ -13,15 +14,19 @@ function pixels(svg) {
   }).render().pixels;
 }
 
-export function checkCatalog(root) {
+export async function checkCatalog(
+  root,
+  fixture = process.argv.includes("--fixture"),
+) {
+  const expectedCatalog = await catalog(fixture);
   assert.equal(subjects.length, 200);
   const client = readFileSync(root + "/client.js", "utf8");
-  const comparisons = subjects.map(({ id, prismSlot }) => {
+  const comparisons = subjects.map(({ id }) => {
     const bytes = readFileSync(root + "/compare/" + id + ".json");
     const digest = createHash("sha256").update(bytes).digest("hex");
     assert(client.includes(digest), "missing comparison digest for " + id);
     const resource = JSON.parse(bytes);
-    assert.equal(resource.prismSlot, prismSlot);
+
     assert.deepEqual(
       Object.keys(resource.drawings),
       Object.keys(design.families),
@@ -51,11 +56,13 @@ export function checkCatalog(root) {
       assert.equal(samples.length, 200);
       return { rows, samples, leaves };
     });
-    for (const [index, { id, prismSlot }] of subjects.entries()) {
-      const expected = pixels(
-        readFileSync("dist/styles/" + family + "/vectors/" + id + ".svg", "utf8"),
+    for (const [index, { id }] of subjects.entries()) {
+      const leaf = expectedCatalog[family][id];
+      assert.deepEqual(
+        comparisons[index][family],
+        JSON.parse(JSON.stringify(leaf)),
       );
-      const accent = family === "prism" ? "--p" + prismSlot : "--spot";
+      const expected = pixels(markup(leaf, "mono"));
       for (const { rows, samples, leaves } of pages) {
         assert.equal(leaves[index].family, family);
         assert.equal(leaves[index].id, id);
@@ -64,7 +71,14 @@ export function checkCatalog(root) {
         for (const svg of [rows[index][2], samples[index][1]]) {
           const mono = svg
             .replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ')
-            .replaceAll("var(" + accent + ",currentColor)", "currentColor");
+            .replace(
+              /var\(--vector-mono,var\(--v[0-9a-f]+,#[0-9a-f]+\)\)/g,
+              "currentColor",
+            )
+            .replace(
+              /width="\d+" height="\d+"/,
+              `width="${leaf.width}" height="${leaf.height}"`,
+            );
           assert(!mono.includes("var("), family + "/" + id);
           assert(expected.equals(pixels(mono)), family + "/" + id);
         }

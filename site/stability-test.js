@@ -90,7 +90,7 @@ async function checkEarlyChoice(browser, base) {
     await enhanced(page);
     assert.equal(await row.getAttribute("aria-current"), "true");
     const id = (await row.getAttribute("id")).replace("row-", "");
-    assert(await page.locator("#icon-" + id).isVisible());
+    assert(await page.locator("#vector-" + id).isVisible());
     await page.close();
   }
 }
@@ -98,9 +98,9 @@ async function checkEarlyChoice(browser, base) {
 async function checkSharedLinks(browser, base) {
   for (const width of [1280, 1440])
     for (const link of [
-      "?icon=git-branch#icon-git-branch",
-      "#icon-git-branch",
-      "?icon=git-branch",
+      "?vector=steam-locomotive#vector-steam-locomotive",
+      "#vector-steam-locomotive",
+      "?vector=steam-locomotive",
     ]) {
       const page = await open(browser, { ...desktop, width });
       // WebKit can run client.js before a late style sheet arrives.
@@ -115,7 +115,7 @@ async function checkSharedLinks(browser, base) {
       // The fragment may still scroll the page in the frame after loading.
       await frames(page);
       const [bar, row] = await page.evaluate(() =>
-        ["#tools", "#row-git-branch.chosen"].map((selector) =>
+        ["#tools", "#row-steam-locomotive.chosen"].map((selector) =>
           document.querySelector(selector).getBoundingClientRect().toJSON(),
         ),
       );
@@ -132,7 +132,7 @@ async function checkSharedLinks(browser, base) {
 async function checkUnasked(browser, base) {
   for (const viewport of [desktop, phone]) {
     const page = await open(browser, viewport);
-    let chosen = "brush";
+    let chosen = "label-price-tag";
     async function still(step) {
       await frames(page);
       assert.deepEqual(
@@ -155,14 +155,14 @@ async function checkUnasked(browser, base) {
     await page.locator("a.skip").press("Enter");
     await page.waitForSelector("main:focus");
     await still("skipping to the content");
-    await page.goto(base + gallery + "?icon=brush");
+    await page.goto(base + gallery + "?vector=label-price-tag");
     await enhanced(page);
     await still("opening the address of an untouched Gallery");
     if (viewport === phone) {
-      await page.locator("#row-heart").click();
+      await page.locator("#row-ribbon-folded").click();
       await page.keyboard.press("Escape");
-      await page.waitForSelector("#row-heart:focus");
-      chosen = "heart";
+      await page.waitForSelector("#row-ribbon-folded:focus");
+      chosen = "ribbon-folded";
     }
     await language("ja");
     await still("switching the language");
@@ -183,7 +183,7 @@ async function checkReturn(browser, base) {
   for (const viewport of [desktop, phone]) {
     const page = await open(browser, viewport);
     await page.goto(base + gallery);
-    await page.locator("#row-git-branch").click();
+    await page.locator("#row-steam-locomotive").click();
     if (viewport === phone) await page.keyboard.press("Escape");
     await page.evaluate(() => scrollBy(0, 500));
     await page.waitForFunction(() => history.state.scrollY === scrollY);
@@ -281,7 +281,10 @@ async function checkWithoutClient(browser, base) {
     if (stalled) {
       await page.clock.install();
       await firstPaint(page, base + gallery);
-      assert.equal(await page.locator("#icon-rocket").isVisible(), false);
+      assert.equal(
+        await page.locator("#vector-banking-swallow").isVisible(),
+        false,
+      );
       await page.clock.fastForward(10000);
     } else {
       await page.route("**/client.js", (route) => route.abort());

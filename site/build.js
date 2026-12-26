@@ -17,11 +17,21 @@ import {
   writeFileSync,
 } from "node:fs";
 import { resolve as absolute } from "node:path";
-import { subjects, design } from "../dist/metadata.js";
-import { isDrawable } from "../dist/validate.js";
-import { resolve } from "../dist/build.js";
+import {
+  subjects,
+  names,
+  catalog,
+  fixtureRoot,
+  productionRoot,
+} from "./source.js";
+import ui from "./ui.json" with { type: "json" };
+import galleryCategories from "./categories.json" with { type: "json" };
+import design from "./design.json" with { type: "json" };
+import { darkColors } from "../tools/consumer/render.js";
 
-const out = "evidence/site/";
+const fixture = process.argv[2] === "--fixture";
+const out = fixture ? fixtureRoot : productionRoot;
+const drawingsByFamily = await catalog(fixture);
 mkdirSync("evidence", { recursive: true });
 const work = mkdtempSync("evidence/zfb-");
 try {
@@ -68,9 +78,14 @@ async function build() {
       recovery: props.recovery,
     });
   }
-  const rows = subjects.filter((r) => isDrawable(r.id));
-  const families = design.families;
-  const ids = ["rocket", "book-open", "components", "rocket"];
+  const rows = subjects.map((s) => ({ ...s, label: s.name }));
+  const families = names;
+  const ids = [
+    "banking-swallow",
+    "hanging-wisteria",
+    "sailing-dinghy",
+    "banking-swallow",
+  ];
   const guides = [];
   for (const variant of ["rounded", "folded", "off"]) {
     const options =
@@ -92,54 +107,53 @@ async function build() {
           JSON.stringify(options) +
           ")",
       ),
-      leaves: await resolve(options),
+      leaves: options.enabled
+        ? [...new Set(ids)].map((id) => drawingsByFamily[variant][id])
+        : [],
     });
   }
-  const homeArt = {};
-  const docArt = {};
+  const homeArt = Object.fromEntries(
+    Object.entries(ui).map(([id, leaf]) => ["rounded/" + id, leaf]),
+  );
+  const docArt = { ...homeArt };
   const comparisons = {};
   mkdirSync(out + "compare", { recursive: true });
-  for (const { id, prismSlot } of rows) {
+  for (const { id } of rows) {
     const drawings = {};
     for (const family of Object.keys(families)) {
-      const leaf = (
-        await import("../dist/styles/" + family + "/vectors/" + id + ".js")
-      ).default;
+      const leaf = drawingsByFamily[family][id];
       drawings[family] = leaf;
-      const glyph =
-        family === "rounded" &&
-        "refresh shapes chevron-right chevron-down palette code pen file-text team menu layers copy languages close check moon sun monitor"
-          .split(" ")
-          .includes(id);
       if (
-        glyph ||
-        ["rocket", "book-open", "synth", "camera", "heart"].includes(id) ||
-        (family === "fine-line" && id === "brush") ||
+        [
+          "banking-swallow",
+          "hanging-wisteria",
+          "comet-trail",
+          "ribbon-folded",
+          "guilloche-lace",
+        ].includes(id) ||
+        (family === "fine-line" && id === "label-price-tag") ||
         recipes.families.some(
           (r) => r.id === family && r.references.some((ref) => ref.id === id),
         )
       )
         docArt[family + "/" + id] = leaf;
       if (
-        glyph ||
-        id === "rocket" ||
+        id === "banking-swallow" ||
         features[family].examples.includes(id) ||
         tiles.some((tile) => tile.id === id && tile.family === family)
       )
         homeArt[family + "/" + id] = leaf;
     }
-    const bytes = JSON.stringify({ prismSlot, drawings });
+    const bytes = JSON.stringify({ drawings });
     writeFileSync(out + "compare/" + id + ".json", bytes);
     comparisons[id] = createHash("sha256").update(bytes).digest("hex");
   }
-  const rocket = guides[0].leaves.find((l) => l.id === "rocket");
   for (const lang of ["en", "ja"]) {
     const prefix = lang === "ja" ? "ja/" : "";
-    const localized = rows.map(({ id, label, category, prismSlot }) => ({
+    const localized = rows.map(({ id, label, category }) => ({
       id,
       label: label[lang],
       category,
-      prismSlot,
     }));
     const add = (path, data = {}) =>
       route(prefix + path, {
@@ -147,6 +161,7 @@ async function build() {
         path,
         families,
         subjects: localized,
+        galleryCategories,
         utilities: Object.fromEntries(
           [
             "languages",
@@ -166,20 +181,19 @@ async function build() {
     add("guide/using-vectors/", {
       ...guides[0],
       ids,
-      exampleSVG: markup(docArt["fine-line/brush"]),
+      exampleSVG: markup(docArt["fine-line/label-price-tag"]),
     });
     add("guide/creating-vectors/", { recipes, families });
     add("guide/appearance/", {
-      rocket,
       appearance: await highlight(
         "color: #1359ad /* light */\ncolor: #72dbff /* dark */",
         "css",
       ),
     });
     add("api/", {
-      api: await highlight(`import {subjects, design} from "@takazudo/zudo-vectors/metadata"
+      api: await highlight(`import {subjects, families, search, getSubject} from "@takazudo/zudo-vectors/metadata"
 import {isDrawable, isId, isFamily} from "@takazudo/zudo-vectors/validate"
-import icon from "@takazudo/zudo-vectors/styles/rounded/vectors/rocket"
+import vector from "@takazudo/zudo-vectors/styles/rounded/vectors/banking-swallow"
 import family from "@takazudo/zudo-vectors/styles/rounded/registry"`),
     });
     add("license/", { license: readFileSync("LICENSE", "utf8") });
@@ -192,38 +206,47 @@ import family from "@takazudo/zudo-vectors/styles/rounded/registry"`),
           ...guide,
           ids,
           families,
-          exampleSVG: markup(docArt["rounded/rocket"]),
+          exampleSVG: markup(docArt["rounded/banking-swallow"]),
         },
       );
     for (const family of Object.keys(families)) {
-      const registry = (
-        await import("../dist/styles/" + family + "/registry.js")
-      ).default;
+      const registry = drawingsByFamily[family];
       add("browse/" + family + "/", {
         family,
         families,
         rows: await Promise.all(
-          rows.map(async ({ id, label, aliases, category, prismSlot }) => ({
-            id,
-            label: label[lang],
-            category,
-            aliases: aliases[lang],
-            terms: [
+          rows.map(
+            async ({
               id,
-              Object.values(label),
-              Object.values(aliases).flat(),
+              label,
+              aliases,
+              description,
+              features,
+              uses,
               category,
-            ],
-            prismSlot,
-            leaf: registry[id],
-            snippet: await highlight(
-              'import icon from "@takazudo/zudo-vectors/styles/' +
-                family +
-                "/vectors/" +
-                id +
-                '"',
-            ),
-          })),
+            }) => ({
+              id,
+              label: label[lang],
+              category,
+              aliases: aliases[lang],
+              terms: [
+                id,
+                Object.values(label),
+                [aliases, description, features, uses].flatMap((record) =>
+                  Object.values(record).flat(),
+                ),
+                category,
+              ],
+              leaf: registry[id],
+              snippet: await highlight(
+                'import vector from "@takazudo/zudo-vectors/styles/' +
+                  family +
+                  "/vectors/" +
+                  id +
+                  '"',
+              ),
+            }),
+          ),
         ),
       });
     }
@@ -273,14 +296,20 @@ import family from "@takazudo/zudo-vectors/styles/rounded/registry"`),
       result,
     );
   }
-  function accents(mode) {
-    return `--spot:${design.copper[mode]};${design.prism.map((c, i) => `--p${i}:${c[mode]};`).join("")}`;
-  }
+  const accents = (mode) =>
+    "--spot:" +
+    design.copper[mode] +
+    ";" +
+    design.prism.map((c, i) => "--p" + i + ":" + c[mode] + ";").join("");
+  const dark =
+    accents("dark") +
+    Object.entries(darkColors)
+      .map(([k, v]) => "--v" + k.slice(1) + ":" + v + ";")
+      .join("");
   writeFileSync(
     out + "colors.css",
-    `html{${accents("light")}}html[data-theme=dark]{${accents("dark")}}@media(prefers-color-scheme:dark){html:not([data-theme]){${accents("dark")}}}`,
+    `html{${accents("light")}}html[data-theme=dark]{${dark}}@media(prefers-color-scheme:dark){html:not([data-theme]){${dark}}}html.mono{--vector-mono:currentColor}@media(forced-colors:active){html{--vector-mono:currentColor}}`,
   );
-  assert(imageDigest, "HOLD: vector social card pending (#5)");
   const jpeg = readFileSync("site/" + imagePath);
   assert.equal(createHash("sha256").update(jpeg).digest("hex"), imageDigest);
   mkdirSync(out + "og", { recursive: true });
@@ -290,7 +319,10 @@ import family from "@takazudo/zudo-vectors/styles/rounded/registry"`),
     copyFileSync("site/fonts/jost/" + name, out + "fonts/jost/" + name);
   copyFileSync("site/brand.svg", out + "brand.svg");
   copyFileSync("site/theme.js", out + "theme.js");
-  copyFileSync("dist/styles/rounded/vectors/rocket.svg", out + "rocket.svg");
+  writeFileSync(
+    out + "banking-swallow.svg",
+    markup(docArt["rounded/banking-swallow"]),
+  );
   writeFileSync(
     out + "client.js",
     buildSync({
@@ -308,11 +340,10 @@ import family from "@takazudo/zudo-vectors/styles/rounded/registry"`),
         comparisons: JSON.stringify(comparisons),
         hashes: JSON.stringify(hashes),
         subjectMetadata: JSON.stringify(
-          rows.map(({ id, label, category, prismSlot }) => ({
+          rows.map(({ id, label, category }) => ({
             id,
             label,
             category,
-            prismSlot,
           })),
         ),
         familyMetadata: JSON.stringify(families),

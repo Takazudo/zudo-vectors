@@ -31,6 +31,11 @@ try {
 } finally {
   rmSync(scratch, { recursive: true });
 }
+if (process.argv.includes("--fixture")) {
+  assert.throws(() => inventory("evidence/site-fixture"), /synthetic preview/);
+  console.log("Fixture rejected by production inventory");
+  process.exit(0);
+}
 const digest = hash(readFileSync(folder + "/receipt.json"));
 assert.throws(() => verifyReceipt("0".repeat(64)), /receipt digest/);
 const receipt = verifyReceipt(digest);
@@ -135,7 +140,10 @@ try {
   await assert.rejects(readback(base, receipt), /jost-variable\.woff2/);
   wrongFontType = false;
   types[".jpg"] = "application/octet-stream";
-  await assert.rejects(readback(base, receipt), new RegExp(imageDigest.slice(0, 20)));
+  await assert.rejects(
+    readback(base, receipt),
+    new RegExp(imageDigest.slice(0, 20)),
+  );
   types[".jpg"] = "image/jpeg";
   const policy = "public, max-age=0, must-revalidate";
   for (cacheOverride of [
@@ -221,18 +229,18 @@ try {
       }
       await page.close();
       const app = await browser.newPage();
-      await app.goto(base + prefix + "browse/prism/#icon-team");
+      await app.goto(base + prefix + "browse/prism/#vector-banking-swallow");
       assert.equal(
         await app.evaluate(() => document.activeElement.id),
-        "icon-team",
+        "vector-banking-swallow",
       );
       await app.selectOption("#family-filter", "folded");
       await app.waitForURL(
         (url) =>
           url.origin === base &&
           url.pathname === prefix + "browse/folded/" &&
-          url.hash === "#icon-team" &&
-          url.searchParams.get("icon") === "team",
+          url.hash === "#vector-banking-swallow" &&
+          url.searchParams.get("vector") === "banking-swallow",
       );
       await app.waitForSelector("main[data-family=folded]");
       assert.equal(

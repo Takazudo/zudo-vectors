@@ -23,24 +23,7 @@ async function verifiedBytes(to, expected, signal) {
   }
   throw new Outdated(url.pathname);
 }
-const categoryLabels = {
-  actions: "操作",
-  collaboration: "コラボレーション",
-  design: "デザイン",
-  directions: "方向",
-  engineering: "開発",
-  everyday: "暮らし",
-  graphics: "グラフィック",
-  infrastructure: "インフラ",
-  learning: "学習",
-  media: "メディア",
-  navigation: "ナビゲーション",
-  onboarding: "導入",
-  planning: "計画",
-  publishing: "出版",
-  workspace: "ワークスペース",
-  writing: "執筆",
-};
+import categoryLabels from "./categories.json";
 const root = document.documentElement;
 
 const base = new URL(document.body.dataset.base, location.href);

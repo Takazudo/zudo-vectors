@@ -44,11 +44,13 @@ export async function checkAuthoring(browser, mount) {
     assert.match(sample, prefix ? /メトロノーム/ : /metronome/);
     assert.equal(
       await plain.locator(".reader h1").textContent(),
-      prefix ? "自分のアイコンを作る" : "Make your own icon",
+      prefix ? "自分のベクターを作る" : "Make your own vector",
     );
     await page.goto(mount + prefix + "guide/");
     await page.locator(".compactNav summary").click();
-    await page.locator('.compactNav a[href$="guide/creating-vectors/"]').click();
+    await page
+      .locator('.compactNav a[href$="guide/creating-vectors/"]')
+      .click();
     await page.waitForURL(url);
     const select = page.locator('select[data-choice="recipe"]');
     const idea = page.locator("#idea");
