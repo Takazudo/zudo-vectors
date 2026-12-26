@@ -7,6 +7,7 @@ import {
   appendFileSync,
 } from "node:fs";
 import { join } from "node:path";
+import { setImmediate } from "node:timers/promises";
 import {
   families,
   resolve,
@@ -175,6 +176,10 @@ for (const [s, c] of cells) {
     } catch (error) {
       summary.failures.push({ key, label, error: error.message });
       break;
+    } finally {
+      // Give native raster buffers a chance to finalize between cases,
+      // including failed ones. A microtask alone won't turn the event loop.
+      await setImmediate();
     }
   }
 }

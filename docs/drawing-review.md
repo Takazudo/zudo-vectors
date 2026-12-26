@@ -31,6 +31,24 @@ python3 -B tools/staged.py full "$INTEGRATION_HEAD" --review evidence/full
 
 The last two commands require Task 06. Follow [intake](../contract/README.md) to check the PR base, head, added paths and file modes in the immutable submission commit. Never execute a contributor's checker. The optional flag sends the same duplicate-key-checked payload to the optical runner. It calls `validate` before creating output. A single V001–V040 assignment requires its exact 50 paths. Full requires all 2,000 and checks any ledger. Neither command writes approvals. Record the submitted head separately from the trusted checker head. Run from clean source and retain the JSON and sheets with the review.
 
+### Rechecking frozen assignments
+
+For the assignments frozen at `41ec2cf1d5f59c89b88dd5feb1f27e598b42e2ba`, keep that exact `ASSIGNED_BASE` even when the trusted checker changes. After independent adoption, use a clean checkout at the exact designated checker commit. Set `TRUSTED_CHECKER` and `PR_HEAD` to full commit IDs supplied by the reviewer. Use a fresh private directory outside Git.
+
+```sh
+set -eu
+ASSIGNED_BASE=41ec2cf1d5f59c89b88dd5feb1f27e598b42e2ba
+test "$(git rev-parse HEAD)" = "${TRUSTED_CHECKER:?}"
+test -z "$(git status --porcelain)"
+npm ci --ignore-scripts
+out=$(mktemp -d ../review.XXXXXXXX)
+python3 -B tools/staged.py V001 "${PR_HEAD:?}" --base "$ASSIGNED_BASE" --review "$out/V001"
+```
+
+Verify summary `head` against the checkout and `binding.checker` against the last commit touching the checker paths in `tools/staged.py`. Verify the source, tree, base and blob hashes against Git. Preserve prior receipts as historical evidence. Repeat the complete review with the final trusted checker before admission.
+
+The optical loop yields to Node after each case so native raster cleanup can run between batches of 40 renders. The matrix and selected PNGs are written in the same order. To check a runner change, compare complete fixture directories byte for byte except for the checkout head in the summary, and measure peak RSS on a parameterized assignment.
+
 ## Painted bounds
 
 Intake checks every finite geometry combination before optical sampling. In `summary.json`, `paintStates` counts these checks per submitted cell separately from the render count. Filled polygons stay within their validated vertices. Orthogonal Pixel shapes cannot carry strokes. For stroked rectangles and circles, project the outer shape onto each canvas axis after the transform. Curved or stroked paths use cached per-node SVG extents, with a padded optical check for conservative bounds. The comparison uses the logical viewBox even when device pixels round up or down. Text relies on the enclosed safe box and measured fit at render time. Reviewers should still check continuous interiors, subpixel clipping, and type legibility.
@@ -39,7 +57,7 @@ Intake checks every finite geometry combination before optical sampling. In `sum
 
 Open `index.html` locally. Compare ten family drawings per subject and 200 subjects per family in full mode, or five by ten in assignment mode. Read each row as light color, light mono, dark color, dark mono and a transparent enlargement. Each cell directory holds those PNG views for every case. Inspect `summary.json` first. Failures stop that cell and return a failing process. A partial folder or missing summary cannot establish a complete run. Resolve all warnings before approval.
 
-Each line in `matrix.jsonl` identifies the SHA-256 of JSON.stringify of [subject, cell], resolved input values, transformed anchors and region corners. Each result is [theme, paint, requested width, surface, actual width, actual height, mean alpha fraction or null on paper, raw RGBA SHA-256]. The 40 renders per case cross natural width and 64, 160, 480, 960 with both themes, both paint modes and transparent or paper surfaces. The proof set produces 6,600 renders. One static cell needs 40. Text controls get empty, short and maximum-length English and Japanese against combined numeric and option minima, defaults and maxima. Also exercise actual defaults, separate extrema, every enum option, boolean state and individual color changes. Every bounded integer gets an individual case. Preflight checks the Cartesian product described in the contract. Inspect additional mixed inputs where interactions matter.
+Each line in `matrix.jsonl` identifies the SHA-256 of JSON.stringify of [subject, cell], resolved input values, transformed anchors and region corners. Each result is [theme, paint, requested width, surface, actual width, actual height, mean alpha fraction or null on paper, raw RGBA SHA-256]. The 40 renders per case cross natural width and 64, 160, 480, 960 with both themes, both paint modes and transparent or paper surfaces. The proof set produces 8,600 renders. One static cell needs 40. Text controls get empty, short and maximum-length English and Japanese against combined numeric and option minima, defaults and maxima. Also exercise actual defaults, separate extrema, every enum option, boolean state and individual color changes. Every bounded integer gets an individual case. Preflight checks the Cartesian product described in the contract. Inspect additional mixed inputs where interactions matter.
 
 The reviewer uses the [resolved contract](../tools/contract/geometry.js) at identity placement, a local resvg projection, measured single-line fitting and the pinned palette's dark counterparts. Unknown authored colors stay literal. Mono forces one foreground and preserves opacity. Check type on filled surfaces particularly carefully. A small pixel difference from removing type at 160 raises a warning. Fitting does not guarantee legibility. Keep text out of the art or design a transparent knockout where required. Review PNGs use local Noto fonts. No font outlines enter the source catalog. Package and site owners should use the same geometry and role names and verify their own text layout and output against these views.
 
