@@ -1,7 +1,7 @@
 import { gridCheck } from "../contract/grid.js";
 import { choices as states } from "../contract/controls.js";
 import { requireValue as check } from "../contract/geometry.js";
-import { scene, raster } from "./render.js";
+import { scene, raster, papers } from "./render.js";
 
 function diagonal({ d = [] }) {
   let x, y, start;
@@ -231,4 +231,31 @@ export function* casesFor(spec) {
     }
   }
   yield* edges;
+}
+
+// Retain the all-blank gate and isolate each label against the actual scene.
+export function visibility(r, theme, paint, pixels) {
+  const labels = r.nodes.filter((n) => n.kind === "text" && n.text.trim());
+  const warnings = [];
+  for (const omitted of labels.length > 1 ? [null, ...labels] : [null]) {
+    const nodes = r.nodes.filter((n) =>
+      omitted ? n !== omitted : n.kind !== "text",
+    );
+    const before = raster(
+      scene({ ...r, nodes }, theme, paint),
+      160,
+      papers[theme],
+      false,
+    ).pixels;
+    let change = 0;
+    for (let i = 0; i < pixels.length && change < 4; i += 4) {
+      if ([0, 1, 2].some((k) => Math.abs(pixels[i + k] - before[i + k]) >= 24))
+        change++;
+    }
+    if (change < 4)
+      warnings.push(
+        omitted?.region ?? (labels.length === 1 ? labels[0].region : "all"),
+      );
+  }
+  return warnings;
 }

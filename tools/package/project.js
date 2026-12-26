@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { resolve, families } from "../contract/geometry.js";
 import { validate } from "../contract/validate.js";
-import { scene } from "../review/render.js";
+import { scene, textLines } from "../review/render.js";
 
 const data = JSON.parse(readFileSync(0, "utf8"));
 if (process.argv[2] === "fixture") {
@@ -29,12 +29,14 @@ for (const subject of data.subjects) {
     const outlines = [];
     for (const n of r.nodes) {
       if (n.kind !== "text" || !n.text.trim()) continue;
-      const svg = scene({ ...r, nodes: [n] }, "light", "color");
-      const match = svg.match(
-        /<g fill="[^"]+" stroke="[^"]+" stroke-width="[^"]+" opacity="[^"]+" (transform=.*<\/g>)<\/g><\/svg>$/s,
+      const data = textLines(n, r).map(
+        ({ tx, ty, scale, ink }) =>
+          `transform="translate(${tx} ${ty}) scale(${scale})">${ink.outlines}</g>`,
       );
-      assert(match, "Review text projection changed");
-      outlines.push([JSON.stringify([n, r.regions[n.region].box]), match[1]]);
+      outlines.push([
+        JSON.stringify([n, r.regions[n.region].box]),
+        data.length === 1 ? data[0] : data,
+      ]);
     }
     const leaf = { id, family, subject, cell, viewBox: r.viewBox, outlines };
     const svg = scene(r, "light", "color").replace(

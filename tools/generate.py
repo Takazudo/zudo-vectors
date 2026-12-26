@@ -30,12 +30,14 @@ def scenes():
     # Share the exact review scene and palette. Omit raster and optical checks.
     source = (TOOLS / 'review/render.js').read_text().split('// A transformed stroke')[0]
     source = source.replace('../contract/geometry.js', './geometry.js')
+    layout = (TOOLS / 'review/layout.js').read_text()
+    source = source.replace('import { layout } from "./layout.js";', layout)
     palette = source[source.index('const darkColors'):source.index('const bare')]
     wrap = source[source.index('const wrap'):source.index('const metrics')]
     scene = source[source.index('export function scene'):]
     outlines = (TEMPLATES / 'outlines.js').read_text()
     source = source.replace('function type(', 'function measure(') + outlines
-    browser = ('import {escapeXML} from "./geometry.js";\n' + palette + wrap +
+    browser = ('import {escapeXML} from "./geometry.js";\n' + layout + palette + wrap +
                (TEMPLATES / 'browser-text.js').read_text() + outlines + scene)
     return {'node-scene.js': source, 'browser-scene.js': browser}
 

@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
 import subjects from "../contract/subjects.json" with { type: "json" };
 import { families, resolve } from "../tools/contract/geometry.js";
-import { scene } from "../tools/review/render.js";
+import { scene, textLines } from "../tools/review/render.js";
 import design from "./design.json" with { type: "json" };
 
 export { subjects };
@@ -32,24 +32,27 @@ export function project(r, fixture = false) {
   const nodes = r.nodes.flatMap((n) => {
     if (n.kind !== "text") return [n];
     if (!n.text.trim()) return [];
-    const svg = scene({ ...r, nodes: [n] }, "light", "color");
-    const transform = svg.match(
-      /transform="(translate\([-+.0-9e ]+\) scale\([-+.0-9e]+\))"/,
-    )?.[1];
-    const paths = Array.from(
-      svg.matchAll(/<path +d="([MLCQZ0-9e+. -]+)"\/>/g),
-      (m) => m[1],
-    );
-    assert(
-      transform &&
-        paths.length &&
-        paths.length === svg.split("<path").length - 1,
-      "Unexpected text geometry",
-    );
-    const { fill, stroke, strokeWidth, opacity } = n;
-    return [
-      { kind: "glyphs", transform, paths, fill, stroke, strokeWidth, opacity },
-    ];
+    return textLines(n, r).map(({ tx, ty, scale, ink }) => {
+      const transform = `translate(${tx} ${ty}) scale(${scale})`;
+      const paths = Array.from(
+        ink.outlines.matchAll(/<path +d="([MLCQZ0-9e+. -]+)"\/>/g),
+        (m) => m[1],
+      );
+      assert(
+        paths.length && paths.length === ink.outlines.split("<path").length - 1,
+        "Unexpected text geometry",
+      );
+      const { fill, stroke, strokeWidth, opacity } = n;
+      return {
+        kind: "glyphs",
+        transform,
+        paths,
+        fill,
+        stroke,
+        strokeWidth,
+        opacity,
+      };
+    });
   });
   return {
     id,

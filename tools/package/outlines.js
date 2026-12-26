@@ -5,15 +5,22 @@ function type(n, r, paint) {
   const key = JSON.stringify([n, r.regions[n.region].box]);
   const hit = r.outlines.find(([k]) => k === key);
   if (!hit) return measure(n, r, paint);
-  const data = hit[1];
-  if (
-    typeof data !== "string" ||
-    !/^transform="translate\([-+.0-9e ]+\) scale\([-+.0-9e]+\)">/.test(data) ||
-    data
-      .slice(data.indexOf(">") + 1)
-      .replace(/<\/?g>|<path +d="[MLCQZ0-9e+. -]+"\/>/g, "")
-      .trim()
-  )
-    throw new TypeError("Invalid glyph outline");
-  return "<g " + paint + " " + data;
+  const rows = Array.isArray(hit[1]) ? hit[1] : [hit[1]];
+  if (!rows.length) throw new TypeError("Invalid glyph outline");
+  return rows
+    .map((data) => {
+      if (
+        typeof data !== "string" ||
+        !/^transform="translate\([-+.0-9e ]+\) scale\([-+.0-9e]+\)">/.test(
+          data,
+        ) ||
+        data
+          .slice(data.indexOf(">") + 1)
+          .replace(/<\/?g>|<path +d="[MLCQZ0-9e+. -]+"\/>/g, "")
+          .trim()
+      )
+        throw new TypeError("Invalid glyph outline");
+      return "<g " + paint + " " + data;
+    })
+    .join("");
 }

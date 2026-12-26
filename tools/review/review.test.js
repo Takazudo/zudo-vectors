@@ -129,3 +129,67 @@ test("decorative metadata cannot substitute for visible layers or diagonal cuts"
   s.nodes[0].d = [["M", 1, 1], ["L", 1, 4], ["L", 4, 4], ["L", 4, 1], ["Z"]];
   assert.throws(() => grammar(s), /Chisel/);
 });
+
+import { layout } from "./layout.js";
+import { textLines, checkText, papers } from "./render.js";
+import { visibility } from "./checks.js";
+
+test("measured wraps retain literal graphemes, blank lines and punctuation", () => {
+  const measure = (text) => ({
+    x: -1,
+    y: -8,
+    width: [...text].length * 6,
+    height: 10,
+  });
+  const run = (text) => layout({ text, fontSize: 12 }, [0, 0, 60, 50], measure);
+  assert.equal(run("OK").scale, 1);
+  assert.deepEqual(
+    run("a\r\n\nb").lines.map((l) => l.text),
+    ["a", "", "b"],
+  );
+  for (const text of [
+    "か\u3099".repeat(48),
+    "👩‍💻".repeat(18),
+    "https://example.org/?v=<>&".repeat(3),
+    "「夏祭り。」".repeat(16),
+  ]) {
+    const lines = run(text).lines.map((l) => l.text);
+    assert(lines.length > 1);
+    assert.equal(lines.join(""), text);
+    for (const line of lines) assert(!/^[\u3099。‍💻」]|[「👩‍]$/u.test(line));
+  }
+  assert.throws(
+    () =>
+      layout({ text: "A\nB", fontSize: 10 }, [0, 0, 99, 99], (s) =>
+        s === "B" ? null : measure(s),
+      ),
+    /Missing text span/,
+  );
+});
+
+test("real font bounds, combined price and body limits, Pixel and isolated visibility", () => {
+  const r = probe("pixel", { label: "OK" });
+  const n = r.nodes.find((n) => n.kind === "text");
+  for (const [length, fontSize, fontFamily] of [
+    [96, 8, "serif"],
+    [192, 32, "monospace"],
+    [512, 64, "sans-serif"],
+  ]) {
+    for (const sample of ["Summer market ", "夏の特別販売"]) {
+      const text = sample.repeat(length).slice(0, length);
+      const node = { ...n, text, fontSize, fontFamily };
+      const lines = textLines(node, r);
+      assert(lines.length > 1 && lines.every((l) => l.scale <= 1));
+      assert.equal(lines.map((l) => l.text).join(""), text);
+      checkText({ ...r, nodes: [node] });
+      render({ ...r, nodes: [node] });
+    }
+  }
+  const hidden = { ...n, region: "second", text: "別", opacity: 0 };
+  r.regions.second = { box: [30, 0, 60, 10] };
+  r.nodes = [n, hidden];
+  const image = raster(scene(r, "light", "color"), 160, papers.light);
+  assert.deepEqual(visibility(r, "light", "color", image.pixels), ["second"]);
+  r.regions.second = r.regions[n.region];
+  assert.throws(() => checkText(r), /Overlapping/);
+});

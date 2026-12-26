@@ -1,3 +1,4 @@
+import { layout } from "./layout.js";
 import { Resvg } from "@resvg/resvg-js";
 import { escapeXML, requireValue as check } from "../contract/geometry.js";
 import { existsSync } from "node:fs";
@@ -28,10 +29,9 @@ const fonts = {
 const wrap = (w, h, body) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>`;
 const metrics = new Map();
-function type(n, r, paint) {
-  if (!n.text.trim()) return "";
-  const [x, y, w, h] = r.regions[n.region].box;
-  const glyphs = `<text font-size="${n.fontSize}" font-family="${n.fontFamily ?? "sans-serif"}" xml:space="preserve">${escapeXML(n.text)}</text>`;
+let cachedBytes = 0;
+function shape(n, text) {
+  const glyphs = `<text font-size="${n.fontSize}" font-family="${n.fontFamily ?? "sans-serif"}" xml:space="preserve">${escapeXML(text)}</text>`;
   if (!metrics.has(glyphs)) {
     check(
       fonts.fontFiles.every((f) => existsSync(f)),
@@ -40,7 +40,7 @@ function type(n, r, paint) {
     const probe = new Resvg(wrap(100, 100, glyphs), { font: fonts });
     const b = probe.getBBox();
     check(b?.width > 0 && b.height > 0, "Missing text");
-    if (metrics.size >= 256) metrics.clear();
+
     // Keep measured glyph paths in memory so each raster uses identical shaping.
     const outlines = probe
       .toString()
@@ -53,18 +53,33 @@ function type(n, r, paint) {
       outlines.includes("<path") && !outlines.includes("<svg"),
       "Glyph conversion",
     );
-    metrics.set(glyphs, { b, outlines });
+    const bytes = 2 * (glyphs.length + outlines.length);
+    if (metrics.size >= 256 || cachedBytes + bytes > 8_000_000) {
+      metrics.clear();
+      cachedBytes = 0;
+    }
+    const ink = { x: b.x, y: b.y, width: b.width, height: b.height, outlines };
+    if (bytes <= 8_000_000) {
+      metrics.set(glyphs, ink);
+      cachedBytes += bytes;
+    }
+    return ink;
   }
-  const { b, outlines } = metrics.get(glyphs);
-  const margin = (n.strokeWidth ?? 0) * 4;
-  const scale = Math.min(
-    1,
-    (0.96 * w) / (b.width + margin),
-    (0.96 * h) / (b.height + margin),
-  );
-  const tx = x + w / 2 - scale * (b.x + b.width / 2),
-    ty = y + h / 2 - scale * (b.y + b.height / 2);
-  const body = `<g ${paint} transform="translate(${tx} ${ty}) scale(${scale})">${outlines}</g>`;
+  return metrics.get(glyphs);
+}
+export function textLines(n, r) {
+  const box = r.regions[n.region].box;
+  return layout(n, box, (text) => shape(n, text)).lines.filter((l) => l.ink);
+}
+function type(n, r, paint) {
+  if (!n.text.trim()) return "";
+  const [x, y, w, h] = r.regions[n.region].box;
+  const body = textLines(n, r)
+    .map(
+      ({ tx, ty, scale, ink }) =>
+        `<g ${paint} transform="translate(${tx} ${ty}) scale(${scale})">${ink.outlines}</g>`,
+    )
+    .join("");
   const bounds = new Resvg(wrap(r.width, r.height, body), {
     font: bare,
   }).getBBox();
@@ -77,6 +92,33 @@ function type(n, r, paint) {
     "Text escaped safe box",
   );
   return body;
+}
+export function checkText(r) {
+  const occupied = [];
+  for (const n of r.nodes) {
+    if (n.kind !== "text" || !n.text.trim()) continue;
+    const [x, y, w, h] = r.regions[n.region].box;
+    for (const { ink, tx, ty, scale } of textLines(n, r)) {
+      const margin = 2 * (n.strokeWidth ?? 0);
+      const left = tx + scale * (ink.x - margin),
+        top = ty + scale * (ink.y - margin);
+      const right = left + scale * (ink.width + 2 * margin),
+        bottom = top + scale * (ink.height + 2 * margin);
+      check(
+        left >= x && top >= y && right <= x + w && bottom <= y + h,
+        "Text escaped safe box",
+      );
+      for (const b of occupied)
+        check(
+          right <= b.left ||
+            left >= b.right ||
+            bottom <= b.top ||
+            top >= b.bottom,
+          "Overlapping text",
+        );
+      occupied.push({ left, top, right, bottom });
+    }
+  }
 }
 export function scene(r, theme, mode) {
   const color = (k) => {
