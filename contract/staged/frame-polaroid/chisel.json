@@ -1,0 +1,297 @@
+{
+  "id": "frame-polaroid",
+  "family": "chisel",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V013 frame-polaroid drawing from the batch 07 brief, faceted cut edges.",
+  "license": "MIT",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "accentColor": {
+      "input": "accentColor"
+    }
+  },
+  "anchors": {
+    "inner-corners": [
+      43,
+      43
+    ]
+  },
+  "regions": {
+    "window": {
+      "kind": "inner",
+      "box": [
+        43,
+        43,
+        234,
+        224
+      ]
+    },
+    "caption": {
+      "kind": "text",
+      "box": [
+        33,
+        284,
+        254,
+        32
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          26,
+          9
+        ],
+        [
+          "H",
+          294
+        ],
+        [
+          "L",
+          311,
+          26
+        ],
+        [
+          "V",
+          334
+        ],
+        [
+          "L",
+          294,
+          351
+        ],
+        [
+          "H",
+          26
+        ],
+        [
+          "L",
+          9,
+          334
+        ],
+        [
+          "V",
+          26
+        ],
+        [
+          "L",
+          26,
+          9
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          43,
+          31
+        ],
+        [
+          "H",
+          277
+        ],
+        [
+          "L",
+          289,
+          43
+        ],
+        [
+          "V",
+          267
+        ],
+        [
+          "L",
+          277,
+          279
+        ],
+        [
+          "H",
+          43
+        ],
+        [
+          "L",
+          31,
+          267
+        ],
+        [
+          "V",
+          43
+        ],
+        [
+          "L",
+          43,
+          31
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.24,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          26,
+          9
+        ],
+        [
+          "H",
+          294
+        ],
+        [
+          "L",
+          311,
+          26
+        ],
+        [
+          "V",
+          334
+        ],
+        [
+          "L",
+          294,
+          351
+        ],
+        [
+          "H",
+          26
+        ],
+        [
+          "L",
+          9,
+          334
+        ],
+        [
+          "V",
+          26
+        ],
+        [
+          "L",
+          26,
+          9
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          43,
+          31
+        ],
+        [
+          "H",
+          277
+        ],
+        [
+          "L",
+          289,
+          43
+        ],
+        [
+          "V",
+          267
+        ],
+        [
+          "L",
+          277,
+          279
+        ],
+        [
+          "H",
+          43
+        ],
+        [
+          "L",
+          31,
+          267
+        ],
+        [
+          "V",
+          43
+        ],
+        [
+          "L",
+          43,
+          31
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "accentColor",
+      "strokeWidth": 6,
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          132,
+          319
+        ],
+        [
+          "H",
+          188
+        ],
+        [
+          "L",
+          191,
+          322
+        ],
+        [
+          "V",
+          322
+        ],
+        [
+          "L",
+          188,
+          325
+        ],
+        [
+          "H",
+          132
+        ],
+        [
+          "L",
+          129,
+          322
+        ],
+        [
+          "V",
+          322
+        ],
+        [
+          "L",
+          132,
+          319
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "accentColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "region": "caption",
+      "content": [
+        "caption"
+      ],
+      "fill": "accentColor",
+      "fontSize": 23
+    }
+  ]
+}

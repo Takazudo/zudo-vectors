@@ -1,0 +1,183 @@
+{
+  "id": "frame-polaroid",
+  "family": "solid",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V013 frame-polaroid drawing from the batch 07 brief, weighted block construction.",
+  "license": "MIT",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "accentColor": {
+      "input": "accentColor"
+    }
+  },
+  "anchors": {
+    "inner-corners": [
+      52,
+      52
+    ]
+  },
+  "regions": {
+    "window": {
+      "kind": "inner",
+      "box": [
+        52,
+        52,
+        216,
+        194
+      ]
+    },
+    "caption": {
+      "kind": "text",
+      "box": [
+        33,
+        284,
+        254,
+        42
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          7,
+          7
+        ],
+        [
+          "L",
+          313,
+          7
+        ],
+        [
+          "L",
+          313,
+          353
+        ],
+        [
+          "L",
+          7,
+          353
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          40,
+          40
+        ],
+        [
+          "L",
+          280,
+          40
+        ],
+        [
+          "L",
+          280,
+          258
+        ],
+        [
+          "L",
+          40,
+          258
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.24,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          7,
+          7
+        ],
+        [
+          "L",
+          313,
+          7
+        ],
+        [
+          "L",
+          313,
+          353
+        ],
+        [
+          "L",
+          7,
+          353
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          40,
+          40
+        ],
+        [
+          "L",
+          280,
+          40
+        ],
+        [
+          "L",
+          280,
+          258
+        ],
+        [
+          "L",
+          40,
+          258
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          29,
+          280
+        ],
+        [
+          "L",
+          291,
+          280
+        ],
+        [
+          "L",
+          291,
+          333
+        ],
+        [
+          "L",
+          29,
+          333
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "accentColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "region": "caption",
+      "content": [
+        "caption"
+      ],
+      "fill": "accentColor",
+      "fontSize": 23
+    }
+  ]
+}

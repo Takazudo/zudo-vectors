@@ -1,0 +1,129 @@
+{
+  "id": "frame-rounded",
+  "family": "fine-line",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V013 frame-rounded drawing from the batch 07 brief, open pen contours.",
+  "license": "MIT",
+  "palette": {
+    "color": {
+      "input": "color"
+    }
+  },
+  "anchors": {
+    "inner-corners": [
+      49,
+      49
+    ]
+  },
+  "regions": {
+    "window": {
+      "kind": "inner",
+      "box": [
+        49,
+        49,
+        302,
+        202
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          219,
+          10
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 389
+          }
+        ],
+        [
+          "Q",
+          390,
+          10,
+          390,
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 11
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 289
+          }
+        ],
+        [
+          "Q",
+          390,
+          290,
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 389
+          },
+          290
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 11
+          }
+        ],
+        [
+          "Q",
+          10,
+          290,
+          10,
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 289
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 11
+          }
+        ],
+        [
+          "Q",
+          10,
+          10,
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 11
+          },
+          10
+        ],
+        [
+          "H",
+          181
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "color",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 1
+      },
+      "linejoin": "bevel"
+    }
+  ]
+}

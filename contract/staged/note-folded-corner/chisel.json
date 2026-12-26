@@ -1,0 +1,236 @@
+{
+  "id": "note-folded-corner",
+  "family": "chisel",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V013 note-folded-corner drawing from the batch 07 brief, faceted cut edges.",
+  "license": "MIT",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "textColor": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "top-center": [
+      120.0,
+      9
+    ]
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        29,
+        37,
+        182,
+        89
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          26,
+          9
+        ],
+        [
+          "H",
+          214
+        ],
+        [
+          "L",
+          231,
+          26
+        ],
+        [
+          "V",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 231
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 231
+          },
+          231
+        ],
+        [
+          "H",
+          26
+        ],
+        [
+          "L",
+          9,
+          214
+        ],
+        [
+          "V",
+          26
+        ],
+        [
+          "L",
+          26,
+          9
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.24,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          26,
+          9
+        ],
+        [
+          "H",
+          214
+        ],
+        [
+          "L",
+          231,
+          26
+        ],
+        [
+          "V",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 231
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 231
+          },
+          231
+        ],
+        [
+          "H",
+          26
+        ],
+        [
+          "L",
+          9,
+          214
+        ],
+        [
+          "V",
+          26
+        ],
+        [
+          "L",
+          26,
+          9
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "textColor",
+      "strokeWidth": 6,
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 231
+          },
+          231
+        ],
+        [
+          "L",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 231
+          },
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 231
+          }
+        ],
+        [
+          "L",
+          231,
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 231
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.42,
+      "fill": "textColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 231
+          },
+          231
+        ],
+        [
+          "V",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 231
+          }
+        ],
+        [
+          "H",
+          231
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "textColor",
+      "strokeWidth": 4,
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "content": [
+        "text"
+      ],
+      "fill": "textColor",
+      "fontSize": 35
+    }
+  ]
+}

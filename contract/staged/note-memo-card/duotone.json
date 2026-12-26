@@ -1,0 +1,401 @@
+{
+  "id": "note-memo-card",
+  "family": "duotone",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V013 note-memo-card drawing from the batch 07 brief, offset translucent planes.",
+  "license": "MIT",
+  "palette": {
+    "headerBg": {
+      "input": "headerBg"
+    },
+    "bg": {
+      "input": "bg"
+    },
+    "textColor": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "top-center": [
+      140.0,
+      18
+    ]
+  },
+  "regions": {
+    "header": {
+      "kind": "text",
+      "box": [
+        35,
+        25,
+        210,
+        36
+      ]
+    },
+    "body": {
+      "kind": "text",
+      "box": [
+        26,
+        83,
+        228,
+        85
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          26,
+          27
+        ],
+        [
+          "L",
+          277,
+          27
+        ],
+        [
+          "L",
+          277,
+          197
+        ],
+        [
+          "L",
+          26,
+          197
+        ],
+        [
+          "L",
+          26,
+          197
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.29,
+      "fill": "textColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          27,
+          18
+        ],
+        [
+          "H",
+          253
+        ],
+        [
+          "Q",
+          262,
+          18,
+          262,
+          27
+        ],
+        [
+          "V",
+          173
+        ],
+        [
+          "Q",
+          262,
+          182,
+          253,
+          182
+        ],
+        [
+          "H",
+          27
+        ],
+        [
+          "Q",
+          18,
+          182,
+          18,
+          173
+        ],
+        [
+          "V",
+          27
+        ],
+        [
+          "Q",
+          18,
+          18,
+          27,
+          18
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.24,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          27,
+          18
+        ],
+        [
+          "H",
+          253
+        ],
+        [
+          "Q",
+          262,
+          18,
+          262,
+          27
+        ],
+        [
+          "V",
+          173
+        ],
+        [
+          "Q",
+          262,
+          182,
+          253,
+          182
+        ],
+        [
+          "H",
+          27
+        ],
+        [
+          "Q",
+          18,
+          182,
+          18,
+          173
+        ],
+        [
+          "V",
+          27
+        ],
+        [
+          "Q",
+          18,
+          18,
+          27,
+          18
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "textColor",
+      "strokeWidth": 5,
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          29,
+          23
+        ],
+        [
+          "H",
+          251
+        ],
+        [
+          "Q",
+          256,
+          23,
+          256,
+          28
+        ],
+        [
+          "V",
+          59
+        ],
+        [
+          "Q",
+          256,
+          64,
+          251,
+          64
+        ],
+        [
+          "H",
+          29
+        ],
+        [
+          "Q",
+          24,
+          64,
+          24,
+          59
+        ],
+        [
+          "V",
+          28
+        ],
+        [
+          "Q",
+          24,
+          23,
+          29,
+          23
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.27,
+      "fill": "headerBg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          24.5,
+          65
+        ],
+        [
+          "H",
+          255.5
+        ],
+        [
+          "Q",
+          258,
+          65,
+          258,
+          67.5
+        ],
+        [
+          "V",
+          67.5
+        ],
+        [
+          "Q",
+          258,
+          70,
+          255.5,
+          70
+        ],
+        [
+          "H",
+          24.5
+        ],
+        [
+          "Q",
+          22,
+          70,
+          22,
+          67.5
+        ],
+        [
+          "V",
+          67.5
+        ],
+        [
+          "Q",
+          22,
+          65,
+          24.5,
+          65
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "textColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          34,
+          24
+        ],
+        [
+          "H",
+          246
+        ],
+        [
+          "Q",
+          250,
+          24,
+          250,
+          28
+        ],
+        [
+          "V",
+          58
+        ],
+        [
+          "Q",
+          250,
+          62,
+          246,
+          62
+        ],
+        [
+          "H",
+          34
+        ],
+        [
+          "Q",
+          30,
+          62,
+          30,
+          58
+        ],
+        [
+          "V",
+          28
+        ],
+        [
+          "Q",
+          30,
+          24,
+          34,
+          24
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.12,
+      "fill": "textColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "region": "header",
+      "content": [
+        "header"
+      ],
+      "fill": "textColor",
+      "fontSize": 24
+    },
+    {
+      "kind": "text",
+      "region": "body",
+      "content": [
+        "body"
+      ],
+      "fill": "textColor",
+      "fontSize": 21
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "id": "note-tape",
+  "family": "chisel",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V013 note-tape drawing from the batch 07 brief, faceted cut edges.",
+  "license": "MIT",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "tapeColor": {
+      "input": "tapeColor"
+    },
+    "textColor": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "top-center": [
+      120.0,
+      32
+    ]
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        30,
+        67,
+        180,
+        89
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          26,
+          32
+        ],
+        [
+          "H",
+          214
+        ],
+        [
+          "L",
+          231,
+          49
+        ],
+        [
+          "V",
+          174
+        ],
+        [
+          "L",
+          214,
+          191
+        ],
+        [
+          "H",
+          26
+        ],
+        [
+          "L",
+          9,
+          174
+        ],
+        [
+          "V",
+          49
+        ],
+        [
+          "L",
+          26,
+          32
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.24,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          26,
+          32
+        ],
+        [
+          "H",
+          214
+        ],
+        [
+          "L",
+          231,
+          49
+        ],
+        [
+          "V",
+          174
+        ],
+        [
+          "L",
+          214,
+          191
+        ],
+        [
+          "H",
+          26
+        ],
+        [
+          "L",
+          9,
+          174
+        ],
+        [
+          "V",
+          49
+        ],
+        [
+          "L",
+          26,
+          32
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "textColor",
+      "strokeWidth": 6,
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          57,
+          24
+        ],
+        [
+          "L",
+          168,
+          6
+        ],
+        [
+          "L",
+          184,
+          18
+        ],
+        [
+          "L",
+          179,
+          43
+        ],
+        [
+          "L",
+          74,
+          60
+        ],
+        [
+          "L",
+          55,
+          48
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.62,
+      "fill": "tapeColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "content": [
+        "text"
+      ],
+      "fill": "textColor",
+      "fontSize": 32
+    }
+  ]
+}

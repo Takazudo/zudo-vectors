@@ -1,0 +1,136 @@
+{
+  "id": "frame-dashed",
+  "family": "chisel",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V013 frame-dashed drawing from the batch 07 brief, faceted cut edges.",
+  "license": "MIT",
+  "palette": {
+    "color": {
+      "input": "color"
+    }
+  },
+  "anchors": {
+    "inner-corners": [
+      49,
+      49
+    ]
+  },
+  "regions": {
+    "window": {
+      "kind": "inner",
+      "box": [
+        49,
+        49,
+        302,
+        202
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 27
+          },
+          14
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 373
+          }
+        ],
+        [
+          "L",
+          386,
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 27
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 273
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 373
+          },
+          286
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 27
+          }
+        ],
+        [
+          "L",
+          14,
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 273
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 27
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 27
+          },
+          14
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "dash": [
+        {
+          "input": "dashLength",
+          "scale": 1,
+          "offset": 0
+        },
+        {
+          "input": "gapLength",
+          "scale": 1,
+          "offset": 0
+        }
+      ],
+      "stroke": "color",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 3
+      },
+      "linejoin": "bevel"
+    }
+  ]
+}

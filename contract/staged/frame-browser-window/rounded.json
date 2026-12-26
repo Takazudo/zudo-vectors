@@ -1,0 +1,407 @@
+{
+  "id": "frame-browser-window",
+  "family": "rounded",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V013 frame-browser-window drawing from the batch 07 brief, soft radiused turns.",
+  "license": "MIT",
+  "palette": {
+    "chromeColor": {
+      "input": "chromeColor"
+    },
+    "bg": {
+      "input": "bg"
+    },
+    "red": "#ad4924",
+    "gold": "#946207",
+    "green": "#167462"
+  },
+  "anchors": {
+    "inner-corners": [
+      41,
+      95
+    ]
+  },
+  "regions": {
+    "window": {
+      "kind": "inner",
+      "box": [
+        41,
+        95,
+        398,
+        184
+      ]
+    },
+    "url": {
+      "kind": "text",
+      "box": [
+        117,
+        35,
+        310,
+        24
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          36,
+          10
+        ],
+        [
+          "H",
+          444
+        ],
+        [
+          "Q",
+          470,
+          10,
+          470,
+          36
+        ],
+        [
+          "V",
+          284
+        ],
+        [
+          "Q",
+          470,
+          310,
+          444,
+          310
+        ],
+        [
+          "H",
+          36
+        ],
+        [
+          "Q",
+          10,
+          310,
+          10,
+          284
+        ],
+        [
+          "V",
+          36
+        ],
+        [
+          "Q",
+          10,
+          10,
+          36,
+          10
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          47,
+          83
+        ],
+        [
+          "H",
+          433
+        ],
+        [
+          "Q",
+          451,
+          83,
+          451,
+          101
+        ],
+        [
+          "V",
+          273
+        ],
+        [
+          "Q",
+          451,
+          291,
+          433,
+          291
+        ],
+        [
+          "H",
+          47
+        ],
+        [
+          "Q",
+          29,
+          291,
+          29,
+          273
+        ],
+        [
+          "V",
+          101
+        ],
+        [
+          "Q",
+          29,
+          83,
+          47,
+          83
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.24,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          36,
+          10
+        ],
+        [
+          "H",
+          444
+        ],
+        [
+          "Q",
+          470,
+          10,
+          470,
+          36
+        ],
+        [
+          "V",
+          284
+        ],
+        [
+          "Q",
+          470,
+          310,
+          444,
+          310
+        ],
+        [
+          "H",
+          36
+        ],
+        [
+          "Q",
+          10,
+          310,
+          10,
+          284
+        ],
+        [
+          "V",
+          36
+        ],
+        [
+          "Q",
+          10,
+          10,
+          36,
+          10
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          47,
+          83
+        ],
+        [
+          "H",
+          433
+        ],
+        [
+          "Q",
+          451,
+          83,
+          451,
+          101
+        ],
+        [
+          "V",
+          273
+        ],
+        [
+          "Q",
+          451,
+          291,
+          433,
+          291
+        ],
+        [
+          "H",
+          47
+        ],
+        [
+          "Q",
+          29,
+          291,
+          29,
+          273
+        ],
+        [
+          "V",
+          101
+        ],
+        [
+          "Q",
+          29,
+          83,
+          47,
+          83
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "chromeColor",
+      "strokeWidth": 8,
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          120,
+          32
+        ],
+        [
+          "H",
+          424
+        ],
+        [
+          "Q",
+          439,
+          32,
+          439,
+          47
+        ],
+        [
+          "V",
+          47
+        ],
+        [
+          "Q",
+          439,
+          62,
+          424,
+          62
+        ],
+        [
+          "H",
+          120
+        ],
+        [
+          "Q",
+          105,
+          62,
+          105,
+          47
+        ],
+        [
+          "V",
+          47
+        ],
+        [
+          "Q",
+          105,
+          32,
+          120,
+          32
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "chromeColor",
+      "strokeWidth": 3,
+      "linejoin": "round"
+    },
+    {
+      "kind": "text",
+      "region": "url",
+      "content": [
+        "url"
+      ],
+      "fill": "chromeColor",
+      "fontSize": 17
+    },
+    {
+      "kind": "circle",
+      "cx": 43,
+      "cy": 47,
+      "r": 7,
+      "fill": "chromeColor",
+      "when": {
+        "input": "dotsStyle",
+        "equals": "mono"
+      }
+    },
+    {
+      "kind": "circle",
+      "cx": 43,
+      "cy": 47,
+      "r": 7,
+      "fill": "red",
+      "when": {
+        "input": "dotsStyle",
+        "equals": "color"
+      }
+    },
+    {
+      "kind": "circle",
+      "cx": 64,
+      "cy": 47,
+      "r": 7,
+      "fill": "chromeColor",
+      "when": {
+        "input": "dotsStyle",
+        "equals": "mono"
+      }
+    },
+    {
+      "kind": "circle",
+      "cx": 64,
+      "cy": 47,
+      "r": 7,
+      "fill": "gold",
+      "when": {
+        "input": "dotsStyle",
+        "equals": "color"
+      }
+    },
+    {
+      "kind": "circle",
+      "cx": 85,
+      "cy": 47,
+      "r": 7,
+      "fill": "chromeColor",
+      "when": {
+        "input": "dotsStyle",
+        "equals": "mono"
+      }
+    },
+    {
+      "kind": "circle",
+      "cx": 85,
+      "cy": 47,
+      "r": 7,
+      "fill": "green",
+      "when": {
+        "input": "dotsStyle",
+        "equals": "color"
+      }
+    }
+  ]
+}

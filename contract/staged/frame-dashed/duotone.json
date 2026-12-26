@@ -1,0 +1,384 @@
+{
+  "id": "frame-dashed",
+  "family": "duotone",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V013 frame-dashed drawing from the batch 07 brief, offset translucent planes.",
+  "license": "MIT",
+  "palette": {
+    "color": {
+      "input": "color"
+    }
+  },
+  "anchors": {
+    "inner-corners": [
+      49,
+      49
+    ]
+  },
+  "regions": {
+    "window": {
+      "kind": "inner",
+      "box": [
+        49,
+        49,
+        302,
+        202
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          12,
+          3
+        ],
+        [
+          "H",
+          36
+        ],
+        [
+          "Q",
+          45,
+          3,
+          45,
+          12
+        ],
+        [
+          "V",
+          36
+        ],
+        [
+          "Q",
+          45,
+          45,
+          36,
+          45
+        ],
+        [
+          "H",
+          12
+        ],
+        [
+          "Q",
+          3,
+          45,
+          3,
+          36
+        ],
+        [
+          "V",
+          12
+        ],
+        [
+          "Q",
+          3,
+          3,
+          12,
+          3
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.34,
+      "fill": "color",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          17,
+          12
+        ],
+        [
+          "H",
+          28
+        ],
+        [
+          "Q",
+          33,
+          12,
+          33,
+          17
+        ],
+        [
+          "V",
+          28
+        ],
+        [
+          "Q",
+          33,
+          33,
+          28,
+          33
+        ],
+        [
+          "H",
+          17
+        ],
+        [
+          "Q",
+          12,
+          33,
+          12,
+          28
+        ],
+        [
+          "V",
+          17
+        ],
+        [
+          "Q",
+          12,
+          12,
+          17,
+          12
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "color",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          364,
+          255
+        ],
+        [
+          "H",
+          388
+        ],
+        [
+          "Q",
+          397,
+          255,
+          397,
+          264
+        ],
+        [
+          "V",
+          288
+        ],
+        [
+          "Q",
+          397,
+          297,
+          388,
+          297
+        ],
+        [
+          "H",
+          364
+        ],
+        [
+          "Q",
+          355,
+          297,
+          355,
+          288
+        ],
+        [
+          "V",
+          264
+        ],
+        [
+          "Q",
+          355,
+          255,
+          364,
+          255
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.34,
+      "fill": "color",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          369,
+          264
+        ],
+        [
+          "H",
+          380
+        ],
+        [
+          "Q",
+          385,
+          264,
+          385,
+          269
+        ],
+        [
+          "V",
+          280
+        ],
+        [
+          "Q",
+          385,
+          285,
+          380,
+          285
+        ],
+        [
+          "H",
+          369
+        ],
+        [
+          "Q",
+          364,
+          285,
+          364,
+          280
+        ],
+        [
+          "V",
+          269
+        ],
+        [
+          "Q",
+          364,
+          264,
+          369,
+          264
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "color",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 32
+          },
+          26
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 368
+          }
+        ],
+        [
+          "Q",
+          374,
+          26,
+          374,
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 32
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 268
+          }
+        ],
+        [
+          "Q",
+          374,
+          274,
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 368
+          },
+          274
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 32
+          }
+        ],
+        [
+          "Q",
+          26,
+          274,
+          26,
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 268
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 32
+          }
+        ],
+        [
+          "Q",
+          26,
+          26,
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 32
+          },
+          26
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "dash": [
+        {
+          "input": "dashLength",
+          "scale": 1,
+          "offset": 0
+        },
+        {
+          "input": "gapLength",
+          "scale": 1,
+          "offset": 0
+        }
+      ],
+      "stroke": "color",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 4
+      },
+      "linejoin": "bevel"
+    }
+  ]
+}

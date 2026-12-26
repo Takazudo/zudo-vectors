@@ -1,0 +1,408 @@
+{
+  "id": "frame-browser-window",
+  "family": "fine-line",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V013 frame-browser-window drawing from the batch 07 brief, open pen contours.",
+  "license": "MIT",
+  "palette": {
+    "chromeColor": {
+      "input": "chromeColor"
+    },
+    "bg": {
+      "input": "bg"
+    },
+    "red": "#ad4924",
+    "gold": "#946207",
+    "green": "#167462"
+  },
+  "anchors": {
+    "inner-corners": [
+      35,
+      79
+    ]
+  },
+  "regions": {
+    "window": {
+      "kind": "inner",
+      "box": [
+        35,
+        79,
+        410,
+        206
+      ]
+    },
+    "url": {
+      "kind": "text",
+      "box": [
+        117,
+        29,
+        310,
+        24
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          19,
+          15
+        ],
+        [
+          "H",
+          461
+        ],
+        [
+          "Q",
+          465,
+          15,
+          465,
+          19
+        ],
+        [
+          "V",
+          301
+        ],
+        [
+          "Q",
+          465,
+          305,
+          461,
+          305
+        ],
+        [
+          "H",
+          19
+        ],
+        [
+          "Q",
+          15,
+          305,
+          15,
+          301
+        ],
+        [
+          "V",
+          19
+        ],
+        [
+          "Q",
+          15,
+          15,
+          19,
+          15
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          25,
+          67
+        ],
+        [
+          "H",
+          455
+        ],
+        [
+          "Q",
+          457,
+          67,
+          457,
+          69
+        ],
+        [
+          "V",
+          295
+        ],
+        [
+          "Q",
+          457,
+          297,
+          455,
+          297
+        ],
+        [
+          "H",
+          25
+        ],
+        [
+          "Q",
+          23,
+          297,
+          23,
+          295
+        ],
+        [
+          "V",
+          69
+        ],
+        [
+          "Q",
+          23,
+          67,
+          25,
+          67
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.24,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          278.4,
+          15
+        ],
+        [
+          "H",
+          461
+        ],
+        [
+          "Q",
+          465,
+          15,
+          465,
+          19
+        ],
+        [
+          "V",
+          301
+        ],
+        [
+          "Q",
+          465,
+          305,
+          461,
+          305
+        ],
+        [
+          "H",
+          19
+        ],
+        [
+          "Q",
+          15,
+          305,
+          15,
+          301
+        ],
+        [
+          "V",
+          19
+        ],
+        [
+          "Q",
+          15,
+          15,
+          19,
+          15
+        ],
+        [
+          "H",
+          201.6
+        ],
+        [
+          "M",
+          25,
+          67
+        ],
+        [
+          "H",
+          455
+        ],
+        [
+          "Q",
+          457,
+          67,
+          457,
+          69
+        ],
+        [
+          "V",
+          295
+        ],
+        [
+          "Q",
+          457,
+          297,
+          455,
+          297
+        ],
+        [
+          "H",
+          25
+        ],
+        [
+          "Q",
+          23,
+          297,
+          23,
+          295
+        ],
+        [
+          "V",
+          69
+        ],
+        [
+          "Q",
+          23,
+          67,
+          25,
+          67
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "chromeColor",
+      "strokeWidth": 3,
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          108,
+          26
+        ],
+        [
+          "H",
+          436
+        ],
+        [
+          "Q",
+          439,
+          26,
+          439,
+          29
+        ],
+        [
+          "V",
+          53
+        ],
+        [
+          "Q",
+          439,
+          56,
+          436,
+          56
+        ],
+        [
+          "H",
+          108
+        ],
+        [
+          "Q",
+          105,
+          56,
+          105,
+          53
+        ],
+        [
+          "V",
+          29
+        ],
+        [
+          "Q",
+          105,
+          26,
+          108,
+          26
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "chromeColor",
+      "strokeWidth": 3,
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "text",
+      "region": "url",
+      "content": [
+        "url"
+      ],
+      "fill": "chromeColor",
+      "fontSize": 17
+    },
+    {
+      "kind": "circle",
+      "cx": 43,
+      "cy": 41,
+      "r": 7,
+      "fill": "chromeColor",
+      "when": {
+        "input": "dotsStyle",
+        "equals": "mono"
+      }
+    },
+    {
+      "kind": "circle",
+      "cx": 43,
+      "cy": 41,
+      "r": 7,
+      "fill": "red",
+      "when": {
+        "input": "dotsStyle",
+        "equals": "color"
+      }
+    },
+    {
+      "kind": "circle",
+      "cx": 64,
+      "cy": 41,
+      "r": 7,
+      "fill": "chromeColor",
+      "when": {
+        "input": "dotsStyle",
+        "equals": "mono"
+      }
+    },
+    {
+      "kind": "circle",
+      "cx": 64,
+      "cy": 41,
+      "r": 7,
+      "fill": "gold",
+      "when": {
+        "input": "dotsStyle",
+        "equals": "color"
+      }
+    },
+    {
+      "kind": "circle",
+      "cx": 85,
+      "cy": 41,
+      "r": 7,
+      "fill": "chromeColor",
+      "when": {
+        "input": "dotsStyle",
+        "equals": "mono"
+      }
+    },
+    {
+      "kind": "circle",
+      "cx": 85,
+      "cy": 41,
+      "r": 7,
+      "fill": "green",
+      "when": {
+        "input": "dotsStyle",
+        "equals": "color"
+      }
+    }
+  ]
+}
