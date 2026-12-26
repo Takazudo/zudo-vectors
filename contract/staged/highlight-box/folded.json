@@ -1,0 +1,379 @@
+{
+  "id": "highlight-box",
+  "family": "folded",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V012 folded geometry drawn from the bilingual composition brief for Highlight rectangle.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          80,
+          10
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -0.9,
+            "offset": 150
+          }
+        ],
+        [
+          "Q",
+          150,
+          10,
+          150,
+          {
+            "input": "radius",
+            "scale": 0.9,
+            "offset": 10
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": -0.9,
+            "offset": 90
+          }
+        ],
+        [
+          "Q",
+          150,
+          90,
+          {
+            "input": "radius",
+            "scale": -0.9,
+            "offset": 150
+          },
+          90
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 0.9,
+            "offset": 10
+          }
+        ],
+        [
+          "Q",
+          10,
+          90,
+          10,
+          {
+            "input": "radius",
+            "scale": -0.9,
+            "offset": 90
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": 0.9,
+            "offset": 10
+          }
+        ],
+        [
+          "Q",
+          10,
+          10,
+          {
+            "input": "radius",
+            "scale": 0.9,
+            "offset": 10
+          },
+          10
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "dash": [
+        14,
+        3
+      ]
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          80,
+          10
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -0.9,
+            "offset": 150
+          }
+        ],
+        [
+          "Q",
+          150,
+          10,
+          150,
+          {
+            "input": "radius",
+            "scale": 0.9,
+            "offset": 10
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": -0.9,
+            "offset": 90
+          }
+        ],
+        [
+          "Q",
+          150,
+          90,
+          {
+            "input": "radius",
+            "scale": -0.9,
+            "offset": 150
+          },
+          90
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 0.9,
+            "offset": 10
+          }
+        ],
+        [
+          "Q",
+          10,
+          90,
+          10,
+          {
+            "input": "radius",
+            "scale": -0.9,
+            "offset": 90
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": 0.9,
+            "offset": 10
+          }
+        ],
+        [
+          "Q",
+          10,
+          10,
+          {
+            "input": "radius",
+            "scale": 0.9,
+            "offset": 10
+          },
+          10
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "when": {
+        "input": "dashed",
+        "equals": false
+      }
+    },
+    {
+      "kind": "path",
+      "opacity": 0.48,
+      "d": [
+        [
+          "M",
+          2,
+          30
+        ],
+        [
+          "L",
+          10,
+          10
+        ],
+        [
+          "L",
+          18,
+          22
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.97,
+      "d": [
+        [
+          "M",
+          10,
+          10
+        ],
+        [
+          "L",
+          22,
+          16
+        ],
+        [
+          "L",
+          14,
+          24
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.74,
+      "d": [
+        [
+          "M",
+          10,
+          10
+        ],
+        [
+          "L",
+          36,
+          10
+        ],
+        [
+          "L",
+          14,
+          24
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.48,
+      "d": [
+        [
+          "M",
+          158,
+          70
+        ],
+        [
+          "L",
+          150,
+          90
+        ],
+        [
+          "L",
+          142,
+          78
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.97,
+      "d": [
+        [
+          "M",
+          150,
+          90
+        ],
+        [
+          "L",
+          138,
+          84
+        ],
+        [
+          "L",
+          146,
+          76
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.74,
+      "d": [
+        [
+          "M",
+          150,
+          90
+        ],
+        [
+          "L",
+          124,
+          90
+        ],
+        [
+          "L",
+          146,
+          76
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    }
+  ],
+  "anchors": {
+    "start": [
+      80,
+      10
+    ],
+    "end": [
+      80,
+      90
+    ]
+  }
+}

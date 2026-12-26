@@ -1,0 +1,206 @@
+{
+  "id": "ribbon-corner",
+  "family": "folded",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V012 folded geometry drawn from the bilingual composition brief for Diagonal corner ribbon.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28",
+    "type": {
+      "input": "textColor"
+    },
+    "bg": {
+      "input": "bg"
+    }
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        -56,
+        -15,
+        112,
+        30
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 0.48,
+      "d": [
+        [
+          "M",
+          -96,
+          0
+        ],
+        [
+          "L",
+          -70,
+          -24
+        ],
+        [
+          "L",
+          70,
+          -24
+        ],
+        [
+          "L",
+          96,
+          0
+        ],
+        [
+          "L",
+          70,
+          24
+        ],
+        [
+          "L",
+          -70,
+          24
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 2,
+      "fill": "bg"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.48,
+      "d": [
+        [
+          "M",
+          -98,
+          0
+        ],
+        [
+          "L",
+          -70,
+          -28
+        ],
+        [
+          "L",
+          -60,
+          20
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.97,
+      "d": [
+        [
+          "M",
+          -98,
+          0
+        ],
+        [
+          "L",
+          -60,
+          20
+        ],
+        [
+          "L",
+          -70,
+          26
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.74,
+      "d": [
+        [
+          "M",
+          98,
+          0
+        ],
+        [
+          "L",
+          70,
+          -28
+        ],
+        [
+          "L",
+          60,
+          20
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "text",
+      "fontSize": 20,
+      "content": [
+        "text"
+      ],
+      "fill": "type"
+    }
+  ],
+  "transform": [
+    0.70710678,
+    {
+      "input": "position",
+      "cases": [
+        0.70710678,
+        -0.70710678,
+        -0.70710678,
+        0.70710678
+      ]
+    },
+    {
+      "input": "position",
+      "cases": [
+        -0.70710678,
+        0.70710678,
+        0.70710678,
+        -0.70710678
+      ]
+    },
+    0.70710678,
+    {
+      "input": "position",
+      "cases": [
+        70,
+        130,
+        70,
+        130
+      ]
+    },
+    {
+      "input": "position",
+      "cases": [
+        130,
+        130,
+        70,
+        70
+      ]
+    }
+  ],
+  "anchors": {
+    "left": [
+      -96,
+      0
+    ],
+    "right": [
+      96,
+      0
+    ]
+  }
+}

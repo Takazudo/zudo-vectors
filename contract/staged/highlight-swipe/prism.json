@@ -1,0 +1,160 @@
+{
+  "id": "highlight-swipe",
+  "family": "prism",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V012 prism geometry drawn from the bilingual composition brief for Marker swipe.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    },
+    "type": {
+      "input": "textColor"
+    },
+    "sea": "#196fa1",
+    "iris": "#6649ac",
+    "mint": "#167462"
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        36,
+        16,
+        164,
+        28
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 0.28,
+      "d": [
+        [
+          "M",
+          18,
+          8
+        ],
+        [
+          "L",
+          238,
+          4
+        ],
+        [
+          "L",
+          221,
+          52
+        ],
+        [
+          "L",
+          2,
+          56
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.73,
+      "d": [
+        [
+          "M",
+          2,
+          56
+        ],
+        [
+          "L",
+          17,
+          2
+        ],
+        [
+          "L",
+          35,
+          16
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "sea"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.64,
+      "d": [
+        [
+          "M",
+          12,
+          8
+        ],
+        [
+          "L",
+          91,
+          3
+        ],
+        [
+          "L",
+          28,
+          18
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "iris"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.65,
+      "d": [
+        [
+          "M",
+          203,
+          54
+        ],
+        [
+          "L",
+          236,
+          6
+        ],
+        [
+          "L",
+          231,
+          52
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "mint"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "type"
+    }
+  ],
+  "anchors": {
+    "start": [
+      16,
+      30
+    ],
+    "end": [
+      224,
+      30
+    ]
+  }
+}

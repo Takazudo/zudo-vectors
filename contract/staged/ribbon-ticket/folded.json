@@ -1,0 +1,345 @@
+{
+  "id": "ribbon-ticket",
+  "family": "folded",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V012 folded geometry drawn from the bilingual composition brief for Ticket banner.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28",
+    "type": {
+      "input": "textColor"
+    },
+    "bg": {
+      "input": "bg"
+    }
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        70,
+        22,
+        260,
+        56
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 0.23,
+      "d": [
+        [
+          "M",
+          5,
+          5
+        ],
+        [
+          "H",
+          395
+        ],
+        [
+          "V",
+          {
+            "input": "notchRadius",
+            "scale": -1,
+            "offset": 50
+          }
+        ],
+        [
+          "A",
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 0
+          },
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 0
+          },
+          0,
+          0,
+          0,
+          395,
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 50
+          }
+        ],
+        [
+          "V",
+          95
+        ],
+        [
+          "H",
+          5
+        ],
+        [
+          "V",
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 50
+          }
+        ],
+        [
+          "A",
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 0
+          },
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 0
+          },
+          0,
+          0,
+          0,
+          5,
+          {
+            "input": "notchRadius",
+            "scale": -1,
+            "offset": 50
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "bg"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.82,
+      "d": [
+        [
+          "M",
+          5,
+          5
+        ],
+        [
+          "H",
+          395
+        ],
+        [
+          "V",
+          {
+            "input": "notchRadius",
+            "scale": -1,
+            "offset": 50
+          }
+        ],
+        [
+          "A",
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 0
+          },
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 0
+          },
+          0,
+          0,
+          0,
+          395,
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 50
+          }
+        ],
+        [
+          "V",
+          95
+        ],
+        [
+          "H",
+          5
+        ],
+        [
+          "V",
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 50
+          }
+        ],
+        [
+          "A",
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 0
+          },
+          {
+            "input": "notchRadius",
+            "scale": 1,
+            "offset": 0
+          },
+          0,
+          0,
+          0,
+          5,
+          {
+            "input": "notchRadius",
+            "scale": -1,
+            "offset": 50
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          48,
+          11
+        ],
+        [
+          "V",
+          89
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "dash": [
+        6,
+        5
+      ]
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          352,
+          11
+        ],
+        [
+          "V",
+          89
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "dash": [
+        6,
+        5
+      ]
+    },
+    {
+      "kind": "path",
+      "opacity": 0.48,
+      "d": [
+        [
+          "M",
+          5,
+          5
+        ],
+        [
+          "L",
+          58,
+          5
+        ],
+        [
+          "L",
+          36,
+          42
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.97,
+      "d": [
+        [
+          "M",
+          5,
+          5
+        ],
+        [
+          "L",
+          36,
+          42
+        ],
+        [
+          "L",
+          30,
+          19
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.74,
+      "d": [
+        [
+          "M",
+          395,
+          95
+        ],
+        [
+          "L",
+          344,
+          95
+        ],
+        [
+          "L",
+          370,
+          54
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "type"
+    }
+  ],
+  "anchors": {
+    "left": [
+      5,
+      14
+    ],
+    "right": [
+      395,
+      14
+    ]
+  }
+}

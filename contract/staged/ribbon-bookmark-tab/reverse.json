@@ -1,0 +1,130 @@
+{
+  "id": "ribbon-bookmark-tab",
+  "family": "reverse",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V012 reverse geometry drawn from the bilingual composition brief for Bookmark pennant.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28",
+    "type": {
+      "input": "textColor"
+    },
+    "bg": {
+      "input": "bg"
+    }
+  },
+  "regions": {
+    "opening": {
+      "kind": "negative",
+      "box": [
+        19,
+        89,
+        42,
+        4
+      ]
+    },
+    "text": {
+      "kind": "text",
+      "box": [
+        18,
+        25,
+        44,
+        62
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "opacity": 0.4,
+      "fill": "bg",
+      "x": 17,
+      "y": 24,
+      "width": 46,
+      "height": 64,
+      "rx": 0
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          6,
+          4
+        ],
+        [
+          "H",
+          74
+        ],
+        [
+          "V",
+          156
+        ],
+        [
+          "L",
+          40,
+          {
+            "input": "pointDepth",
+            "scale": -1,
+            "offset": 156
+          }
+        ],
+        [
+          "L",
+          6,
+          156
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          15,
+          20
+        ],
+        [
+          "H",
+          65
+        ],
+        [
+          "V",
+          94
+        ],
+        [
+          "H",
+          15
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "type"
+    }
+  ],
+  "anchors": {
+    "left": [
+      6,
+      24
+    ],
+    "right": [
+      74,
+      24
+    ]
+  }
+}

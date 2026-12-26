@@ -1,0 +1,287 @@
+{
+  "id": "highlight-underline",
+  "family": "prism",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V012 prism geometry drawn from the bilingual composition brief for Emphasis underline.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    },
+    "sea": "#196fa1",
+    "iris": "#6649ac",
+    "mint": "#167462"
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          10,
+          20
+        ],
+        [
+          "H",
+          190
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "linecap": "round",
+      "when": {
+        "input": "style",
+        "equals": "straight"
+      }
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          10,
+          20
+        ],
+        [
+          "Q",
+          19,
+          30,
+          28,
+          20
+        ],
+        [
+          "Q",
+          37,
+          10,
+          46,
+          20
+        ],
+        [
+          "Q",
+          55,
+          30,
+          64,
+          20
+        ],
+        [
+          "Q",
+          73,
+          10,
+          82,
+          20
+        ],
+        [
+          "Q",
+          91,
+          30,
+          100,
+          20
+        ],
+        [
+          "Q",
+          109,
+          10,
+          118,
+          20
+        ],
+        [
+          "Q",
+          127,
+          30,
+          136,
+          20
+        ],
+        [
+          "Q",
+          145,
+          10,
+          154,
+          20
+        ],
+        [
+          "Q",
+          163,
+          30,
+          172,
+          20
+        ],
+        [
+          "Q",
+          181,
+          10,
+          190,
+          20
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "linecap": "round",
+      "when": {
+        "input": "style",
+        "equals": "wave"
+      }
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          10,
+          12
+        ],
+        [
+          "H",
+          190
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.85,
+        "offset": 0
+      },
+      "linecap": "round",
+      "when": {
+        "input": "style",
+        "equals": "double"
+      }
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          10,
+          28
+        ],
+        [
+          "H",
+          190
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.85,
+        "offset": 0
+      },
+      "linecap": "round",
+      "when": {
+        "input": "style",
+        "equals": "double"
+      }
+    },
+    {
+      "kind": "path",
+      "opacity": 0.73,
+      "d": [
+        [
+          "M",
+          8,
+          20
+        ],
+        [
+          "L",
+          30,
+          7
+        ],
+        [
+          "L",
+          42,
+          21
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "sea"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.64,
+      "d": [
+        [
+          "M",
+          16,
+          14
+        ],
+        [
+          "L",
+          32,
+          28
+        ],
+        [
+          "L",
+          60,
+          19
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "iris"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.65,
+      "d": [
+        [
+          "M",
+          148,
+          20
+        ],
+        [
+          "L",
+          189,
+          8
+        ],
+        [
+          "L",
+          196,
+          29
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "mint"
+    }
+  ],
+  "anchors": {
+    "start": [
+      10,
+      {
+        "input": "style",
+        "cases": [
+          20,
+          20,
+          12
+        ]
+      }
+    ],
+    "end": [
+      190,
+      {
+        "input": "style",
+        "cases": [
+          20,
+          20,
+          12
+        ]
+      }
+    ]
+  }
+}
