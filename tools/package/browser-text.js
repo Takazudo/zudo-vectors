@@ -20,7 +20,7 @@ function measure(n, r, paint) {
   };
   const initial = layout(n, box, measureInk);
   let { lines } = initial;
-  const [a, b, c, d, , f] = r.matrix;
+  const [a, b, c, d, e, f] = r.matrix;
   const multi = lines.length > 1;
   const refit = multi || initial.scale < 1;
   // Canvas measures ink before SVG baseline hinting. At the smallest
@@ -42,8 +42,16 @@ function measure(n, r, paint) {
       : multi
         ? Math.min(h * 0.18, 1.5 * pixelY)
         : Math.min(h * 0.12, pixelY);
-    let shift = 0;
+    let shift = 0,
+      shiftX = 0;
     if (pair) {
+      // At the 160px visibility check, a narrow run can straddle the
+      // pixel grid with too little contrast. Align the center of the
+      // block to a pixel boundary, using only the horizontal inset.
+      const pixel = r.width / 160;
+      const mid = (a * (x + w / 2) + e) / pixel;
+      const offset = ((Math.round(mid) - mid) * pixel) / a;
+      shiftX = Math.max(-dx / 2, Math.min(dx / 2, offset));
       // At under 1.75 pixels per line, reducing scale alone can snap the
       // first baseline out of the clip. Bias the block toward a pixel
       // center plus 1/8px for ascent. These empirical limits keep both
@@ -57,7 +65,7 @@ function measure(n, r, paint) {
     }
     lines = layout(
       n,
-      [x + dx, y + dy + shift, w - 2 * dx, h - 2 * dy],
+      [x + dx + shiftX, y + dy + shift, w - 2 * dx, h - 2 * dy],
       measureInk,
     ).lines;
   }

@@ -110,11 +110,12 @@ try {
   const errors = [];
   let count = 0,
     memos = 0,
-    downloads = 0;
+    downloads = 0,
+    visibility = 0;
   for (let i = 0; i < leaves.length; i += 10) {
     const result = await page.evaluate(
       async ({ leaves, edits }) => {
-        async function raster(svg, width, height) {
+        async function raster(svg, width, height, paper = false) {
           const image = new Image();
           image.src =
             "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
@@ -123,13 +124,18 @@ try {
           canvas.width = width;
           canvas.height = height;
           const ctx = canvas.getContext("2d", { willReadFrequently: true });
+          if (paper) {
+            ctx.fillStyle = "#f7f6f3";
+            ctx.fillRect(0, 0, width, height);
+          }
           ctx.drawImage(image, 0, 0, width, height);
           return ctx.getImageData(0, 0, width, height).data;
         }
         const errors = [];
         let count = 0,
           memos = 0,
-          downloads = 0;
+          downloads = 0,
+          visibility = 0;
         for (const leaf of leaves) {
           const fields = Object.keys(leaf.subject.parameters).filter(
             (key) => leaf.subject.parameters[key].type === "text",
@@ -222,19 +228,48 @@ try {
                   channels,
                   max,
                 });
+              // Keep the checker’s 160px light-paper contrast gate per
+              // input. A second, visible label must not mask a lost field.
+              if (width === 160 && !memo && !savedSVG) {
+                const full = await raster(svg, width, height, true);
+                for (const field of fields) {
+                  const blank = pkg.toSVG(leaf, {
+                    parameters: { ...parameters, [field]: "" },
+                  });
+                  const other = await raster(blank, width, height, true);
+                  let changed = 0;
+                  for (let j = 0; j < full.length && changed < 4; j += 4)
+                    if (
+                      [0, 1, 2].some(
+                        (k) => Math.abs(full[j + k] - other[j + k]) >= 24,
+                      )
+                    )
+                      changed++;
+                  if (changed < 4)
+                    errors.push({
+                      id: r.id,
+                      family: r.family,
+                      parameters,
+                      field,
+                      changed,
+                    });
+                  visibility++;
+                }
+              }
               if (savedSVG) downloads++;
               else if (memo) memos++;
               else count++;
             }
           }
         }
-        return { errors, count, memos, downloads };
+        return { errors, count, memos, downloads, visibility };
       },
       { leaves: leaves.slice(i, i + 10), edits },
     );
     count += result.count;
     memos += result.memos;
     downloads += result.downloads;
+    visibility += result.visibility;
     errors.push(...result.errors);
   }
   console.log(
@@ -244,6 +279,7 @@ try {
       count,
       memos,
       downloads,
+      visibility,
       unit: errors.filter((e) => e.max === 1).length,
       errors,
     }),
@@ -251,6 +287,7 @@ try {
   assert.equal(count, 4000);
   assert.equal(memos, 975);
   assert.equal(downloads, 20);
+  assert.equal(visibility, 2440);
   assert.equal(errors.length, 0);
 } finally {
   await browser.close();
