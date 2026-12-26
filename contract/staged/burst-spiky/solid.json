@@ -22,10 +22,18 @@
     "text": {
       "kind": "text",
       "box": [
-        61,
-        68,
-        38,
-        24
+        {
+          "input": "depth",
+          "scale": 55,
+          "offset": 29
+        },
+        64,
+        {
+          "input": "depth",
+          "scale": -110,
+          "offset": 102
+        },
+        32
       ]
     }
   },
@@ -123,7 +131,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "points",
         "equals": 4
@@ -340,7 +348,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "points",
         "equals": 5
@@ -593,7 +601,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "points",
         "equals": 6
@@ -882,7 +890,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "points",
         "equals": 7
@@ -1207,7 +1215,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "points",
         "equals": 8
@@ -1568,7 +1576,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "points",
         "equals": 9
@@ -1965,7 +1973,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "points",
         "equals": 10
@@ -2398,7 +2406,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "points",
         "equals": 11
@@ -2867,7 +2875,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "points",
         "equals": 12
@@ -3372,7 +3380,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "points",
         "equals": 13
@@ -3913,7 +3921,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "points",
         "equals": 14
@@ -4490,7 +4498,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "points",
         "equals": 15
@@ -5103,7 +5111,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "points",
         "equals": 16
@@ -5752,7 +5760,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "points",
         "equals": 17
@@ -6437,7 +6445,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "points",
         "equals": 18
@@ -7158,7 +7166,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "points",
         "equals": 19
@@ -7915,7 +7923,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "points",
         "equals": 20
@@ -8708,7 +8716,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "points",
         "equals": 21
@@ -9537,7 +9545,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "points",
         "equals": 22
@@ -10402,7 +10410,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "points",
         "equals": 23
@@ -11303,7 +11311,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "points",
         "equals": 24
@@ -11768,14 +11776,6 @@
         "input": "points",
         "equals": 24
       }
-    },
-    {
-      "kind": "circle",
-      "cx": 80,
-      "cy": 80,
-      "r": 31,
-      "stroke": "textColor",
-      "strokeWidth": 7
     },
     {
       "kind": "text",

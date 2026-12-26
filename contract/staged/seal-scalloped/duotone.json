@@ -22,10 +22,10 @@
     "text": {
       "kind": "text",
       "box": [
-        43,
-        61,
-        74,
-        38
+        33,
+        59,
+        94,
+        42
       ]
     }
   },
@@ -85,7 +85,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "bumps",
         "equals": 6
@@ -215,7 +215,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "bumps",
         "equals": 7
@@ -359,7 +359,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "bumps",
         "equals": 8
@@ -517,7 +517,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "bumps",
         "equals": 9
@@ -689,7 +689,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "bumps",
         "equals": 10
@@ -875,7 +875,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "bumps",
         "equals": 11
@@ -1075,7 +1075,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "bumps",
         "equals": 12
@@ -1289,7 +1289,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "bumps",
         "equals": 13
@@ -1517,7 +1517,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "bumps",
         "equals": 14
@@ -1759,7 +1759,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "bumps",
         "equals": 15
@@ -2015,7 +2015,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "bumps",
         "equals": 16
@@ -2285,7 +2285,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "bumps",
         "equals": 17
@@ -2569,7 +2569,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "bumps",
         "equals": 18
@@ -2867,7 +2867,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "bumps",
         "equals": 19
@@ -3179,7 +3179,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "bumps",
         "equals": 20
@@ -3505,7 +3505,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "bumps",
         "equals": 21
@@ -3845,7 +3845,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "bumps",
         "equals": 22
@@ -4199,7 +4199,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "bumps",
         "equals": 23
@@ -4567,7 +4567,7 @@
         ]
       ],
       "fill": "bg",
-      "opacity": 0.38,
+      "opacity": 0.16,
       "when": {
         "input": "bumps",
         "equals": 24
@@ -4762,12 +4762,68 @@
       }
     },
     {
-      "kind": "circle",
-      "cx": 80,
-      "cy": 80,
-      "r": 59.2,
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          15,
+          80
+        ],
+        [
+          "A",
+          65,
+          65,
+          0,
+          1,
+          0,
+          145,
+          80
+        ],
+        [
+          "A",
+          65,
+          65,
+          0,
+          1,
+          0,
+          15,
+          80
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          21,
+          80
+        ],
+        [
+          "A",
+          59,
+          59,
+          0,
+          1,
+          0,
+          139,
+          80
+        ],
+        [
+          "A",
+          59,
+          59,
+          0,
+          1,
+          0,
+          21,
+          80
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
       "fill": "textColor",
-      "opacity": 0.33
+      "opacity": 0.48
     },
     {
       "kind": "circle",
