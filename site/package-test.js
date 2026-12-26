@@ -1,3 +1,4 @@
+import { reviewedOutlines } from "../tools/package/glyphs.js";
 // Exercise the sibling package task's isolated probes. Never read staged art
 // or use the fixture to satisfy package, gallery or deployment admission.
 import { buildSync } from "esbuild";
@@ -129,6 +130,21 @@ try {
   }, sample);
   assert.equal(edits, 25);
   console.log("Browser edited text clip comparisons", edits);
+  const faces = structuredClone(sample);
+  const values = ["sans-serif", "serif", "monospace"];
+  faces.subject.parameters.fontFamily = {
+    type: "enum",
+    values,
+    default: "sans-serif",
+  };
+  faces.cell.nodes.find((n) => n.kind === "text").fontFamily = "fontFamily";
+  faces.outlines = reviewedOutlines(faces.subject, geometry(faces));
+  const projected = values.map((fontFamily) =>
+    toSVG(faces, { parameters: { fontFamily } }),
+  );
+  const masks = projected.map(pixels);
+  for (const [i, mask] of masks.entries())
+    assert(!masks.slice(0, i).some((other) => mask.equals(other)));
   const result = await p.evaluate((rows) => {
     CanvasRenderingContext2D.prototype.measureText = () => {
       throw Error("Unexpected live text measurement");
@@ -142,6 +158,18 @@ try {
     checks.map(({ leaf, theme, mode }) => toSVG(leaf, { theme, mode })),
   );
   console.log("Browser and Node default SVG bytes match", result.length);
+  const replay = await p.evaluate(
+    ({ leaf, values }) =>
+      values.map((fontFamily) =>
+        window.pkg.toSVG(leaf, { parameters: { fontFamily } }),
+      ),
+    { leaf: faces, values },
+  );
+  assert.deepEqual(replay, projected);
+  console.log(
+    "Distinct Noto face rasters replay without browser fonts",
+    replay.length,
+  );
 } finally {
   await browser.close();
 }

@@ -100,3 +100,15 @@ export function layout(n, [x, y, w, h], measure) {
   }
   return best;
 }
+
+// In Resvg 2.6.2 the three generic names can all resolve to the default.
+// These are the family names embedded in Debian's two Noto CJK collections.
+export function pinnedFace(name) {
+  const family = {
+    "sans-serif": "Noto Sans CJK JP",
+    serif: "Noto Serif CJK JP",
+    monospace: "Noto Sans Mono CJK JP",
+  };
+  if (!Object.hasOwn(family, name)) throw new TypeError("Unknown font family");
+  return family[name];
+}

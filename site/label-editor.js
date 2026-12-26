@@ -15,6 +15,21 @@ export function labelEditor(box, leaf, parameters, t, changed) {
   const message = document.createElement("small");
   message.setAttribute("role", "alert");
   for (const [name, spec] of Object.entries(leaf.subject.parameters)) {
+    if (name === "fontFamily" && spec.type === "enum") {
+      const field = document.createElement("label");
+      field.textContent = t("Font", "フォント");
+      const select = document.createElement("select");
+      select.name = name;
+      for (const value of spec.values) select.add(new Option(value, value));
+      select.value = parameters[name] ?? spec.default;
+      select.onchange = () => {
+        parameters[name] = select.value;
+        changed();
+      };
+      field.append(select);
+      panel.append(field);
+      continue;
+    }
     if (spec.type !== "text") continue;
     const field = document.createElement("label");
     field.textContent = name;

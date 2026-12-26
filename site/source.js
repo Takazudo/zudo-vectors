@@ -1,3 +1,4 @@
+import { reviewedOutlines } from "../tools/package/glyphs.js";
 import { readFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
@@ -101,7 +102,7 @@ export async function catalog(fixture) {
             drawing.editable = {
               subject: { ...subject, width, height },
               cell: { ...cell, transform: drawing.matrix },
-              outlines: [],
+              outlines: reviewedOutlines(subject, example),
             };
           }
           return [id, drawing];

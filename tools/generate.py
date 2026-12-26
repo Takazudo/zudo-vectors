@@ -31,7 +31,7 @@ def scenes():
     source = (TOOLS / 'review/render.js').read_text().split('// A transformed stroke')[0]
     source = source.replace('../contract/geometry.js', './geometry.js')
     layout = (TOOLS / 'review/layout.js').read_text()
-    source = source.replace('import { layout } from "./layout.js";', layout)
+    source = source.replace('import { layout, pinnedFace } from "./layout.js";', layout)
     palette = source[source.index('const darkColors'):source.index('const bare')]
     wrap = source[source.index('const wrap'):source.index('const metrics')]
     scene = source[source.index('export function scene'):]

@@ -1,4 +1,4 @@
-import { layout } from "./layout.js";
+import { layout, pinnedFace } from "./layout.js";
 import { Resvg } from "@resvg/resvg-js";
 import { escapeXML, requireValue as check } from "../contract/geometry.js";
 import { existsSync } from "node:fs";
@@ -31,7 +31,7 @@ const wrap = (w, h, body) =>
 const metrics = new Map();
 let cachedBytes = 0;
 function shape(n, text) {
-  const glyphs = `<text font-size="${n.fontSize}" font-family="${n.fontFamily ?? "sans-serif"}" xml:space="preserve">${escapeXML(text)}</text>`;
+  const glyphs = `<text font-size="${n.fontSize}" font-family="${n.fontFamily ? pinnedFace(n.fontFamily) : "sans-serif"}" xml:space="preserve">${escapeXML(text)}</text>`;
   if (!metrics.has(glyphs)) {
     check(
       fonts.fontFiles.every((f) => existsSync(f)),

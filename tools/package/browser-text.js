@@ -3,7 +3,9 @@
 function measure(n, r, paint) {
   const box = r.regions[n.region].box;
   const [x, y, w, h] = box;
-  const font = n.fontFamily ?? "sans-serif";
+  const font = n.fontFamily
+    ? pinnedFace(n.fontFamily) + ", " + n.fontFamily
+    : "sans-serif";
   const ctx = document.createElement("canvas").getContext("2d");
   ctx.font = n.fontSize + "px " + font;
   const measureInk = (text) => {
