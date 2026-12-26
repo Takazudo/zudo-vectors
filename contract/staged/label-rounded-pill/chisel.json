@@ -1,0 +1,245 @@
+{
+  "id": "label-rounded-pill",
+  "family": "chisel",
+  "author": "OpenAI Codex",
+  "origin": "Original vector drawing for zudo-vectors V001, Dotted label — faceted aperture. Drawn from the assigned composition without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "stock": {
+      "input": "bg"
+    },
+    "dot": {
+      "input": "dotColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      60.0,
+      18.0
+    ]
+  },
+  "regions": {
+    "type": {
+      "kind": "text",
+      "box": [
+        {
+          "input": "showDot",
+          "cases": [
+            17,
+            29
+          ]
+        },
+        6,
+        {
+          "input": "showDot",
+          "cases": [
+            86,
+            74
+          ]
+        },
+        24
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          11,
+          1
+        ],
+        [
+          "L",
+          109,
+          1
+        ],
+        [
+          "L",
+          119,
+          11
+        ],
+        [
+          "L",
+          119,
+          25
+        ],
+        [
+          "L",
+          109,
+          35
+        ],
+        [
+          "L",
+          11,
+          35
+        ],
+        [
+          "L",
+          1,
+          25
+        ],
+        [
+          "L",
+          1,
+          11
+        ],
+        [
+          "L",
+          11,
+          1
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "stock",
+      "opacity": 0.26,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          11,
+          1
+        ],
+        [
+          "L",
+          109,
+          1
+        ],
+        [
+          "L",
+          119,
+          11
+        ],
+        [
+          "L",
+          119,
+          25
+        ],
+        [
+          "L",
+          109,
+          35
+        ],
+        [
+          "L",
+          11,
+          35
+        ],
+        [
+          "L",
+          1,
+          25
+        ],
+        [
+          "L",
+          1,
+          11
+        ],
+        [
+          "L",
+          11,
+          1
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          16,
+          4
+        ],
+        [
+          "L",
+          104,
+          4
+        ],
+        [
+          "L",
+          111.5,
+          18.0
+        ],
+        [
+          "L",
+          104,
+          32
+        ],
+        [
+          "L",
+          16,
+          32
+        ],
+        [
+          "L",
+          8.5,
+          18.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          16,
+          18.0
+        ],
+        [
+          "A",
+          4,
+          4,
+          0,
+          1,
+          1,
+          24,
+          18.0
+        ],
+        [
+          "A",
+          4,
+          4,
+          0,
+          1,
+          1,
+          16,
+          18.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "dot",
+      "opacity": 1,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "showDot",
+        "equals": true
+      }
+    },
+    {
+      "kind": "text",
+      "fill": "ink",
+      "region": "type",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      }
+    }
+  ]
+}

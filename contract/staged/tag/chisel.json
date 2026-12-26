@@ -1,0 +1,252 @@
+{
+  "id": "tag",
+  "family": "chisel",
+  "author": "OpenAI Codex",
+  "origin": "Original vector drawing for zudo-vectors V001, Hanging tag — faceted aperture. Drawn from the assigned composition without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "fg"
+    },
+    "stock": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      70.0,
+      24.0
+    ]
+  },
+  "regions": {
+    "punch": {
+      "kind": "negative",
+      "box": [
+        11,
+        22.0,
+        4,
+        4
+      ]
+    },
+    "type": {
+      "kind": "text",
+      "box": [
+        34,
+        8,
+        96,
+        32
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          0,
+          16.0
+        ],
+        [
+          "L",
+          21,
+          0
+        ],
+        [
+          "L",
+          140,
+          0
+        ],
+        [
+          "L",
+          140,
+          38
+        ],
+        [
+          "L",
+          130,
+          48
+        ],
+        [
+          "L",
+          14,
+          48
+        ],
+        [
+          "L",
+          0,
+          33
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          11,
+          19.0
+        ],
+        [
+          "L",
+          15,
+          19.0
+        ],
+        [
+          "L",
+          18,
+          22.0
+        ],
+        [
+          "L",
+          18,
+          26.0
+        ],
+        [
+          "L",
+          15,
+          29.0
+        ],
+        [
+          "L",
+          11,
+          29.0
+        ],
+        [
+          "L",
+          8,
+          26.0
+        ],
+        [
+          "L",
+          8,
+          22.0
+        ],
+        [
+          "L",
+          11,
+          19.0
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          36,
+          4
+        ],
+        [
+          "L",
+          128,
+          4
+        ],
+        [
+          "L",
+          135,
+          11
+        ],
+        [
+          "L",
+          135,
+          36
+        ],
+        [
+          "L",
+          128,
+          43
+        ],
+        [
+          "L",
+          36,
+          43
+        ],
+        [
+          "L",
+          29,
+          36
+        ],
+        [
+          "L",
+          29,
+          11
+        ],
+        [
+          "L",
+          36,
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          36,
+          4
+        ],
+        [
+          "L",
+          128,
+          4
+        ],
+        [
+          "L",
+          135,
+          11
+        ],
+        [
+          "L",
+          135,
+          36
+        ],
+        [
+          "L",
+          128,
+          43
+        ],
+        [
+          "L",
+          36,
+          43
+        ],
+        [
+          "L",
+          29,
+          36
+        ],
+        [
+          "L",
+          29,
+          11
+        ],
+        [
+          "L",
+          36,
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "stock",
+      "opacity": 0.26,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "fill": "ink",
+      "region": "type",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      }
+    }
+  ]
+}

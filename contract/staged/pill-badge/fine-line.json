@@ -1,0 +1,210 @@
+{
+  "id": "pill-badge",
+  "family": "fine-line",
+  "author": "OpenAI Codex",
+  "origin": "Original vector drawing for zudo-vectors V001, Capsule badge — broken hairline contour. Drawn from the assigned composition without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "fg"
+    },
+    "stock": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      36.0,
+      12.0
+    ]
+  },
+  "regions": {
+    "type": {
+      "kind": "text",
+      "box": [
+        11,
+        4,
+        50,
+        16
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          12,
+          2
+        ],
+        [
+          "L",
+          60,
+          2
+        ],
+        [
+          "A",
+          10,
+          10,
+          0,
+          0,
+          1,
+          70,
+          12
+        ],
+        [
+          "L",
+          70,
+          12
+        ],
+        [
+          "A",
+          10,
+          10,
+          0,
+          0,
+          1,
+          60,
+          22
+        ],
+        [
+          "L",
+          12,
+          22
+        ],
+        [
+          "A",
+          10,
+          10,
+          0,
+          0,
+          1,
+          2,
+          12
+        ],
+        [
+          "L",
+          2,
+          12
+        ],
+        [
+          "A",
+          10,
+          10,
+          0,
+          0,
+          1,
+          12,
+          2
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "stock",
+      "opacity": 0.26,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          20,
+          2
+        ],
+        [
+          "L",
+          60,
+          2
+        ],
+        [
+          "A",
+          10,
+          10,
+          0,
+          0,
+          1,
+          70,
+          12
+        ],
+        [
+          "L",
+          70,
+          12
+        ],
+        [
+          "A",
+          10,
+          10,
+          0,
+          0,
+          1,
+          60,
+          22
+        ],
+        [
+          "L",
+          52,
+          22
+        ],
+        [
+          "M",
+          48,
+          22
+        ],
+        [
+          "L",
+          12,
+          22
+        ],
+        [
+          "A",
+          10,
+          10,
+          0,
+          0,
+          1,
+          2,
+          12
+        ],
+        [
+          "L",
+          2,
+          12
+        ],
+        [
+          "A",
+          10,
+          10,
+          0,
+          0,
+          1,
+          12,
+          2
+        ],
+        [
+          "L",
+          16,
+          2
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 1.5,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "text",
+      "fill": "ink",
+      "region": "type",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      }
+    }
+  ]
+}

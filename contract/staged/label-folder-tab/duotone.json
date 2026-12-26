@@ -1,0 +1,302 @@
+{
+  "id": "label-folder-tab",
+  "family": "duotone",
+  "author": "OpenAI Codex",
+  "origin": "Original vector drawing for zudo-vectors V001, Folder tab — offset depth planes. Drawn from the assigned composition without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "stock": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      70.0,
+      22.0
+    ]
+  },
+  "regions": {
+    "type": {
+      "kind": "text",
+      "box": [
+        35,
+        6,
+        70,
+        24
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          7,
+          32
+        ],
+        [
+          "L",
+          133,
+          32
+        ],
+        [
+          "A",
+          3,
+          3,
+          0,
+          0,
+          1,
+          136,
+          35
+        ],
+        [
+          "L",
+          136,
+          41
+        ],
+        [
+          "A",
+          3,
+          3,
+          0,
+          0,
+          1,
+          133,
+          44
+        ],
+        [
+          "L",
+          7,
+          44
+        ],
+        [
+          "A",
+          3,
+          3,
+          0,
+          0,
+          1,
+          4,
+          41
+        ],
+        [
+          "L",
+          4,
+          35
+        ],
+        [
+          "A",
+          3,
+          3,
+          0,
+          0,
+          1,
+          7,
+          32
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.42,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          0,
+          44
+        ],
+        [
+          "L",
+          0,
+          34
+        ],
+        [
+          "L",
+          6,
+          34
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": 0.62,
+            "offset": 6
+          },
+          1
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": -0.62,
+            "offset": 134
+          },
+          1
+        ],
+        [
+          "L",
+          134,
+          34
+        ],
+        [
+          "L",
+          140,
+          34
+        ],
+        [
+          "L",
+          140,
+          44
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "stock",
+      "opacity": 0.26,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          0,
+          36
+        ],
+        [
+          "L",
+          6,
+          34
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": 0.62,
+            "offset": 6
+          },
+          1
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": -0.62,
+            "offset": 134
+          },
+          1
+        ],
+        [
+          "L",
+          134,
+          34
+        ],
+        [
+          "L",
+          140,
+          36
+        ],
+        [
+          "L",
+          0,
+          36
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          36,
+          4
+        ],
+        [
+          "L",
+          104,
+          4
+        ],
+        [
+          "A",
+          4,
+          4,
+          0,
+          0,
+          1,
+          108,
+          8
+        ],
+        [
+          "L",
+          108,
+          29
+        ],
+        [
+          "A",
+          4,
+          4,
+          0,
+          0,
+          1,
+          104,
+          33
+        ],
+        [
+          "L",
+          36,
+          33
+        ],
+        [
+          "A",
+          4,
+          4,
+          0,
+          0,
+          1,
+          32,
+          29
+        ],
+        [
+          "L",
+          32,
+          8
+        ],
+        [
+          "A",
+          4,
+          4,
+          0,
+          0,
+          1,
+          36,
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "fill": "ink",
+      "region": "type",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      }
+    }
+  ]
+}

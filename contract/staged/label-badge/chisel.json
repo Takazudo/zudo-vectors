@@ -1,0 +1,190 @@
+{
+  "id": "label-badge",
+  "family": "chisel",
+  "author": "OpenAI Codex",
+  "origin": "Original vector drawing for zudo-vectors V001, Status patch — faceted aperture. Drawn from the assigned composition without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "fg"
+    },
+    "stock": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      40.0,
+      14.0
+    ]
+  },
+  "regions": {
+    "type": {
+      "kind": "text",
+      "box": [
+        10,
+        5,
+        60,
+        18
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          7,
+          1
+        ],
+        [
+          "L",
+          73,
+          1
+        ],
+        [
+          "L",
+          79,
+          7
+        ],
+        [
+          "L",
+          79,
+          21
+        ],
+        [
+          "L",
+          73,
+          27
+        ],
+        [
+          "L",
+          7,
+          27
+        ],
+        [
+          "L",
+          1,
+          21
+        ],
+        [
+          "L",
+          1,
+          7
+        ],
+        [
+          "L",
+          7,
+          1
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "stock",
+      "opacity": 0.26,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          7,
+          1
+        ],
+        [
+          "L",
+          73,
+          1
+        ],
+        [
+          "L",
+          79,
+          7
+        ],
+        [
+          "L",
+          79,
+          21
+        ],
+        [
+          "L",
+          73,
+          27
+        ],
+        [
+          "L",
+          7,
+          27
+        ],
+        [
+          "L",
+          1,
+          21
+        ],
+        [
+          "L",
+          1,
+          7
+        ],
+        [
+          "L",
+          7,
+          1
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          9,
+          3
+        ],
+        [
+          "L",
+          71,
+          3
+        ],
+        [
+          "L",
+          75.0,
+          14.0
+        ],
+        [
+          "L",
+          71,
+          25
+        ],
+        [
+          "L",
+          9,
+          25
+        ],
+        [
+          "L",
+          5.0,
+          14.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "fill": "ink",
+      "region": "type",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      }
+    }
+  ]
+}

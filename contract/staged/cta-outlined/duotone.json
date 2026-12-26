@@ -1,0 +1,241 @@
+{
+  "id": "cta-outlined",
+  "family": "duotone",
+  "author": "OpenAI Codex",
+  "origin": "Original vector drawing for zudo-vectors V001, Outlined action button — offset depth planes. Drawn from the assigned composition without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "stock": {
+      "input": "borderColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      110.0,
+      28.0
+    ]
+  },
+  "regions": {
+    "type": {
+      "kind": "text",
+      "box": [
+        25,
+        12,
+        170,
+        32
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          211,
+          12
+        ],
+        [
+          "L",
+          220,
+          12
+        ],
+        [
+          "L",
+          220,
+          56
+        ],
+        [
+          "L",
+          14,
+          56
+        ],
+        [
+          "L",
+          14,
+          49
+        ],
+        [
+          "L",
+          211,
+          49
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "stock",
+      "opacity": 0.4,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          3,
+          19
+        ],
+        [
+          "L",
+          8,
+          19
+        ],
+        [
+          "A",
+          3,
+          3,
+          0,
+          0,
+          1,
+          11,
+          22
+        ],
+        [
+          "L",
+          11,
+          34
+        ],
+        [
+          "A",
+          3,
+          3,
+          0,
+          0,
+          1,
+          8,
+          37
+        ],
+        [
+          "L",
+          3,
+          37
+        ],
+        [
+          "A",
+          3,
+          3,
+          0,
+          0,
+          1,
+          0,
+          34
+        ],
+        [
+          "L",
+          0,
+          22
+        ],
+        [
+          "A",
+          3,
+          3,
+          0,
+          0,
+          1,
+          3,
+          19
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "stock",
+      "opacity": 1,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          11,
+          5
+        ],
+        [
+          "L",
+          204,
+          5
+        ],
+        [
+          "A",
+          6,
+          6,
+          0,
+          0,
+          1,
+          210,
+          11
+        ],
+        [
+          "L",
+          210,
+          42
+        ],
+        [
+          "A",
+          6,
+          6,
+          0,
+          0,
+          1,
+          204,
+          48
+        ],
+        [
+          "L",
+          11,
+          48
+        ],
+        [
+          "A",
+          6,
+          6,
+          0,
+          0,
+          1,
+          5,
+          42
+        ],
+        [
+          "L",
+          5,
+          11
+        ],
+        [
+          "A",
+          6,
+          6,
+          0,
+          0,
+          1,
+          11,
+          5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "stock",
+      "strokeWidth": {
+        "input": "borderWidth"
+      },
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "text",
+      "fill": "ink",
+      "region": "type",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      }
+    }
+  ]
+}
