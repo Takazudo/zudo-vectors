@@ -48,10 +48,334 @@
   },
   "nodes": [
     {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          0,
+          {
+            "input": "height",
+            "scale": 0.38,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          16,
+          {
+            "input": "height",
+            "scale": 0.13,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          16,
+          {
+            "input": "height",
+            "scale": 0.88,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          0,
+          {
+            "input": "height",
+            "scale": 0.62,
+            "offset": 0
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.95
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          0,
+          {
+            "input": "height",
+            "scale": 0.62,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          15,
+          {
+            "input": "height",
+            "scale": 0.42,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          16,
+          {
+            "input": "height",
+            "scale": 0.88,
+            "offset": 0
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.74
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          11,
+          {
+            "input": "height",
+            "scale": 0.24,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          20,
+          0
+        ],
+        [
+          "L",
+          20,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          11,
+          {
+            "input": "height",
+            "scale": 0.79,
+            "offset": 0
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.92
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          11,
+          {
+            "input": "height",
+            "scale": 0.79,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          20,
+          {
+            "input": "height",
+            "scale": 0.66,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          20,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": 0
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.6
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          300,
+          {
+            "input": "height",
+            "scale": 0.38,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          284,
+          {
+            "input": "height",
+            "scale": 0.13,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          284,
+          {
+            "input": "height",
+            "scale": 0.88,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          300,
+          {
+            "input": "height",
+            "scale": 0.62,
+            "offset": 0
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.95
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          300,
+          {
+            "input": "height",
+            "scale": 0.62,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          285,
+          {
+            "input": "height",
+            "scale": 0.42,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          284,
+          {
+            "input": "height",
+            "scale": 0.88,
+            "offset": 0
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.74
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          289,
+          {
+            "input": "height",
+            "scale": 0.24,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          280,
+          0
+        ],
+        [
+          "L",
+          280,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          289,
+          {
+            "input": "height",
+            "scale": 0.79,
+            "offset": 0
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.92
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          289,
+          {
+            "input": "height",
+            "scale": 0.79,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          280,
+          {
+            "input": "height",
+            "scale": 0.66,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          280,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": 0
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.6
+    },
+    {
       "kind": "rect",
-      "x": 0,
+      "x": 15,
       "y": 0,
-      "width": 300,
+      "width": 270,
       "height": {
         "input": "height",
         "scale": 1,
@@ -67,9 +391,9 @@
     },
     {
       "kind": "rect",
-      "x": 0,
+      "x": 15,
       "y": 0,
-      "width": 300,
+      "width": 270,
       "height": {
         "input": "height",
         "scale": 1,
@@ -82,156 +406,6 @@
       },
       "fill": "base",
       "opacity": 0.48
-    },
-    {
-      "kind": "path",
-      "d": [
-        [
-          "M",
-          0,
-          0
-        ],
-        [
-          "L",
-          20,
-          0
-        ],
-        [
-          "L",
-          8,
-          {
-            "input": "height",
-            "scale": 1,
-            "offset": 0
-          }
-        ],
-        [
-          "L",
-          0,
-          {
-            "input": "height",
-            "scale": 1,
-            "offset": 0
-          }
-        ],
-        [
-          "Z"
-        ]
-      ],
-      "fill": "ink",
-      "opacity": 1,
-      "fillRule": "evenodd"
-    },
-    {
-      "kind": "path",
-      "d": [
-        [
-          "M",
-          20,
-          0
-        ],
-        [
-          "L",
-          18,
-          {
-            "input": "height",
-            "scale": 1,
-            "offset": 0
-          }
-        ],
-        [
-          "L",
-          8,
-          {
-            "input": "height",
-            "scale": 1,
-            "offset": 0
-          }
-        ],
-        [
-          "Z"
-        ]
-      ],
-      "fill": "side",
-      "opacity": 0.76,
-      "fillRule": "evenodd"
-    },
-    {
-      "kind": "path",
-      "d": [
-        [
-          "M",
-          8,
-          {
-            "input": "height",
-            "scale": 1,
-            "offset": 0
-          }
-        ],
-        [
-          "L",
-          18,
-          {
-            "input": "height",
-            "scale": 1,
-            "offset": -6
-          }
-        ],
-        [
-          "L",
-          18,
-          {
-            "input": "height",
-            "scale": 1,
-            "offset": 0
-          }
-        ],
-        [
-          "Z"
-        ]
-      ],
-      "fill": "ink",
-      "opacity": 0.54,
-      "fillRule": "evenodd"
-    },
-    {
-      "kind": "path",
-      "d": [
-        [
-          "M",
-          280,
-          0
-        ],
-        [
-          "L",
-          300,
-          0
-        ],
-        [
-          "L",
-          300,
-          {
-            "input": "height",
-            "scale": 1,
-            "offset": 0
-          }
-        ],
-        [
-          "L",
-          291,
-          {
-            "input": "height",
-            "scale": 1,
-            "offset": 0
-          }
-        ],
-        [
-          "Z"
-        ]
-      ],
-      "fill": "side",
-      "opacity": 0.85,
-      "fillRule": "evenodd"
     },
     {
       "kind": "text",
