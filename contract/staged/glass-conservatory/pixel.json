@@ -5,6 +5,7 @@
   "origin": "Original pixel vector composition from batch 14 brief: Glazed gable with fanlight and broad interior foliage. Six-unit tiled stair contours.",
   "license": "MIT",
   "palette": {
+    "tide": "#167462",
     "dusk": "#6649ac",
     "ink": "#332e28",
     "sun": "#946207"
@@ -21,6 +22,37 @@
   },
   "regions": {},
   "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          468,
+          264
+        ],
+        [
+          "L",
+          18,
+          264
+        ],
+        [
+          "L",
+          18,
+          276
+        ],
+        [
+          "L",
+          468,
+          276
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "tide",
+      "opacity": 0.72
+    },
     {
       "kind": "path",
       "d": [

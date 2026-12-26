@@ -1707,6 +1707,37 @@
       "fillRule": "evenodd",
       "fill": "ink",
       "opacity": 0.98
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          120,
+          126
+        ],
+        [
+          "L",
+          306,
+          126
+        ],
+        [
+          "L",
+          306,
+          114
+        ],
+        [
+          "L",
+          120,
+          114
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "ink",
+      "opacity": 0.98
     }
   ]
 }

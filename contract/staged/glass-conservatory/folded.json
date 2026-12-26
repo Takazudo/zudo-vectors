@@ -5,9 +5,9 @@
   "origin": "Original folded vector composition from batch 14 brief: Glazed gable with fanlight and broad interior foliage. Paper returns and narrow valley folds.",
   "license": "MIT",
   "palette": {
-    "shadow": "#332e28",
     "front": "#167462",
     "return": "#196fa1",
+    "shadow": "#332e28",
     "crease": "#946207"
   },
   "anchors": {
@@ -22,6 +22,130 @@
   },
   "regions": {},
   "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          392.85,
+          118.9
+        ],
+        [
+          "L",
+          460.75,
+          118.9
+        ],
+        [
+          "L",
+          358.9,
+          31.9
+        ],
+        [
+          "L",
+          218.25,
+          31.9
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "front",
+      "opacity": 0.82
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          218.25,
+          31.9
+        ],
+        [
+          "L",
+          460.75,
+          118.9
+        ],
+        [
+          "L",
+          358.9,
+          31.9
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "return",
+      "opacity": 0.54
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          460.75,
+          118.9
+        ],
+        [
+          "L",
+          430.19,
+          92.8
+        ],
+        [
+          "L",
+          218.25,
+          31.9
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "shadow",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          457.21,
+          118.9
+        ],
+        [
+          "L",
+          460.75,
+          118.9
+        ],
+        [
+          "L",
+          458.19,
+          116.71
+        ],
+        [
+          "L",
+          221.79,
+          31.9
+        ],
+        [
+          "L",
+          218.25,
+          31.9
+        ],
+        [
+          "L",
+          227.34,
+          36.43
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "crease",
+      "opacity": 1
+    },
     {
       "kind": "path",
       "d": [
