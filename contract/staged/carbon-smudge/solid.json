@@ -1,0 +1,206 @@
+{
+  "id": "carbon-smudge",
+  "family": "solid",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V039 solid drawing of Carbon transfer smudge from the batch 20 written brief, constructed with vector primitives.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "press": [
+      120.4,
+      130.2
+    ],
+    "drag": [
+      404.2,
+      79.8
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          51,
+          130
+        ],
+        [
+          "A",
+          69,
+          69,
+          0,
+          1,
+          0,
+          189,
+          130
+        ],
+        [
+          "A",
+          69,
+          69,
+          0,
+          1,
+          0,
+          51,
+          130
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          94,
+          135
+        ],
+        [
+          "A",
+          18,
+          18,
+          0,
+          1,
+          0,
+          130,
+          135
+        ],
+        [
+          "A",
+          18,
+          18,
+          0,
+          1,
+          0,
+          94,
+          135
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          150,
+          78
+        ],
+        [
+          "L",
+          317,
+          45.32
+        ],
+        [
+          "L",
+          295,
+          54.32
+        ],
+        [
+          "L",
+          150,
+          97
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          150,
+          102
+        ],
+        [
+          "L",
+          319,
+          68.94
+        ],
+        [
+          "L",
+          297,
+          77.94
+        ],
+        [
+          "L",
+          150,
+          121
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          150,
+          126
+        ],
+        [
+          "L",
+          404,
+          76.79
+        ],
+        [
+          "L",
+          382,
+          85.79
+        ],
+        [
+          "L",
+          150,
+          145
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          150,
+          150
+        ],
+        [
+          "L",
+          345,
+          112.0
+        ],
+        [
+          "L",
+          323,
+          121.0
+        ],
+        [
+          "L",
+          150,
+          169
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "id": "carbon-smudge",
+  "family": "rounded",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V039 rounded drawing of Carbon transfer smudge from the batch 20 written brief, constructed with vector primitives.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "press": [
+      120.4,
+      130.2
+    ],
+    "drag": [
+      404.2,
+      79.8
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          142.2,
+          100.4
+        ],
+        [
+          "A",
+          37,
+          37,
+          0,
+          1,
+          0,
+          149.6,
+          152.2
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 14,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          157.8,
+          79.6
+        ],
+        [
+          "A",
+          63,
+          63,
+          0,
+          1,
+          0,
+          170.4,
+          167.8
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 14,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          145,
+          78
+        ],
+        [
+          "L",
+          372,
+          34.87
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 12,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          145,
+          98
+        ],
+        [
+          "L",
+          373,
+          54.68
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 12,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          145,
+          118
+        ],
+        [
+          "L",
+          404,
+          68.79
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 12,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          145,
+          138
+        ],
+        [
+          "L",
+          308,
+          107.03
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 12,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          145,
+          158
+        ],
+        [
+          "L",
+          404,
+          108.79
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 12,
+      "linejoin": "round",
+      "linecap": "round"
+    }
+  ]
+}
