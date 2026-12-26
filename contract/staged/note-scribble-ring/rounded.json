@@ -1,0 +1,1362 @@
+{
+  "id": "note-scribble-ring",
+  "family": "rounded",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original rounded vector construction for note-scribble-ring from batch 08 composition brief, V015.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "anchors": {
+    "top-center": [
+      100,
+      {
+        "input": "jitter",
+        "offset": 16,
+        "scale": 0.42
+      }
+    ]
+  },
+  "regions": {
+    "window": {
+      "kind": "inner",
+      "box": [
+        66,
+        57,
+        68,
+        26
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "jitter",
+            "offset": 100.0,
+            "scale": 0.34
+          },
+          {
+            "input": "jitter",
+            "offset": 16.0,
+            "scale": 0.0
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 109.15,
+            "scale": 0.314
+          },
+          {
+            "input": "jitter",
+            "offset": 16.09,
+            "scale": 0.256
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 118.22,
+            "scale": 0.24
+          },
+          {
+            "input": "jitter",
+            "offset": 17.1,
+            "scale": 0.406
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 127.14,
+            "scale": 0.13
+          },
+          {
+            "input": "jitter",
+            "offset": 19.01,
+            "scale": 0.388
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 135.8,
+            "scale": 0.0
+          },
+          {
+            "input": "jitter",
+            "offset": 21.8,
+            "scale": 0.21
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 144.12,
+            "scale": -0.13
+          },
+          {
+            "input": "jitter",
+            "offset": 25.41,
+            "scale": -0.055
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 151.98,
+            "scale": -0.24
+          },
+          {
+            "input": "jitter",
+            "offset": 29.79,
+            "scale": -0.297
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 159.26,
+            "scale": -0.314
+          },
+          {
+            "input": "jitter",
+            "offset": 34.85,
+            "scale": -0.416
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 165.82,
+            "scale": -0.34
+          },
+          {
+            "input": "jitter",
+            "offset": 40.51,
+            "scale": -0.364
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 171.52,
+            "scale": -0.314
+          },
+          {
+            "input": "jitter",
+            "offset": 46.68,
+            "scale": -0.161
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 176.21,
+            "scale": -0.24
+          },
+          {
+            "input": "jitter",
+            "offset": 53.25,
+            "scale": 0.109
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 179.75,
+            "scale": -0.13
+          },
+          {
+            "input": "jitter",
+            "offset": 60.11,
+            "scale": 0.333
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 182.0,
+            "scale": 0.0
+          },
+          {
+            "input": "jitter",
+            "offset": 67.13,
+            "scale": 0.42
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 182.85,
+            "scale": 0.13
+          },
+          {
+            "input": "jitter",
+            "offset": 74.2,
+            "scale": 0.333
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 182.21,
+            "scale": 0.24
+          },
+          {
+            "input": "jitter",
+            "offset": 81.2,
+            "scale": 0.109
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 180.0,
+            "scale": 0.314
+          },
+          {
+            "input": "jitter",
+            "offset": 88.01,
+            "scale": -0.161
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 176.21,
+            "scale": 0.34
+          },
+          {
+            "input": "jitter",
+            "offset": 94.51,
+            "scale": -0.364
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 170.85,
+            "scale": 0.314
+          },
+          {
+            "input": "jitter",
+            "offset": 100.6,
+            "scale": -0.416
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 163.98,
+            "scale": 0.24
+          },
+          {
+            "input": "jitter",
+            "offset": 106.15,
+            "scale": -0.297
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 155.71,
+            "scale": 0.13
+          },
+          {
+            "input": "jitter",
+            "offset": 111.09,
+            "scale": -0.055
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 146.2,
+            "scale": -0.0
+          },
+          {
+            "input": "jitter",
+            "offset": 115.33,
+            "scale": 0.21
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 135.62,
+            "scale": -0.13
+          },
+          {
+            "input": "jitter",
+            "offset": 118.79,
+            "scale": 0.388
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 124.22,
+            "scale": -0.24
+          },
+          {
+            "input": "jitter",
+            "offset": 121.42,
+            "scale": 0.406
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 112.26,
+            "scale": -0.314
+          },
+          {
+            "input": "jitter",
+            "offset": 123.16,
+            "scale": 0.256
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 100.0,
+            "scale": -0.34
+          },
+          {
+            "input": "jitter",
+            "offset": 124.0,
+            "scale": 0.0
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 87.74,
+            "scale": -0.314
+          },
+          {
+            "input": "jitter",
+            "offset": 123.91,
+            "scale": -0.256
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 75.78,
+            "scale": -0.24
+          },
+          {
+            "input": "jitter",
+            "offset": 122.9,
+            "scale": -0.406
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 64.38,
+            "scale": -0.13
+          },
+          {
+            "input": "jitter",
+            "offset": 120.99,
+            "scale": -0.388
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 53.8,
+            "scale": -0.0
+          },
+          {
+            "input": "jitter",
+            "offset": 118.2,
+            "scale": -0.21
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 44.29,
+            "scale": 0.13
+          },
+          {
+            "input": "jitter",
+            "offset": 114.59,
+            "scale": 0.055
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 36.02,
+            "scale": 0.24
+          },
+          {
+            "input": "jitter",
+            "offset": 110.21,
+            "scale": 0.297
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 29.15,
+            "scale": 0.314
+          },
+          {
+            "input": "jitter",
+            "offset": 105.15,
+            "scale": 0.416
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 23.79,
+            "scale": 0.34
+          },
+          {
+            "input": "jitter",
+            "offset": 99.49,
+            "scale": 0.364
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 20.0,
+            "scale": 0.314
+          },
+          {
+            "input": "jitter",
+            "offset": 93.32,
+            "scale": 0.161
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 17.79,
+            "scale": 0.24
+          },
+          {
+            "input": "jitter",
+            "offset": 86.75,
+            "scale": -0.109
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 17.15,
+            "scale": 0.13
+          },
+          {
+            "input": "jitter",
+            "offset": 79.89,
+            "scale": -0.333
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 18.0,
+            "scale": 0.0
+          },
+          {
+            "input": "jitter",
+            "offset": 72.87,
+            "scale": -0.42
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 20.25,
+            "scale": -0.13
+          },
+          {
+            "input": "jitter",
+            "offset": 65.8,
+            "scale": -0.333
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 23.79,
+            "scale": -0.24
+          },
+          {
+            "input": "jitter",
+            "offset": 58.8,
+            "scale": -0.109
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 28.48,
+            "scale": -0.314
+          },
+          {
+            "input": "jitter",
+            "offset": 51.99,
+            "scale": 0.161
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 34.18,
+            "scale": -0.34
+          },
+          {
+            "input": "jitter",
+            "offset": 45.49,
+            "scale": 0.364
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 40.74,
+            "scale": -0.314
+          },
+          {
+            "input": "jitter",
+            "offset": 39.4,
+            "scale": 0.416
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 48.02,
+            "scale": -0.24
+          },
+          {
+            "input": "jitter",
+            "offset": 33.85,
+            "scale": 0.297
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 55.88,
+            "scale": -0.13
+          },
+          {
+            "input": "jitter",
+            "offset": 28.91,
+            "scale": 0.055
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 64.2,
+            "scale": -0.0
+          },
+          {
+            "input": "jitter",
+            "offset": 24.67,
+            "scale": -0.21
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 72.86,
+            "scale": 0.13
+          },
+          {
+            "input": "jitter",
+            "offset": 21.21,
+            "scale": -0.388
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 81.78,
+            "scale": 0.24
+          },
+          {
+            "input": "jitter",
+            "offset": 18.58,
+            "scale": -0.406
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 90.85,
+            "scale": 0.314
+          },
+          {
+            "input": "jitter",
+            "offset": 16.84,
+            "scale": -0.256
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 100.0,
+            "scale": 0.34
+          },
+          {
+            "input": "jitter",
+            "offset": 16.0,
+            "scale": -0.0
+          }
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "jitter",
+            "offset": 127.73,
+            "scale": -0.2
+          },
+          {
+            "input": "jitter",
+            "offset": 24.07,
+            "scale": 0.059
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 135.21,
+            "scale": -0.29
+          },
+          {
+            "input": "jitter",
+            "offset": 25.36,
+            "scale": -0.206
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 142.43,
+            "scale": -0.336
+          },
+          {
+            "input": "jitter",
+            "offset": 27.42,
+            "scale": -0.386
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 149.28,
+            "scale": -0.331
+          },
+          {
+            "input": "jitter",
+            "offset": 30.21,
+            "scale": -0.407
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 155.67,
+            "scale": -0.275
+          },
+          {
+            "input": "jitter",
+            "offset": 33.68,
+            "scale": -0.259
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 161.46,
+            "scale": -0.177
+          },
+          {
+            "input": "jitter",
+            "offset": 37.77,
+            "scale": -0.004
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 166.54,
+            "scale": -0.053
+          },
+          {
+            "input": "jitter",
+            "offset": 42.41,
+            "scale": 0.252
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 170.76,
+            "scale": 0.08
+          },
+          {
+            "input": "jitter",
+            "offset": 47.52,
+            "scale": 0.405
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 173.98,
+            "scale": 0.2
+          },
+          {
+            "input": "jitter",
+            "offset": 53.02,
+            "scale": 0.39
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 176.09,
+            "scale": 0.29
+          },
+          {
+            "input": "jitter",
+            "offset": 58.81,
+            "scale": 0.214
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 176.95,
+            "scale": 0.336
+          },
+          {
+            "input": "jitter",
+            "offset": 64.79,
+            "scale": -0.05
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 176.48,
+            "scale": 0.331
+          },
+          {
+            "input": "jitter",
+            "offset": 70.86,
+            "scale": -0.294
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 174.62,
+            "scale": 0.275
+          },
+          {
+            "input": "jitter",
+            "offset": 76.91,
+            "scale": -0.416
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 171.33,
+            "scale": 0.177
+          },
+          {
+            "input": "jitter",
+            "offset": 82.85,
+            "scale": -0.366
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 166.62,
+            "scale": 0.053
+          },
+          {
+            "input": "jitter",
+            "offset": 88.57,
+            "scale": -0.165
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 160.54,
+            "scale": -0.08
+          },
+          {
+            "input": "jitter",
+            "offset": 93.97,
+            "scale": 0.104
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 153.18,
+            "scale": -0.2
+          },
+          {
+            "input": "jitter",
+            "offset": 98.95,
+            "scale": 0.33
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 144.7,
+            "scale": -0.29
+          },
+          {
+            "input": "jitter",
+            "offset": 103.45,
+            "scale": 0.42
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 135.25,
+            "scale": -0.336
+          },
+          {
+            "input": "jitter",
+            "offset": 107.37,
+            "scale": 0.336
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 125.05,
+            "scale": -0.331
+          },
+          {
+            "input": "jitter",
+            "offset": 110.65,
+            "scale": 0.113
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 114.34,
+            "scale": -0.275
+          },
+          {
+            "input": "jitter",
+            "offset": 113.24,
+            "scale": -0.157
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 103.39,
+            "scale": -0.177
+          },
+          {
+            "input": "jitter",
+            "offset": 115.08,
+            "scale": -0.361
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 92.44,
+            "scale": -0.053
+          },
+          {
+            "input": "jitter",
+            "offset": 116.16,
+            "scale": -0.417
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 81.78,
+            "scale": 0.08
+          },
+          {
+            "input": "jitter",
+            "offset": 116.44,
+            "scale": -0.3
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 71.66,
+            "scale": 0.2
+          },
+          {
+            "input": "jitter",
+            "offset": 115.93,
+            "scale": -0.059
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 62.31,
+            "scale": 0.29
+          },
+          {
+            "input": "jitter",
+            "offset": 114.64,
+            "scale": 0.206
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 53.94,
+            "scale": 0.336
+          },
+          {
+            "input": "jitter",
+            "offset": 112.58,
+            "scale": 0.386
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 46.72,
+            "scale": 0.331
+          },
+          {
+            "input": "jitter",
+            "offset": 109.79,
+            "scale": 0.407
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 40.79,
+            "scale": 0.275
+          },
+          {
+            "input": "jitter",
+            "offset": 106.32,
+            "scale": 0.259
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 36.23,
+            "scale": 0.177
+          },
+          {
+            "input": "jitter",
+            "offset": 102.23,
+            "scale": 0.004
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 33.1,
+            "scale": 0.053
+          },
+          {
+            "input": "jitter",
+            "offset": 97.59,
+            "scale": -0.252
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 31.4,
+            "scale": -0.08
+          },
+          {
+            "input": "jitter",
+            "offset": 92.48,
+            "scale": -0.405
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 31.08,
+            "scale": -0.2
+          },
+          {
+            "input": "jitter",
+            "offset": 86.98,
+            "scale": -0.39
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 32.09,
+            "scale": -0.29
+          },
+          {
+            "input": "jitter",
+            "offset": 81.19,
+            "scale": -0.214
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 34.32,
+            "scale": -0.336
+          },
+          {
+            "input": "jitter",
+            "offset": 75.21,
+            "scale": 0.05
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 37.67,
+            "scale": -0.331
+          },
+          {
+            "input": "jitter",
+            "offset": 69.14,
+            "scale": 0.294
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 41.99,
+            "scale": -0.275
+          },
+          {
+            "input": "jitter",
+            "offset": 63.09,
+            "scale": 0.416
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 47.15,
+            "scale": -0.177
+          },
+          {
+            "input": "jitter",
+            "offset": 57.15,
+            "scale": 0.366
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 53.02,
+            "scale": -0.053
+          },
+          {
+            "input": "jitter",
+            "offset": 51.43,
+            "scale": 0.165
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 59.46,
+            "scale": 0.08
+          },
+          {
+            "input": "jitter",
+            "offset": 46.03,
+            "scale": -0.104
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 66.36,
+            "scale": 0.2
+          },
+          {
+            "input": "jitter",
+            "offset": 41.05,
+            "scale": -0.33
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 73.61,
+            "scale": 0.29
+          },
+          {
+            "input": "jitter",
+            "offset": 36.55,
+            "scale": -0.42
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 81.11,
+            "scale": 0.336
+          },
+          {
+            "input": "jitter",
+            "offset": 32.63,
+            "scale": -0.336
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 88.8,
+            "scale": 0.331
+          },
+          {
+            "input": "jitter",
+            "offset": 29.35,
+            "scale": -0.113
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 96.59,
+            "scale": 0.275
+          },
+          {
+            "input": "jitter",
+            "offset": 26.76,
+            "scale": 0.157
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 104.44,
+            "scale": 0.177
+          },
+          {
+            "input": "jitter",
+            "offset": 24.92,
+            "scale": 0.361
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 112.28,
+            "scale": 0.053
+          },
+          {
+            "input": "jitter",
+            "offset": 23.84,
+            "scale": 0.417
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 120.07,
+            "scale": -0.08
+          },
+          {
+            "input": "jitter",
+            "offset": 23.56,
+            "scale": 0.3
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 127.73,
+            "scale": -0.2
+          },
+          {
+            "input": "jitter",
+            "offset": 24.07,
+            "scale": 0.059
+          }
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          134.0,
+          107.0
+        ],
+        [
+          "Q",
+          168.0,
+          119.0,
+          186.0,
+          99.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "linecap": "round",
+      "linejoin": "round"
+    }
+  ]
+}
