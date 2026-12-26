@@ -1,0 +1,119 @@
+{
+  "id": "step-checklist-row",
+  "family": "rounded",
+  "author": "Moya · Codex V005",
+  "origin": "Original rounded geometry drawn from the Checklist strip composition brief for zudo-vectors #10.",
+  "license": "MIT",
+  "palette": {
+    "accent": {
+      "input": "checkColor"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      120.0,
+      20.0
+    ]
+  },
+  "regions": {
+    "label": {
+      "kind": "text",
+      "box": [
+        52,
+        6,
+        178,
+        24
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "x": 4,
+      "y": 7,
+      "width": 26,
+      "height": 26,
+      "rx": 7,
+      "fill": "accent",
+      "opacity": 0.18,
+      "stroke": "accent",
+      "strokeWidth": 3
+    },
+    {
+      "kind": "rect",
+      "x": 43,
+      "y": 3,
+      "width": 194,
+      "height": 34,
+      "rx": 17,
+      "fill": "accent",
+      "opacity": 0.1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          10,
+          19
+        ],
+        [
+          "L",
+          17,
+          26
+        ],
+        [
+          "L",
+          37,
+          4
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "accent",
+      "strokeWidth": 4,
+      "linecap": "round",
+      "linejoin": "round",
+      "when": {
+        "input": "state",
+        "equals": "checked"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          11,
+          20
+        ],
+        [
+          "H",
+          24
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "accent",
+      "strokeWidth": 4,
+      "linecap": "round",
+      "linejoin": "round",
+      "when": {
+        "input": "state",
+        "equals": "pending"
+      }
+    },
+    {
+      "kind": "text",
+      "content": [
+        "label"
+      ],
+      "region": "label",
+      "fontSize": {
+        "input": "fontSize"
+      },
+      "fill": "ink"
+    }
+  ]
+}

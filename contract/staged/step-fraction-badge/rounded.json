@@ -1,0 +1,93 @@
+{
+  "id": "step-fraction-badge",
+  "family": "rounded",
+  "author": "Moya · Codex V005",
+  "origin": "Original rounded geometry drawn from the Fraction counter composition brief for zudo-vectors #10.",
+  "license": "MIT",
+  "palette": {
+    "paper": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      48.0,
+      20.0
+    ]
+  },
+  "regions": {
+    "current": {
+      "kind": "text",
+      "box": [
+        12,
+        8,
+        27,
+        23
+      ]
+    },
+    "total": {
+      "kind": "text",
+      "box": [
+        56,
+        9,
+        27,
+        21
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "x": 3,
+      "y": 3,
+      "width": 90,
+      "height": 34,
+      "rx": 17,
+      "fill": "paper",
+      "opacity": 0.23,
+      "stroke": "ink",
+      "strokeWidth": 3
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          53,
+          7
+        ],
+        [
+          "L",
+          41,
+          32
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "current"
+      ],
+      "region": "current",
+      "fontSize": 22,
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "total"
+      ],
+      "region": "total",
+      "fontSize": 18,
+      "fill": "ink"
+    }
+  ]
+}

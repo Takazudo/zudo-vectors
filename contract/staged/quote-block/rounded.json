@@ -1,0 +1,155 @@
+{
+  "id": "quote-block",
+  "family": "rounded",
+  "author": "Moya · Codex V005",
+  "origin": "Original rounded geometry drawn from the Quotation block composition brief for zudo-vectors #10.",
+  "license": "MIT",
+  "palette": {
+    "accent": {
+      "input": "accentColor"
+    },
+    "ink": {
+      "input": "textColor"
+    },
+    "paper": {
+      "input": "bgColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      200.0,
+      90.0
+    ]
+  },
+  "regions": {
+    "quote": {
+      "kind": "text",
+      "box": [
+        49,
+        24,
+        315,
+        83
+      ]
+    },
+    "attribution": {
+      "kind": "text",
+      "box": [
+        123,
+        132,
+        235,
+        26
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "x": 5,
+      "y": 5,
+      "width": 390,
+      "height": 170,
+      "rx": 40,
+      "fill": "paper",
+      "opacity": 0.21,
+      "stroke": "accent",
+      "strokeWidth": 6
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          27,
+          27
+        ],
+        [
+          "Q",
+          18,
+          33,
+          20,
+          45
+        ],
+        [
+          "H",
+          25
+        ],
+        [
+          "V",
+          40
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "accent",
+      "strokeWidth": 6,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          40,
+          27
+        ],
+        [
+          "Q",
+          31,
+          33,
+          33,
+          45
+        ],
+        [
+          "H",
+          38
+        ],
+        [
+          "V",
+          40
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "accent",
+      "strokeWidth": 6,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          77,
+          142
+        ],
+        [
+          "H",
+          109
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "accent",
+      "strokeWidth": 3,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "quote"
+      ],
+      "region": "quote",
+      "fontSize": 27,
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "attribution"
+      ],
+      "region": "attribution",
+      "fontSize": 16,
+      "fill": "ink"
+    }
+  ]
+}

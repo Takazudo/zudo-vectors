@@ -1,0 +1,147 @@
+{
+  "id": "step-episode-badge",
+  "family": "fine-line",
+  "author": "Moya · Codex V005",
+  "origin": "Original fine-line geometry drawn from the Episode marker composition brief for zudo-vectors #10.",
+  "license": "MIT",
+  "palette": {
+    "paper": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      48.0,
+      20.0
+    ]
+  },
+  "regions": {
+    "prefix": {
+      "kind": "text",
+      "box": [
+        9,
+        10,
+        36,
+        19
+      ]
+    },
+    "number": {
+      "kind": "text",
+      "box": [
+        56,
+        7,
+        28,
+        25
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          3,
+          5
+        ],
+        [
+          "L",
+          93,
+          5
+        ],
+        [
+          "L",
+          93,
+          35
+        ],
+        [
+          "L",
+          3,
+          35
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.22,
+      "fill": "paper"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          4,
+          12
+        ],
+        [
+          "V",
+          35
+        ],
+        [
+          "H",
+          83
+        ],
+        [
+          "M",
+          13,
+          5
+        ],
+        [
+          "H",
+          92
+        ],
+        [
+          "V",
+          28
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": 1.6,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          49,
+          11
+        ],
+        [
+          "L",
+          49,
+          29
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": 2,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "prefix"
+      ],
+      "region": "prefix",
+      "fontSize": 12,
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "number"
+      ],
+      "region": "number",
+      "fontSize": 24,
+      "fill": "ink"
+    }
+  ]
+}

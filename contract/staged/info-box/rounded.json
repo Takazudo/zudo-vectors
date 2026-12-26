@@ -1,0 +1,104 @@
+{
+  "id": "info-box",
+  "family": "rounded",
+  "author": "Moya · Codex V005",
+  "origin": "Original rounded geometry drawn from the Information panel composition brief for zudo-vectors #10.",
+  "license": "MIT",
+  "palette": {
+    "accent": {
+      "input": "accentColor"
+    },
+    "paper": {
+      "input": "bgColor"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      200.0,
+      80.0
+    ]
+  },
+  "regions": {
+    "title": {
+      "kind": "text",
+      "box": [
+        39,
+        19,
+        319,
+        34
+      ]
+    },
+    "body": {
+      "kind": "text",
+      "box": [
+        39,
+        77,
+        319,
+        55
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "x": 5,
+      "y": 5,
+      "width": 390,
+      "height": 150,
+      "rx": 23,
+      "fill": "paper",
+      "opacity": 0.21,
+      "stroke": "accent",
+      "strokeWidth": 6
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          24,
+          31
+        ],
+        [
+          "V",
+          124
+        ],
+        [
+          "M",
+          24,
+          63
+        ],
+        [
+          "H",
+          353
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "accent",
+      "strokeWidth": 7,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "title"
+      ],
+      "region": "title",
+      "fontSize": 26,
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "body"
+      ],
+      "region": "body",
+      "fontSize": 19,
+      "fill": "ink"
+    }
+  ]
+}

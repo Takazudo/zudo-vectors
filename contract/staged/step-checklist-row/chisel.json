@@ -1,0 +1,247 @@
+{
+  "id": "step-checklist-row",
+  "family": "chisel",
+  "author": "Moya · Codex V005",
+  "origin": "Original chisel geometry drawn from the Checklist strip composition brief for zudo-vectors #10.",
+  "license": "MIT",
+  "palette": {
+    "accent": {
+      "input": "checkColor"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      120.0,
+      20.0
+    ]
+  },
+  "regions": {
+    "label": {
+      "kind": "text",
+      "box": [
+        52,
+        6,
+        178,
+        24
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          9,
+          4
+        ],
+        [
+          "L",
+          33,
+          4
+        ],
+        [
+          "L",
+          33,
+          28
+        ],
+        [
+          "L",
+          25,
+          36
+        ],
+        [
+          "L",
+          1,
+          36
+        ],
+        [
+          "L",
+          1,
+          12
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          11,
+          8
+        ],
+        [
+          "L",
+          29,
+          8
+        ],
+        [
+          "L",
+          29,
+          26
+        ],
+        [
+          "L",
+          23,
+          32
+        ],
+        [
+          "L",
+          5,
+          32
+        ],
+        [
+          "L",
+          5,
+          14
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "accent",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          48,
+          35
+        ],
+        [
+          "L",
+          236,
+          35
+        ],
+        [
+          "L",
+          236,
+          35
+        ],
+        [
+          "L",
+          232,
+          39
+        ],
+        [
+          "L",
+          44,
+          39
+        ],
+        [
+          "L",
+          44,
+          39
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "accent"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          8,
+          19
+        ],
+        [
+          "L",
+          12,
+          15
+        ],
+        [
+          "L",
+          17,
+          21
+        ],
+        [
+          "L",
+          36,
+          1
+        ],
+        [
+          "L",
+          40,
+          5
+        ],
+        [
+          "L",
+          17,
+          30
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "accent",
+      "when": {
+        "input": "state",
+        "equals": "checked"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          12,
+          17
+        ],
+        [
+          "L",
+          26,
+          17
+        ],
+        [
+          "L",
+          26,
+          20
+        ],
+        [
+          "L",
+          23,
+          23
+        ],
+        [
+          "L",
+          9,
+          23
+        ],
+        [
+          "L",
+          9,
+          20
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "accent",
+      "when": {
+        "input": "state",
+        "equals": "pending"
+      }
+    },
+    {
+      "kind": "text",
+      "content": [
+        "label"
+      ],
+      "region": "label",
+      "fontSize": {
+        "input": "fontSize"
+      },
+      "fill": "ink"
+    }
+  ]
+}

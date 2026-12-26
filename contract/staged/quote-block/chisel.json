@@ -1,0 +1,287 @@
+{
+  "id": "quote-block",
+  "family": "chisel",
+  "author": "Moya · Codex V005",
+  "origin": "Original chisel geometry drawn from the Quotation block composition brief for zudo-vectors #10.",
+  "license": "MIT",
+  "palette": {
+    "accent": {
+      "input": "accentColor"
+    },
+    "ink": {
+      "input": "textColor"
+    },
+    "paper": {
+      "input": "bgColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      200.0,
+      90.0
+    ]
+  },
+  "regions": {
+    "quote": {
+      "kind": "text",
+      "box": [
+        49,
+        24,
+        315,
+        83
+      ]
+    },
+    "attribution": {
+      "kind": "text",
+      "box": [
+        123,
+        132,
+        235,
+        26
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          38,
+          2
+        ],
+        [
+          "L",
+          398,
+          2
+        ],
+        [
+          "L",
+          398,
+          142
+        ],
+        [
+          "L",
+          362,
+          178
+        ],
+        [
+          "L",
+          2,
+          178
+        ],
+        [
+          "L",
+          2,
+          38
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          38,
+          10
+        ],
+        [
+          "L",
+          390,
+          10
+        ],
+        [
+          "L",
+          390,
+          142
+        ],
+        [
+          "L",
+          362,
+          170
+        ],
+        [
+          "L",
+          10,
+          170
+        ],
+        [
+          "L",
+          10,
+          38
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "accent",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          38,
+          10
+        ],
+        [
+          "L",
+          390,
+          10
+        ],
+        [
+          "L",
+          390,
+          142
+        ],
+        [
+          "L",
+          362,
+          170
+        ],
+        [
+          "L",
+          10,
+          170
+        ],
+        [
+          "L",
+          10,
+          38
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.22,
+      "fill": "paper"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          19,
+          39
+        ],
+        [
+          "L",
+          26,
+          26
+        ],
+        [
+          "L",
+          30,
+          26
+        ],
+        [
+          "L",
+          26,
+          38
+        ],
+        [
+          "L",
+          29,
+          38
+        ],
+        [
+          "L",
+          29,
+          49
+        ],
+        [
+          "L",
+          19,
+          49
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "accent"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          32,
+          39
+        ],
+        [
+          "L",
+          39,
+          26
+        ],
+        [
+          "L",
+          43,
+          26
+        ],
+        [
+          "L",
+          39,
+          38
+        ],
+        [
+          "L",
+          42,
+          38
+        ],
+        [
+          "L",
+          42,
+          49
+        ],
+        [
+          "L",
+          32,
+          49
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "accent"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          77,
+          142
+        ],
+        [
+          "H",
+          109
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "accent",
+      "strokeWidth": 3,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "quote"
+      ],
+      "region": "quote",
+      "fontSize": 27,
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "attribution"
+      ],
+      "region": "attribution",
+      "fontSize": 16,
+      "fill": "ink"
+    }
+  ]
+}

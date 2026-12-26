@@ -1,0 +1,96 @@
+{
+  "id": "step-chapter-tab",
+  "family": "duotone",
+  "author": "Moya · Codex V005",
+  "origin": "Original duotone geometry drawn from the Chapter tab composition brief for zudo-vectors #10.",
+  "license": "MIT",
+  "palette": {
+    "paper": {
+      "input": "bg"
+    },
+    "accent": {
+      "input": "accentColor"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      60.0,
+      40.0
+    ]
+  },
+  "regions": {
+    "number": {
+      "kind": "text",
+      "box": [
+        12,
+        8,
+        29,
+        21
+      ]
+    },
+    "label": {
+      "kind": "text",
+      "box": [
+        12,
+        41,
+        94,
+        26
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "x": 10,
+      "y": 24,
+      "width": 109,
+      "height": 55,
+      "rx": 7,
+      "fill": "accent",
+      "opacity": 0.32
+    },
+    {
+      "kind": "rect",
+      "x": 2,
+      "y": 2,
+      "width": 49,
+      "height": 45,
+      "rx": 7,
+      "fill": "accent",
+      "opacity": 0.27
+    },
+    {
+      "kind": "rect",
+      "x": 2,
+      "y": 33,
+      "width": 109,
+      "height": 38,
+      "rx": 5,
+      "fill": "paper",
+      "opacity": 0.41,
+      "stroke": "accent",
+      "strokeWidth": 3
+    },
+    {
+      "kind": "text",
+      "content": [
+        "number"
+      ],
+      "region": "number",
+      "fontSize": 19,
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "label"
+      ],
+      "region": "label",
+      "fontSize": 20,
+      "fill": "ink"
+    }
+  ]
+}
