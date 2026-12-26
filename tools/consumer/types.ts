@@ -8,6 +8,19 @@ import { isDrawable } from "@takazudo/zudo-vectors/validate";
 import { subjects, search, getSubject } from "@takazudo/zudo-vectors/metadata";
 import { resolve, getVector } from "@takazudo/zudo-vectors/build";
 import { toSVG, toJSX, toTSX, geometry } from "@takazudo/zudo-vectors/svg";
+import {
+  prepareSVG,
+  type LetteringPlan,
+} from "@takazudo/zudo-vectors/lettering";
+async function editStamp(leaf: Leaf, signal: AbortSignal) {
+  const { plan, svg } = await prepareSVG(
+    leaf,
+    { parameters: { text: "Hello" } },
+    signal,
+  );
+  const typed: LetteringPlan = plan;
+  return typed.mode === "unrenderable" ? typed.reason : svg;
+}
 import sample from "@takazudo/zudo-vectors/styles/rounded/vectors/SAMPLE_ID";
 import registry from "@takazudo/zudo-vectors/styles/folded/registry";
 const a: Leaf<"rounded", "SAMPLE_ID"> = sample;

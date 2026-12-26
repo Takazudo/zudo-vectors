@@ -1,4 +1,6 @@
 import { layout, pinnedFace } from "./layout.js";
+import { reviewLettering } from "./lettering/node.js";
+import { glyphMarkup, validatePlan } from "./lettering/replay.js";
 import { Resvg } from "@resvg/resvg-js";
 import { escapeXML, requireValue as check } from "../contract/geometry.js";
 import { existsSync } from "node:fs";
@@ -101,6 +103,11 @@ function type(n, r, paint) {
   return body;
 }
 export function checkText(r) {
+  if (r.regions.text?.arc) {
+    const plan = validatePlan(r, reviewLettering(r));
+    check(plan.mode !== "box-fallback", "Perimeter lettering required");
+    return plan;
+  }
   const occupied = [];
   for (const n of r.nodes) {
     if (n.kind !== "text" || !n.text.trim()) continue;
@@ -145,7 +152,11 @@ export function checkText(r) {
     }
   }
 }
-export function scene(r, theme, mode) {
+export function scene(r, theme, mode, omit) {
+  const plan =
+    r.regions?.text?.arc && r.nodes.some((n) => n.kind === "text")
+      ? validatePlan(r, selectPlan(r))
+      : null;
   const color = (k) => {
     if (!k) return "none";
     if (mode === "mono") return theme === "dark" ? "#faf7f1" : "#332e28";
@@ -155,6 +166,8 @@ export function scene(r, theme, mode) {
   const body = r.nodes
     .map((n) => {
       const paint = `fill="${color(n.fill)}" stroke="${color(n.stroke)}" stroke-width="${n.strokeWidth ?? 0}" opacity="${n.opacity ?? 1}"`;
+      if (n.kind === "text" && (n === omit || omit === true)) return "";
+      if (n.kind === "text" && plan) return glyphMarkup(n, plan, paint);
       if (n.kind === "text") return type(n, r, paint);
       if (n.kind === "path")
         return `<path ${paint} d="${n.d.map((op) => op.join(" ")).join(" ")}" fill-rule="${n.fillRule ?? "nonzero"}" stroke-linecap="${n.linecap ?? "butt"}" stroke-linejoin="${n.linejoin ?? "miter"}" stroke-dasharray="${n.dash?.join(" ") ?? "none"}"/>`;
@@ -173,6 +186,9 @@ export function scene(r, theme, mode) {
 }
 // A transformed stroke can have a conservative bounding box. Inspect a padded
 // raster once per scene before declaring an overflow.
+function selectPlan(r) {
+  return r.lettering ?? reviewLettering(r);
+}
 function extent(svg, renderer) {
   const b = renderer.getBBox();
   check(b, "Empty drawing");

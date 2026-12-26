@@ -27,7 +27,11 @@ export function toSVG(leaf, options = {}) {
     height = size === undefined ? r.height : size / r.aspect;
   if (!Number.isFinite(height) || height <= 0)
     throw new TypeError("Invalid height");
-  return scene({ ...r, outlines: leaf.outlines }, theme, mode)
+  return scene(
+    { ...r, outlines: leaf.outlines, lettering: leaf.lettering },
+    theme,
+    mode,
+  )
     .replace("<svg ", '<svg aria-hidden="true" focusable="false" ')
     .replace(
       `width="${r.width}" height="${r.height}"`,

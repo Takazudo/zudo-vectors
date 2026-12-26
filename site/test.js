@@ -66,6 +66,10 @@ assert.deepEqual(
     imagePath.split("/").at(-1),
     "brand.svg",
     "client.js",
+    "lettering-worker.js",
+    "lettering-OFL.txt",
+    "lettering-PROVENANCE.json",
+    "lettering-NOTICES.txt",
     "colors.css",
     "banking-swallow.svg",
     "style.css",
@@ -134,7 +138,9 @@ const server = preview(hits);
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const base = "http://127.0.0.1:" + server.address().port + "/",
   url = base + "demo/";
-const browser = await chromium.launch();
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_PATH,
+});
 const failures = [];
 try {
   function results(page, locale) {

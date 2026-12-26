@@ -45,13 +45,17 @@ const names = [
   "style.css",
   "colors.css",
   "client.js",
+  "lettering-worker.js",
+  "lettering-OFL.txt",
+  "lettering-PROVENANCE.json",
+  "lettering-NOTICES.txt",
   "theme.js",
   ...["", "ja/"].flatMap((prefix) => [
     prefix + "404.html",
     ...pages.map((path) => prefix + path + "index.html"),
   ]),
 ].sort();
-assert.equal(new Set(names).size, 254);
+assert.equal(new Set(names).size, 258);
 
 export function inventory(root, packaged = false) {
   const wanted = packaged ? ["_headers", ...names].sort() : names;
@@ -86,6 +90,12 @@ export function inventory(root, packaged = false) {
           assert.equal(drawing.family, family);
           assert.equal(name, "compare/" + drawing.id + ".json");
         }
+      }
+      if (name === "lettering-worker.js") {
+        const metadata = JSON.parse(
+          readFileSync(root + "/lettering-PROVENANCE.json"),
+        );
+        assert.equal(hash(bytes), metadata.workerSHA256);
       }
       if (name === imagePath) assert.equal(hash(bytes), imageDigest);
       assert(bytes.length && bytes.length <= 25 * 1024 * 1024, name);

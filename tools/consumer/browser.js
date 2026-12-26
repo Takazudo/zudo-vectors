@@ -54,9 +54,13 @@ const { subjects, fixture: synthetic } = JSON.parse(
 const [first, second, third = first] = subjects.map((s) => s.id);
 const assignments = [first, second, third, first];
 const pkg = "@takazudo/zudo-vectors/";
-const projection = ["svg", "geometry", "controls", "browser-scene"].map(
-  (n) => pkg + n + ".js",
-);
+const projection = [
+  "svg",
+  "geometry",
+  "controls",
+  "browser-scene",
+  "lettering-replay",
+].map((n) => pkg + n + ".js");
 const main = "<button>Launch</button>";
 const readme =
   '<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><title>Vectors</title>';

@@ -1,4 +1,6 @@
-import * as pkg from "#editor";
+import * as svg from "#editor";
+import { prepareSVG } from "#lettering";
+const pkg = { ...svg, prepareSVG };
 // An open tab keeps its digests when the site is updated. Only a new page load
 // brings the matching ones.
 class Outdated extends Error {}

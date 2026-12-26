@@ -35,7 +35,9 @@ def catalog():
 def package_paths(ids):
     paths = {'README.md', 'LICENSE', 'loaders.js', 'package.json', 'geometry.js',
              'controls.js', 'search.js', 'node-scene.js', 'browser-scene.js'}
-    modules = ['metadata', 'validate', 'build', 'svg']
+    paths.update({'lettering-replay.js', 'lettering-worker.js', 'node-prepare.js', 'browser-prepare.js',
+                  'lettering-OFL.txt', 'lettering-NOTICES.txt', 'lettering-PROVENANCE.json'})
+    modules = ['metadata', 'validate', 'build', 'svg', 'lettering']
     for family in FAMILIES:
         modules.append(f'styles/{family}/registry')
         for key in ids:

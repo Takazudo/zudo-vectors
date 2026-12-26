@@ -1,4 +1,4 @@
-import { paintCheck } from "../review/render.js";
+import { paintCheck, checkText } from "../review/render.js";
 import { gridCheck } from "./grid.js";
 import { combinations } from "./controls.js";
 import { createHash } from "node:crypto";
@@ -232,6 +232,7 @@ export function inspect(expectedCells, entries, checkGeometry, reportProof) {
         const result = resolve(s, cell, values);
         if (f === "pixel") gridCheck(result);
         try {
+          if (result.regions.text?.arc) checkText(result);
           paint(result);
         } catch (error) {
           throw new Error(error.message + " at " + JSON.stringify(values), {

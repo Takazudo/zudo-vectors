@@ -85,3 +85,30 @@ The checker proves independence by construction. The four corner boxes and four 
 Task 03 can copy the [geometry module](../tools/contract/geometry.js) and its sibling controls.js into the package. Pass one validated subject and its reviewed cell to `resolve(subject, cell, overrides, placement)`. Only the build checker needs the complete plan or the 72 input definitions. Use the returned viewBox, width and height. Draw local nodes with the returned matrix, then external placement, both in SVG [a,b,c,d,e,f] order. Anchor positions and region corners already include both transforms. Region box stays local. Map roles through palette or the mono override. Escape strings once with escapeXML for SVG, or use textContent. Expose source author, origin and license alongside subject metadata.
 
 Task 04 should consume that package projection for comparison JSON, previews and downloads, retain natural aspect, and index both locales. Do not feed unresolved records to the legacy icon renderer. The inherited package generator stays gated pending Task 03. See [drawing and optical review](../docs/drawing-review.md) for family examples and evidence commands. Intake samples defaults, individual limits and options and combined minima and maxima. It cannot establish visual originality, text fit, curve and stroke extents, actual transparency or rights. Independent rendered review remains required.
+
+## Circular stamp text
+
+Only `stamp-circular` may add `arc` to its existing outer `text` region. Keep its original rectangular `box` for fallback. The example uses one of the two box profiles.
+
+```json
+{
+  "kind": "text",
+  "box": [46, 26, 68, 14],
+  "arc": {
+    "center": [80, 80],
+    "inner": 44,
+    "outer": 62,
+    "start": 195,
+    "sweep": 150,
+    "direction": "cw",
+    "padding": 1,
+    "tracks": 3
+  }
+}
+```
+
+All eight fields are required literals. Angles use degrees from positive x in SVG coordinates. Start is in [0, 360), sweep in [0.001, 360], and direction is `cw` or `ccw`. Keep the center at the local center anchor [80, 80] on the 160 × 160 canvas. Both radii must be within [0.001, 80]. Padding is nonnegative. The outer radius minus the inner radius and twice the padding must leave at least 0.001 units. Tracks is an integer from one to three. The cell transform must be identity. External placement returns a placed origin and two unit basis vectors in `placedArc` alongside the local arc.
+
+Keep the registered four controls and two direct text nodes. Each binds only its own region and corresponding content field, with unscaled `fontSize`, fill and optional stroke. Omit opacity on both labels or set it to the literal number 1. Other painted nodes and rectangular-only cells keep their opacity rules. Tilt, conditions, font selection and additional text are excluded. Only negative regions may accompany these two regions. The profile permits up to eight regions, 128 nodes and 2,048 total path commands and other nodes. Pixel keeps its existing integer rules for nontext geometry.
+
+Keep both inputs intact up to 96 UTF-16 units each. Check the actual outlines against the opening, inner text and other painted geometry. A fitting error or missing glyph blocks export. The editor can show a safe rectangular fallback. Perimeter review fails on fallback. See [review limits](../docs/drawing-review.md#circular-lettering). This extension changes no registrations or admission criteria.

@@ -85,7 +85,12 @@ function button(cls, label, action, glyph) {
 
 // Detached inspectors are not retained when the selected subject changes.
 const refresh = new WeakMap();
+const palette = () => (root.dataset.theme || "light") + ":" + mono();
+let previousPalette = palette();
 new MutationObserver(() => {
+  const current = palette();
+  if (current === previousPalette) return;
+  previousPalette = current;
   for (const box of document.querySelectorAll(".exports")) refresh.get(box)?.();
 }).observe(root, {
   attributes: true,
@@ -110,14 +115,31 @@ function controls(resource, family, id, compact = false) {
     renderCode = () => {};
   const text = (format) =>
     edited === null ? "" : snippet(resource, family, id, format, edited);
-  function redraw() {
-    edited = renderEditor?.();
+  let generation = 0;
+  function display(value) {
+    edited = value;
     for (const button of box.querySelectorAll("[data-act]"))
       button.disabled = edited === null;
     renderCode();
     updateFallback();
   }
+  function redraw() {
+    const token = ++generation;
+    const result = renderEditor?.();
+    if (!result?.then) return display(result);
+    display(null);
+    result.then((value) => {
+      if (token === generation) display(value);
+    });
+  }
+  function refreshPalette() {
+    // A pending edit will use the latest palette. Failed edits need new input.
+    if (edited === null) return;
+    if (edited?.repaint) display(edited.repaint());
+    else redraw();
+  }
   function attach() {
+    renderEditor?.cancel?.();
     box.querySelector(".label-editor")?.remove();
     const leaf = resource.drawings[family].editable;
     renderEditor =
@@ -204,7 +226,7 @@ function controls(resource, family, id, compact = false) {
     major.append(open);
     refresh.set(box, () => {
       open.href = gallery(family, id);
-      redraw();
+      refreshPalette();
     });
     minor.append(
       element("b", "plain", design.families[family]),
@@ -263,7 +285,7 @@ function controls(resource, family, id, compact = false) {
       status.textContent = "";
       attach();
     };
-    refresh.set(box, redraw);
+    refresh.set(box, refreshPalette);
     box.append(details);
   }
   box.append(status, fallback);

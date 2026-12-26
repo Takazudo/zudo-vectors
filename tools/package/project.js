@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { resolve, families } from "../contract/geometry.js";
 import { validate } from "../contract/validate.js";
-import { scene } from "../review/render.js";
+import { checkText, scene } from "../review/render.js";
 import { reviewedOutlines } from "./glyphs.js";
 
 const data = JSON.parse(readFileSync(0, "utf8"));
@@ -28,6 +28,7 @@ for (const subject of data.subjects) {
     assert.equal(r.family, family);
     const outlines = reviewedOutlines(subject, r);
     const leaf = { id, family, subject, cell, viewBox: r.viewBox, outlines };
+    if (r.regions.text?.arc) leaf.lettering = checkText(r);
     const svg = scene(r, "light", "color").replace(
       "<svg ",
       '<svg aria-hidden="true" focusable="false" ',
