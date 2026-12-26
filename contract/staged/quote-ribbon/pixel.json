@@ -26,10 +26,10 @@
     "quote": {
       "kind": "text",
       "box": [
-        64,
-        47,
-        372,
-        46
+        60,
+        46,
+        380,
+        48
       ]
     }
   },
@@ -309,7 +309,9 @@
       "content": [
         "quote"
       ],
-      "fill": "type"
+      "fill": "type",
+      "stroke": "type",
+      "strokeWidth": 1.45
     }
   ]
 }

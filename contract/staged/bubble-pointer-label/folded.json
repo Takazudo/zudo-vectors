@@ -41,9 +41,33 @@
     "text": {
       "kind": "text",
       "box": [
-        98,
-        27,
-        64,
+        {
+          "input": "lineDirection",
+          "cases": [
+            58,
+            76,
+            117,
+            76
+          ]
+        },
+        {
+          "input": "lineDirection",
+          "cases": [
+            27,
+            17,
+            27,
+            37
+          ]
+        },
+        {
+          "input": "lineDirection",
+          "cases": [
+            110,
+            108,
+            110,
+            108
+          ]
+        },
         26
       ]
     }

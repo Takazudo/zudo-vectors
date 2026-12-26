@@ -28,17 +28,17 @@
     "quote": {
       "kind": "text",
       "box": [
-        64,
-        47,
-        372,
-        46
+        60,
+        46,
+        380,
+        48
       ]
     }
   },
   "nodes": [
     {
       "kind": "path",
-      "opacity": 0.57,
+      "opacity": 0.13,
       "d": [
         [
           "M",
@@ -69,7 +69,7 @@
     },
     {
       "kind": "path",
-      "opacity": 0.41,
+      "opacity": 0.12,
       "d": [
         [
           "M",
@@ -100,7 +100,7 @@
     },
     {
       "kind": "path",
-      "opacity": 0.26,
+      "opacity": 0.12,
       "d": [
         [
           "M",
@@ -294,7 +294,9 @@
       "content": [
         "quote"
       ],
-      "fill": "type"
+      "fill": "type",
+      "stroke": "type",
+      "strokeWidth": 1.45
     }
   ]
 }

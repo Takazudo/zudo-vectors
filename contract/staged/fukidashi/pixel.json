@@ -456,12 +456,12 @@
           "M",
           {
             "input": "borderWidth",
-            "scale": 0.8978102189781022,
+            "scale": 1,
             "offset": 27
           },
           {
             "input": "borderWidth",
-            "scale": 1.0,
+            "scale": 1,
             "offset": 36
           }
         ],
@@ -469,12 +469,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.8978102189781022,
+            "scale": -1,
             "offset": 273
           },
           {
             "input": "borderWidth",
-            "scale": 1.0,
+            "scale": 1,
             "offset": 36
           }
         ],
@@ -482,12 +482,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.8978102189781022,
+            "scale": -1,
             "offset": 273
           },
           {
             "input": "borderWidth",
-            "scale": 0.890625,
+            "scale": 1,
             "offset": 43
           }
         ],
@@ -495,12 +495,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -1.0,
+            "scale": -1,
             "offset": 287
           },
           {
             "input": "borderWidth",
-            "scale": 0.890625,
+            "scale": 1,
             "offset": 43
           }
         ],
@@ -508,12 +508,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -1.0,
+            "scale": -1,
             "offset": 287
           },
           {
             "input": "borderWidth",
-            "scale": -0.890625,
+            "scale": -1,
             "offset": 157
           }
         ],
@@ -521,12 +521,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.8978102189781022,
+            "scale": -1,
             "offset": 273
           },
           {
             "input": "borderWidth",
-            "scale": -0.890625,
+            "scale": -1,
             "offset": 157
           }
         ],
@@ -534,12 +534,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.8978102189781022,
+            "scale": -1,
             "offset": 273
           },
           {
             "input": "borderWidth",
-            "scale": -1.0,
+            "scale": -1,
             "offset": 164
           }
         ],
@@ -547,12 +547,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.8978102189781022,
+            "scale": 1,
             "offset": 27
           },
           {
             "input": "borderWidth",
-            "scale": -1.0,
+            "scale": -1,
             "offset": 164
           }
         ],
@@ -560,12 +560,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.8978102189781022,
+            "scale": 1,
             "offset": 27
           },
           {
             "input": "borderWidth",
-            "scale": -0.890625,
+            "scale": -1,
             "offset": 157
           }
         ],
@@ -573,12 +573,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 1.0,
+            "scale": 1,
             "offset": 13
           },
           {
             "input": "borderWidth",
-            "scale": -0.890625,
+            "scale": -1,
             "offset": 157
           }
         ],
@@ -586,12 +586,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 1.0,
+            "scale": 1,
             "offset": 13
           },
           {
             "input": "borderWidth",
-            "scale": 0.890625,
+            "scale": 1,
             "offset": 43
           }
         ],
@@ -599,12 +599,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.8978102189781022,
+            "scale": 1,
             "offset": 27
           },
           {
             "input": "borderWidth",
-            "scale": 0.890625,
+            "scale": 1,
             "offset": 43
           }
         ],
@@ -720,12 +720,12 @@
           "M",
           {
             "input": "borderWidth",
-            "scale": 1.0,
+            "scale": 1,
             "offset": 13
           },
           {
             "input": "borderWidth",
-            "scale": 1.0,
+            "scale": 1,
             "offset": 36
           }
         ],
@@ -733,12 +733,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -1.0,
+            "scale": -1,
             "offset": 287
           },
           {
             "input": "borderWidth",
-            "scale": 1.0,
+            "scale": 1,
             "offset": 36
           }
         ],
@@ -746,12 +746,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -1.0,
+            "scale": -1,
             "offset": 287
           },
           {
             "input": "borderWidth",
-            "scale": -1.0,
+            "scale": -1,
             "offset": 164
           }
         ],
@@ -759,12 +759,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 1.0,
+            "scale": 1,
             "offset": 13
           },
           {
             "input": "borderWidth",
-            "scale": -1.0,
+            "scale": -1,
             "offset": 164
           }
         ],
@@ -1080,12 +1080,12 @@
           "M",
           {
             "input": "borderWidth",
-            "scale": 1.0,
+            "scale": 1,
             "offset": 13
           },
           {
             "input": "borderWidth",
-            "scale": 0.59375,
+            "scale": 1,
             "offset": 62
           }
         ],
@@ -1093,12 +1093,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.8394160583941606,
+            "scale": 1,
             "offset": 35
           },
           {
             "input": "borderWidth",
-            "scale": 0.59375,
+            "scale": 1,
             "offset": 62
           }
         ],
@@ -1106,12 +1106,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.8394160583941606,
+            "scale": 1,
             "offset": 35
           },
           {
             "input": "borderWidth",
-            "scale": 0.859375,
+            "scale": 1,
             "offset": 45
           }
         ],
@@ -1119,12 +1119,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.5474452554744526,
+            "scale": 1,
             "offset": 75
           },
           {
             "input": "borderWidth",
-            "scale": 0.859375,
+            "scale": 1,
             "offset": 45
           }
         ],
@@ -1132,12 +1132,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.5474452554744526,
+            "scale": 1,
             "offset": 75
           },
           {
             "input": "borderWidth",
-            "scale": 1.0,
+            "scale": 1,
             "offset": 36
           }
         ],
@@ -1145,12 +1145,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.1678832116788321,
+            "scale": 1,
             "offset": 127
           },
           {
             "input": "borderWidth",
-            "scale": 1.0,
+            "scale": 1,
             "offset": 36
           }
         ],
@@ -1158,12 +1158,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.1678832116788321,
+            "scale": 1,
             "offset": 127
           },
           {
             "input": "borderWidth",
-            "scale": 1.171875,
+            "scale": 1,
             "offset": 25
           }
         ],
@@ -1171,12 +1171,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.19708029197080293,
+            "scale": -1,
             "offset": 177
           },
           {
             "input": "borderWidth",
-            "scale": 1.171875,
+            "scale": 1,
             "offset": 25
           }
         ],
@@ -1184,12 +1184,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.19708029197080293,
+            "scale": -1,
             "offset": 177
           },
           {
             "input": "borderWidth",
-            "scale": 1.0,
+            "scale": 1,
             "offset": 36
           }
         ],
@@ -1197,12 +1197,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.6423357664233577,
+            "scale": -1,
             "offset": 238
           },
           {
             "input": "borderWidth",
-            "scale": 1.0,
+            "scale": 1,
             "offset": 36
           }
         ],
@@ -1210,12 +1210,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.6423357664233577,
+            "scale": -1,
             "offset": 238
           },
           {
             "input": "borderWidth",
-            "scale": 0.8125,
+            "scale": 1,
             "offset": 48
           }
         ],
@@ -1223,12 +1223,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.8905109489051095,
+            "scale": -1,
             "offset": 272
           },
           {
             "input": "borderWidth",
-            "scale": 0.8125,
+            "scale": 1,
             "offset": 48
           }
         ],
@@ -1236,12 +1236,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.8905109489051095,
+            "scale": -1,
             "offset": 272
           },
           {
             "input": "borderWidth",
-            "scale": 0.546875,
+            "scale": 1,
             "offset": 65
           }
         ],
@@ -1249,12 +1249,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -1.0,
+            "scale": -1,
             "offset": 287
           },
           {
             "input": "borderWidth",
-            "scale": 0.546875,
+            "scale": 1,
             "offset": 65
           }
         ],
@@ -1262,12 +1262,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -1.0,
+            "scale": -1,
             "offset": 287
           },
           {
             "input": "borderWidth",
-            "scale": -0.6875,
+            "scale": -1,
             "offset": 144
           }
         ],
@@ -1275,12 +1275,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.8175182481751825,
+            "scale": -1,
             "offset": 262
           },
           {
             "input": "borderWidth",
-            "scale": -0.6875,
+            "scale": -1,
             "offset": 144
           }
         ],
@@ -1288,12 +1288,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.8175182481751825,
+            "scale": -1,
             "offset": 262
           },
           {
             "input": "borderWidth",
-            "scale": -1.0,
+            "scale": -1,
             "offset": 164
           }
         ],
@@ -1301,12 +1301,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.20437956204379562,
+            "scale": -1,
             "offset": 178
           },
           {
             "input": "borderWidth",
-            "scale": -1.0,
+            "scale": -1,
             "offset": 164
           }
         ],
@@ -1314,12 +1314,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.20437956204379562,
+            "scale": -1,
             "offset": 178
           },
           {
             "input": "borderWidth",
-            "scale": -1.09375,
+            "scale": -1,
             "offset": 170
           }
         ],
@@ -1327,12 +1327,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.27007299270072993,
+            "scale": 1,
             "offset": 113
           },
           {
             "input": "borderWidth",
-            "scale": -1.09375,
+            "scale": -1,
             "offset": 170
           }
         ],
@@ -1340,12 +1340,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.27007299270072993,
+            "scale": 1,
             "offset": 113
           },
           {
             "input": "borderWidth",
-            "scale": -1.0,
+            "scale": -1,
             "offset": 164
           }
         ],
@@ -1353,12 +1353,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.7445255474452555,
+            "scale": 1,
             "offset": 48
           },
           {
             "input": "borderWidth",
-            "scale": -1.0,
+            "scale": -1,
             "offset": 164
           }
         ],
@@ -1366,12 +1366,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.7445255474452555,
+            "scale": 1,
             "offset": 48
           },
           {
             "input": "borderWidth",
-            "scale": -0.765625,
+            "scale": -1,
             "offset": 149
           }
         ],
@@ -1379,12 +1379,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 1.0,
+            "scale": 1,
             "offset": 13
           },
           {
             "input": "borderWidth",
-            "scale": -0.765625,
+            "scale": -1,
             "offset": 149
           }
         ],
@@ -1440,323 +1440,143 @@
       "d": [
         [
           "M",
-          286,
-          100
+          119,
+          26
         ],
         [
           "L",
-          259,
-          100
+          181,
+          26
         ],
         [
           "L",
-          259,
-          112
+          181,
+          42
         ],
         [
           "L",
-          276,
-          112
+          230,
+          42
         ],
         [
           "L",
-          276,
-          129
+          230,
+          57
         ],
         [
           "L",
-          243,
-          129
+          268,
+          57
         ],
         [
           "L",
-          243,
-          135
+          268,
+          81
         ],
         [
           "L",
-          246,
-          135
+          288,
+          81
         ],
         [
           "L",
-          246,
-          154
+          288,
+          119
         ],
         [
           "L",
-          212,
-          154
+          268,
+          119
         ],
         [
           "L",
-          212,
-          152
+          268,
+          143
         ],
         [
           "L",
-          202,
-          152
+          230,
+          143
         ],
         [
           "L",
-          202,
-          170
+          230,
+          158
         ],
         [
           "L",
-          172,
-          170
+          181,
+          158
         ],
         [
           "L",
-          172,
-          161
+          181,
+          174
         ],
         [
           "L",
-          150,
-          161
+          119,
+          174
         ],
         [
           "L",
-          150,
-          176
+          119,
+          158
         ],
         [
           "L",
-          128,
-          176
+          70,
+          158
         ],
         [
           "L",
-          128,
-          161
+          70,
+          143
         ],
         [
           "L",
-          98,
-          161
+          32,
+          143
         ],
         [
           "L",
-          98,
-          170
+          32,
+          119
         ],
         [
           "L",
-          88,
-          170
+          12,
+          119
         ],
         [
           "L",
-          88,
-          152
+          12,
+          81
         ],
         [
           "L",
-          54,
-          152
+          32,
+          81
         ],
         [
           "L",
-          54,
-          154
+          32,
+          57
         ],
         [
           "L",
-          57,
-          154
+          70,
+          57
         ],
         [
           "L",
-          57,
-          135
+          70,
+          42
         ],
         [
           "L",
-          24,
-          135
-        ],
-        [
-          "L",
-          24,
-          129
-        ],
-        [
-          "L",
-          41,
-          129
-        ],
-        [
-          "L",
-          41,
-          112
-        ],
-        [
-          "L",
-          14,
-          112
-        ],
-        [
-          "L",
-          14,
-          100
-        ],
-        [
-          "L",
-          41,
-          100
-        ],
-        [
-          "L",
-          41,
-          88
-        ],
-        [
-          "L",
-          24,
-          88
-        ],
-        [
-          "L",
-          24,
-          71
-        ],
-        [
-          "L",
-          57,
-          71
-        ],
-        [
-          "L",
-          57,
-          65
-        ],
-        [
-          "L",
-          54,
-          65
-        ],
-        [
-          "L",
-          54,
-          46
-        ],
-        [
-          "L",
-          88,
-          46
-        ],
-        [
-          "L",
-          88,
-          48
-        ],
-        [
-          "L",
-          98,
-          48
-        ],
-        [
-          "L",
-          98,
-          30
-        ],
-        [
-          "L",
-          128,
-          30
-        ],
-        [
-          "L",
-          128,
-          39
-        ],
-        [
-          "L",
-          150,
-          39
-        ],
-        [
-          "L",
-          150,
-          24
-        ],
-        [
-          "L",
-          172,
-          24
-        ],
-        [
-          "L",
-          172,
-          39
-        ],
-        [
-          "L",
-          202,
-          39
-        ],
-        [
-          "L",
-          202,
-          30
-        ],
-        [
-          "L",
-          212,
-          30
-        ],
-        [
-          "L",
-          212,
-          48
-        ],
-        [
-          "L",
-          246,
-          48
-        ],
-        [
-          "L",
-          246,
-          46
-        ],
-        [
-          "L",
-          243,
-          46
-        ],
-        [
-          "L",
-          243,
-          65
-        ],
-        [
-          "L",
-          276,
-          65
-        ],
-        [
-          "L",
-          276,
-          71
-        ],
-        [
-          "L",
-          259,
-          71
-        ],
-        [
-          "L",
-          259,
-          88
-        ],
-        [
-          "L",
-          286,
-          88
+          119,
+          42
         ],
         [
           "Z"
@@ -1775,323 +1595,143 @@
       "d": [
         [
           "M",
-          286,
-          100
+          119,
+          26
         ],
         [
           "L",
-          259,
-          100
+          181,
+          26
         ],
         [
           "L",
-          259,
-          112
+          181,
+          42
         ],
         [
           "L",
-          276,
-          112
+          230,
+          42
         ],
         [
           "L",
-          276,
-          129
+          230,
+          57
         ],
         [
           "L",
-          243,
-          129
+          268,
+          57
         ],
         [
           "L",
-          243,
-          135
+          268,
+          81
         ],
         [
           "L",
-          246,
-          135
+          288,
+          81
         ],
         [
           "L",
-          246,
-          154
+          288,
+          119
         ],
         [
           "L",
-          212,
-          154
+          268,
+          119
         ],
         [
           "L",
-          212,
-          152
+          268,
+          143
         ],
         [
           "L",
-          202,
-          152
+          230,
+          143
         ],
         [
           "L",
-          202,
-          170
+          230,
+          158
         ],
         [
           "L",
-          172,
-          170
+          181,
+          158
         ],
         [
           "L",
-          172,
-          161
+          181,
+          174
         ],
         [
           "L",
-          150,
-          161
+          119,
+          174
         ],
         [
           "L",
-          150,
-          176
+          119,
+          158
         ],
         [
           "L",
-          128,
-          176
+          70,
+          158
         ],
         [
           "L",
-          128,
-          161
+          70,
+          143
         ],
         [
           "L",
-          98,
-          161
+          32,
+          143
         ],
         [
           "L",
-          98,
-          170
+          32,
+          119
         ],
         [
           "L",
-          88,
-          170
+          12,
+          119
         ],
         [
           "L",
-          88,
-          152
+          12,
+          81
         ],
         [
           "L",
-          54,
-          152
+          32,
+          81
         ],
         [
           "L",
-          54,
-          154
+          32,
+          57
         ],
         [
           "L",
-          57,
-          154
+          70,
+          57
         ],
         [
           "L",
-          57,
-          135
+          70,
+          42
         ],
         [
           "L",
-          24,
-          135
-        ],
-        [
-          "L",
-          24,
-          129
-        ],
-        [
-          "L",
-          41,
-          129
-        ],
-        [
-          "L",
-          41,
-          112
-        ],
-        [
-          "L",
-          14,
-          112
-        ],
-        [
-          "L",
-          14,
-          100
-        ],
-        [
-          "L",
-          41,
-          100
-        ],
-        [
-          "L",
-          41,
-          88
-        ],
-        [
-          "L",
-          24,
-          88
-        ],
-        [
-          "L",
-          24,
-          71
-        ],
-        [
-          "L",
-          57,
-          71
-        ],
-        [
-          "L",
-          57,
-          65
-        ],
-        [
-          "L",
-          54,
-          65
-        ],
-        [
-          "L",
-          54,
-          46
-        ],
-        [
-          "L",
-          88,
-          46
-        ],
-        [
-          "L",
-          88,
-          48
-        ],
-        [
-          "L",
-          98,
-          48
-        ],
-        [
-          "L",
-          98,
-          30
-        ],
-        [
-          "L",
-          128,
-          30
-        ],
-        [
-          "L",
-          128,
-          39
-        ],
-        [
-          "L",
-          150,
-          39
-        ],
-        [
-          "L",
-          150,
-          24
-        ],
-        [
-          "L",
-          172,
-          24
-        ],
-        [
-          "L",
-          172,
-          39
-        ],
-        [
-          "L",
-          202,
-          39
-        ],
-        [
-          "L",
-          202,
-          30
-        ],
-        [
-          "L",
-          212,
-          30
-        ],
-        [
-          "L",
-          212,
-          48
-        ],
-        [
-          "L",
-          246,
-          48
-        ],
-        [
-          "L",
-          246,
-          46
-        ],
-        [
-          "L",
-          243,
-          46
-        ],
-        [
-          "L",
-          243,
-          65
-        ],
-        [
-          "L",
-          276,
-          65
-        ],
-        [
-          "L",
-          276,
-          71
-        ],
-        [
-          "L",
-          259,
-          71
-        ],
-        [
-          "L",
-          259,
-          88
-        ],
-        [
-          "L",
-          286,
-          88
+          119,
+          42
         ],
         [
           "Z"
@@ -2100,832 +1740,364 @@
           "M",
           {
             "input": "borderWidth",
-            "scale": -0.9927007299270073,
-            "offset": 286
+            "scale": 1,
+            "offset": 119
           },
           {
             "input": "borderWidth",
-            "scale": 0.0,
-            "offset": 100
+            "scale": 1,
+            "offset": 26
           }
         ],
         [
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.7956204379562044,
-            "offset": 259
+            "scale": -1,
+            "offset": 181
           },
           {
             "input": "borderWidth",
-            "scale": 0.0,
-            "offset": 100
+            "scale": 1,
+            "offset": 26
           }
         ],
         [
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.7956204379562044,
-            "offset": 259
+            "scale": -1,
+            "offset": 181
           },
           {
             "input": "borderWidth",
-            "scale": -0.1875,
-            "offset": 112
+            "scale": 1,
+            "offset": 42
           }
         ],
         [
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.9197080291970803,
-            "offset": 276
+            "scale": -1,
+            "offset": 230
           },
           {
             "input": "borderWidth",
-            "scale": -0.1875,
-            "offset": 112
+            "scale": 1,
+            "offset": 42
           }
         ],
         [
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.9197080291970803,
-            "offset": 276
+            "scale": -1,
+            "offset": 230
           },
           {
             "input": "borderWidth",
-            "scale": -0.453125,
-            "offset": 129
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": -0.6788321167883211,
-            "offset": 243
-          },
-          {
-            "input": "borderWidth",
-            "scale": -0.453125,
-            "offset": 129
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": -0.6788321167883211,
-            "offset": 243
-          },
-          {
-            "input": "borderWidth",
-            "scale": -0.546875,
-            "offset": 135
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": -0.7007299270072993,
-            "offset": 246
-          },
-          {
-            "input": "borderWidth",
-            "scale": -0.546875,
-            "offset": 135
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": -0.7007299270072993,
-            "offset": 246
-          },
-          {
-            "input": "borderWidth",
-            "scale": -0.84375,
-            "offset": 154
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": -0.45255474452554745,
-            "offset": 212
-          },
-          {
-            "input": "borderWidth",
-            "scale": -0.84375,
-            "offset": 154
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": -0.45255474452554745,
-            "offset": 212
-          },
-          {
-            "input": "borderWidth",
-            "scale": -0.8125,
-            "offset": 152
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": -0.3795620437956204,
-            "offset": 202
-          },
-          {
-            "input": "borderWidth",
-            "scale": -0.8125,
-            "offset": 152
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": -0.3795620437956204,
-            "offset": 202
-          },
-          {
-            "input": "borderWidth",
-            "scale": -1.09375,
-            "offset": 170
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": -0.16058394160583941,
-            "offset": 172
-          },
-          {
-            "input": "borderWidth",
-            "scale": -1.09375,
-            "offset": 170
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": -0.16058394160583941,
-            "offset": 172
-          },
-          {
-            "input": "borderWidth",
-            "scale": -0.953125,
-            "offset": 161
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": 0.0,
-            "offset": 150
-          },
-          {
-            "input": "borderWidth",
-            "scale": -0.953125,
-            "offset": 161
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": 0.0,
-            "offset": 150
-          },
-          {
-            "input": "borderWidth",
-            "scale": -1.1875,
-            "offset": 176
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": 0.16058394160583941,
-            "offset": 128
-          },
-          {
-            "input": "borderWidth",
-            "scale": -1.1875,
-            "offset": 176
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": 0.16058394160583941,
-            "offset": 128
-          },
-          {
-            "input": "borderWidth",
-            "scale": -0.953125,
-            "offset": 161
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": 0.3795620437956204,
-            "offset": 98
-          },
-          {
-            "input": "borderWidth",
-            "scale": -0.953125,
-            "offset": 161
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": 0.3795620437956204,
-            "offset": 98
-          },
-          {
-            "input": "borderWidth",
-            "scale": -1.09375,
-            "offset": 170
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": 0.45255474452554745,
-            "offset": 88
-          },
-          {
-            "input": "borderWidth",
-            "scale": -1.09375,
-            "offset": 170
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": 0.45255474452554745,
-            "offset": 88
-          },
-          {
-            "input": "borderWidth",
-            "scale": -0.8125,
-            "offset": 152
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": 0.7007299270072993,
-            "offset": 54
-          },
-          {
-            "input": "borderWidth",
-            "scale": -0.8125,
-            "offset": 152
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": 0.7007299270072993,
-            "offset": 54
-          },
-          {
-            "input": "borderWidth",
-            "scale": -0.84375,
-            "offset": 154
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": 0.6788321167883211,
+            "scale": 1,
             "offset": 57
-          },
-          {
-            "input": "borderWidth",
-            "scale": -0.84375,
-            "offset": 154
           }
         ],
         [
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.6788321167883211,
+            "scale": -1,
+            "offset": 268
+          },
+          {
+            "input": "borderWidth",
+            "scale": 1,
             "offset": 57
-          },
-          {
-            "input": "borderWidth",
-            "scale": -0.546875,
-            "offset": 135
           }
         ],
         [
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.9197080291970803,
-            "offset": 24
+            "scale": -1,
+            "offset": 268
           },
           {
             "input": "borderWidth",
-            "scale": -0.546875,
-            "offset": 135
+            "scale": 1,
+            "offset": 81
           }
         ],
         [
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.9197080291970803,
-            "offset": 24
+            "scale": -1,
+            "offset": 288
           },
           {
             "input": "borderWidth",
-            "scale": -0.453125,
-            "offset": 129
+            "scale": 1,
+            "offset": 81
           }
         ],
         [
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.7956204379562044,
-            "offset": 41
+            "scale": -1,
+            "offset": 288
           },
           {
             "input": "borderWidth",
-            "scale": -0.453125,
-            "offset": 129
+            "scale": -1,
+            "offset": 119
           }
         ],
         [
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.7956204379562044,
-            "offset": 41
+            "scale": -1,
+            "offset": 268
           },
           {
             "input": "borderWidth",
-            "scale": -0.1875,
-            "offset": 112
+            "scale": -1,
+            "offset": 119
           }
         ],
         [
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.9927007299270073,
-            "offset": 14
+            "scale": -1,
+            "offset": 268
           },
           {
             "input": "borderWidth",
-            "scale": -0.1875,
-            "offset": 112
+            "scale": -1,
+            "offset": 143
           }
         ],
         [
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.9927007299270073,
-            "offset": 14
+            "scale": -1,
+            "offset": 230
           },
           {
             "input": "borderWidth",
-            "scale": 0.0,
-            "offset": 100
+            "scale": -1,
+            "offset": 143
           }
         ],
         [
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.7956204379562044,
-            "offset": 41
+            "scale": -1,
+            "offset": 230
           },
           {
             "input": "borderWidth",
-            "scale": 0.0,
-            "offset": 100
+            "scale": -1,
+            "offset": 158
           }
         ],
         [
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.7956204379562044,
-            "offset": 41
+            "scale": -1,
+            "offset": 181
           },
           {
             "input": "borderWidth",
-            "scale": 0.1875,
-            "offset": 88
+            "scale": -1,
+            "offset": 158
           }
         ],
         [
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.9197080291970803,
-            "offset": 24
+            "scale": -1,
+            "offset": 181
           },
           {
             "input": "borderWidth",
-            "scale": 0.1875,
-            "offset": 88
+            "scale": -1,
+            "offset": 174
           }
         ],
         [
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.9197080291970803,
-            "offset": 24
+            "scale": 1,
+            "offset": 119
           },
           {
             "input": "borderWidth",
-            "scale": 0.453125,
-            "offset": 71
+            "scale": -1,
+            "offset": 174
           }
         ],
         [
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.6788321167883211,
+            "scale": 1,
+            "offset": 119
+          },
+          {
+            "input": "borderWidth",
+            "scale": -1,
+            "offset": 158
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "scale": 1,
+            "offset": 70
+          },
+          {
+            "input": "borderWidth",
+            "scale": -1,
+            "offset": 158
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "scale": 1,
+            "offset": 70
+          },
+          {
+            "input": "borderWidth",
+            "scale": -1,
+            "offset": 143
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "scale": 1,
+            "offset": 32
+          },
+          {
+            "input": "borderWidth",
+            "scale": -1,
+            "offset": 143
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "scale": 1,
+            "offset": 32
+          },
+          {
+            "input": "borderWidth",
+            "scale": -1,
+            "offset": 119
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "scale": 1,
+            "offset": 12
+          },
+          {
+            "input": "borderWidth",
+            "scale": -1,
+            "offset": 119
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "scale": 1,
+            "offset": 12
+          },
+          {
+            "input": "borderWidth",
+            "scale": 1,
+            "offset": 81
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "scale": 1,
+            "offset": 32
+          },
+          {
+            "input": "borderWidth",
+            "scale": 1,
+            "offset": 81
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "scale": 1,
+            "offset": 32
+          },
+          {
+            "input": "borderWidth",
+            "scale": 1,
             "offset": 57
-          },
-          {
-            "input": "borderWidth",
-            "scale": 0.453125,
-            "offset": 71
           }
         ],
         [
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.6788321167883211,
+            "scale": 1,
+            "offset": 70
+          },
+          {
+            "input": "borderWidth",
+            "scale": 1,
             "offset": 57
-          },
-          {
-            "input": "borderWidth",
-            "scale": 0.546875,
-            "offset": 65
           }
         ],
         [
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.7007299270072993,
-            "offset": 54
+            "scale": 1,
+            "offset": 70
           },
           {
             "input": "borderWidth",
-            "scale": 0.546875,
-            "offset": 65
+            "scale": 1,
+            "offset": 42
           }
         ],
         [
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.7007299270072993,
-            "offset": 54
+            "scale": 1,
+            "offset": 119
           },
           {
             "input": "borderWidth",
-            "scale": 0.84375,
-            "offset": 46
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": 0.45255474452554745,
-            "offset": 88
-          },
-          {
-            "input": "borderWidth",
-            "scale": 0.84375,
-            "offset": 46
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": 0.45255474452554745,
-            "offset": 88
-          },
-          {
-            "input": "borderWidth",
-            "scale": 0.8125,
-            "offset": 48
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": 0.3795620437956204,
-            "offset": 98
-          },
-          {
-            "input": "borderWidth",
-            "scale": 0.8125,
-            "offset": 48
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": 0.3795620437956204,
-            "offset": 98
-          },
-          {
-            "input": "borderWidth",
-            "scale": 1.09375,
-            "offset": 30
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": 0.16058394160583941,
-            "offset": 128
-          },
-          {
-            "input": "borderWidth",
-            "scale": 1.09375,
-            "offset": 30
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": 0.16058394160583941,
-            "offset": 128
-          },
-          {
-            "input": "borderWidth",
-            "scale": 0.953125,
-            "offset": 39
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": 0.0,
-            "offset": 150
-          },
-          {
-            "input": "borderWidth",
-            "scale": 0.953125,
-            "offset": 39
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": 0.0,
-            "offset": 150
-          },
-          {
-            "input": "borderWidth",
-            "scale": 1.1875,
-            "offset": 24
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": -0.16058394160583941,
-            "offset": 172
-          },
-          {
-            "input": "borderWidth",
-            "scale": 1.1875,
-            "offset": 24
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": -0.16058394160583941,
-            "offset": 172
-          },
-          {
-            "input": "borderWidth",
-            "scale": 0.953125,
-            "offset": 39
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": -0.3795620437956204,
-            "offset": 202
-          },
-          {
-            "input": "borderWidth",
-            "scale": 0.953125,
-            "offset": 39
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": -0.3795620437956204,
-            "offset": 202
-          },
-          {
-            "input": "borderWidth",
-            "scale": 1.09375,
-            "offset": 30
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": -0.45255474452554745,
-            "offset": 212
-          },
-          {
-            "input": "borderWidth",
-            "scale": 1.09375,
-            "offset": 30
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": -0.45255474452554745,
-            "offset": 212
-          },
-          {
-            "input": "borderWidth",
-            "scale": 0.8125,
-            "offset": 48
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": -0.7007299270072993,
-            "offset": 246
-          },
-          {
-            "input": "borderWidth",
-            "scale": 0.8125,
-            "offset": 48
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": -0.7007299270072993,
-            "offset": 246
-          },
-          {
-            "input": "borderWidth",
-            "scale": 0.84375,
-            "offset": 46
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": -0.6788321167883211,
-            "offset": 243
-          },
-          {
-            "input": "borderWidth",
-            "scale": 0.84375,
-            "offset": 46
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": -0.6788321167883211,
-            "offset": 243
-          },
-          {
-            "input": "borderWidth",
-            "scale": 0.546875,
-            "offset": 65
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": -0.9197080291970803,
-            "offset": 276
-          },
-          {
-            "input": "borderWidth",
-            "scale": 0.546875,
-            "offset": 65
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": -0.9197080291970803,
-            "offset": 276
-          },
-          {
-            "input": "borderWidth",
-            "scale": 0.453125,
-            "offset": 71
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": -0.7956204379562044,
-            "offset": 259
-          },
-          {
-            "input": "borderWidth",
-            "scale": 0.453125,
-            "offset": 71
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": -0.7956204379562044,
-            "offset": 259
-          },
-          {
-            "input": "borderWidth",
-            "scale": 0.1875,
-            "offset": 88
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "borderWidth",
-            "scale": -0.9927007299270073,
-            "offset": 286
-          },
-          {
-            "input": "borderWidth",
-            "scale": 0.1875,
-            "offset": 88
+            "scale": 1,
+            "offset": 42
           }
         ],
         [
@@ -3280,12 +2452,12 @@
           "M",
           {
             "input": "borderWidth",
-            "scale": 0.48905109489051096,
+            "scale": 1,
             "offset": 83
           },
           {
             "input": "borderWidth",
-            "scale": 1.0,
+            "scale": 1,
             "offset": 36
           }
         ],
@@ -3293,12 +2465,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.48905109489051096,
+            "scale": -1,
             "offset": 217
           },
           {
             "input": "borderWidth",
-            "scale": 1.0,
+            "scale": 1,
             "offset": 36
           }
         ],
@@ -3306,12 +2478,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.48905109489051096,
+            "scale": -1,
             "offset": 217
           },
           {
             "input": "borderWidth",
-            "scale": 0.875,
+            "scale": 1,
             "offset": 44
           }
         ],
@@ -3319,12 +2491,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.7372262773722628,
+            "scale": -1,
             "offset": 251
           },
           {
             "input": "borderWidth",
-            "scale": 0.875,
+            "scale": 1,
             "offset": 44
           }
         ],
@@ -3332,12 +2504,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.7372262773722628,
+            "scale": -1,
             "offset": 251
           },
           {
             "input": "borderWidth",
-            "scale": 0.640625,
+            "scale": 1,
             "offset": 59
           }
         ],
@@ -3345,12 +2517,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.9124087591240876,
+            "scale": -1,
             "offset": 275
           },
           {
             "input": "borderWidth",
-            "scale": 0.640625,
+            "scale": 1,
             "offset": 59
           }
         ],
@@ -3358,12 +2530,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.9124087591240876,
+            "scale": -1,
             "offset": 275
           },
           {
             "input": "borderWidth",
-            "scale": 0.3125,
+            "scale": 1,
             "offset": 80
           }
         ],
@@ -3371,12 +2543,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -1.0,
+            "scale": -1,
             "offset": 287
           },
           {
             "input": "borderWidth",
-            "scale": 0.3125,
+            "scale": 1,
             "offset": 80
           }
         ],
@@ -3384,12 +2556,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -1.0,
+            "scale": -1,
             "offset": 287
           },
           {
             "input": "borderWidth",
-            "scale": -0.3125,
+            "scale": -1,
             "offset": 120
           }
         ],
@@ -3397,12 +2569,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.9124087591240876,
+            "scale": -1,
             "offset": 275
           },
           {
             "input": "borderWidth",
-            "scale": -0.3125,
+            "scale": -1,
             "offset": 120
           }
         ],
@@ -3410,12 +2582,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.9124087591240876,
+            "scale": -1,
             "offset": 275
           },
           {
             "input": "borderWidth",
-            "scale": -0.640625,
+            "scale": -1,
             "offset": 141
           }
         ],
@@ -3423,12 +2595,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.7372262773722628,
+            "scale": -1,
             "offset": 251
           },
           {
             "input": "borderWidth",
-            "scale": -0.640625,
+            "scale": -1,
             "offset": 141
           }
         ],
@@ -3436,12 +2608,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.7372262773722628,
+            "scale": -1,
             "offset": 251
           },
           {
             "input": "borderWidth",
-            "scale": -0.875,
+            "scale": -1,
             "offset": 156
           }
         ],
@@ -3449,12 +2621,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.48905109489051096,
+            "scale": -1,
             "offset": 217
           },
           {
             "input": "borderWidth",
-            "scale": -0.875,
+            "scale": -1,
             "offset": 156
           }
         ],
@@ -3462,12 +2634,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": -0.48905109489051096,
+            "scale": -1,
             "offset": 217
           },
           {
             "input": "borderWidth",
-            "scale": -1.0,
+            "scale": -1,
             "offset": 164
           }
         ],
@@ -3475,12 +2647,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.48905109489051096,
+            "scale": 1,
             "offset": 83
           },
           {
             "input": "borderWidth",
-            "scale": -1.0,
+            "scale": -1,
             "offset": 164
           }
         ],
@@ -3488,12 +2660,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.48905109489051096,
+            "scale": 1,
             "offset": 83
           },
           {
             "input": "borderWidth",
-            "scale": -0.875,
+            "scale": -1,
             "offset": 156
           }
         ],
@@ -3501,12 +2673,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.7372262773722628,
+            "scale": 1,
             "offset": 49
           },
           {
             "input": "borderWidth",
-            "scale": -0.875,
+            "scale": -1,
             "offset": 156
           }
         ],
@@ -3514,12 +2686,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.7372262773722628,
+            "scale": 1,
             "offset": 49
           },
           {
             "input": "borderWidth",
-            "scale": -0.640625,
+            "scale": -1,
             "offset": 141
           }
         ],
@@ -3527,12 +2699,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.9124087591240876,
+            "scale": 1,
             "offset": 25
           },
           {
             "input": "borderWidth",
-            "scale": -0.640625,
+            "scale": -1,
             "offset": 141
           }
         ],
@@ -3540,12 +2712,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.9124087591240876,
+            "scale": 1,
             "offset": 25
           },
           {
             "input": "borderWidth",
-            "scale": -0.3125,
+            "scale": -1,
             "offset": 120
           }
         ],
@@ -3553,12 +2725,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 1.0,
+            "scale": 1,
             "offset": 13
           },
           {
             "input": "borderWidth",
-            "scale": -0.3125,
+            "scale": -1,
             "offset": 120
           }
         ],
@@ -3566,12 +2738,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 1.0,
+            "scale": 1,
             "offset": 13
           },
           {
             "input": "borderWidth",
-            "scale": 0.3125,
+            "scale": 1,
             "offset": 80
           }
         ],
@@ -3579,12 +2751,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.9124087591240876,
+            "scale": 1,
             "offset": 25
           },
           {
             "input": "borderWidth",
-            "scale": 0.3125,
+            "scale": 1,
             "offset": 80
           }
         ],
@@ -3592,12 +2764,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.9124087591240876,
+            "scale": 1,
             "offset": 25
           },
           {
             "input": "borderWidth",
-            "scale": 0.640625,
+            "scale": 1,
             "offset": 59
           }
         ],
@@ -3605,12 +2777,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.7372262773722628,
+            "scale": 1,
             "offset": 49
           },
           {
             "input": "borderWidth",
-            "scale": 0.640625,
+            "scale": 1,
             "offset": 59
           }
         ],
@@ -3618,12 +2790,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.7372262773722628,
+            "scale": 1,
             "offset": 49
           },
           {
             "input": "borderWidth",
-            "scale": 0.875,
+            "scale": 1,
             "offset": 44
           }
         ],
@@ -3631,12 +2803,12 @@
           "L",
           {
             "input": "borderWidth",
-            "scale": 0.48905109489051096,
+            "scale": 1,
             "offset": 83
           },
           {
             "input": "borderWidth",
-            "scale": 0.875,
+            "scale": 1,
             "offset": 44
           }
         ],

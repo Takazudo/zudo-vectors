@@ -39,18 +39,58 @@
     "opening": {
       "kind": "negative",
       "box": [
-        100,
-        39,
-        8,
-        2
+        {
+          "input": "lineDirection",
+          "cases": [
+            36,
+            100,
+            220,
+            100
+          ]
+        },
+        {
+          "input": "lineDirection",
+          "cases": [
+            36,
+            30,
+            36,
+            44
+          ]
+        },
+        4,
+        4
       ]
     },
     "text": {
       "kind": "text",
       "box": [
-        111,
-        27,
-        47,
+        {
+          "input": "lineDirection",
+          "cases": [
+            45,
+            111,
+            119,
+            111
+          ]
+        },
+        {
+          "input": "lineDirection",
+          "cases": [
+            27,
+            17,
+            27,
+            37
+          ]
+        },
+        {
+          "input": "lineDirection",
+          "cases": [
+            116,
+            73,
+            94,
+            73
+          ]
+        },
         26
       ]
     }
