@@ -1,0 +1,193 @@
+{
+  "id": "nested-portals",
+  "family": "fine-line",
+  "author": "Moya (Codex)",
+  "origin": "Original V035 geometry for Receding archways from batch 18 composition. Open contour study.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "threshold": [
+      170.0,
+      361.0
+    ],
+    "focus": [
+      200.6,
+      235.6
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          15,
+          361
+        ],
+        [
+          "L",
+          15,
+          170
+        ],
+        [
+          "A",
+          155,
+          155,
+          0,
+          0,
+          1,
+          325,
+          170
+        ],
+        [
+          "L",
+          325,
+          361
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          42,
+          355
+        ],
+        [
+          "L",
+          42,
+          182
+        ],
+        [
+          "A",
+          128,
+          128,
+          0,
+          0,
+          1,
+          298,
+          182
+        ],
+        [
+          "L",
+          298,
+          355
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          69,
+          349
+        ],
+        [
+          "L",
+          69,
+          194
+        ],
+        [
+          "A",
+          101,
+          101,
+          0,
+          0,
+          1,
+          271,
+          194
+        ],
+        [
+          "L",
+          271,
+          349
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          96,
+          343
+        ],
+        [
+          "L",
+          96,
+          206
+        ],
+        [
+          "A",
+          74,
+          74,
+          0,
+          0,
+          1,
+          244,
+          206
+        ],
+        [
+          "L",
+          244,
+          343
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          177.6,
+          337
+        ],
+        [
+          "L",
+          177.6,
+          218
+        ],
+        [
+          "A",
+          23,
+          23,
+          0,
+          0,
+          1,
+          223.6,
+          218
+        ],
+        [
+          "L",
+          223.6,
+          337
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    }
+  ]
+}

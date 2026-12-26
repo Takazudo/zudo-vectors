@@ -1,0 +1,165 @@
+{
+  "id": "forked-river-lines",
+  "family": "fine-line",
+  "author": "Moya (Codex)",
+  "origin": "Original V035 geometry for Branching line bundle from batch 18 composition. Open contour study.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "entry": [
+      5.25,
+      142.5
+    ],
+    "upper": [
+      519.75,
+      54.15
+    ],
+    "lower": [
+      519.75,
+      239.4
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          5.25,
+          82.5
+        ],
+        [
+          "C",
+          306,
+          82.5,
+          212,
+          30.15,
+          519.75,
+          30.15
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 6,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          5.25,
+          106.5
+        ],
+        [
+          "C",
+          306,
+          106.5,
+          212,
+          54.15,
+          519.75,
+          54.15
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 7,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          5.25,
+          130.5
+        ],
+        [
+          "C",
+          306,
+          130.5,
+          212,
+          78.15,
+          519.75,
+          78.15
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 6,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          5.25,
+          154.5
+        ],
+        [
+          "C",
+          306,
+          154.5,
+          212,
+          215.4,
+          519.75,
+          215.4
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 6,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          5.25,
+          178.5
+        ],
+        [
+          "C",
+          306,
+          178.5,
+          212,
+          239.4,
+          519.75,
+          239.4
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 7,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          5.25,
+          202.5
+        ],
+        [
+          "C",
+          306,
+          202.5,
+          212,
+          263.4,
+          519.75,
+          263.4
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 6,
+      "linejoin": "round",
+      "linecap": "round"
+    }
+  ]
+}

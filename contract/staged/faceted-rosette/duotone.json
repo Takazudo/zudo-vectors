@@ -1,0 +1,330 @@
+{
+  "id": "faceted-rosette",
+  "family": "duotone",
+  "author": "Moya (Codex)",
+  "origin": "Original V035 geometry for Faceted rosette from batch 18 composition. Separated depth planes.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28",
+    "back": "#196fa1"
+  },
+  "anchors": {
+    "hub": [
+      172.5,
+      172.5
+    ],
+    "petal": [
+      172.5,
+      13.8
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          172.5,
+          172.5
+        ],
+        [
+          "L",
+          127.5,
+          94.5577
+        ],
+        [
+          "L",
+          172.5,
+          13.5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "back",
+      "fillRule": "evenodd",
+      "opacity": 0.59
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          172.5,
+          172.5
+        ],
+        [
+          "L",
+          172.5,
+          13.5
+        ],
+        [
+          "L",
+          217.5,
+          94.5577
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          172.5,
+          172.5
+        ],
+        [
+          "L",
+          217.5,
+          94.5577
+        ],
+        [
+          "L",
+          310.198,
+          93.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "back",
+      "fillRule": "evenodd",
+      "opacity": 0.59
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          172.5,
+          172.5
+        ],
+        [
+          "L",
+          310.198,
+          93.0
+        ],
+        [
+          "L",
+          262.5,
+          172.5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          172.5,
+          172.5
+        ],
+        [
+          "L",
+          262.5,
+          172.5
+        ],
+        [
+          "L",
+          310.198,
+          252.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "back",
+      "fillRule": "evenodd",
+      "opacity": 0.59
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          172.5,
+          172.5
+        ],
+        [
+          "L",
+          310.198,
+          252.0
+        ],
+        [
+          "L",
+          217.5,
+          250.4423
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          172.5,
+          172.5
+        ],
+        [
+          "L",
+          217.5,
+          250.4423
+        ],
+        [
+          "L",
+          172.5,
+          331.5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "back",
+      "fillRule": "evenodd",
+      "opacity": 0.59
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          172.5,
+          172.5
+        ],
+        [
+          "L",
+          172.5,
+          331.5
+        ],
+        [
+          "L",
+          127.5,
+          250.4423
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          172.5,
+          172.5
+        ],
+        [
+          "L",
+          127.5,
+          250.4423
+        ],
+        [
+          "L",
+          34.802,
+          252.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "back",
+      "fillRule": "evenodd",
+      "opacity": 0.59
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          172.5,
+          172.5
+        ],
+        [
+          "L",
+          34.802,
+          252.0
+        ],
+        [
+          "L",
+          82.5,
+          172.5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          172.5,
+          172.5
+        ],
+        [
+          "L",
+          82.5,
+          172.5
+        ],
+        [
+          "L",
+          34.802,
+          93.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "back",
+      "fillRule": "evenodd",
+      "opacity": 0.59
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          172.5,
+          172.5
+        ],
+        [
+          "L",
+          34.802,
+          93.0
+        ],
+        [
+          "L",
+          127.5,
+          94.5577
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    }
+  ]
+}
