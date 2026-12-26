@@ -1,0 +1,272 @@
+{
+  "id": "folded-pinwheel",
+  "family": "fine-line",
+  "author": "OpenAI Codex (V037)",
+  "origin": "Original fine-line geometry for Folded pinwheel from the batch 19 composition brief, drawn with custom coordinates and procedural constructions.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "pin": [
+      180.0,
+      175.0
+    ],
+    "blade": [
+      334.8,
+      126.0
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          201.0,
+          166.0
+        ],
+        [
+          "L",
+          338.0,
+          24.0
+        ],
+        [
+          "L",
+          338.0,
+          137.0
+        ],
+        [
+          "L",
+          198.0,
+          178.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          328.0,
+          50.0
+        ],
+        [
+          "L",
+          288.0,
+          129.0
+        ],
+        [
+          "L",
+          214.0,
+          162.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          189.0,
+          196.0
+        ],
+        [
+          "L",
+          331.0,
+          333.0
+        ],
+        [
+          "L",
+          218.0,
+          333.0
+        ],
+        [
+          "L",
+          177.0,
+          193.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          305.0,
+          323.0
+        ],
+        [
+          "L",
+          226.0,
+          283.0
+        ],
+        [
+          "L",
+          193.0,
+          209.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          159.0,
+          184.0
+        ],
+        [
+          "L",
+          22.0,
+          326.0
+        ],
+        [
+          "L",
+          22.0,
+          213.0
+        ],
+        [
+          "L",
+          162.0,
+          172.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          32.0,
+          300.0
+        ],
+        [
+          "L",
+          72.0,
+          221.0
+        ],
+        [
+          "L",
+          146.0,
+          188.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          171.0,
+          154.0
+        ],
+        [
+          "L",
+          29.0,
+          17.0
+        ],
+        [
+          "L",
+          142.0,
+          17.0
+        ],
+        [
+          "L",
+          183.0,
+          157.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          55.0,
+          27.0
+        ],
+        [
+          "L",
+          134.0,
+          67.0
+        ],
+        [
+          "L",
+          167.0,
+          141.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          192,
+          175
+        ],
+        [
+          "A",
+          12,
+          12,
+          0,
+          1,
+          1,
+          168,
+          175
+        ],
+        [
+          "A",
+          12,
+          12,
+          0,
+          1,
+          1,
+          192,
+          175
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "linecap": "round"
+    }
+  ]
+}

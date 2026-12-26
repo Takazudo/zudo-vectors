@@ -1,0 +1,283 @@
+{
+  "id": "folded-pinwheel",
+  "family": "duotone",
+  "author": "OpenAI Codex (V037)",
+  "origin": "Original duotone geometry for Folded pinwheel from the batch 19 composition brief, drawn with custom coordinates and procedural constructions.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28",
+    "back": "#196fa1"
+  },
+  "anchors": {
+    "pin": [
+      180.0,
+      175.0
+    ],
+    "blade": [
+      334.8,
+      126.0
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          192.0,
+          175.0
+        ],
+        [
+          "L",
+          338.0,
+          20.0
+        ],
+        [
+          "L",
+          338.0,
+          144.0
+        ],
+        [
+          "L",
+          295.0,
+          161.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.68,
+      "fill": "back",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          192.0,
+          175.0
+        ],
+        [
+          "L",
+          338.0,
+          20.0
+        ],
+        [
+          "L",
+          275.0,
+          135.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          180.0,
+          187.0
+        ],
+        [
+          "L",
+          335.0,
+          333.0
+        ],
+        [
+          "L",
+          211.0,
+          333.0
+        ],
+        [
+          "L",
+          194.0,
+          290.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.68,
+      "fill": "back",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          180.0,
+          187.0
+        ],
+        [
+          "L",
+          335.0,
+          333.0
+        ],
+        [
+          "L",
+          220.0,
+          270.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          168.0,
+          175.0
+        ],
+        [
+          "L",
+          22.0,
+          330.0
+        ],
+        [
+          "L",
+          22.0,
+          206.0
+        ],
+        [
+          "L",
+          65.0,
+          189.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.68,
+      "fill": "back",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          168.0,
+          175.0
+        ],
+        [
+          "L",
+          22.0,
+          330.0
+        ],
+        [
+          "L",
+          85.0,
+          215.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          180.0,
+          163.0
+        ],
+        [
+          "L",
+          25.0,
+          17.0
+        ],
+        [
+          "L",
+          149.0,
+          17.0
+        ],
+        [
+          "L",
+          166.0,
+          60.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.68,
+      "fill": "back",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          180.0,
+          163.0
+        ],
+        [
+          "L",
+          25.0,
+          17.0
+        ],
+        [
+          "L",
+          140.0,
+          80.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          192,
+          175
+        ],
+        [
+          "A",
+          12,
+          12,
+          0,
+          1,
+          1,
+          168,
+          175
+        ],
+        [
+          "A",
+          12,
+          12,
+          0,
+          1,
+          1,
+          192,
+          175
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "id": "misregistered-target",
+  "family": "rounded",
+  "author": "OpenAI Codex (V037)",
+  "origin": "Original rounded geometry for Misregistered print target from the batch 19 composition brief, drawn with custom coordinates and procedural constructions.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28",
+    "back": "#196fa1"
+  },
+  "anchors": {
+    "cross": [
+      153.6,
+      153.6
+    ],
+    "offset": [
+      185.6,
+      172.8
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          286.6,
+          172.8
+        ],
+        [
+          "A",
+          101,
+          101,
+          0,
+          1,
+          1,
+          84.6,
+          172.8
+        ],
+        [
+          "A",
+          101,
+          101,
+          0,
+          1,
+          1,
+          286.6,
+          172.8
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          274.6,
+          172.8
+        ],
+        [
+          "A",
+          89,
+          89,
+          0,
+          1,
+          1,
+          96.6,
+          172.8
+        ],
+        [
+          "A",
+          89,
+          89,
+          0,
+          1,
+          1,
+          274.6,
+          172.8
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          64.6,
+          172.8
+        ],
+        [
+          "L",
+          306.6,
+          172.8
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 12,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          185.6,
+          51.8
+        ],
+        [
+          "L",
+          185.6,
+          293.8
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 12,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          162.3,
+          172.8
+        ],
+        [
+          "A",
+          8.7,
+          8.7,
+          0,
+          1,
+          1,
+          144.9,
+          172.8
+        ],
+        [
+          "A",
+          8.7,
+          8.7,
+          0,
+          1,
+          1,
+          162.3,
+          172.8
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.68,
+      "fill": "back",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          194.3,
+          153.6
+        ],
+        [
+          "A",
+          8.7,
+          8.7,
+          0,
+          1,
+          1,
+          176.9,
+          153.6
+        ],
+        [
+          "A",
+          8.7,
+          8.7,
+          0,
+          1,
+          1,
+          194.3,
+          153.6
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.68,
+      "fill": "back",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          245.6,
+          153.6
+        ],
+        [
+          "A",
+          92,
+          92,
+          0,
+          1,
+          1,
+          61.6,
+          153.6
+        ],
+        [
+          "A",
+          92,
+          92,
+          0,
+          1,
+          1,
+          245.6,
+          153.6
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          233.6,
+          153.6
+        ],
+        [
+          "A",
+          80,
+          80,
+          0,
+          1,
+          1,
+          73.6,
+          153.6
+        ],
+        [
+          "A",
+          80,
+          80,
+          0,
+          1,
+          1,
+          233.6,
+          153.6
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          32.6,
+          153.6
+        ],
+        [
+          "L",
+          274.6,
+          153.6
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 12,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          153.6,
+          32.6
+        ],
+        [
+          "L",
+          153.6,
+          274.6
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 12,
+      "linejoin": "round",
+      "linecap": "round"
+    }
+  ]
+}

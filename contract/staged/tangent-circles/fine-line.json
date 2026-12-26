@@ -1,0 +1,239 @@
+{
+  "id": "tangent-circles",
+  "family": "fine-line",
+  "author": "OpenAI Codex (V037)",
+  "origin": "Original fine-line geometry for Chain of tangent circles from the batch 19 composition brief, drawn with custom coordinates and procedural constructions.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "start": [
+      20.8,
+      180.0
+    ],
+    "end": [
+      504.4,
+      49.5
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          16.338,
+          193.061
+        ],
+        [
+          "A",
+          13.802,
+          13.802,
+          0,
+          1,
+          1,
+          25.584,
+          192.946
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          68.616,
+          159.528
+        ],
+        [
+          "A",
+          22.691,
+          22.691,
+          0,
+          1,
+          1,
+          53.415,
+          159.716
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          114.074,
+          209.361
+        ],
+        [
+          "A",
+          39.481,
+          39.481,
+          0,
+          1,
+          1,
+          140.523,
+          209.033
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          233.508,
+          84.555
+        ],
+        [
+          "A",
+          53.308,
+          53.308,
+          0,
+          1,
+          1,
+          197.796,
+          84.997
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          275.758,
+          108.557
+        ],
+        [
+          "A",
+          36.518,
+          36.518,
+          0,
+          1,
+          1,
+          300.223,
+          108.254
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          361.64,
+          33.789
+        ],
+        [
+          "A",
+          26.641,
+          26.641,
+          0,
+          1,
+          1,
+          343.792,
+          34.01
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          405.741,
+          99.753
+        ],
+        [
+          "A",
+          33.555,
+          33.555,
+          0,
+          1,
+          1,
+          428.221,
+          99.475
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          480.031,
+          44.331
+        ],
+        [
+          "A",
+          19.728,
+          19.728,
+          0,
+          1,
+          1,
+          466.815,
+          44.495
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          501.215,
+          58.823
+        ],
+        [
+          "A",
+          9.852,
+          9.852,
+          0,
+          1,
+          1,
+          507.815,
+          58.741
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    }
+  ]
+}
