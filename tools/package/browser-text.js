@@ -29,6 +29,7 @@ function measure(n, r, paint) {
   const pixelY = r.width / (64 * Math.hypot(c, d));
   const upright = !b && !c && d > 0 && !n.tilt;
   const shallow = upright && h < 8 * pixelY;
+  let fullInset = false;
   if (shallow || refit) {
     const dx = refit
       ? Math.min(w * 0.12, r.width / (64 * Math.hypot(a, b)))
@@ -68,14 +69,43 @@ function measure(n, r, paint) {
       [x + dx + shiftX, y + dy + shift, w - 2 * dx, h - 2 * dy],
       measureInk,
     ).lines;
+    // Preserve the original viewport for an unscaled single line
+    // that already fits with the full raster inset on both sides.
+    fullInset =
+      shallow &&
+      !multi &&
+      lines.length === 1 &&
+      lines[0].scale === 1 &&
+      dy === 1.5 * pixelY;
   }
+  // A variable-height band can have less than a pixel of paper above or below
+  // its text at 64px. Fractional viewport cuts then discard a whole
+  // hinted row. Keep the measured fit inside the original region and
+  // reserve one thumbnail pixel for raster coverage only. Never extend
+  // past the drawing or into another label.
+  const band =
+    Object.hasOwn(r.values, "height") &&
+    !fullInset &&
+    upright &&
+    d === 1 &&
+    f === 0 &&
+    w >= 4 * h &&
+    h >= r.height / 2 &&
+    r.nodes.filter((node) => node.kind === "text").length === 1 &&
+    Object.entries(r.regions).every(([key, region]) => {
+      if (key === n.region) return true;
+      const [left, , width] = region.box;
+      return left + width <= x || left >= x + w;
+    });
+  const top = band ? Math.max(0, y - pixelY) : y;
+  const guardHeight = band ? Math.min(r.height, y + h + pixelY) - top : h;
   const prefix = n.tilt ? `rotate(${n.tilt} ${w / 2} ${h / 2}) ` : "";
   const body = lines
     .filter((l) => l.ink)
     .map(
       ({ tx, ty, scale, text }) =>
-        `<text ${paint} text-rendering="geometricPrecision" transform="${prefix}translate(${tx - x} ${ty - y}) scale(${scale})" font-family="${escapeXML(font)}" font-size="${n.fontSize}" xml:space="preserve">${escapeXML(text)}</text>`,
+        `<text ${paint} text-rendering="geometricPrecision" transform="${prefix}translate(${tx - x} ${ty - top}) scale(${scale})" font-family="${escapeXML(font)}" font-size="${n.fontSize}" xml:space="preserve">${escapeXML(text)}</text>`,
     )
     .join("");
-  return `<svg x="${x}" y="${y}" width="${w}" height="${h}" overflow="hidden">${body}</svg>`;
+  return `<svg x="${x}" y="${top}" width="${w}" height="${guardHeight}" overflow="hidden">${body}</svg>`;
 }
