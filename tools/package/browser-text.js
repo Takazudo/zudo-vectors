@@ -3,9 +3,10 @@
 function measure(n, r, paint) {
   const box = r.regions[n.region].box;
   const [x, y, w, h] = box;
-  const font = n.fontFamily
-    ? pinnedFace(n.fontFamily) + ", " + n.fontFamily
-    : "sans-serif";
+  // Match the reviewer's default Noto face explicitly. Generic fallback
+  // can initially report placeholder metrics even after document.fonts.ready.
+  const family = n.fontFamily ?? "sans-serif";
+  const font = pinnedFace(family) + ", " + family;
   const ctx = document.createElement("canvas").getContext("2d");
   ctx.font = n.fontSize + "px " + font;
   const measureInk = (text) => {

@@ -211,6 +211,10 @@ try {
       const doc = new DOMParser().parseFromString(svg, "image/svg+xml");
       if (
         !svg.includes('overflow="hidden"') ||
+        ![...doc.querySelectorAll("text")].every(
+          (t) =>
+            t.getAttribute("font-family") === "Noto Sans CJK JP, sans-serif",
+        ) ||
         [...doc.querySelectorAll("text")]
           .map((t) => t.textContent)
           .join("\n") !== header
