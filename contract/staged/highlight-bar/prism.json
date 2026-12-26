@@ -37,16 +37,12 @@
       "kind": "text",
       "box": [
         22,
-        {
-          "input": "height",
-          "scale": 0.0625,
-          "offset": 0
-        },
+        2,
         256,
         {
           "input": "height",
-          "scale": 0.875,
-          "offset": 0
+          "scale": 0.9375,
+          "offset": -2
         }
       ]
     }
