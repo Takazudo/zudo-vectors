@@ -1,0 +1,26 @@
+{
+  "name": "zudo-vectors-workbench",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@11.9.0",
+  "scripts": {
+    "build": "python3 -B tools/generate.py",
+    "format:md": "mdx-formatter --write \"**/*.{md,mdx}\"",
+    "format:md:check": "mdx-formatter --check \"**/*.{md,mdx}\"",
+    "test": "node --test tools/bootstrap.test.js && node site/deploy-test.js",
+    "test:package": "python3 -B tools/check.py && python3 -B tools/test_package.py && node tools/verify.js"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "@takazudo/mdx-formatter": "2.0.0",
+    "@takazudo/zfb": "10.2.0",
+    "@takazudo/zfb-md-wasm": "10.2.0",
+    "@takazudo/zfb-runtime": "10.2.0",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1",
+    "preact": "11.3.0",
+    "preact-render-to-string": "6.8.4",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2"
+  }
+}
