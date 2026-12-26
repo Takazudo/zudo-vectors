@@ -1,1 +1,82 @@
-{"id":"bubble-rounded-comic","family":"prism","author":"Moya (Codex)","origin":"Original V006 Comic balloon construction with overlapping spectral facets drawn for zudo-vectors.","license":"MIT","palette":{"ink":{"input":"textColor"},"edge":{"input":"border"},"paper":{"input":"bg"},"sea":"#196fa1","rose":"#ab3b6c","iris":"#6649ac"},"anchors":{"tail":[{"input":"tailPosition","cases":[116,164,116,164]},{"input":"tailPosition","cases":[126,126,4,4]}]},"regions":{"text":{"kind":"text","box":[46,{"input":"tailPosition","cases":[27,27,61,61]},188,42]}},"nodes":[{"kind":"rect","x":46,"y":{"input":"tailPosition","cases":[27,27,61,61]},"width":188,"height":42,"rx":0,"fill":"paper","opacity":0.15},{"kind":"path","d":[["M",140,4],["Q",278,7,276,56],["Q",273,101,171,101],["L",160,101],["L",116,126],["L",128,101],["Q",6,101,6,52],["Q",6,5,140,5],["Z"]],"fill":"sea","opacity":0.217,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-left"},"linejoin":"round"},{"kind":"path","d":[["M",15,34],["L",193,2],["L",268,32],["L",160,101],["L",116,126],["L",128,101],["Z"]],"fill":"iris","opacity":0.1736,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-left"}},{"kind":"path","d":[["M",128,101],["L",268,32],["L",160,101],["L",116,126],["Z"]],"fill":"rose","opacity":0.372,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-left"}},{"kind":"path","d":[["M",140,4],["Q",2,7,4,56],["Q",7,101,109,101],["L",120,101],["L",164,126],["L",152,101],["Q",274,101,274,52],["Q",274,5,140,5],["Z"]],"fill":"sea","opacity":0.217,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-right"},"linejoin":"round"},{"kind":"path","d":[["M",265,34],["L",87,2],["L",12,32],["L",120,101],["L",164,126],["L",152,101],["Z"]],"fill":"iris","opacity":0.1736,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-right"}},{"kind":"path","d":[["M",152,101],["L",12,32],["L",120,101],["L",164,126],["Z"]],"fill":"rose","opacity":0.372,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-right"}},{"kind":"path","d":[["M",140,126],["Q",278,123,276,74],["Q",273,29,171,29],["L",160,29],["L",116,4],["L",128,29],["Q",6,29,6,78],["Q",6,125,140,125],["Z"]],"fill":"sea","opacity":0.217,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-left"},"linejoin":"round"},{"kind":"path","d":[["M",15,96],["L",193,128],["L",268,98],["L",160,29],["L",116,4],["L",128,29],["Z"]],"fill":"iris","opacity":0.1736,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-left"}},{"kind":"path","d":[["M",128,29],["L",268,98],["L",160,29],["L",116,4],["Z"]],"fill":"rose","opacity":0.372,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-left"}},{"kind":"path","d":[["M",140,126],["Q",2,123,4,74],["Q",7,29,109,29],["L",120,29],["L",164,4],["L",152,29],["Q",274,29,274,78],["Q",274,125,140,125],["Z"]],"fill":"sea","opacity":0.217,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-right"},"linejoin":"round"},{"kind":"path","d":[["M",265,96],["L",87,128],["L",12,98],["L",120,29],["L",164,4],["L",152,29],["Z"]],"fill":"iris","opacity":0.1736,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-right"}},{"kind":"path","d":[["M",152,29],["L",12,98],["L",120,29],["L",164,4],["Z"]],"fill":"rose","opacity":0.372,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-right"}},{"kind":"text","content":["text"],"region":"text","fontSize":34,"fill":"ink"},{"kind":"path","d":[["M",140,4],["Q",278,7,276,56],["Q",273,101,171,101],["L",160,101],["L",116,126],["L",128,101],["Q",6,101,6,52],["Q",6,5,140,5],["Z"]],"opacity":0.78,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-left"},"stroke":"edge","strokeWidth":6,"linejoin":"round"},{"kind":"path","d":[["M",140,4],["Q",2,7,4,56],["Q",7,101,109,101],["L",120,101],["L",164,126],["L",152,101],["Q",274,101,274,52],["Q",274,5,140,5],["Z"]],"opacity":0.78,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-right"},"stroke":"edge","strokeWidth":6,"linejoin":"round"},{"kind":"path","d":[["M",140,126],["Q",278,123,276,74],["Q",273,29,171,29],["L",160,29],["L",116,4],["L",128,29],["Q",6,29,6,78],["Q",6,125,140,125],["Z"]],"opacity":0.78,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-left"},"stroke":"edge","strokeWidth":6,"linejoin":"round"},{"kind":"path","d":[["M",140,126],["Q",2,123,4,74],["Q",7,29,109,29],["L",120,29],["L",164,4],["L",152,29],["Q",274,29,274,78],["Q",274,125,140,125],["Z"]],"opacity":0.78,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-right"},"stroke":"edge","strokeWidth":6,"linejoin":"round"}]}
+{
+  "id": "bubble-rounded-comic",
+  "family": "prism",
+  "author": "Moya (Codex)",
+  "origin": "Original V006 Comic balloon construction with overlapping spectral facets drawn for zudo-vectors.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "edge": {
+      "input": "border"
+    },
+    "paper": {
+      "input": "bg"
+    },
+    "sea": "#196fa1",
+    "rose": "#ab3b6c",
+    "iris": "#6649ac"
+  },
+  "anchors": {
+    "tail": [
+      {
+        "input": "tailPosition",
+        "cases": [
+          116,
+          164,
+          116,
+          164
+        ]
+      },
+      {
+        "input": "tailPosition",
+        "cases": [
+          126,
+          126,
+          4,
+          4
+        ]
+      }
+    ]
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        46,
+        {
+          "input": "tailPosition",
+          "cases": [
+            27,
+            27,
+            61,
+            61
+          ]
+        },
+        188,
+        42
+      ]
+    }
+  },
+  "nodes": [
+    {"kind":"rect","x":46,"y":{"input":"tailPosition","cases":[27,27,61,61]},"width":188,"height":42,"rx":0,"fill":"paper","opacity":0.15},
+    {"kind":"path","d":[["M",140,4],["Q",278,7,276,56],["Q",273,101,171,101],["L",160,101],["L",116,126],["L",128,101],["Q",6,101,6,52],["Q",6,5,140,5],["Z"]],"fill":"sea","opacity":0.217,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-left"},"linejoin":"round"},
+    {"kind":"path","d":[["M",15,34],["L",193,2],["L",268,32],["L",160,101],["L",116,126],["L",128,101],["Z"]],"fill":"iris","opacity":0.1736,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-left"}},
+    {"kind":"path","d":[["M",128,101],["L",268,32],["L",160,101],["L",116,126],["Z"]],"fill":"rose","opacity":0.372,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-left"}},
+    {"kind":"path","d":[["M",140,4],["Q",2,7,4,56],["Q",7,101,109,101],["L",120,101],["L",164,126],["L",152,101],["Q",274,101,274,52],["Q",274,5,140,5],["Z"]],"fill":"sea","opacity":0.217,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-right"},"linejoin":"round"},
+    {"kind":"path","d":[["M",265,34],["L",87,2],["L",12,32],["L",120,101],["L",164,126],["L",152,101],["Z"]],"fill":"iris","opacity":0.1736,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-right"}},
+    {"kind":"path","d":[["M",152,101],["L",12,32],["L",120,101],["L",164,126],["Z"]],"fill":"rose","opacity":0.372,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-right"}},
+    {"kind":"path","d":[["M",140,126],["Q",278,123,276,74],["Q",273,29,171,29],["L",160,29],["L",116,4],["L",128,29],["Q",6,29,6,78],["Q",6,125,140,125],["Z"]],"fill":"sea","opacity":0.217,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-left"},"linejoin":"round"},
+    {"kind":"path","d":[["M",15,96],["L",193,128],["L",268,98],["L",160,29],["L",116,4],["L",128,29],["Z"]],"fill":"iris","opacity":0.1736,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-left"}},
+    {"kind":"path","d":[["M",128,29],["L",268,98],["L",160,29],["L",116,4],["Z"]],"fill":"rose","opacity":0.372,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-left"}},
+    {"kind":"path","d":[["M",140,126],["Q",2,123,4,74],["Q",7,29,109,29],["L",120,29],["L",164,4],["L",152,29],["Q",274,29,274,78],["Q",274,125,140,125],["Z"]],"fill":"sea","opacity":0.217,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-right"},"linejoin":"round"},
+    {"kind":"path","d":[["M",265,96],["L",87,128],["L",12,98],["L",120,29],["L",164,4],["L",152,29],["Z"]],"fill":"iris","opacity":0.1736,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-right"}},
+    {"kind":"path","d":[["M",152,29],["L",12,98],["L",120,29],["L",164,4],["Z"]],"fill":"rose","opacity":0.372,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-right"}},
+    {"kind":"text","content":["text"],"region":"text","fontSize":34,"fill":"ink"},
+    {"kind":"path","d":[["M",140,4],["Q",278,7,276,56],["Q",273,101,171,101],["L",160,101],["L",116,126],["L",128,101],["Q",6,101,6,52],["Q",6,5,140,5],["Z"]],"opacity":0.78,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-left"},"stroke":"edge","strokeWidth":6,"linejoin":"round"},
+    {"kind":"path","d":[["M",140,4],["Q",2,7,4,56],["Q",7,101,109,101],["L",120,101],["L",164,126],["L",152,101],["Q",274,101,274,52],["Q",274,5,140,5],["Z"]],"opacity":0.78,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-right"},"stroke":"edge","strokeWidth":6,"linejoin":"round"},
+    {"kind":"path","d":[["M",140,126],["Q",278,123,276,74],["Q",273,29,171,29],["L",160,29],["L",116,4],["L",128,29],["Q",6,29,6,78],["Q",6,125,140,125],["Z"]],"opacity":0.78,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-left"},"stroke":"edge","strokeWidth":6,"linejoin":"round"},
+    {"kind":"path","d":[["M",140,126],["Q",2,123,4,74],["Q",7,29,109,29],["L",120,29],["L",164,4],["L",152,29],["Q",274,29,274,78],["Q",274,125,140,125],["Z"]],"opacity":0.78,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-right"},"stroke":"edge","strokeWidth":6,"linejoin":"round"}
+  ]
+}

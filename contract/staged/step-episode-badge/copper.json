@@ -1,1 +1,49 @@
-{"id":"step-episode-badge","family":"copper","author":"Moya (Codex)","origin":"Original V006 Episode marker construction with copper join detail drawn for zudo-vectors.","license":"MIT","palette":{"ink":{"input":"textColor"},"paper":{"input":"bg"},"spot":"#9a4919"},"anchors":{"center":[48,20]},"regions":{"prefix":{"kind":"text","box":[8,13,36,14]},"number":{"kind":"text","box":[57,8,26,24]}},"nodes":[{"kind":"path","d":[["M",4,10],["H",54],["C",73,1,93,5,93,20],["C",93,35,73,39,54,30],["H",4],["Z"]],"fill":"paper","opacity":0.15,"fillRule":"evenodd","linejoin":"round"},{"kind":"path","d":[["M",4,10],["H",54],["C",73,1,93,5,93,20],["C",93,35,73,39,54,30],["H",4],["Z"]],"opacity":0.94,"fillRule":"evenodd","stroke":"ink","strokeWidth":2,"linejoin":"round"},{"kind":"rect","x":47,"y":7,"width":5,"height":26,"rx":2,"fill":"spot","opacity":1},{"kind":"text","content":["prefix"],"region":"prefix","fontSize":13,"fill":"ink"},{"kind":"text","content":["number"],"region":"number","fontSize":25,"fill":"ink"}]}
+{
+  "id": "step-episode-badge",
+  "family": "copper",
+  "author": "Moya (Codex)",
+  "origin": "Original V006 Episode marker construction with copper join detail drawn for zudo-vectors.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "paper": {
+      "input": "bg"
+    },
+    "spot": "#9a4919"
+  },
+  "anchors": {
+    "center": [
+      48,
+      20
+    ]
+  },
+  "regions": {
+    "prefix": {
+      "kind": "text",
+      "box": [
+        8,
+        13,
+        36,
+        14
+      ]
+    },
+    "number": {
+      "kind": "text",
+      "box": [
+        57,
+        8,
+        26,
+        24
+      ]
+    }
+  },
+  "nodes": [
+    {"kind":"path","d":[["M",4,10],["H",54],["C",73,1,93,5,93,20],["C",93,35,73,39,54,30],["H",4],["Z"]],"fill":"paper","opacity":0.15,"fillRule":"evenodd","linejoin":"round"},
+    {"kind":"path","d":[["M",4,10],["H",54],["C",73,1,93,5,93,20],["C",93,35,73,39,54,30],["H",4],["Z"]],"opacity":0.94,"fillRule":"evenodd","stroke":"ink","strokeWidth":2,"linejoin":"round"},
+    {"kind":"rect","x":47,"y":7,"width":5,"height":26,"rx":2,"fill":"spot","opacity":1},
+    {"kind":"text","content":["prefix"],"region":"prefix","fontSize":13,"fill":"ink"},
+    {"kind":"text","content":["number"],"region":"number","fontSize":25,"fill":"ink"}
+  ]
+}

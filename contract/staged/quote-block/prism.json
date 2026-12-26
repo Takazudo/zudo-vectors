@@ -1,1 +1,58 @@
-{"id":"quote-block","family":"prism","author":"Moya (Codex)","origin":"Original V006 Quotation block construction with overlapping spectral facets drawn for zudo-vectors.","license":"MIT","palette":{"ink":{"input":"textColor"},"accent":{"input":"accentColor"},"paper":{"input":"bgColor"},"sea":"#196fa1","rose":"#ab3b6c","iris":"#6649ac"},"anchors":{"center":[200,90]},"regions":{"quote":{"kind":"text","box":[89,24,271,78]},"attribution":{"kind":"text","box":[112,133,200,24]}},"nodes":[{"kind":"rect","x":112,"y":133,"width":200,"height":24,"rx":0,"fill":"paper","opacity":0.15},{"kind":"rect","x":89,"y":24,"width":271,"height":78,"rx":0,"fill":"paper","opacity":0.15},{"kind":"path","d":[["M",3,1],["L",399,18],["L",367,122],["L",35,117],["Z"]],"fill":"sea","opacity":0.3906,"fillRule":"evenodd"},{"kind":"path","d":[["M",43,93],["L",375,78],["L",327,178],["L",97,170],["Z"]],"fill":"iris","opacity":0.3534,"fillRule":"evenodd"},{"kind":"path","d":[["M",43,93],["L",375,78],["L",367,122],["L",65,118],["Z"]],"fill":"rose","opacity":0.403,"fillRule":"evenodd"},{"kind":"path","d":[["M",20,64],["V",48],["Q",20,30,41,25],["V",32],["Q",31,36,31,44],["H",41],["V",64],["Z"]],"fill":"accent","opacity":0.9,"fillRule":"evenodd"},{"kind":"path","d":[["M",49,64],["V",48],["Q",49,30,70,25],["V",32],["Q",60,36,60,44],["H",70],["V",64],["Z"]],"fill":"accent","opacity":0.9,"fillRule":"evenodd"},{"kind":"text","content":["quote"],"region":"quote","fontSize":27,"fill":"ink"},{"kind":"text","content":["attribution"],"region":"attribution","fontSize":16,"fill":"ink"}]}
+{
+  "id": "quote-block",
+  "family": "prism",
+  "author": "Moya (Codex)",
+  "origin": "Original V006 Quotation block construction with overlapping spectral facets drawn for zudo-vectors.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "accent": {
+      "input": "accentColor"
+    },
+    "paper": {
+      "input": "bgColor"
+    },
+    "sea": "#196fa1",
+    "rose": "#ab3b6c",
+    "iris": "#6649ac"
+  },
+  "anchors": {
+    "center": [
+      200,
+      90
+    ]
+  },
+  "regions": {
+    "quote": {
+      "kind": "text",
+      "box": [
+        89,
+        24,
+        271,
+        78
+      ]
+    },
+    "attribution": {
+      "kind": "text",
+      "box": [
+        94,
+        133,
+        234,
+        24
+      ]
+    }
+  },
+  "nodes": [
+    {"kind":"rect","x":94,"y":133,"width":234,"height":24,"rx":0,"fill":"paper","opacity":0.15},
+    {"kind":"rect","x":89,"y":24,"width":271,"height":78,"rx":0,"fill":"paper","opacity":0.15},
+    {"kind":"path","d":[["M",3,1],["L",399,18],["L",367,122],["L",35,117],["Z"]],"fill":"sea","opacity":0.3906,"fillRule":"evenodd"},
+    {"kind":"path","d":[["M",43,93],["L",375,78],["L",327,178],["L",97,170],["Z"]],"fill":"iris","opacity":0.3534,"fillRule":"evenodd"},
+    {"kind":"path","d":[["M",43,93],["L",375,78],["L",367,122],["L",65,118],["Z"]],"fill":"rose","opacity":0.403,"fillRule":"evenodd"},
+    {"kind":"path","d":[["M",20,64],["V",48],["Q",20,30,41,25],["V",32],["Q",31,36,31,44],["H",41],["V",64],["Z"]],"fill":"accent","opacity":0.9,"fillRule":"evenodd"},
+    {"kind":"path","d":[["M",49,64],["V",48],["Q",49,30,70,25],["V",32],["Q",60,36,60,44],["H",70],["V",64],["Z"]],"fill":"accent","opacity":0.9,"fillRule":"evenodd"},
+    {"kind":"text","content":["quote"],"region":"quote","fontSize":27,"fill":"ink"},
+    {"kind":"text","content":["attribution"],"region":"attribution","fontSize":16,"fill":"ink"}
+  ]
+}

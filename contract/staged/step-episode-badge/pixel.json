@@ -1,1 +1,47 @@
-{"id":"step-episode-badge","family":"pixel","author":"Moya (Codex)","origin":"Original V006 Episode marker construction with orthogonal grid steps drawn for zudo-vectors.","license":"MIT","palette":{"ink":{"input":"textColor"},"paper":{"input":"bg"}},"anchors":{"center":[48,20]},"regions":{"prefix":{"kind":"text","box":[8,13,36,14]},"number":{"kind":"text","box":[57,8,26,24]}},"nodes":[{"kind":"path","d":[["M",2,8],["H",48],["V",3],["H",89],["V",8],["H",94],["V",32],["H",89],["V",37],["H",48],["V",32],["H",2],["Z"],["M",6,12],["H",48],["V",28],["H",6],["Z"],["M",53,8],["H",87],["V",32],["H",53],["Z"]],"fill":"ink","opacity":1,"fillRule":"evenodd"},{"kind":"rect","x":89,"y":15,"width":5,"height":10,"rx":0,"fill":"paper","opacity":0.15},{"kind":"text","content":["prefix"],"region":"prefix","fontSize":13,"fill":"ink"},{"kind":"text","content":["number"],"region":"number","fontSize":25,"fill":"ink"}]}
+{
+  "id": "step-episode-badge",
+  "family": "pixel",
+  "author": "Moya (Codex)",
+  "origin": "Original V006 Episode marker construction with orthogonal grid steps drawn for zudo-vectors.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "paper": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      48,
+      20
+    ]
+  },
+  "regions": {
+    "prefix": {
+      "kind": "text",
+      "box": [
+        8,
+        13,
+        36,
+        14
+      ]
+    },
+    "number": {
+      "kind": "text",
+      "box": [
+        57,
+        8,
+        26,
+        24
+      ]
+    }
+  },
+  "nodes": [
+    {"kind":"path","d":[["M",2,8],["H",48],["V",3],["H",89],["V",8],["H",94],["V",32],["H",89],["V",37],["H",48],["V",32],["H",2],["Z"],["M",6,12],["H",48],["V",28],["H",6],["Z"],["M",53,8],["H",87],["V",32],["H",53],["Z"]],"fill":"ink","opacity":1,"fillRule":"evenodd"},
+    {"kind":"rect","x":89,"y":15,"width":5,"height":10,"rx":0,"fill":"paper","opacity":0.15},
+    {"kind":"text","content":["prefix"],"region":"prefix","fontSize":13,"fill":"ink"},
+    {"kind":"text","content":["number"],"region":"number","fontSize":25,"fill":"ink"}
+  ]
+}

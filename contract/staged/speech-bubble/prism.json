@@ -1,1 +1,82 @@
-{"id":"speech-bubble","family":"prism","author":"Moya (Codex)","origin":"Original V006 Speech balloon construction with overlapping spectral facets drawn for zudo-vectors.","license":"MIT","palette":{"ink":{"input":"textColor"},"edge":{"input":"borderColor"},"paper":{"input":"bg"},"sea":"#196fa1","rose":"#ab3b6c","iris":"#6649ac"},"anchors":{"tail":[{"input":"tailPosition","cases":[116,164,116,164]},{"input":"tailPosition","cases":[116,116,4,4]}]},"regions":{"text":{"kind":"text","box":[46,{"input":"tailPosition","cases":[27,27,51,51]},188,42]}},"nodes":[{"kind":"rect","x":46,"y":{"input":"tailPosition","cases":[27,27,51,51]},"width":188,"height":42,"rx":0,"fill":"paper","opacity":0.15},{"kind":"path","d":[["M",34,6],["L",239,3],["Q",274,3,278,40],["L",271,74],["Q",267,91,228,91],["L",160,91],["L",116,116],["L",128,91],["L",32,91],["Q",5,91,5,66],["L",5,31],["Q",5,5,46,5],["Z"]],"fill":"sea","opacity":0.217,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-left"},"linejoin":"round"},{"kind":"path","d":[["M",15,34],["L",193,2],["L",268,32],["L",160,91],["L",116,116],["L",128,91],["Z"]],"fill":"iris","opacity":0.1736,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-left"}},{"kind":"path","d":[["M",128,91],["L",268,32],["L",160,91],["L",116,116],["Z"]],"fill":"rose","opacity":0.372,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-left"}},{"kind":"path","d":[["M",246,6],["L",41,3],["Q",6,3,2,40],["L",9,74],["Q",13,91,52,91],["L",120,91],["L",164,116],["L",152,91],["L",248,91],["Q",275,91,275,66],["L",275,31],["Q",275,5,234,5],["Z"]],"fill":"sea","opacity":0.217,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-right"},"linejoin":"round"},{"kind":"path","d":[["M",265,34],["L",87,2],["L",12,32],["L",120,91],["L",164,116],["L",152,91],["Z"]],"fill":"iris","opacity":0.1736,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-right"}},{"kind":"path","d":[["M",152,91],["L",12,32],["L",120,91],["L",164,116],["Z"]],"fill":"rose","opacity":0.372,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-right"}},{"kind":"path","d":[["M",34,114],["L",239,117],["Q",274,117,278,80],["L",271,46],["Q",267,29,228,29],["L",160,29],["L",116,4],["L",128,29],["L",32,29],["Q",5,29,5,54],["L",5,89],["Q",5,115,46,115],["Z"]],"fill":"sea","opacity":0.217,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-left"},"linejoin":"round"},{"kind":"path","d":[["M",15,86],["L",193,118],["L",268,88],["L",160,29],["L",116,4],["L",128,29],["Z"]],"fill":"iris","opacity":0.1736,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-left"}},{"kind":"path","d":[["M",128,29],["L",268,88],["L",160,29],["L",116,4],["Z"]],"fill":"rose","opacity":0.372,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-left"}},{"kind":"path","d":[["M",246,114],["L",41,117],["Q",6,117,2,80],["L",9,46],["Q",13,29,52,29],["L",120,29],["L",164,4],["L",152,29],["L",248,29],["Q",275,29,275,54],["L",275,89],["Q",275,115,234,115],["Z"]],"fill":"sea","opacity":0.217,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-right"},"linejoin":"round"},{"kind":"path","d":[["M",265,86],["L",87,118],["L",12,88],["L",120,29],["L",164,4],["L",152,29],["Z"]],"fill":"iris","opacity":0.1736,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-right"}},{"kind":"path","d":[["M",152,29],["L",12,88],["L",120,29],["L",164,4],["Z"]],"fill":"rose","opacity":0.372,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-right"}},{"kind":"text","content":["text"],"region":"text","fontSize":29,"fill":"ink"},{"kind":"path","d":[["M",34,6],["L",239,3],["Q",274,3,278,40],["L",271,74],["Q",267,91,228,91],["L",160,91],["L",116,116],["L",128,91],["L",32,91],["Q",5,91,5,66],["L",5,31],["Q",5,5,46,5],["Z"]],"opacity":0.78,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-left"},"stroke":"edge","strokeWidth":2,"linejoin":"round"},{"kind":"path","d":[["M",246,6],["L",41,3],["Q",6,3,2,40],["L",9,74],["Q",13,91,52,91],["L",120,91],["L",164,116],["L",152,91],["L",248,91],["Q",275,91,275,66],["L",275,31],["Q",275,5,234,5],["Z"]],"opacity":0.78,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-right"},"stroke":"edge","strokeWidth":2,"linejoin":"round"},{"kind":"path","d":[["M",34,114],["L",239,117],["Q",274,117,278,80],["L",271,46],["Q",267,29,228,29],["L",160,29],["L",116,4],["L",128,29],["L",32,29],["Q",5,29,5,54],["L",5,89],["Q",5,115,46,115],["Z"]],"opacity":0.78,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-left"},"stroke":"edge","strokeWidth":2,"linejoin":"round"},{"kind":"path","d":[["M",246,114],["L",41,117],["Q",6,117,2,80],["L",9,46],["Q",13,29,52,29],["L",120,29],["L",164,4],["L",152,29],["L",248,29],["Q",275,29,275,54],["L",275,89],["Q",275,115,234,115],["Z"]],"opacity":0.78,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-right"},"stroke":"edge","strokeWidth":2,"linejoin":"round"}]}
+{
+  "id": "speech-bubble",
+  "family": "prism",
+  "author": "Moya (Codex)",
+  "origin": "Original V006 Speech balloon construction with overlapping spectral facets drawn for zudo-vectors.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "edge": {
+      "input": "borderColor"
+    },
+    "paper": {
+      "input": "bg"
+    },
+    "sea": "#196fa1",
+    "rose": "#ab3b6c",
+    "iris": "#6649ac"
+  },
+  "anchors": {
+    "tail": [
+      {
+        "input": "tailPosition",
+        "cases": [
+          116,
+          164,
+          116,
+          164
+        ]
+      },
+      {
+        "input": "tailPosition",
+        "cases": [
+          116,
+          116,
+          4,
+          4
+        ]
+      }
+    ]
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        46,
+        {
+          "input": "tailPosition",
+          "cases": [
+            27,
+            27,
+            51,
+            51
+          ]
+        },
+        188,
+        42
+      ]
+    }
+  },
+  "nodes": [
+    {"kind":"rect","x":46,"y":{"input":"tailPosition","cases":[27,27,51,51]},"width":188,"height":42,"rx":0,"fill":"paper","opacity":0.15},
+    {"kind":"path","d":[["M",34,6],["L",239,3],["Q",274,3,278,40],["L",271,74],["Q",267,91,228,91],["L",160,91],["L",116,116],["L",128,91],["L",32,91],["Q",5,91,5,66],["L",5,31],["Q",5,5,46,5],["Z"]],"fill":"sea","opacity":0.217,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-left"},"linejoin":"round"},
+    {"kind":"path","d":[["M",15,34],["L",193,2],["L",268,32],["L",160,91],["L",116,116],["L",128,91],["Z"]],"fill":"iris","opacity":0.1736,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-left"}},
+    {"kind":"path","d":[["M",128,91],["L",268,32],["L",160,91],["L",116,116],["Z"]],"fill":"rose","opacity":0.372,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-left"}},
+    {"kind":"path","d":[["M",246,6],["L",41,3],["Q",6,3,2,40],["L",9,74],["Q",13,91,52,91],["L",120,91],["L",164,116],["L",152,91],["L",248,91],["Q",275,91,275,66],["L",275,31],["Q",275,5,234,5],["Z"]],"fill":"sea","opacity":0.217,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-right"},"linejoin":"round"},
+    {"kind":"path","d":[["M",265,34],["L",87,2],["L",12,32],["L",120,91],["L",164,116],["L",152,91],["Z"]],"fill":"iris","opacity":0.1736,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-right"}},
+    {"kind":"path","d":[["M",152,91],["L",12,32],["L",120,91],["L",164,116],["Z"]],"fill":"rose","opacity":0.372,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-right"}},
+    {"kind":"path","d":[["M",34,114],["L",239,117],["Q",274,117,278,80],["L",271,46],["Q",267,29,228,29],["L",160,29],["L",116,4],["L",128,29],["L",32,29],["Q",5,29,5,54],["L",5,89],["Q",5,115,46,115],["Z"]],"fill":"sea","opacity":0.217,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-left"},"linejoin":"round"},
+    {"kind":"path","d":[["M",15,86],["L",193,118],["L",268,88],["L",160,29],["L",116,4],["L",128,29],["Z"]],"fill":"iris","opacity":0.1736,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-left"}},
+    {"kind":"path","d":[["M",128,29],["L",268,88],["L",160,29],["L",116,4],["Z"]],"fill":"rose","opacity":0.372,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-left"}},
+    {"kind":"path","d":[["M",246,114],["L",41,117],["Q",6,117,2,80],["L",9,46],["Q",13,29,52,29],["L",120,29],["L",164,4],["L",152,29],["L",248,29],["Q",275,29,275,54],["L",275,89],["Q",275,115,234,115],["Z"]],"fill":"sea","opacity":0.217,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-right"},"linejoin":"round"},
+    {"kind":"path","d":[["M",265,86],["L",87,118],["L",12,88],["L",120,29],["L",164,4],["L",152,29],["Z"]],"fill":"iris","opacity":0.1736,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-right"}},
+    {"kind":"path","d":[["M",152,29],["L",12,88],["L",120,29],["L",164,4],["Z"]],"fill":"rose","opacity":0.372,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-right"}},
+    {"kind":"text","content":["text"],"region":"text","fontSize":29,"fill":"ink"},
+    {"kind":"path","d":[["M",34,6],["L",239,3],["Q",274,3,278,40],["L",271,74],["Q",267,91,228,91],["L",160,91],["L",116,116],["L",128,91],["L",32,91],["Q",5,91,5,66],["L",5,31],["Q",5,5,46,5],["Z"]],"opacity":0.78,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-left"},"stroke":"edge","strokeWidth":2,"linejoin":"round"},
+    {"kind":"path","d":[["M",246,6],["L",41,3],["Q",6,3,2,40],["L",9,74],["Q",13,91,52,91],["L",120,91],["L",164,116],["L",152,91],["L",248,91],["Q",275,91,275,66],["L",275,31],["Q",275,5,234,5],["Z"]],"opacity":0.78,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-right"},"stroke":"edge","strokeWidth":2,"linejoin":"round"},
+    {"kind":"path","d":[["M",34,114],["L",239,117],["Q",274,117,278,80],["L",271,46],["Q",267,29,228,29],["L",160,29],["L",116,4],["L",128,29],["L",32,29],["Q",5,29,5,54],["L",5,89],["Q",5,115,46,115],["Z"]],"opacity":0.78,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-left"},"stroke":"edge","strokeWidth":2,"linejoin":"round"},
+    {"kind":"path","d":[["M",246,114],["L",41,117],["Q",6,117,2,80],["L",9,46],["Q",13,29,52,29],["L",120,29],["L",164,4],["L",152,29],["L",248,29],["Q",275,29,275,54],["L",275,89],["Q",275,115,234,115],["Z"]],"opacity":0.78,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-right"},"stroke":"edge","strokeWidth":2,"linejoin":"round"}
+  ]
+}
