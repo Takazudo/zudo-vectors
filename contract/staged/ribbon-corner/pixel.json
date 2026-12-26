@@ -1316,6 +1316,72 @@
       "fill": "ink"
     },
     {
+      "kind": "rect",
+      "x": {
+        "input": "position",
+        "cases": [
+          0,
+          60,
+          0,
+          60
+        ]
+      },
+      "y": {
+        "input": "position",
+        "cases": [
+          40,
+          194,
+          130,
+          0
+        ]
+      },
+      "width": 10,
+      "height": {
+        "input": "position",
+        "cases": [
+          30,
+          6,
+          30,
+          6
+        ]
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "position",
+        "cases": [
+          130,
+          190,
+          130,
+          190
+        ]
+      },
+      "y": {
+        "input": "position",
+        "cases": [
+          194,
+          40,
+          0,
+          130
+        ]
+      },
+      "width": 10,
+      "height": {
+        "input": "position",
+        "cases": [
+          6,
+          30,
+          6,
+          30
+        ]
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
       "kind": "text",
       "opacity": 1,
       "region": "text",
@@ -1331,19 +1397,19 @@
       {
         "input": "position",
         "cases": [
-          10,
-          70,
-          10,
-          70
+          0,
+          65,
+          0,
+          65
         ]
       },
       {
         "input": "position",
         "cases": [
-          106,
-          106,
-          46,
-          46
+          55,
+          200,
+          145,
+          0
         ]
       }
     ],
@@ -1351,19 +1417,19 @@
       {
         "input": "position",
         "cases": [
-          130,
-          190,
-          130,
-          190
+          135,
+          200,
+          135,
+          200
         ]
       },
       {
         "input": "position",
         "cases": [
-          153,
-          153,
-          93,
-          93
+          200,
+          55,
+          0,
+          145
         ]
       }
     ]

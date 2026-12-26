@@ -29,8 +29,8 @@
           "M",
           {
             "input": "cornerLength",
-            "scale": 1,
-            "offset": 10
+            "scale": 0.75,
+            "offset": 11
           },
           10
         ],
@@ -42,8 +42,8 @@
           "V",
           {
             "input": "cornerLength",
-            "scale": 1,
-            "offset": 10
+            "scale": 0.75,
+            "offset": 11
           }
         ]
       ],
@@ -88,8 +88,8 @@
           "M",
           {
             "input": "cornerLength",
-            "scale": -1,
-            "offset": 150
+            "scale": -0.75,
+            "offset": 149
           },
           10
         ],
@@ -101,8 +101,8 @@
           "V",
           {
             "input": "cornerLength",
-            "scale": 1,
-            "offset": 10
+            "scale": 0.75,
+            "offset": 11
           }
         ]
       ],
@@ -147,8 +147,8 @@
           "M",
           {
             "input": "cornerLength",
-            "scale": 1,
-            "offset": 10
+            "scale": 0.75,
+            "offset": 11
           },
           110
         ],
@@ -160,8 +160,8 @@
           "V",
           {
             "input": "cornerLength",
-            "scale": -1,
-            "offset": 110
+            "scale": -0.75,
+            "offset": 109
           }
         ]
       ],
@@ -206,8 +206,8 @@
           "M",
           {
             "input": "cornerLength",
-            "scale": -1,
-            "offset": 150
+            "scale": -0.75,
+            "offset": 149
           },
           110
         ],
@@ -219,8 +219,8 @@
           "V",
           {
             "input": "cornerLength",
-            "scale": -1,
-            "offset": 110
+            "scale": -0.75,
+            "offset": 109
           }
         ]
       ],
