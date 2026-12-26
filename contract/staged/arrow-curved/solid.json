@@ -27,16 +27,16 @@
             "scale": -74,
             "offset": 80
           },
-          120.44,
+          131.76,
           {
             "input": "curvature",
-            "scale": -94.6016,
+            "scale": -79.20640000000002,
             "offset": 80
           },
-          166.44,
+          171.76,
           {
             "input": "curvature",
-            "scale": -32.0416,
+            "scale": -24.806400000000014,
             "offset": 80
           }
         ]
@@ -91,37 +91,37 @@
         ],
         [
           "L",
-          159,
+          166,
           {
             "input": "curvature",
-            "scale": -42.160000000000004,
+            "scale": -32.64,
             "offset": 66
           }
         ],
         [
           "L",
-          162.1,
+          168.4,
           {
             "input": "curvature",
-            "scale": -37.944,
+            "scale": -29.376000000000005,
             "offset": 74.12
           }
         ],
         [
           "L",
-          162.1,
+          168.4,
           {
             "input": "curvature",
-            "scale": -37.944,
+            "scale": -29.376000000000005,
             "offset": 85.88
           }
         ],
         [
           "L",
-          159,
+          166,
           {
             "input": "curvature",
-            "scale": -42.160000000000004,
+            "scale": -32.64,
             "offset": 94
           }
         ],

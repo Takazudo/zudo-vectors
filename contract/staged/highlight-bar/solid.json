@@ -16,13 +16,13 @@
     "label": {
       "kind": "text",
       "box": [
-        20,
-        3,
-        260,
+        21,
+        4,
+        258,
         {
           "input": "height",
           "scale": 1,
-          "offset": -6
+          "offset": -8
         }
       ]
     }
@@ -30,21 +30,39 @@
   "nodes": [
     {
       "kind": "rect",
-      "x": 0,
-      "y": 0,
-      "width": 300,
+      "x": 10,
+      "y": 3,
+      "width": 280,
       "height": {
         "input": "height",
         "scale": 1,
-        "offset": 0
+        "offset": -6
       },
       "rx": {
         "input": "borderRadius",
-        "scale": 1,
+        "scale": 0.625,
         "offset": 0
       },
       "fill": "paper",
-      "opacity": 0.5
+      "opacity": 0.38
+    },
+    {
+      "kind": "rect",
+      "x": 10,
+      "y": 3,
+      "width": 280,
+      "height": {
+        "input": "height",
+        "scale": 1,
+        "offset": -6
+      },
+      "rx": {
+        "input": "borderRadius",
+        "scale": 0.625,
+        "offset": 0
+      },
+      "fill": "ink",
+      "opacity": 0.12
     },
     {
       "kind": "rect",
