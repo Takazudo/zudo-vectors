@@ -1,0 +1,493 @@
+{
+  "id": "faceted-rosette",
+  "family": "folded",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V036 construction from the batch 18 composition for faceted-rosette in folded.",
+  "license": "MIT",
+  "palette": {
+    "front": "#196fa1",
+    "back": "#167462",
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "hub": [
+      172.5,
+      172.5
+    ],
+    "petal": [
+      172.5,
+      13.8
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "fill": "front",
+      "opacity": 1,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          172.5,
+          172.5
+        ],
+        [
+          "L",
+          172.5,
+          13.5
+        ],
+        [
+          "L",
+          126.5,
+          92.83
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "back",
+      "opacity": 0.63,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          172.5,
+          172.5
+        ],
+        [
+          "L",
+          218.5,
+          92.83
+        ],
+        [
+          "L",
+          172.5,
+          13.5
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "opacity": 0.6,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          126.5,
+          92.83
+        ],
+        [
+          "L",
+          139.74,
+          89.75
+        ],
+        [
+          "L",
+          172.5,
+          13.5
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "front",
+      "opacity": 1,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          172.5,
+          172.5
+        ],
+        [
+          "L",
+          310.2,
+          93.0
+        ],
+        [
+          "L",
+          218.5,
+          92.83
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "back",
+      "opacity": 0.63,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          172.5,
+          172.5
+        ],
+        [
+          "L",
+          264.5,
+          172.5
+        ],
+        [
+          "L",
+          310.2,
+          93.0
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "opacity": 0.6,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          218.5,
+          92.83
+        ],
+        [
+          "L",
+          227.78,
+          102.75
+        ],
+        [
+          "L",
+          310.2,
+          93.0
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "front",
+      "opacity": 1,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          172.5,
+          172.5
+        ],
+        [
+          "L",
+          310.2,
+          252.0
+        ],
+        [
+          "L",
+          264.5,
+          172.5
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "back",
+      "opacity": 0.63,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          172.5,
+          172.5
+        ],
+        [
+          "L",
+          218.5,
+          252.17
+        ],
+        [
+          "L",
+          310.2,
+          252.0
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "opacity": 0.6,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          264.5,
+          172.5
+        ],
+        [
+          "L",
+          260.55,
+          185.5
+        ],
+        [
+          "L",
+          310.2,
+          252.0
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "front",
+      "opacity": 1,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          172.5,
+          172.5
+        ],
+        [
+          "L",
+          172.5,
+          331.5
+        ],
+        [
+          "L",
+          218.5,
+          252.17
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "back",
+      "opacity": 0.63,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          172.5,
+          172.5
+        ],
+        [
+          "L",
+          126.5,
+          252.17
+        ],
+        [
+          "L",
+          172.5,
+          331.5
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "opacity": 0.6,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          218.5,
+          252.17
+        ],
+        [
+          "L",
+          205.26,
+          255.25
+        ],
+        [
+          "L",
+          172.5,
+          331.5
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "front",
+      "opacity": 1,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          172.5,
+          172.5
+        ],
+        [
+          "L",
+          34.8,
+          252.0
+        ],
+        [
+          "L",
+          126.5,
+          252.17
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "back",
+      "opacity": 0.63,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          172.5,
+          172.5
+        ],
+        [
+          "L",
+          80.5,
+          172.5
+        ],
+        [
+          "L",
+          34.8,
+          252.0
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "opacity": 0.6,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          126.5,
+          252.17
+        ],
+        [
+          "L",
+          117.22,
+          242.25
+        ],
+        [
+          "L",
+          34.8,
+          252.0
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "front",
+      "opacity": 1,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          172.5,
+          172.5
+        ],
+        [
+          "L",
+          34.8,
+          93.0
+        ],
+        [
+          "L",
+          80.5,
+          172.5
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "back",
+      "opacity": 0.63,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          172.5,
+          172.5
+        ],
+        [
+          "L",
+          126.5,
+          92.83
+        ],
+        [
+          "L",
+          34.8,
+          93.0
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "opacity": 0.6,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          80.5,
+          172.5
+        ],
+        [
+          "L",
+          84.45,
+          159.5
+        ],
+        [
+          "L",
+          34.8,
+          93.0
+        ],
+        [
+          "Z"
+        ]
+      ]
+    }
+  ]
+}
