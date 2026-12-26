@@ -60,7 +60,7 @@ export async function resolve(selection) {
   for (const [index, id] of ids.entries())
     if (!isDrawable(id))
       throw new TypeError(
-        "Unknown icon ID at ids[" +
+        "Unknown vector ID at ids[" +
           index +
           "]: " +
           show(id) +
@@ -71,4 +71,7 @@ export async function resolve(selection) {
       .sort()
       .map(async (id) => (await loaders[family][id]()).default),
   );
+}
+export async function getVector(id, family) {
+  return (await resolve({ enabled: true, family, ids: [id] }))[0];
 }

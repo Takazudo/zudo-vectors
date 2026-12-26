@@ -3,10 +3,7 @@ import json
 import shutil
 import subprocess
 
-from xml.etree import ElementTree as ET
-
-from art import ARITY, TRANSFORMS, element
-from check import FAMILIES, ROOT, catalog, design
+from check import ROOT, FAMILIES, admission
 
 if not __debug__:
     raise SystemExit('Python assertions required')
@@ -21,59 +18,61 @@ def compact(value):
     return json.dumps(value, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
 
 
-def admit(subjects):
-    raise SystemExit('HOLD: reviewed vector sources and package integration pending (#4)')
-
-
-def svg(nodes):
-    root = ET.Element('svg', xmlns='http://www.w3.org/2000/svg', viewBox='0 0 24 24', fill='none')
-    colors = dict.fromkeys(('spot', 'ink', 'hue'), 'currentColor')
-    root.extend(element(node, colors) for node in nodes)
-    return ET.tostring(root, encoding='unicode') + '\n'
-
-
-def audit(images):
-    subprocess.run(['node', TOOLS / 'extent.js'], input=compact(images).encode(), check=True, stderr=subprocess.PIPE)
-
-
 def declarations(groups):
     text = ''
     for name, values in groups.items():
         text += f'export type {name} = ' + ' | '.join(map(compact, values)) + '\n'
         text += f'export declare function is{name}(value: unknown): value is {name}\n'
-    commands = [f'readonly ["{op}"' + ',number' * arity + ']'
-                for letter, arity in ARITY.items() for op in (letter, letter.lower())]
-    transforms = ['readonly ' + compact([name, *args])
-                  for name, options in TRANSFORMS.items() for args in sorted(options)]
-    return (text + 'export type Command = ' + ' | '.join(commands) +
-            '\nexport type Transform = ' + ' | '.join(transforms) +
-            '\n' + (TEMPLATES / 'types.d.ts').read_text())
+    return text + (TEMPLATES / 'types.d.ts').read_text()
 
 
-def compile_package():
-    subjects, config = catalog(), design()
-    cells = admit(subjects)
-    images = {f'{f}/{k}': svg(nodes) for (f, k), nodes in cells.items()}
-    try:
-        audit(images)
-    except subprocess.CalledProcessError as error:
-        raise ValueError(error.stderr.decode()) from error
-    keys = sorted({k for f, k in cells})
-    groups = dict(Id=list(subjects), Family=FAMILIES, Drawable=keys)
-    files, exports = {}, {}
+def scenes():
+    # Share the exact review scene and palette. Omit raster and optical checks.
+    source = (TOOLS / 'review/render.js').read_text().split('// A transformed stroke')[0]
+    source = source.replace('../contract/geometry.js', './geometry.js')
+    palette = source[source.index('const darkColors'):source.index('const bare')]
+    wrap = source[source.index('const wrap'):source.index('const metrics')]
+    scene = source[source.index('export function scene'):]
+    outlines = (TEMPLATES / 'outlines.js').read_text()
+    source = source.replace('function type(', 'function measure(') + outlines
+    browser = ('import {escapeXML} from "./geometry.js";\n' + palette + wrap +
+               (TEMPLATES / 'browser-text.js').read_text() + outlines + scene)
+    return {'node-scene.js': source, 'browser-scene.js': browser}
+
+
+def compile_package(probe=None):
+    data = admission() if probe is None else probe
+    subjects = data['subjects']
+    command = ['node', TEMPLATES / 'project.js']
+    if probe is not None:
+        command.append('fixture')
+    lines = subprocess.check_output(command, cwd=ROOT, input=compact(data).encode()).splitlines()
+    cells = {}
+    for line in lines:
+        record = json.loads(line)
+        leaf = record['leaf']
+        cells[leaf['family'], leaf['id']] = (leaf, record['svg'])
+    ids = [s['id'] for s in subjects]
+    keys = sorted(ids)
+    groups = dict(Id=ids, Family=FAMILIES, Drawable=keys)
+    files, exports = scenes(), {}
+    for name in ('geometry.js', 'controls.js'):
+        files[name] = (TOOLS / 'contract' / name).read_text()
+    files['search.js'] = (ROOT / 'site/search.js').read_text()
 
     def module(path, js, types):
         files[path + '.js'] = js
         files[path + '.d.ts'] = types
         exports['./' + path] = {'types': './' + path + '.d.ts', 'import': './' + path + '.js'}
 
-    public = [{k: v for k, v in row.items() if k != 'batch'} for row in subjects.values()]
-    module('metadata', f'export const subjects = {compact(public)};\nexport const design = {compact(config)};\n',
+    module('metadata', f'export const subjects = {compact(subjects)};\n'
+           f'export const families = {compact(FAMILIES)};\n' + (TEMPLATES / 'metadata.js').read_text(),
            (TEMPLATES / 'metadata.d.ts').read_text())
     module('validate', ''.join(f'export const is{name} = value => {compact(values)}.includes(value);\n'
                                for name, values in groups.items()), declarations(groups))
     module('build', (TEMPLATES / 'build.js').read_text(), (TEMPLATES / 'build.d.ts').read_text())
-    module('svg', (TEMPLATES / 'svg.js').read_text(), (TEMPLATES / 'svg.d.ts').read_text())
+    module('svg', (TEMPLATES / 'svg.js').read_text()
+           .replace('../review/render.js', '#scene').replace('../contract/geometry.js', './geometry.js'), (TEMPLATES / 'svg.d.ts').read_text())
     # Only Node build tools should resolve the graph of all promoted leaves.
     exports['./build'] = {'node': exports['./build']}
     loaders = ['export const loaders = {']
@@ -81,13 +80,12 @@ def compile_package():
         loaders.append(f'  "{family}": {{')
         imports, bindings = [], []
         for index, key in enumerate(keys):
-            nodes = cells[family, key]
+            leaf, image = cells[family, key]
             path = f'styles/{family}/vectors/{key}'
-            leaf = dict(family=family, id=key, viewBox=config['viewBox'], nodes=nodes)
             module(path, f'export default {compact(leaf)};\n',
                    'import type {Leaf} from "../../../validate.js";\n'
-                   f'declare const icon: Leaf<"{family}","{key}">;\nexport default icon;\n')
-            files[path + '.svg'] = images[f'{family}/{key}']
+                   f'declare const vector: Leaf<"{family}","{key}">;\nexport default vector;\n')
+            files[path + '.svg'] = image
             exports['./' + path + '.svg'] = './' + path + '.svg'
             imports.append(f'import i{index} from "./vectors/{key}.js";')
             bindings.append(f'"{key}":i{index}')
@@ -105,21 +103,28 @@ def compile_package():
                     description=DESCRIPTION, keywords=KEYWORDS, homepage='https://zudo-vectors.zudolab.dev/',
                     bugs=dict(url='https://github.com/Takazudo/zudo-vectors/issues'),
                     type='module', license='MIT', sideEffects=False,
+                    dependencies={'@resvg/resvg-js': '2.6.2'},
+                    imports={'#scene': {'node': './node-scene.js', 'default': './browser-scene.js'}},
                     # npm evaluates each entry against the whole tree: over 7,000 literal paths took over a minute.
                     files=['*.js', '*.d.ts', 'styles'], exports=dict(sorted(exports.items())))
+    if probe is not None:
+        manifest.update(version='0.0.0-fixture.0', description='Synthetic consumer test only')
     files['package.json'] = json.dumps(manifest, indent=2) + '\n'
     return files
 
 
-if __name__ == '__main__':
-    files = compile_package()
-    # Only the local, disposable output tree can be replaced.
-    out = ROOT / 'dist'
-    if out.exists():
-        shutil.rmtree(out)
+def write_package(out, files):
     for name, text in sorted(files.items()):
         path = out / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding='utf8', newline='\n')
         path.chmod(0o644)  # npm retains mode bits, including a restrictive caller umask.
-    print(len(files), 'package files')
+
+
+if __name__ == '__main__':
+    files = compile_package()
+    out = ROOT / 'dist'
+    if out.exists():
+        shutil.rmtree(out)
+    write_package(out, files)
+    print(len(files), 'private package files, release HOLD')

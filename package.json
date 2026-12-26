@@ -8,7 +8,8 @@
     "format:md": "mdx-formatter --write \"**/*.{md,mdx}\"",
     "format:md:check": "mdx-formatter --check \"**/*.{md,mdx}\"",
     "test": "node --test tools/bootstrap.test.js tools/contract/contract.test.js tools/contract/corrections.test.js tools/contract/catalog.test.js tools/review/review.test.js && python3 -B tools/test_staged.py && node site/deploy-test.js",
-    "test:package": "python3 -B tools/check.py && python3 -B tools/test_package.py && node tools/verify.js"
+    "test:package": "python3 -B tools/check.py && python3 -B tools/test_package.py && node tools/verify.js",
+    "test:package:fixture": "python3 -B tools/test_package.py --fixture"
   },
   "devDependencies": {
     "@resvg/resvg-js": "2.6.2",
