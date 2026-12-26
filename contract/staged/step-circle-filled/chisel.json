@@ -1,0 +1,123 @@
+{
+  "id": "step-circle-filled",
+  "family": "chisel",
+  "author": "OpenAI Codex",
+  "origin": "Original geometric drawing for zudo-vectors V003, chisel step-circle-filled from the written brief. No traced or imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "textColor": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      32,
+      32
+    ]
+  },
+  "regions": {
+    "number": {
+      "kind": "text",
+      "box": [
+        18,
+        20,
+        28,
+        24
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "circle",
+      "cx": 32,
+      "cy": 32,
+      "r": 28,
+      "fill": "bg",
+      "opacity": 0.38
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          16,
+          32
+        ],
+        [
+          "L",
+          10,
+          26
+        ],
+        [
+          "L",
+          3,
+          32
+        ],
+        [
+          "L",
+          10,
+          38
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "textColor",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          48,
+          32
+        ],
+        [
+          "L",
+          54,
+          26
+        ],
+        [
+          "L",
+          61,
+          32
+        ],
+        [
+          "L",
+          54,
+          38
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "textColor",
+      "opacity": 1
+    },
+    {
+      "kind": "circle",
+      "cx": 32,
+      "cy": 32,
+      "r": 27.775,
+      "stroke": "textColor",
+      "strokeWidth": 2.4499999999999997
+    },
+    {
+      "kind": "text",
+      "region": "number",
+      "content": [
+        "number"
+      ],
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "fill": "textColor"
+    }
+  ]
+}

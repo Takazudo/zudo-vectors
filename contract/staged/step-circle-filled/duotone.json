@@ -1,0 +1,79 @@
+{
+  "id": "step-circle-filled",
+  "family": "duotone",
+  "author": "OpenAI Codex",
+  "origin": "Original geometric drawing for zudo-vectors V003, duotone step-circle-filled from the written brief. No traced or imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "textColor": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      32,
+      32
+    ]
+  },
+  "regions": {
+    "number": {
+      "kind": "text",
+      "box": [
+        18,
+        20,
+        28,
+        24
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "circle",
+      "cx": 32,
+      "cy": 32,
+      "r": 30,
+      "fill": "bg",
+      "opacity": 0.4
+    },
+    {
+      "kind": "circle",
+      "cx": 32,
+      "cy": 32,
+      "r": 30,
+      "fill": "textColor",
+      "opacity": 0.24
+    },
+    {
+      "kind": "circle",
+      "cx": 32,
+      "cy": 32,
+      "r": 15,
+      "fill": "textColor",
+      "opacity": 0.18
+    },
+    {
+      "kind": "circle",
+      "cx": 32,
+      "cy": 32,
+      "r": 26.09,
+      "stroke": "textColor",
+      "strokeWidth": 1.8199999999999998
+    },
+    {
+      "kind": "text",
+      "region": "number",
+      "content": [
+        "number"
+      ],
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "fill": "textColor"
+    }
+  ]
+}

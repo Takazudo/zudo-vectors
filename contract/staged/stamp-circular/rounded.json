@@ -1,0 +1,98 @@
+{
+  "id": "stamp-circular",
+  "family": "rounded",
+  "author": "OpenAI Codex",
+  "origin": "Original geometric drawing for zudo-vectors V003, rounded stamp-circular from the written brief. No traced or imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "color": {
+      "input": "color"
+    }
+  },
+  "anchors": {
+    "center": [
+      80,
+      80
+    ]
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        46,
+        26,
+        68,
+        14
+      ]
+    },
+    "innerText": {
+      "kind": "text",
+      "box": [
+        54,
+        70,
+        52,
+        30
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "circle",
+      "cx": 80,
+      "cy": 80,
+      "r": 71,
+      "stroke": "color",
+      "strokeWidth": 5
+    },
+    {
+      "kind": "circle",
+      "cx": 80,
+      "cy": 85,
+      "r": 38,
+      "stroke": "color",
+      "strokeWidth": 4.0
+    },
+    {
+      "kind": "circle",
+      "cx": 24,
+      "cy": 85,
+      "r": 6,
+      "fill": "color",
+      "opacity": 1
+    },
+    {
+      "kind": "circle",
+      "cx": 136,
+      "cy": 85,
+      "r": 6,
+      "fill": "color",
+      "opacity": 1
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "content": [
+        "text"
+      ],
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "fill": "color"
+    },
+    {
+      "kind": "text",
+      "region": "innerText",
+      "content": [
+        "innerText"
+      ],
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "fill": "color"
+    }
+  ]
+}

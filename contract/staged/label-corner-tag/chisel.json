@@ -1,0 +1,431 @@
+{
+  "id": "label-corner-tag",
+  "family": "chisel",
+  "author": "OpenAI Codex",
+  "origin": "Original geometric drawing for zudo-vectors V003, chisel label-corner-tag from the written brief. No traced or imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "textColor": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      0,
+      0
+    ]
+  },
+  "regions": {
+    "label": {
+      "kind": "text",
+      "box": [
+        -23,
+        {
+          "input": "position",
+          "cases": [
+            10,
+            10,
+            -26,
+            -26
+          ]
+        },
+        46,
+        16
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -51,
+          2
+        ],
+        [
+          "L",
+          51,
+          2
+        ],
+        [
+          "L",
+          51,
+          9
+        ],
+        [
+          "L",
+          9,
+          51
+        ],
+        [
+          "L",
+          -9,
+          51
+        ],
+        [
+          "L",
+          -51,
+          9
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "bg",
+      "opacity": 0.42,
+      "when": {
+        "input": "position",
+        "equals": "bottom-left"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -51,
+          2
+        ],
+        [
+          "L",
+          51,
+          2
+        ],
+        [
+          "L",
+          51,
+          9
+        ],
+        [
+          "L",
+          9,
+          51
+        ],
+        [
+          "L",
+          -9,
+          51
+        ],
+        [
+          "L",
+          -51,
+          9
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "textColor",
+      "strokeWidth": 3,
+      "linejoin": "bevel",
+      "when": {
+        "input": "position",
+        "equals": "bottom-left"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -51,
+          2
+        ],
+        [
+          "L",
+          51,
+          2
+        ],
+        [
+          "L",
+          51,
+          9
+        ],
+        [
+          "L",
+          9,
+          51
+        ],
+        [
+          "L",
+          -9,
+          51
+        ],
+        [
+          "L",
+          -51,
+          9
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "bg",
+      "opacity": 0.42,
+      "when": {
+        "input": "position",
+        "equals": "bottom-right"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -51,
+          2
+        ],
+        [
+          "L",
+          51,
+          2
+        ],
+        [
+          "L",
+          51,
+          9
+        ],
+        [
+          "L",
+          9,
+          51
+        ],
+        [
+          "L",
+          -9,
+          51
+        ],
+        [
+          "L",
+          -51,
+          9
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "textColor",
+      "strokeWidth": 3,
+      "linejoin": "bevel",
+      "when": {
+        "input": "position",
+        "equals": "bottom-right"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -51,
+          -2
+        ],
+        [
+          "L",
+          51,
+          -2
+        ],
+        [
+          "L",
+          51,
+          -9
+        ],
+        [
+          "L",
+          9,
+          -51
+        ],
+        [
+          "L",
+          -9,
+          -51
+        ],
+        [
+          "L",
+          -51,
+          -9
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "bg",
+      "opacity": 0.42,
+      "when": {
+        "input": "position",
+        "equals": "top-left"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -51,
+          -2
+        ],
+        [
+          "L",
+          51,
+          -2
+        ],
+        [
+          "L",
+          51,
+          -9
+        ],
+        [
+          "L",
+          9,
+          -51
+        ],
+        [
+          "L",
+          -9,
+          -51
+        ],
+        [
+          "L",
+          -51,
+          -9
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "textColor",
+      "strokeWidth": 3,
+      "linejoin": "bevel",
+      "when": {
+        "input": "position",
+        "equals": "top-left"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -51,
+          -2
+        ],
+        [
+          "L",
+          51,
+          -2
+        ],
+        [
+          "L",
+          51,
+          -9
+        ],
+        [
+          "L",
+          9,
+          -51
+        ],
+        [
+          "L",
+          -9,
+          -51
+        ],
+        [
+          "L",
+          -51,
+          -9
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "bg",
+      "opacity": 0.42,
+      "when": {
+        "input": "position",
+        "equals": "top-right"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -51,
+          -2
+        ],
+        [
+          "L",
+          51,
+          -2
+        ],
+        [
+          "L",
+          51,
+          -9
+        ],
+        [
+          "L",
+          9,
+          -51
+        ],
+        [
+          "L",
+          -9,
+          -51
+        ],
+        [
+          "L",
+          -51,
+          -9
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "textColor",
+      "strokeWidth": 3,
+      "linejoin": "bevel",
+      "when": {
+        "input": "position",
+        "equals": "top-right"
+      }
+    },
+    {
+      "kind": "text",
+      "region": "label",
+      "content": [
+        "label"
+      ],
+      "fontSize": 15,
+      "fill": "textColor"
+    }
+  ],
+  "transform": [
+    0.7071067811865476,
+    {
+      "input": "position",
+      "cases": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        -0.7071067811865476,
+        0.7071067811865476
+      ]
+    },
+    {
+      "input": "position",
+      "cases": [
+        -0.7071067811865476,
+        0.7071067811865476,
+        0.7071067811865476,
+        -0.7071067811865476
+      ]
+    },
+    0.7071067811865476,
+    45,
+    45
+  ]
+}

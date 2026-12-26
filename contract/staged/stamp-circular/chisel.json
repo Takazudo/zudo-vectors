@@ -1,0 +1,142 @@
+{
+  "id": "stamp-circular",
+  "family": "chisel",
+  "author": "OpenAI Codex",
+  "origin": "Original geometric drawing for zudo-vectors V003, chisel stamp-circular from the written brief. No traced or imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "color": {
+      "input": "color"
+    }
+  },
+  "anchors": {
+    "center": [
+      80,
+      80
+    ]
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        46,
+        26,
+        68,
+        14
+      ]
+    },
+    "innerText": {
+      "kind": "text",
+      "box": [
+        54,
+        70,
+        52,
+        30
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "circle",
+      "cx": 80,
+      "cy": 80,
+      "r": 74,
+      "stroke": "color",
+      "strokeWidth": 3.5
+    },
+    {
+      "kind": "circle",
+      "cx": 80,
+      "cy": 85,
+      "r": 40,
+      "stroke": "color",
+      "strokeWidth": 2.8000000000000003
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          16,
+          85
+        ],
+        [
+          "L",
+          26,
+          75
+        ],
+        [
+          "L",
+          32,
+          85
+        ],
+        [
+          "L",
+          22,
+          95
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "color",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          128,
+          85
+        ],
+        [
+          "L",
+          138,
+          75
+        ],
+        [
+          "L",
+          144,
+          85
+        ],
+        [
+          "L",
+          134,
+          95
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "color",
+      "opacity": 1
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "content": [
+        "text"
+      ],
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "fill": "color"
+    },
+    {
+      "kind": "text",
+      "region": "innerText",
+      "content": [
+        "innerText"
+      ],
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "fill": "color"
+    }
+  ]
+}

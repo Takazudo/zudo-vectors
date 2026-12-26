@@ -1,0 +1,208 @@
+{
+  "id": "seal-free-pro",
+  "family": "chisel",
+  "author": "OpenAI Codex",
+  "origin": "Original geometric drawing for zudo-vectors V003, chisel seal-free-pro from the written brief. No traced or imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "textColor": {
+      "input": "textColor"
+    },
+    "bannerBg": {
+      "input": "bannerBg"
+    },
+    "bannerTextColor": {
+      "input": "bannerTextColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      80,
+      80
+    ]
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        39,
+        43,
+        82,
+        30
+      ]
+    },
+    "bannerText": {
+      "kind": "text",
+      "box": [
+        31,
+        90,
+        98,
+        26
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "circle",
+      "cx": 80,
+      "cy": 80,
+      "r": 66,
+      "fill": "bg",
+      "opacity": 0.38
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          14.007599999999996,
+          79
+        ],
+        [
+          "A",
+          66,
+          66,
+          0,
+          0,
+          1,
+          145.9924,
+          79
+        ]
+      ],
+      "stroke": "textColor",
+      "strokeWidth": 3.5
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          33.6643,
+          127
+        ],
+        [
+          "A",
+          66,
+          66,
+          0,
+          0,
+          0,
+          126.3357,
+          127
+        ]
+      ],
+      "stroke": "textColor",
+      "strokeWidth": 3.5
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          6,
+          84
+        ],
+        [
+          "L",
+          154,
+          84
+        ],
+        [
+          "L",
+          141,
+          103
+        ],
+        [
+          "L",
+          154,
+          122
+        ],
+        [
+          "L",
+          6,
+          122
+        ],
+        [
+          "L",
+          19,
+          103
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "bannerBg",
+      "opacity": 0.62
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          6,
+          84
+        ],
+        [
+          "L",
+          154,
+          84
+        ],
+        [
+          "L",
+          141,
+          103
+        ],
+        [
+          "L",
+          154,
+          122
+        ],
+        [
+          "L",
+          6,
+          122
+        ],
+        [
+          "L",
+          19,
+          103
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "bannerTextColor",
+      "strokeWidth": 3.5,
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "content": [
+        "text"
+      ],
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "fill": "textColor"
+    },
+    {
+      "kind": "text",
+      "region": "bannerText",
+      "content": [
+        "bannerText"
+      ],
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "fill": "bannerTextColor"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "label-overline-kicker",
+  "family": "duotone",
+  "author": "OpenAI Codex",
+  "origin": "Original geometric drawing for zudo-vectors V003, duotone label-overline-kicker from the written brief. No traced or imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "color": {
+      "input": "color"
+    }
+  },
+  "anchors": {
+    "center": [
+      100,
+      14
+    ]
+  },
+  "regions": {
+    "label": {
+      "kind": "text",
+      "box": [
+        2,
+        2,
+        {
+          "input": "lineLength",
+          "scale": -1,
+          "offset": 184
+        },
+        24
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineLength",
+            "scale": -1,
+            "offset": 198
+          },
+          11
+        ],
+        [
+          "L",
+          198,
+          11
+        ],
+        [
+          "L",
+          198,
+          18
+        ],
+        [
+          "L",
+          {
+            "input": "lineLength",
+            "scale": -1,
+            "offset": 198
+          },
+          18
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "color",
+      "opacity": 0.32
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "lineLength",
+            "scale": -1,
+            "offset": 198
+          },
+          11
+        ],
+        [
+          "L",
+          {
+            "input": "lineLength",
+            "scale": -0.4,
+            "offset": 198
+          },
+          11
+        ],
+        [
+          "L",
+          {
+            "input": "lineLength",
+            "scale": -0.4,
+            "offset": 198
+          },
+          14
+        ],
+        [
+          "L",
+          {
+            "input": "lineLength",
+            "scale": -1,
+            "offset": 198
+          },
+          14
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "color",
+      "opacity": 1
+    },
+    {
+      "kind": "text",
+      "region": "label",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "fill": "color"
+    }
+  ]
+}
