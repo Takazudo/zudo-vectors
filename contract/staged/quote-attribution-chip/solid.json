@@ -1,0 +1,155 @@
+{
+  "id": "quote-attribution-chip",
+  "family": "solid",
+  "author": "Zudo Vectors contributors (Codex)",
+  "origin": "Original solid drawing of Speaker nameplate for #11, V007. Constructed from the composition brief.",
+  "license": "MIT",
+  "palette": {
+    "avatarColor": {
+      "input": "avatarColor"
+    },
+    "textColor": {
+      "input": "textColor"
+    },
+    "bg": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      130.0,
+      32.0
+    ]
+  },
+  "regions": {
+    "name": {
+      "kind": "text",
+      "box": [
+        84,
+        15,
+        142,
+        18
+      ]
+    },
+    "role": {
+      "kind": "text",
+      "box": [
+        84,
+        35,
+        142,
+        14
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          6,
+          6
+        ],
+        [
+          "L",
+          254,
+          6
+        ],
+        [
+          "L",
+          254,
+          50
+        ],
+        [
+          "L",
+          245,
+          50
+        ],
+        [
+          "L",
+          245,
+          58
+        ],
+        [
+          "L",
+          6,
+          58
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          13,
+          13
+        ],
+        [
+          "L",
+          247,
+          13
+        ],
+        [
+          "L",
+          247,
+          51
+        ],
+        [
+          "L",
+          13,
+          51
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "avatarColor"
+    },
+    {
+      "kind": "rect",
+      "x": 13,
+      "y": 13,
+      "width": 234,
+      "height": 38,
+      "rx": 0,
+      "fill": "bg",
+      "opacity": 0.22
+    },
+    {
+      "kind": "circle",
+      "cx": 36,
+      "cy": 32,
+      "r": 17,
+      "fill": "avatarColor"
+    },
+    {
+      "kind": "rect",
+      "x": 58,
+      "y": 10,
+      "width": 9,
+      "height": 44,
+      "rx": 0,
+      "fill": "avatarColor"
+    },
+    {
+      "kind": "text",
+      "region": "name",
+      "fontSize": 18,
+      "content": [
+        "name"
+      ],
+      "fill": "textColor"
+    },
+    {
+      "kind": "text",
+      "region": "role",
+      "fontSize": 13,
+      "content": [
+        "role"
+      ],
+      "fill": "textColor"
+    }
+  ]
+}

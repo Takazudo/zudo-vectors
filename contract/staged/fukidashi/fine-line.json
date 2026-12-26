@@ -1,0 +1,6710 @@
+{
+  "id": "fukidashi",
+  "family": "fine-line",
+  "author": "Zudo Vectors contributors (Codex)",
+  "origin": "Original fine-line drawing of Adjustable fukidashi for #11, V007. Constructed from the composition brief.",
+  "license": "MIT",
+  "palette": {
+    "textColor": {
+      "input": "textColor"
+    },
+    "bgColor": {
+      "input": "bgColor"
+    },
+    "borderColor": {
+      "input": "borderColor"
+    }
+  },
+  "anchors": {
+    "tail": [
+      {
+        "input": "tailPosition",
+        "cases": [
+          59,
+          241,
+          59,
+          241
+        ]
+      },
+      {
+        "input": "tailPosition",
+        "cases": [
+          194,
+          194,
+          6,
+          6
+        ]
+      }
+    ]
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        66,
+        {
+          "input": "tailPosition",
+          "cases": [
+            57,
+            57,
+            86,
+            86
+          ]
+        },
+        168,
+        57
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "tailPosition",
+            "cases": [
+              67,
+              233,
+              67,
+              233
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              18,
+              282,
+              18,
+              282
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              151,
+              151,
+              49,
+              49
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              15,
+              15,
+              185,
+              185
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              18,
+              282,
+              18,
+              282
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              282,
+              18,
+              282,
+              18
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              15,
+              15,
+              185,
+              185
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              151,
+              151,
+              49,
+              49
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              282,
+              18,
+              282,
+              18
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              94,
+              206,
+              94,
+              206
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              59,
+              241,
+              59,
+              241
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              194,
+              194,
+              6,
+              6
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              67,
+              233,
+              67,
+              233
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "bgColor",
+      "opacity": 0.29,
+      "when": {
+        "input": "style",
+        "equals": "round"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "tailPosition",
+            "cases": [
+              67,
+              233,
+              67,
+              233
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              18,
+              282,
+              18,
+              282
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              151,
+              151,
+              49,
+              49
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              15,
+              15,
+              185,
+              185
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              18,
+              282,
+              18,
+              282
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              282,
+              18,
+              282,
+              18
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              15,
+              15,
+              185,
+              185
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              151,
+              151,
+              49,
+              49
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              282,
+              18,
+              282,
+              18
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              94,
+              206,
+              94,
+              206
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              59,
+              241,
+              59,
+              241
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              194,
+              194,
+              6,
+              6
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              67,
+              233,
+              67,
+              233
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "textColor",
+      "opacity": 0.18,
+      "when": {
+        "input": "style",
+        "equals": "round"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "tailPosition",
+            "cases": [
+              67,
+              233,
+              67,
+              233
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              18,
+              282,
+              18,
+              282
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              151,
+              151,
+              49,
+              49
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              15,
+              15,
+              185,
+              185
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              18,
+              282,
+              18,
+              282
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              282,
+              18,
+              282,
+              18
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              15,
+              15,
+              185,
+              185
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              151,
+              151,
+              49,
+              49
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              282,
+              18,
+              282,
+              18
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              94,
+              206,
+              94,
+              206
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              59,
+              241,
+              59,
+              241
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              194,
+              194,
+              6,
+              6
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              67,
+              233,
+              67,
+              233
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "stroke": "borderColor",
+      "strokeWidth": {
+        "input": "borderWidth"
+      },
+      "when": {
+        "input": "style",
+        "equals": "round"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "tailPosition",
+            "cases": [
+              111,
+              189,
+              111,
+              189
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              43,
+              43,
+              157,
+              157
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              138,
+              162,
+              138,
+              162
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              43,
+              43,
+              157,
+              157
+            ]
+          }
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "stroke": "textColor",
+      "strokeWidth": 1.5,
+      "when": {
+        "input": "style",
+        "equals": "round"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "tailPosition",
+            "cases": [
+              67,
+              233,
+              67,
+              233
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              94,
+              206,
+              94,
+              206
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              59,
+              241,
+              59,
+              241
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              194,
+              194,
+              6,
+              6
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              67,
+              233,
+              67,
+              233
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "bgColor",
+      "opacity": 0.29,
+      "when": {
+        "input": "style",
+        "equals": "box"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "tailPosition",
+            "cases": [
+              67,
+              233,
+              67,
+              233
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              94,
+              206,
+              94,
+              206
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              59,
+              241,
+              59,
+              241
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              194,
+              194,
+              6,
+              6
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              67,
+              233,
+              67,
+              233
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "textColor",
+      "opacity": 0.18,
+      "when": {
+        "input": "style",
+        "equals": "box"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "tailPosition",
+            "cases": [
+              67,
+              233,
+              67,
+              233
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              9,
+              291,
+              9,
+              291
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              291,
+              9,
+              291,
+              9
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              94,
+              206,
+              94,
+              206
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              59,
+              241,
+              59,
+              241
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              194,
+              194,
+              6,
+              6
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              67,
+              233,
+              67,
+              233
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "stroke": "borderColor",
+      "strokeWidth": {
+        "input": "borderWidth"
+      },
+      "when": {
+        "input": "style",
+        "equals": "box"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "tailPosition",
+            "cases": [
+              111,
+              189,
+              111,
+              189
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              43,
+              43,
+              157,
+              157
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              138,
+              162,
+              138,
+              162
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              43,
+              43,
+              157,
+              157
+            ]
+          }
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "stroke": "textColor",
+      "strokeWidth": 1.5,
+      "when": {
+        "input": "style",
+        "equals": "box"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "tailPosition",
+            "cases": [
+              67,
+              233,
+              67,
+              233
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              16.485000000000003,
+              283.515,
+              16.485000000000003,
+              283.515
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              174,
+              174,
+              26,
+              26
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              26,
+              274,
+              26,
+              274
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              145,
+              145,
+              55,
+              55
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              294,
+              6,
+              294
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              143.75,
+              143.75,
+              56.25,
+              56.25
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              17,
+              283,
+              17,
+              283
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              97,
+              97,
+              103,
+              103
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              294,
+              6,
+              294
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              58.775,
+              58.775,
+              141.225,
+              141.225
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              23,
+              277,
+              23,
+              277
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              42,
+              42,
+              158,
+              158
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              15.195000000000004,
+              284.805,
+              15.195000000000004,
+              284.805
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              68,
+              232,
+              68,
+              232
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              27,
+              27,
+              173,
+              173
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              76.47,
+              223.53,
+              76.47,
+              223.53
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              118,
+              182,
+              118,
+              182
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              20,
+              20,
+              180,
+              180
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              147.42,
+              152.58,
+              147.42,
+              152.58
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              178,
+              122,
+              178,
+              122
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              21,
+              21,
+              179,
+              179
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              223.53,
+              76.47,
+              223.53,
+              76.47
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              236,
+              64,
+              236,
+              64
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              30,
+              30,
+              170,
+              170
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              286.095,
+              13.904999999999973,
+              286.095,
+              13.904999999999973
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              10.925,
+              10.925,
+              189.075,
+              189.075
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              275,
+              25,
+              275,
+              25
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              51,
+              51,
+              149,
+              149
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              294,
+              6,
+              294,
+              6
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              74.45,
+              74.45,
+              125.55,
+              125.55
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              281,
+              19,
+              281,
+              19
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              107,
+              107,
+              93,
+              93
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              294,
+              6,
+              294,
+              6
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              152.0,
+              152.0,
+              48.0,
+              48.0
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              256,
+              44,
+              256,
+              44
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              145,
+              145,
+              55,
+              55
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              182.25,
+              117.75,
+              182.25,
+              117.75
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              174,
+              174,
+              26,
+              26
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              94,
+              206,
+              94,
+              206
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              94,
+              206,
+              94,
+              206
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              59,
+              241,
+              59,
+              241
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              194,
+              194,
+              6,
+              6
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              67,
+              233,
+              67,
+              233
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "bgColor",
+      "opacity": 0.29,
+      "when": {
+        "input": "style",
+        "equals": "cloud"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "tailPosition",
+            "cases": [
+              67,
+              233,
+              67,
+              233
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              16.485000000000003,
+              283.515,
+              16.485000000000003,
+              283.515
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              174,
+              174,
+              26,
+              26
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              26,
+              274,
+              26,
+              274
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              145,
+              145,
+              55,
+              55
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              294,
+              6,
+              294
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              143.75,
+              143.75,
+              56.25,
+              56.25
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              17,
+              283,
+              17,
+              283
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              97,
+              97,
+              103,
+              103
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              294,
+              6,
+              294
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              58.775,
+              58.775,
+              141.225,
+              141.225
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              23,
+              277,
+              23,
+              277
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              42,
+              42,
+              158,
+              158
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              15.195000000000004,
+              284.805,
+              15.195000000000004,
+              284.805
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              68,
+              232,
+              68,
+              232
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              27,
+              27,
+              173,
+              173
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              76.47,
+              223.53,
+              76.47,
+              223.53
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              118,
+              182,
+              118,
+              182
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              20,
+              20,
+              180,
+              180
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              147.42,
+              152.58,
+              147.42,
+              152.58
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              178,
+              122,
+              178,
+              122
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              21,
+              21,
+              179,
+              179
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              223.53,
+              76.47,
+              223.53,
+              76.47
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              236,
+              64,
+              236,
+              64
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              30,
+              30,
+              170,
+              170
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              286.095,
+              13.904999999999973,
+              286.095,
+              13.904999999999973
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              10.925,
+              10.925,
+              189.075,
+              189.075
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              275,
+              25,
+              275,
+              25
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              51,
+              51,
+              149,
+              149
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              294,
+              6,
+              294,
+              6
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              74.45,
+              74.45,
+              125.55,
+              125.55
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              281,
+              19,
+              281,
+              19
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              107,
+              107,
+              93,
+              93
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              294,
+              6,
+              294,
+              6
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              152.0,
+              152.0,
+              48.0,
+              48.0
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              256,
+              44,
+              256,
+              44
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              145,
+              145,
+              55,
+              55
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              182.25,
+              117.75,
+              182.25,
+              117.75
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              174,
+              174,
+              26,
+              26
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              94,
+              206,
+              94,
+              206
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              94,
+              206,
+              94,
+              206
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              59,
+              241,
+              59,
+              241
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              194,
+              194,
+              6,
+              6
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              67,
+              233,
+              67,
+              233
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "textColor",
+      "opacity": 0.18,
+      "when": {
+        "input": "style",
+        "equals": "cloud"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "tailPosition",
+            "cases": [
+              67,
+              233,
+              67,
+              233
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              16.485000000000003,
+              283.515,
+              16.485000000000003,
+              283.515
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              174,
+              174,
+              26,
+              26
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              26,
+              274,
+              26,
+              274
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              145,
+              145,
+              55,
+              55
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              294,
+              6,
+              294
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              143.75,
+              143.75,
+              56.25,
+              56.25
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              17,
+              283,
+              17,
+              283
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              97,
+              97,
+              103,
+              103
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              294,
+              6,
+              294
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              58.775,
+              58.775,
+              141.225,
+              141.225
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              23,
+              277,
+              23,
+              277
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              42,
+              42,
+              158,
+              158
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              15.195000000000004,
+              284.805,
+              15.195000000000004,
+              284.805
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              68,
+              232,
+              68,
+              232
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              27,
+              27,
+              173,
+              173
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              76.47,
+              223.53,
+              76.47,
+              223.53
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              118,
+              182,
+              118,
+              182
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              20,
+              20,
+              180,
+              180
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              147.42,
+              152.58,
+              147.42,
+              152.58
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              178,
+              122,
+              178,
+              122
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              21,
+              21,
+              179,
+              179
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              223.53,
+              76.47,
+              223.53,
+              76.47
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              6,
+              6,
+              194,
+              194
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              236,
+              64,
+              236,
+              64
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              30,
+              30,
+              170,
+              170
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              286.095,
+              13.904999999999973,
+              286.095,
+              13.904999999999973
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              10.925,
+              10.925,
+              189.075,
+              189.075
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              275,
+              25,
+              275,
+              25
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              51,
+              51,
+              149,
+              149
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              294,
+              6,
+              294,
+              6
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              74.45,
+              74.45,
+              125.55,
+              125.55
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              281,
+              19,
+              281,
+              19
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              107,
+              107,
+              93,
+              93
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              294,
+              6,
+              294,
+              6
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              152.0,
+              152.0,
+              48.0,
+              48.0
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              256,
+              44,
+              256,
+              44
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              145,
+              145,
+              55,
+              55
+            ]
+          }
+        ],
+        [
+          "Q",
+          {
+            "input": "tailPosition",
+            "cases": [
+              182.25,
+              117.75,
+              182.25,
+              117.75
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              174,
+              174,
+              26,
+              26
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              94,
+              206,
+              94,
+              206
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              94,
+              206,
+              94,
+              206
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              59,
+              241,
+              59,
+              241
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              194,
+              194,
+              6,
+              6
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              67,
+              233,
+              67,
+              233
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "stroke": "borderColor",
+      "strokeWidth": {
+        "input": "borderWidth"
+      },
+      "when": {
+        "input": "style",
+        "equals": "cloud"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "tailPosition",
+            "cases": [
+              111,
+              189,
+              111,
+              189
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              43,
+              43,
+              157,
+              157
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              138,
+              162,
+              138,
+              162
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              43,
+              43,
+              157,
+              157
+            ]
+          }
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "stroke": "textColor",
+      "strokeWidth": 1.5,
+      "when": {
+        "input": "style",
+        "equals": "cloud"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "tailPosition",
+            "cases": [
+              67,
+              233,
+              67,
+              233
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              46.3682924336745,
+              253.6317075663255,
+              46.3682924336745,
+              253.6317075663255
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              139.21311604280942,
+              139.21311604280942,
+              60.78688395719058,
+              60.78688395719058
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              50.430458668738765,
+              249.56954133126123,
+              50.430458668738765,
+              249.56954133126123
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              117.27001003164835,
+              117.27001003164835,
+              82.72998996835165,
+              82.72998996835165
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              16.713788634186443,
+              283.28621136581353,
+              16.713788634186443,
+              283.28621136581353
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              112.11929623677004,
+              112.11929623677004,
+              87.88070376322996,
+              87.88070376322996
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              34.91781819192451,
+              265.08218180807546,
+              34.91781819192451,
+              265.08218180807546
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              94.4072257843683,
+              94.4072257843683,
+              105.5927742156317,
+              105.5927742156317
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              9.457180362945195,
+              290.5428196370548,
+              9.457180362945195,
+              290.5428196370548
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              80.80433932218081,
+              80.80433932218081,
+              119.19566067781919,
+              119.19566067781919
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              38.744002480903745,
+              261.25599751909624,
+              38.744002480903745,
+              261.25599751909624
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              70.29970460914689,
+              70.29970460914689,
+              129.7002953908531,
+              129.7002953908531
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              25.81789423792692,
+              274.1821057620731,
+              25.81789423792692,
+              274.1821057620731
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              50.53052356666763,
+              50.53052356666763,
+              149.46947643333237,
+              149.46947643333237
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              61.26604573225086,
+              238.73395426774914,
+              61.26604573225086,
+              238.73395426774914
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              48.99856128518411,
+              48.99856128518411,
+              151.0014387148159,
+              151.0014387148159
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              63.0466169101788,
+              236.95338308982122,
+              63.0466169101788,
+              236.95338308982122
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              26.38517012359698,
+              26.38517012359698,
+              173.614829876403,
+              173.614829876403
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              98.69926259361651,
+              201.3007374063835,
+              98.69926259361651,
+              201.3007374063835
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              34.083316739013654,
+              34.083316739013654,
+              165.91668326098636,
+              165.91668326098636
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              114.88729959176867,
+              185.11270040823132,
+              114.88729959176867,
+              185.11270040823132
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              12.425751242864322,
+              12.425751242864322,
+              187.57424875713568,
+              187.57424875713568
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              144.75324033621547,
+              155.24675966378453,
+              144.75324033621547,
+              155.24675966378453
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              28.06038244186042,
+              28.06038244186042,
+              171.9396175581396,
+              171.9396175581396
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              172.628447050617,
+              127.37155294938299,
+              172.628447050617,
+              127.37155294938299
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              10.998058004595464,
+              10.998058004595464,
+              189.00194199540454,
+              189.00194199540454
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              191.6889024901804,
+              108.3110975098196,
+              191.6889024901804,
+              108.3110975098196
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              31.94187398901944,
+              31.94187398901944,
+              168.05812601098057,
+              168.05812601098057
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              226.5670286790421,
+              73.4329713209579,
+              226.5670286790421,
+              73.4329713209579
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              22.34200512817094,
+              22.34200512817094,
+              177.65799487182906,
+              177.65799487182906
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              231.61901115819919,
+              68.38098884180081,
+              231.61901115819919,
+              68.38098884180081
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              45.0755315459874,
+              45.0755315459874,
+              154.92446845401258,
+              154.92446845401258
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              267.63901074185526,
+              32.36098925814474,
+              267.63901074185526,
+              32.36098925814474
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              44.5513148377566,
+              44.5513148377566,
+              155.4486851622434,
+              155.4486851622434
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              257.8335669096239,
+              42.166433090376074,
+              257.8335669096239,
+              42.166433090376074
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              65.25432794280914,
+              65.25432794280914,
+              134.74567205719086,
+              134.74567205719086
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              288.9425092860634,
+              11.057490713936602,
+              288.9425092860634,
+              11.057490713936602
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              73.89385465293756,
+              73.89385465293756,
+              126.10614534706244,
+              126.10614534706244
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              265.9273812780473,
+              34.07261872195272,
+              265.9273812780473,
+              34.07261872195272
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              89.08734547726769,
+              89.08734547726769,
+              110.91265452273231,
+              110.91265452273231
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              286.89760760543095,
+              13.102392394569051,
+              286.89760760543095,
+              13.102392394569051
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              105.43879838712448,
+              105.43879838712448,
+              94.56120161287552,
+              94.56120161287552
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              254.54034051433266,
+              45.459659485667345,
+              254.54034051433266,
+              45.459659485667345
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              112.5695979516939,
+              112.5695979516939,
+              87.4304020483061,
+              87.4304020483061
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              261.84793835137043,
+              38.15206164862957,
+              261.84793835137043,
+              38.15206164862957
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              133.88521995829674,
+              133.88521995829674,
+              66.11478004170326,
+              66.11478004170326
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              225.5859640049796,
+              74.41403599502041,
+              225.5859640049796,
+              74.41403599502041
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              131.75504299380836,
+              131.75504299380836,
+              68.24495700619164,
+              68.24495700619164
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              218.0029382632132,
+              81.9970617367868,
+              218.0029382632132,
+              81.9970617367868
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              154.45288012058907,
+              154.45288012058907,
+              45.54711987941093,
+              45.54711987941093
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              183.92984957512346,
+              116.07015042487654,
+              183.92984957512346,
+              116.07015042487654
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              143.41968924461867,
+              143.41968924461867,
+              56.58031075538133,
+              56.58031075538133
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              162.73047924119132,
+              137.26952075880868,
+              162.73047924119132,
+              137.26952075880868
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              163.68551510256611,
+              163.68551510256611,
+              36.314484897433886,
+              36.314484897433886
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              136.57204088683417,
+              163.42795911316583,
+              136.57204088683417,
+              163.42795911316583
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              145.60336749065277,
+              145.60336749065277,
+              54.39663250934723,
+              54.39663250934723
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              94,
+              206,
+              94,
+              206
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              59,
+              241,
+              59,
+              241
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              194,
+              194,
+              6,
+              6
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              67,
+              233,
+              67,
+              233
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "bgColor",
+      "opacity": 0.29,
+      "when": {
+        "input": "style",
+        "equals": "burst"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "tailPosition",
+            "cases": [
+              67,
+              233,
+              67,
+              233
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              46.3682924336745,
+              253.6317075663255,
+              46.3682924336745,
+              253.6317075663255
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              139.21311604280942,
+              139.21311604280942,
+              60.78688395719058,
+              60.78688395719058
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              50.430458668738765,
+              249.56954133126123,
+              50.430458668738765,
+              249.56954133126123
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              117.27001003164835,
+              117.27001003164835,
+              82.72998996835165,
+              82.72998996835165
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              16.713788634186443,
+              283.28621136581353,
+              16.713788634186443,
+              283.28621136581353
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              112.11929623677004,
+              112.11929623677004,
+              87.88070376322996,
+              87.88070376322996
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              34.91781819192451,
+              265.08218180807546,
+              34.91781819192451,
+              265.08218180807546
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              94.4072257843683,
+              94.4072257843683,
+              105.5927742156317,
+              105.5927742156317
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              9.457180362945195,
+              290.5428196370548,
+              9.457180362945195,
+              290.5428196370548
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              80.80433932218081,
+              80.80433932218081,
+              119.19566067781919,
+              119.19566067781919
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              38.744002480903745,
+              261.25599751909624,
+              38.744002480903745,
+              261.25599751909624
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              70.29970460914689,
+              70.29970460914689,
+              129.7002953908531,
+              129.7002953908531
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              25.81789423792692,
+              274.1821057620731,
+              25.81789423792692,
+              274.1821057620731
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              50.53052356666763,
+              50.53052356666763,
+              149.46947643333237,
+              149.46947643333237
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              61.26604573225086,
+              238.73395426774914,
+              61.26604573225086,
+              238.73395426774914
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              48.99856128518411,
+              48.99856128518411,
+              151.0014387148159,
+              151.0014387148159
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              63.0466169101788,
+              236.95338308982122,
+              63.0466169101788,
+              236.95338308982122
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              26.38517012359698,
+              26.38517012359698,
+              173.614829876403,
+              173.614829876403
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              98.69926259361651,
+              201.3007374063835,
+              98.69926259361651,
+              201.3007374063835
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              34.083316739013654,
+              34.083316739013654,
+              165.91668326098636,
+              165.91668326098636
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              114.88729959176867,
+              185.11270040823132,
+              114.88729959176867,
+              185.11270040823132
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              12.425751242864322,
+              12.425751242864322,
+              187.57424875713568,
+              187.57424875713568
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              144.75324033621547,
+              155.24675966378453,
+              144.75324033621547,
+              155.24675966378453
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              28.06038244186042,
+              28.06038244186042,
+              171.9396175581396,
+              171.9396175581396
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              172.628447050617,
+              127.37155294938299,
+              172.628447050617,
+              127.37155294938299
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              10.998058004595464,
+              10.998058004595464,
+              189.00194199540454,
+              189.00194199540454
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              191.6889024901804,
+              108.3110975098196,
+              191.6889024901804,
+              108.3110975098196
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              31.94187398901944,
+              31.94187398901944,
+              168.05812601098057,
+              168.05812601098057
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              226.5670286790421,
+              73.4329713209579,
+              226.5670286790421,
+              73.4329713209579
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              22.34200512817094,
+              22.34200512817094,
+              177.65799487182906,
+              177.65799487182906
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              231.61901115819919,
+              68.38098884180081,
+              231.61901115819919,
+              68.38098884180081
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              45.0755315459874,
+              45.0755315459874,
+              154.92446845401258,
+              154.92446845401258
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              267.63901074185526,
+              32.36098925814474,
+              267.63901074185526,
+              32.36098925814474
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              44.5513148377566,
+              44.5513148377566,
+              155.4486851622434,
+              155.4486851622434
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              257.8335669096239,
+              42.166433090376074,
+              257.8335669096239,
+              42.166433090376074
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              65.25432794280914,
+              65.25432794280914,
+              134.74567205719086,
+              134.74567205719086
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              288.9425092860634,
+              11.057490713936602,
+              288.9425092860634,
+              11.057490713936602
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              73.89385465293756,
+              73.89385465293756,
+              126.10614534706244,
+              126.10614534706244
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              265.9273812780473,
+              34.07261872195272,
+              265.9273812780473,
+              34.07261872195272
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              89.08734547726769,
+              89.08734547726769,
+              110.91265452273231,
+              110.91265452273231
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              286.89760760543095,
+              13.102392394569051,
+              286.89760760543095,
+              13.102392394569051
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              105.43879838712448,
+              105.43879838712448,
+              94.56120161287552,
+              94.56120161287552
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              254.54034051433266,
+              45.459659485667345,
+              254.54034051433266,
+              45.459659485667345
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              112.5695979516939,
+              112.5695979516939,
+              87.4304020483061,
+              87.4304020483061
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              261.84793835137043,
+              38.15206164862957,
+              261.84793835137043,
+              38.15206164862957
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              133.88521995829674,
+              133.88521995829674,
+              66.11478004170326,
+              66.11478004170326
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              225.5859640049796,
+              74.41403599502041,
+              225.5859640049796,
+              74.41403599502041
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              131.75504299380836,
+              131.75504299380836,
+              68.24495700619164,
+              68.24495700619164
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              218.0029382632132,
+              81.9970617367868,
+              218.0029382632132,
+              81.9970617367868
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              154.45288012058907,
+              154.45288012058907,
+              45.54711987941093,
+              45.54711987941093
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              183.92984957512346,
+              116.07015042487654,
+              183.92984957512346,
+              116.07015042487654
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              143.41968924461867,
+              143.41968924461867,
+              56.58031075538133,
+              56.58031075538133
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              162.73047924119132,
+              137.26952075880868,
+              162.73047924119132,
+              137.26952075880868
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              163.68551510256611,
+              163.68551510256611,
+              36.314484897433886,
+              36.314484897433886
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              136.57204088683417,
+              163.42795911316583,
+              136.57204088683417,
+              163.42795911316583
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              145.60336749065277,
+              145.60336749065277,
+              54.39663250934723,
+              54.39663250934723
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              94,
+              206,
+              94,
+              206
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              59,
+              241,
+              59,
+              241
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              194,
+              194,
+              6,
+              6
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              67,
+              233,
+              67,
+              233
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "textColor",
+      "opacity": 0.18,
+      "when": {
+        "input": "style",
+        "equals": "burst"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "tailPosition",
+            "cases": [
+              67,
+              233,
+              67,
+              233
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              46.3682924336745,
+              253.6317075663255,
+              46.3682924336745,
+              253.6317075663255
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              139.21311604280942,
+              139.21311604280942,
+              60.78688395719058,
+              60.78688395719058
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              50.430458668738765,
+              249.56954133126123,
+              50.430458668738765,
+              249.56954133126123
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              117.27001003164835,
+              117.27001003164835,
+              82.72998996835165,
+              82.72998996835165
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              16.713788634186443,
+              283.28621136581353,
+              16.713788634186443,
+              283.28621136581353
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              112.11929623677004,
+              112.11929623677004,
+              87.88070376322996,
+              87.88070376322996
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              34.91781819192451,
+              265.08218180807546,
+              34.91781819192451,
+              265.08218180807546
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              94.4072257843683,
+              94.4072257843683,
+              105.5927742156317,
+              105.5927742156317
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              9.457180362945195,
+              290.5428196370548,
+              9.457180362945195,
+              290.5428196370548
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              80.80433932218081,
+              80.80433932218081,
+              119.19566067781919,
+              119.19566067781919
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              38.744002480903745,
+              261.25599751909624,
+              38.744002480903745,
+              261.25599751909624
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              70.29970460914689,
+              70.29970460914689,
+              129.7002953908531,
+              129.7002953908531
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              25.81789423792692,
+              274.1821057620731,
+              25.81789423792692,
+              274.1821057620731
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              50.53052356666763,
+              50.53052356666763,
+              149.46947643333237,
+              149.46947643333237
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              61.26604573225086,
+              238.73395426774914,
+              61.26604573225086,
+              238.73395426774914
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              48.99856128518411,
+              48.99856128518411,
+              151.0014387148159,
+              151.0014387148159
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              63.0466169101788,
+              236.95338308982122,
+              63.0466169101788,
+              236.95338308982122
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              26.38517012359698,
+              26.38517012359698,
+              173.614829876403,
+              173.614829876403
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              98.69926259361651,
+              201.3007374063835,
+              98.69926259361651,
+              201.3007374063835
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              34.083316739013654,
+              34.083316739013654,
+              165.91668326098636,
+              165.91668326098636
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              114.88729959176867,
+              185.11270040823132,
+              114.88729959176867,
+              185.11270040823132
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              12.425751242864322,
+              12.425751242864322,
+              187.57424875713568,
+              187.57424875713568
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              144.75324033621547,
+              155.24675966378453,
+              144.75324033621547,
+              155.24675966378453
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              28.06038244186042,
+              28.06038244186042,
+              171.9396175581396,
+              171.9396175581396
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              172.628447050617,
+              127.37155294938299,
+              172.628447050617,
+              127.37155294938299
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              10.998058004595464,
+              10.998058004595464,
+              189.00194199540454,
+              189.00194199540454
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              191.6889024901804,
+              108.3110975098196,
+              191.6889024901804,
+              108.3110975098196
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              31.94187398901944,
+              31.94187398901944,
+              168.05812601098057,
+              168.05812601098057
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              226.5670286790421,
+              73.4329713209579,
+              226.5670286790421,
+              73.4329713209579
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              22.34200512817094,
+              22.34200512817094,
+              177.65799487182906,
+              177.65799487182906
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              231.61901115819919,
+              68.38098884180081,
+              231.61901115819919,
+              68.38098884180081
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              45.0755315459874,
+              45.0755315459874,
+              154.92446845401258,
+              154.92446845401258
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              267.63901074185526,
+              32.36098925814474,
+              267.63901074185526,
+              32.36098925814474
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              44.5513148377566,
+              44.5513148377566,
+              155.4486851622434,
+              155.4486851622434
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              257.8335669096239,
+              42.166433090376074,
+              257.8335669096239,
+              42.166433090376074
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              65.25432794280914,
+              65.25432794280914,
+              134.74567205719086,
+              134.74567205719086
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              288.9425092860634,
+              11.057490713936602,
+              288.9425092860634,
+              11.057490713936602
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              73.89385465293756,
+              73.89385465293756,
+              126.10614534706244,
+              126.10614534706244
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              265.9273812780473,
+              34.07261872195272,
+              265.9273812780473,
+              34.07261872195272
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              89.08734547726769,
+              89.08734547726769,
+              110.91265452273231,
+              110.91265452273231
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              286.89760760543095,
+              13.102392394569051,
+              286.89760760543095,
+              13.102392394569051
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              105.43879838712448,
+              105.43879838712448,
+              94.56120161287552,
+              94.56120161287552
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              254.54034051433266,
+              45.459659485667345,
+              254.54034051433266,
+              45.459659485667345
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              112.5695979516939,
+              112.5695979516939,
+              87.4304020483061,
+              87.4304020483061
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              261.84793835137043,
+              38.15206164862957,
+              261.84793835137043,
+              38.15206164862957
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              133.88521995829674,
+              133.88521995829674,
+              66.11478004170326,
+              66.11478004170326
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              225.5859640049796,
+              74.41403599502041,
+              225.5859640049796,
+              74.41403599502041
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              131.75504299380836,
+              131.75504299380836,
+              68.24495700619164,
+              68.24495700619164
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              218.0029382632132,
+              81.9970617367868,
+              218.0029382632132,
+              81.9970617367868
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              154.45288012058907,
+              154.45288012058907,
+              45.54711987941093,
+              45.54711987941093
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              183.92984957512346,
+              116.07015042487654,
+              183.92984957512346,
+              116.07015042487654
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              143.41968924461867,
+              143.41968924461867,
+              56.58031075538133,
+              56.58031075538133
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              162.73047924119132,
+              137.26952075880868,
+              162.73047924119132,
+              137.26952075880868
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              163.68551510256611,
+              163.68551510256611,
+              36.314484897433886,
+              36.314484897433886
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              136.57204088683417,
+              163.42795911316583,
+              136.57204088683417,
+              163.42795911316583
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              145.60336749065277,
+              145.60336749065277,
+              54.39663250934723,
+              54.39663250934723
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              94,
+              206,
+              94,
+              206
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              59,
+              241,
+              59,
+              241
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              194,
+              194,
+              6,
+              6
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              67,
+              233,
+              67,
+              233
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              160,
+              160,
+              40,
+              40
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "stroke": "borderColor",
+      "strokeWidth": {
+        "input": "borderWidth"
+      },
+      "when": {
+        "input": "style",
+        "equals": "burst"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "tailPosition",
+            "cases": [
+              111,
+              189,
+              111,
+              189
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              43,
+              43,
+              157,
+              157
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              138,
+              162,
+              138,
+              162
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              43,
+              43,
+              157,
+              157
+            ]
+          }
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "stroke": "textColor",
+      "strokeWidth": 1.5,
+      "when": {
+        "input": "style",
+        "equals": "burst"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "tailPosition",
+            "cases": [
+              76,
+              224,
+              76,
+              224
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              150,
+              150,
+              50,
+              50
+            ]
+          }
+        ],
+        [
+          "C",
+          {
+            "input": "tailPosition",
+            "cases": [
+              3,
+              297,
+              3,
+              297
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              126,
+              126,
+              74,
+              74
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              4,
+              296,
+              4,
+              296
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              11,
+              11,
+              189,
+              189
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              150,
+              150,
+              150,
+              150
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              8,
+              8,
+              192,
+              192
+            ]
+          }
+        ],
+        [
+          "C",
+          {
+            "input": "tailPosition",
+            "cases": [
+              296,
+              4,
+              296,
+              4
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              8,
+              8,
+              192,
+              192
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              296,
+              4,
+              296,
+              4
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              154,
+              154,
+              46,
+              46
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              153,
+              147,
+              153,
+              147
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              162,
+              162,
+              38,
+              38
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              94,
+              206,
+              94,
+              206
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              158,
+              158,
+              42,
+              42
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              59,
+              241,
+              59,
+              241
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              194,
+              194,
+              6,
+              6
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              76,
+              224,
+              76,
+              224
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              150,
+              150,
+              50,
+              50
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "bgColor",
+      "opacity": 0.29,
+      "when": {
+        "input": "style",
+        "equals": "oval"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "tailPosition",
+            "cases": [
+              76,
+              224,
+              76,
+              224
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              150,
+              150,
+              50,
+              50
+            ]
+          }
+        ],
+        [
+          "C",
+          {
+            "input": "tailPosition",
+            "cases": [
+              3,
+              297,
+              3,
+              297
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              126,
+              126,
+              74,
+              74
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              4,
+              296,
+              4,
+              296
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              11,
+              11,
+              189,
+              189
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              150,
+              150,
+              150,
+              150
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              8,
+              8,
+              192,
+              192
+            ]
+          }
+        ],
+        [
+          "C",
+          {
+            "input": "tailPosition",
+            "cases": [
+              296,
+              4,
+              296,
+              4
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              8,
+              8,
+              192,
+              192
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              296,
+              4,
+              296,
+              4
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              154,
+              154,
+              46,
+              46
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              153,
+              147,
+              153,
+              147
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              162,
+              162,
+              38,
+              38
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              94,
+              206,
+              94,
+              206
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              158,
+              158,
+              42,
+              42
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              59,
+              241,
+              59,
+              241
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              194,
+              194,
+              6,
+              6
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              76,
+              224,
+              76,
+              224
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              150,
+              150,
+              50,
+              50
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "textColor",
+      "opacity": 0.18,
+      "when": {
+        "input": "style",
+        "equals": "oval"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "tailPosition",
+            "cases": [
+              76,
+              224,
+              76,
+              224
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              150,
+              150,
+              50,
+              50
+            ]
+          }
+        ],
+        [
+          "C",
+          {
+            "input": "tailPosition",
+            "cases": [
+              3,
+              297,
+              3,
+              297
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              126,
+              126,
+              74,
+              74
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              4,
+              296,
+              4,
+              296
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              11,
+              11,
+              189,
+              189
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              150,
+              150,
+              150,
+              150
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              8,
+              8,
+              192,
+              192
+            ]
+          }
+        ],
+        [
+          "C",
+          {
+            "input": "tailPosition",
+            "cases": [
+              296,
+              4,
+              296,
+              4
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              8,
+              8,
+              192,
+              192
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              296,
+              4,
+              296,
+              4
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              154,
+              154,
+              46,
+              46
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              153,
+              147,
+              153,
+              147
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              162,
+              162,
+              38,
+              38
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              94,
+              206,
+              94,
+              206
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              158,
+              158,
+              42,
+              42
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              59,
+              241,
+              59,
+              241
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              194,
+              194,
+              6,
+              6
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              76,
+              224,
+              76,
+              224
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              150,
+              150,
+              50,
+              50
+            ]
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "stroke": "borderColor",
+      "strokeWidth": {
+        "input": "borderWidth"
+      },
+      "when": {
+        "input": "style",
+        "equals": "oval"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "tailPosition",
+            "cases": [
+              111,
+              189,
+              111,
+              189
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              43,
+              43,
+              157,
+              157
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailPosition",
+            "cases": [
+              138,
+              162,
+              138,
+              162
+            ]
+          },
+          {
+            "input": "tailPosition",
+            "cases": [
+              43,
+              43,
+              157,
+              157
+            ]
+          }
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "stroke": "textColor",
+      "strokeWidth": 1.5,
+      "when": {
+        "input": "style",
+        "equals": "oval"
+      }
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize"
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "textColor"
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "id": "quote-mark-giant",
+  "family": "duotone",
+  "author": "Zudo Vectors contributors (Codex)",
+  "origin": "Original duotone drawing of Oversized quotation marks for #11, V007. Constructed from the composition brief.",
+  "license": "MIT",
+  "palette": {
+    "color": {
+      "input": "color"
+    }
+  },
+  "anchors": {
+    "center": [
+      100.0,
+      90.0
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          17,
+          125
+        ],
+        [
+          "Q",
+          17,
+          33,
+          93,
+          16
+        ],
+        [
+          "L",
+          45,
+          126
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "color",
+      "opacity": 0.42,
+      "when": {
+        "input": "weight",
+        "equals": "regular"
+      }
+    },
+    {
+      "kind": "circle",
+      "cx": 55,
+      "cy": 123,
+      "r": 30,
+      "fill": "color",
+      "when": {
+        "input": "weight",
+        "equals": "regular"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          10,
+          125
+        ],
+        [
+          "Q",
+          10,
+          33,
+          93,
+          16
+        ],
+        [
+          "L",
+          45,
+          126
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "color",
+      "opacity": 0.42,
+      "when": {
+        "input": "weight",
+        "equals": "bold"
+      }
+    },
+    {
+      "kind": "circle",
+      "cx": 55,
+      "cy": 123,
+      "r": 37,
+      "fill": "color",
+      "when": {
+        "input": "weight",
+        "equals": "bold"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          115,
+          125
+        ],
+        [
+          "Q",
+          115,
+          33,
+          191,
+          16
+        ],
+        [
+          "L",
+          143,
+          126
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "color",
+      "opacity": 0.42,
+      "when": {
+        "input": "weight",
+        "equals": "regular"
+      }
+    },
+    {
+      "kind": "circle",
+      "cx": 153,
+      "cy": 123,
+      "r": 30,
+      "fill": "color",
+      "when": {
+        "input": "weight",
+        "equals": "regular"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          108,
+          125
+        ],
+        [
+          "Q",
+          108,
+          33,
+          191,
+          16
+        ],
+        [
+          "L",
+          143,
+          126
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "color",
+      "opacity": 0.42,
+      "when": {
+        "input": "weight",
+        "equals": "bold"
+      }
+    },
+    {
+      "kind": "circle",
+      "cx": 153,
+      "cy": 123,
+      "r": 37,
+      "fill": "color",
+      "when": {
+        "input": "weight",
+        "equals": "bold"
+      }
+    }
+  ],
+  "transform": [
+    {
+      "input": "variant",
+      "cases": [
+        1,
+        -1
+      ]
+    },
+    0,
+    0,
+    {
+      "input": "variant",
+      "cases": [
+        1,
+        -1
+      ]
+    },
+    {
+      "input": "variant",
+      "cases": [
+        0,
+        200
+      ]
+    },
+    {
+      "input": "variant",
+      "cases": [
+        0,
+        180
+      ]
+    }
+  ]
+}

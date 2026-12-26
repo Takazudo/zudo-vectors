@@ -1,0 +1,142 @@
+{
+  "id": "quote-attribution-chip",
+  "family": "fine-line",
+  "author": "Zudo Vectors contributors (Codex)",
+  "origin": "Original fine-line drawing of Speaker nameplate for #11, V007. Constructed from the composition brief.",
+  "license": "MIT",
+  "palette": {
+    "avatarColor": {
+      "input": "avatarColor"
+    },
+    "textColor": {
+      "input": "textColor"
+    },
+    "bg": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      130.0,
+      32.0
+    ]
+  },
+  "regions": {
+    "name": {
+      "kind": "text",
+      "box": [
+        84,
+        15,
+        142,
+        18
+      ]
+    },
+    "role": {
+      "kind": "text",
+      "box": [
+        84,
+        35,
+        142,
+        14
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "x": 6,
+      "y": 6,
+      "width": 248,
+      "height": 52,
+      "rx": 3,
+      "fill": "bg",
+      "opacity": 0.26
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          6,
+          17
+        ],
+        [
+          "L",
+          6,
+          6
+        ],
+        [
+          "L",
+          254,
+          6
+        ],
+        [
+          "L",
+          254,
+          58
+        ],
+        [
+          "L",
+          6,
+          58
+        ],
+        [
+          "L",
+          6,
+          47
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "stroke": "avatarColor",
+      "strokeWidth": 2
+    },
+    {
+      "kind": "circle",
+      "cx": 35,
+      "cy": 32,
+      "r": 19,
+      "stroke": "avatarColor",
+      "strokeWidth": 2
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          65,
+          17
+        ],
+        [
+          "L",
+          65,
+          47
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "stroke": "avatarColor",
+      "strokeWidth": 1.5
+    },
+    {
+      "kind": "text",
+      "region": "name",
+      "fontSize": 18,
+      "content": [
+        "name"
+      ],
+      "fill": "textColor"
+    },
+    {
+      "kind": "text",
+      "region": "role",
+      "fontSize": 13,
+      "content": [
+        "role"
+      ],
+      "fill": "textColor"
+    }
+  ]
+}

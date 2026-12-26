@@ -1,0 +1,138 @@
+{
+  "id": "quote-ribbon",
+  "family": "fine-line",
+  "author": "Zudo Vectors contributors (Codex)",
+  "origin": "Original fine-line drawing of Quotation band for #11, V007. Constructed from the composition brief.",
+  "license": "MIT",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "borderColor": {
+      "input": "borderColor"
+    },
+    "textColor": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      250.0,
+      70.0
+    ]
+  },
+  "regions": {
+    "quote": {
+      "kind": "text",
+      "box": [
+        57,
+        36,
+        386,
+        70
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "x": 6,
+      "y": 6,
+      "width": 488,
+      "height": 128,
+      "rx": 3,
+      "fill": "bg",
+      "opacity": 0.26
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          6,
+          17
+        ],
+        [
+          "L",
+          6,
+          6
+        ],
+        [
+          "L",
+          494,
+          6
+        ],
+        [
+          "L",
+          494,
+          134
+        ],
+        [
+          "L",
+          6,
+          134
+        ],
+        [
+          "L",
+          6,
+          123
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "stroke": "borderColor",
+      "strokeWidth": 2
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          25,
+          19
+        ],
+        [
+          "L",
+          475,
+          19
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "stroke": "borderColor",
+      "strokeWidth": 1.5
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          25,
+          121
+        ],
+        [
+          "L",
+          475,
+          121
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "stroke": "borderColor",
+      "strokeWidth": 1.5
+    },
+    {
+      "kind": "text",
+      "region": "quote",
+      "fontSize": 31,
+      "content": [
+        "quote"
+      ],
+      "fill": "textColor",
+      "stroke": "textColor",
+      "strokeWidth": 1.5
+    }
+  ]
+}
