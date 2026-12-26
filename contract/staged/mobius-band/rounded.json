@@ -1,0 +1,117 @@
+{
+  "id": "mobius-band",
+  "family": "rounded",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original rounded vector construction for Möbius band from the batch 17 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "twist": [
+      243.6,
+      100.8
+    ],
+    "rim": [
+      71.4,
+      204.4
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          244.0,
+          101.0
+        ],
+        [
+          "C",
+          173.0,
+          2.0,
+          35.0,
+          33.0,
+          30.0,
+          140.0
+        ],
+        [
+          "C",
+          25.0,
+          277.0,
+          387.0,
+          279.0,
+          390.0,
+          140.0
+        ],
+        [
+          "C",
+          392.0,
+          55.0,
+          320.0,
+          28.0,
+          244.0,
+          101.0
+        ],
+        [
+          "C",
+          178.0,
+          163.0,
+          94.0,
+          63.0,
+          76.0,
+          140.0
+        ],
+        [
+          "C",
+          58.0,
+          215.0,
+          337.0,
+          216.0,
+          340.0,
+          144.0
+        ],
+        [
+          "C",
+          341.0,
+          105.0,
+          281.0,
+          149.0,
+          244.0,
+          101.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 15,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          46.0,
+          94.0
+        ],
+        [
+          "C",
+          28.0,
+          175.0,
+          149.0,
+          228.0,
+          297.0,
+          190.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 10,
+      "linecap": "round",
+      "linejoin": "round"
+    }
+  ]
+}

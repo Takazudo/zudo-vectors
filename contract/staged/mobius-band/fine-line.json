@@ -1,0 +1,129 @@
+{
+  "id": "mobius-band",
+  "family": "fine-line",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original fine-line vector construction for Möbius band from the batch 17 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "twist": [
+      243.6,
+      100.8
+    ],
+    "rim": [
+      71.4,
+      204.4
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          244.0,
+          101.0
+        ],
+        [
+          "C",
+          170.0,
+          -9.0,
+          27.0,
+          27.0,
+          23.0,
+          142.0
+        ],
+        [
+          "C",
+          19.0,
+          290.0,
+          394.0,
+          291.0,
+          397.0,
+          143.0
+        ],
+        [
+          "C",
+          399.0,
+          51.0,
+          327.0,
+          15.0,
+          244.0,
+          101.0
+        ],
+        [
+          "C",
+          184.0,
+          161.0,
+          94.0,
+          64.0,
+          74.0,
+          143.0
+        ],
+        [
+          "C",
+          58.0,
+          218.0,
+          341.0,
+          221.0,
+          342.0,
+          146.0
+        ],
+        [
+          "C",
+          343.0,
+          105.0,
+          281.0,
+          149.0,
+          244.0,
+          101.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 6,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          42.0,
+          109.0
+        ],
+        [
+          "C",
+          34.0,
+          198.0,
+          174.0,
+          219.0,
+          274.0,
+          191.0
+        ],
+        [
+          "M",
+          269.0,
+          92.0
+        ],
+        [
+          "Q",
+          360.0,
+          36.0,
+          379.0,
+          129.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linecap": "round",
+      "linejoin": "round"
+    }
+  ]
+}
