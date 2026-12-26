@@ -1,0 +1,139 @@
+{
+  "id": "quote-side-bar",
+  "family": "duotone",
+  "author": "Zudo Vectors contributors (Codex)",
+  "origin": "Original duotone drawing of Quotation with side rule for #11, V007. Constructed from the composition brief.",
+  "license": "MIT",
+  "palette": {
+    "accentColor": {
+      "input": "accentColor"
+    },
+    "textColor": {
+      "input": "textColor"
+    },
+    "bg": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      200.0,
+      80.0
+    ]
+  },
+  "regions": {
+    "quote": {
+      "kind": "text",
+      "box": [
+        56,
+        29,
+        306,
+        58
+      ]
+    },
+    "attribution": {
+      "kind": "text",
+      "box": [
+        62,
+        100,
+        209,
+        28
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "x": 16,
+      "y": 12,
+      "width": 381,
+      "height": 145,
+      "rx": 13,
+      "fill": "accentColor",
+      "opacity": 0.33
+    },
+    {
+      "kind": "rect",
+      "x": 4,
+      "y": 4,
+      "width": 376,
+      "height": 140,
+      "rx": 13,
+      "fill": "bg",
+      "opacity": 0.52
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          6,
+          133
+        ],
+        [
+          "L",
+          6,
+          15
+        ],
+        [
+          "L",
+          366,
+          6
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "stroke": "accentColor",
+      "strokeWidth": 2
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          23,
+          24
+        ],
+        [
+          "L",
+          23,
+          119
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "stroke": "accentColor",
+      "strokeWidth": 6
+    },
+    {
+      "kind": "rect",
+      "x": 29,
+      "y": 18,
+      "width": 13,
+      "height": 98,
+      "rx": 3,
+      "fill": "accentColor",
+      "opacity": 0.55
+    },
+    {
+      "kind": "text",
+      "region": "quote",
+      "fontSize": 27,
+      "content": [
+        "quote"
+      ],
+      "fill": "textColor"
+    },
+    {
+      "kind": "text",
+      "region": "attribution",
+      "fontSize": 18,
+      "content": [
+        "attribution"
+      ],
+      "fill": "textColor"
+    }
+  ]
+}

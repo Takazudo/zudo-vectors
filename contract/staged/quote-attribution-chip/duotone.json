@@ -1,0 +1,124 @@
+{
+  "id": "quote-attribution-chip",
+  "family": "duotone",
+  "author": "Zudo Vectors contributors (Codex)",
+  "origin": "Original duotone drawing of Speaker nameplate for #11, V007. Constructed from the composition brief.",
+  "license": "MIT",
+  "palette": {
+    "avatarColor": {
+      "input": "avatarColor"
+    },
+    "textColor": {
+      "input": "textColor"
+    },
+    "bg": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      130.0,
+      32.0
+    ]
+  },
+  "regions": {
+    "name": {
+      "kind": "text",
+      "box": [
+        84,
+        15,
+        142,
+        18
+      ]
+    },
+    "role": {
+      "kind": "text",
+      "box": [
+        84,
+        35,
+        142,
+        14
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "x": 16,
+      "y": 12,
+      "width": 241,
+      "height": 49,
+      "rx": 13,
+      "fill": "avatarColor",
+      "opacity": 0.33
+    },
+    {
+      "kind": "rect",
+      "x": 4,
+      "y": 4,
+      "width": 236,
+      "height": 44,
+      "rx": 13,
+      "fill": "bg",
+      "opacity": 0.52
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          6,
+          37
+        ],
+        [
+          "L",
+          6,
+          15
+        ],
+        [
+          "L",
+          226,
+          6
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "stroke": "avatarColor",
+      "strokeWidth": 2
+    },
+    {
+      "kind": "circle",
+      "cx": 34,
+      "cy": 32,
+      "r": 19,
+      "fill": "avatarColor"
+    },
+    {
+      "kind": "circle",
+      "cx": 45,
+      "cy": 32,
+      "r": 19,
+      "fill": "avatarColor",
+      "opacity": 0.32
+    },
+    {
+      "kind": "text",
+      "region": "name",
+      "fontSize": 18,
+      "content": [
+        "name"
+      ],
+      "fill": "textColor"
+    },
+    {
+      "kind": "text",
+      "region": "role",
+      "fontSize": 13,
+      "content": [
+        "role"
+      ],
+      "fill": "textColor"
+    }
+  ]
+}
