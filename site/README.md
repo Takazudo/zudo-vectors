@@ -38,7 +38,17 @@ PYTHONPATH=tools python3 -B -c 'from generate import compile_package,write_packa
 node site/package-test.js evidence/package-probe/dist
 ```
 
-This test uses two synthetic IDs. It compares site export pixels with package toSVG at width 480 across all themes, modes and families. It also checks that the browser replays Node default glyphs without measuring live text. It also compares edited Pixel labels with and without viewport clipping at native width, 64, 160, 480 and 960 pixels. The separate label test exercises editing, enlargement and download.
+This test uses two synthetic IDs. It compares site export pixels with package toSVG at width 480 across all themes, modes and families. It also checks that the browser replays Node default glyphs without measuring live text. It compares edited Pixel labels, memo headers and attribution-chip roles with and without viewport clipping at native width, 64, 160, 480 and 960 pixels. The separate label test exercises editing, enlargement and download.
+
+For the private edited-text sweep, use a scratch JSON object mapping each `subject/family.json` path to its validated cell from `tools/staged.py`’s `submission` entries. Pin all 40 assignment commits and use the trusted checker to read blobs without checking out submitted code. Keep the map outside the site and package. The sweep compares clipped and unclipped SVG pixels at rounded native aspect for 500 drawings, four edits and two widths, then checks 975 memo variants and 20 attribution-chip download renders from the built site fixture. Even a one-channel difference of one fails. The report separates cases whose maximum delta is one.
+
+```sh
+for engine in chromium firefox webkit; do
+  node site/text-sweep.js "$cells" "$engine" --fixture || exit 1
+done
+```
+
+An upright role box 14 units high on a 260-unit drawing spans only 3.45 pixels at width 64. For edited boxes under eight pixels tall at that width, the browser budgets up to 1.5 pixels on each edge vertically, capped at 30% of the box per edge. Two lines below 3.5 pixels use a 26% cap and a bounded baseline adjustment. The adjustment stays inside the declared box. These empirical margins address hinting on the tested engines. A thumbnail may still have less than one pixel per line. Read the full label alongside the preview or enlarge it. Font substitution on another system can change the result.
 
 After integration and independent admission of all 2,000 cells, run `npm run build`, `node site/build.js`, `node site/test.js` and the engine and paired tests without the fixture flag. The production builder requires the committed ledger via tools/check.py. It loads the generated metadata, build resolver and SVG module, compares resolved geometry to the contract, and checks default SVG bytes against the review renderer and each package file. Text-bearing details also include the typed package leaf for editing, enlargement and export. Edited mono labels use the package theme foreground. Static projections inherit currentColor in mono. The UI uses square thumbnail slots with the original viewBox. Saved drawings retain their natural dimensions.
 

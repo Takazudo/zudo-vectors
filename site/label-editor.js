@@ -79,8 +79,8 @@ export function labelEditor(box, leaf, parameters, t, changed) {
       label.textContent = full;
       notice.textContent = full.trim()
         ? t(
-            "Small text at thumbnail size. Full label below.",
-            "縮小表示では文字が小さくなります。全文は以下のとおりです。",
+            "Some letters may be unreadable at thumbnail size. Full label below.",
+            "縮小表示では文字が読めない場合があります。全文は以下のとおりです。",
           )
         : "";
       preview.setAttribute(

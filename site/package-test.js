@@ -199,9 +199,31 @@ try {
         results.push(w);
       }
     }
+    // The role in a 260×64 attribution chip has 3.45 device pixels of
+    // vertical space at width 64. Even an unwrapped 13px run can clip.
+    const chip = structuredClone(memo);
+    Object.assign(chip.subject, { width: 260, height: 64 });
+    Object.assign(chip.cell.nodes[0], { width: 260, height: 64 });
+    chip.cell.regions.header.box = [84, 35, 142, 14];
+    chip.cell.nodes[1].fontSize = 13;
+    for (const header of ["夏祭り", "夏\nあ", "特別販売\n夏の", "Sale\nSALE"]) {
+      const svg = pkg.toSVG(chip, { parameters: { header } });
+      const doc = new DOMParser().parseFromString(svg, "image/svg+xml");
+      if (
+        !svg.includes('overflow="hidden"') ||
+        [...doc.querySelectorAll("text")]
+          .map((t) => t.textContent)
+          .join("\n") !== header
+      )
+        throw Error("Missing chip text or clip");
+      for (const w of [64, 160, 260, 480, 960]) {
+        await checkClip(svg, w, Math.round((w * 64) / 260), header);
+        results.push(w);
+      }
+    }
     return results.length;
   }, sample);
-  assert.equal(edits, 50);
+  assert.equal(edits, 70);
   console.log("Browser edited text clip comparisons", edits);
   const faces = structuredClone(sample);
   const values = ["sans-serif", "serif", "monospace"];

@@ -17,23 +17,46 @@ function measure(n, r, paint) {
       height: m.actualBoundingBoxAscent + m.actualBoundingBoxDescent,
     };
   };
-  let { lines, scale } = layout(n, box, measureInk);
-  // SVG hinting can move an edge by a device pixel at thumbnail sizes.
-  // Reserve a bounded antialiasing margin on the measured multiline block.
-  if (lines.length > 1 || scale < 1) {
-    const [a, b, c, d] = r.matrix;
-    const dx = Math.min(w * 0.12, r.width / (64 * Math.hypot(a, b)));
-    // A second baseline can put ink against both vertical clip edges.
-    // Allow a half-pixel of rounding in addition to the hinting pixel,
-    // in local units at 64px. Leave single lines and horizontal fit alone.
-    const pixelY = r.width / (64 * Math.hypot(c, d));
-    const dy =
-      lines.length > 1
+  const initial = layout(n, box, measureInk);
+  let { lines } = initial;
+  const [a, b, c, d, , f] = r.matrix;
+  const multi = lines.length > 1;
+  const refit = multi || initial.scale < 1;
+  // Canvas measures ink before SVG baseline hinting. At the smallest
+  // thumbnail, convert one device pixel back through the drawing transform.
+  // The same SVG is used at 160px and above where each pixel costs less.
+  const pixelY = r.width / (64 * Math.hypot(c, d));
+  const upright = !b && !c && d > 0 && !n.tilt;
+  const shallow = upright && h < 8 * pixelY;
+  if (shallow || refit) {
+    const dx = refit
+      ? Math.min(w * 0.12, r.width / (64 * Math.hypot(a, b)))
+      : 0;
+    // Keep the existing fit on large and rotated labels. On shallow rows
+    // reserve up to one hinting pixel plus half a pixel of aspect rounding,
+    // even if the requested single line fitted the unhinted box.
+    const pair = shallow && lines.length === 2 && h < 3.5 * pixelY;
+    const dy = shallow
+      ? Math.min(h * (pair ? 0.26 : 0.3), 1.5 * pixelY)
+      : multi
         ? Math.min(h * 0.18, 1.5 * pixelY)
         : Math.min(h * 0.12, pixelY);
+    let shift = 0;
+    if (pair) {
+      // At under 1.75 pixels per line, reducing scale alone can snap the
+      // first baseline out of the clip. Bias the block toward a pixel
+      // center plus 1/8px for ascent. These empirical limits keep both
+      // rows within the inset budget and taper the adjustment as height grows.
+      const center = ((d * (y + h / 2) + f) * 64) / r.width;
+      const delta = (Math.floor(center) + 0.625 - center) * pixelY;
+      shift = Math.max(
+        -dy / 2,
+        Math.min(delta, 0.625 * dy, 2.1 * pixelY - h / 2),
+      );
+    }
     lines = layout(
       n,
-      [x + dx, y + dy, w - 2 * dx, h - 2 * dy],
+      [x + dx, y + dy + shift, w - 2 * dx, h - 2 * dy],
       measureInk,
     ).lines;
   }
