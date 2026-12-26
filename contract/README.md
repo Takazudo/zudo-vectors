@@ -9,7 +9,7 @@ Task 06 registers [subjects.json](subjects.json), a JSON array in fixed producti
 | Field | Meaning |
 | --- | --- |
 | id, category | Stable lowercase slug and fixed category |
-| width, height | Natural dimensions in SVG user units. The viewBox is always [0, 0, width, height] and aspect is width / height |
+| width, height | Default natural dimensions in SVG user units. Use resolved dimensions for layout and export |
 | name, description | Each an object with en and ja strings |
 | aliases, features, uses | Each an object with en and ja arrays of searchable phrases |
 | connections | Ordered list of [name] for a functional anchor or [name, xPercent, yPercent] for a fixed point. Split paired names into separate entries. Preserve inner-corners as one named point at the safe window origin |
@@ -19,16 +19,18 @@ Task 06 registers [subjects.json](subjects.json), a JSON array in fixed producti
 
 ## Staging and admission
 
-Run the trusted checker against a separate directory containing exactly the submitted ID folders. For a PR, independently verify the changed path list against the trusted base and export only its added regular files under `contract/staged/` preserving relative paths. Reject unrelated changes, edits of the checker, symlinks and deletions. Never run intake code from an artwork branch.
+Use a clean trusted checker checkout. Fetch the submission without checking out or executing contributor code. Supply full lowercase Git commit IDs from the same repository. Verify the assigned base and latest PR head independently.
 
 ```sh
-python3 -B tools/staged.py V001 /path/to/isolated/staged
-python3 -B tools/staged.py full contract/staged
+python3 -B tools/staged.py V001 "$PR_HEAD" --base "$ASSIGNED_BASE"
+python3 -B tools/staged.py full "$INTEGRATION_HEAD"
 ```
+
+The CLI reads Git objects only. It checks the assignment diff against the ancestor base (default checker HEAD), requires 50 regular additions and rejects foreign changes. Full mode reads the entire staged subtree. The same size-checked and object-ID-verified bytes supply raw SHA-256 hashes, duplicate-key parsing, validation and optional optical review. A filesystem export, symlink or mutable branch name is invalid input.
 
 Each adjacent pair of V001 through V040 owns the next ten subjects. Odd assignments use fine-line, rounded, chisel, solid and duotone. Even assignments use folded, pixel, reverse, copper and prism. Scope determines the exact 50 or 2,000 expected paths before reading any claimed cell identity. Missing catalog, missing or extra cells, duplicate JSON keys, bad bindings and repeated default geometry within a subject fail intake. File limits are 512,000 bytes per cell and 128 MB total.
 
-Only the integrator owns optional `contract/admitted.json`. Missing or empty means zero admitted. After independent full review, record exactly the sorted [relative path, digest] pairs from `inspect(expected(plan(subjects)), entries)`. Each digest covers JSON.stringify of [subject, cell] in parsed key order. This is an integrity check. Review authorization and provenance verification remain separate. Partial checks cannot admit. A full check with no ledger reports checked 2000 and admitted 0. Require admitted 2000 before package generation. Release always stays on HOLD here, including zero history.
+Only the integrator owns optional `contract/admitted.json`. Missing or empty means zero admitted. After independent full review, record an object with the exact returned binding and a receipts field containing the sorted [relative path, digest] pairs from `inspect(expected(plan(subjects)), entries)`. Each digest covers JSON.stringify of [subject, cell] in parsed key order. Binding includes the source commit and tree, per-path raw hashes and last trusted commit touching checker code, dependency manifests or catalog. Review the pinned pre-ledger source again from the checker checkout with the ledger committed. Reject stale evidence after any source or checker change. Review authorization and provenance verification remain separate. Partial checks cannot admit. A full check with no ledger reports checked 2000 and admitted 0. Require admitted 2000 before package generation. Release always stays on HOLD here, including zero history.
 
 ## Cell grammar
 
@@ -40,8 +42,16 @@ Write only `contract/staged/<id>/<family>.json`. Supply id, family, original aut
 - Node kind circle takes cx, cy, r. Rectangles use rect with x, y, width, height, rx. Path nodes use path with d as arrays of absolute M, L, H, V, C, Q, A or Z commands and numeric operands. Optional fillRule, linecap, linejoin and dash [length, gap] are closed fields.
 - Text nodes use text with a region name, fontSize and content array of text or integer input names concatenated in order. Optional fontFamily and uppercase bind by name. Treat the resolved text as plain data, including URL labels. Fit it inside the local box with measured wrapping or reduced type and clip overflow. Never interpret text as markup.
 
+## Variable geometry
+
+The height control on ribbon-flat and highlight-bar changes the canvas itself. Default sizes remain 400×80 and 300×32. At heights 40–160 and 16–64 respectively, draw the band over the resolved height. Bind its end anchors to half height and the text box to height minus top and bottom insets. Never scale the original rectangle to squeeze the maximum into the default box. All families use the effective height for bounds, viewBox, aspect and native SVG size. Raster height rounds to device pixels. Consume the returned geometry on every edit.
+
+Pixel accepts the same user ranges. Requested values remain in values. For effective geometric inputs round numeric controls to the nearest integer, except depth and curvature to hundredths, with ties toward positive infinity. Round resulting affine coordinates to integers. This rule applies equally to nodes, anchors and regions. Fixed percentage anchors retain exact precision. Font size is typographic only. Use integer constants and orthogonal filled paths. For a variable band, keep cap thickness constant, move the far cap with height minus its thickness and repeat one-unit rows between caps. A node with `"when":{"input":"height","atLeast":41}` adds a row at that effective threshold. Pixel numeric cases and equals use quantized states in ascending order. Do not stretch caps or tiles.
+
+Intake and optical preflight cross every integer, enum, boolean and Pixel grid state with all other geometric axes. Continuous non-Pixel axes and font sizes use min, default and max. This covers finite branch interactions, not an analytic proof for arbitrary continuous interiors. Every resolve checks the actual overrides. Rendered evidence covers individual integer choices and targeted extremes.
+
 ## Integration
 
-Task 03 can copy the dependency-free [geometry module](../tools/contract/geometry.js) into the package. Pass one validated subject and its reviewed cell to `resolve(subject, cell, overrides, placement)`. Only the build checker needs the complete plan or the 72 input definitions. Use the returned viewBox, width and height. Draw local nodes with the returned matrix, then external placement, both in SVG [a,b,c,d,e,f] order. Anchor positions and region corners already include both transforms. Region box stays local. Map roles through palette or the mono override. Escape strings once with escapeXML for SVG, or use textContent. Expose source author, origin and license alongside subject metadata.
+Task 03 can copy the [geometry module](../tools/contract/geometry.js) and its sibling controls.js into the package. Pass one validated subject and its reviewed cell to `resolve(subject, cell, overrides, placement)`. Only the build checker needs the complete plan or the 72 input definitions. Use the returned viewBox, width and height. Draw local nodes with the returned matrix, then external placement, both in SVG [a,b,c,d,e,f] order. Anchor positions and region corners already include both transforms. Region box stays local. Map roles through palette or the mono override. Escape strings once with escapeXML for SVG, or use textContent. Expose source author, origin and license alongside subject metadata.
 
 Task 04 should consume that package projection for comparison JSON, previews and downloads, retain natural aspect, and index both locales. Do not feed unresolved records to the legacy icon renderer. The inherited package generator stays gated pending Task 03. See [drawing and optical review](../docs/drawing-review.md) for family examples and evidence commands. Intake samples defaults, individual limits and options and combined minima and maxima. It cannot establish visual originality, text fit, curve and stroke extents, actual transparency or rights. Independent rendered review remains required.

@@ -1,3 +1,5 @@
+import { gridCheck } from "./grid.js";
+import { combinations } from "./controls.js";
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { readFileSync } from "node:fs";
@@ -121,7 +123,7 @@ function samples(spec) {
   }
   return edges.concat([min, max]);
 }
-export function inspect(expectedCells, entries) {
+export function inspect(expectedCells, entries, checkGeometry) {
   const remaining = new Map(expectedCells),
     seen = new Set(),
     review = [];
@@ -132,6 +134,11 @@ export function inspect(expectedCells, entries) {
       remaining.delete(path);
       check(cell.family === f, "Wrong family");
       for (const values of samples(s.parameters)) resolve(s, cell, values);
+      for (const values of combinations(s.parameters, f === "pixel")) {
+        const result = resolve(s, cell, values);
+        if (f === "pixel") gridCheck(result);
+        checkGeometry?.(result);
+      }
       const geometry = resolve(s, cell)
         .nodes.filter((n) => n.kind !== "text")
         .map(({ fill, stroke, strokeWidth, opacity, ...shape }) => shape);
@@ -153,10 +160,24 @@ export function inspect(expectedCells, entries) {
   return review.sort(([a], [b]) => (a < b ? -1 : 1));
 }
 
-export function validate({ subjects, assignment, entries, admitted = [] }) {
+export function checkAdmission(admitted, binding, receipts) {
+  check(
+    binding && isDeepStrictEqual(admitted, { binding, receipts }),
+    "Stale or unbound admission",
+  );
+}
+export function validate(
+  { subjects, assignment, entries, binding, admitted = [] },
+  checkGeometry,
+) {
   const full = plan(subjects);
-  const receipts = inspect(expected(full, assignment), entries);
-  return status(receipts, admitted, assignment);
+  const receipts = inspect(expected(full, assignment), entries, checkGeometry);
+  if (!Array.isArray(admitted) || admitted.length) {
+    check(!assignment, "Partial admission");
+    checkAdmission(admitted, binding, receipts);
+    return status(receipts, admitted.receipts, assignment);
+  }
+  return status(receipts, [], assignment);
 }
 
 export function status(receipts, admitted, assignment) {
@@ -181,5 +202,8 @@ if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
-  console.log(JSON.stringify(validate(JSON.parse(readFileSync(0, "utf8")))));
+  const payload = JSON.parse(readFileSync(0, "utf8"));
+  console.log(
+    JSON.stringify({ ...validate(payload), binding: payload.binding }),
+  );
 }

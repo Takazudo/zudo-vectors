@@ -24,8 +24,8 @@ The comparison took the two ordered family lists directly from the tone table an
 
 - [Task 02 inputs](../tools/contract/inputs.js) supply the public presets, ranges and options. The source fixes input names and dimensions. Private renderer behavior and migration remain unverified.
 - For `arrow-curved`, start and tip are separate resolved anchors. External placement moves the arrow. The fixed input list has no independent endpoint overrides. For `inner-corners`, read all four transformed corners from the inner region. The named point marks its origin. Static percentages are exact in v1, so drawings must align their visual contacts with those positions.
-- Across 31 subjects there are 43 continuous numeric controls excluding font size. Pixel shape coordinates must be integral, while v1 supports affine numeric bindings and reserves lookups for discrete inputs. For example, a legal arrow thickness of 2.5 used directly as a filled step height fails the grid rule. Curvature, burst depth and corner radius also need a rounding policy. Passing sampled extremes cannot prove valid intermediate geometry. Resolve this in the shared contract before relying on pixel submissions. Keep all declared controls and ranges intact.
-- `highlight-bar` and `ribbon-flat` allow height up to twice the baseline. The viewBox stays fixed, so using that maximum directly as the painted height would overflow. Confirm the intended mapping before production.
+- Across 31 subjects there are 43 continuous numeric controls excluding font size. The [variable geometry contract](../contract/README.md#variable-geometry) quantizes Pixel geometry without changing public ranges. Thickness 2.5 yields three grid units.
+- `highlight-bar` and `ribbon-flat` retain default registration dimensions. The effective height controls the resolved viewBox, aspect and bounds.
 
 ## Row comparison
 

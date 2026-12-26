@@ -294,10 +294,12 @@ test("assignment partition and full set are independent of submitted cells", () 
     {
       ...fixture(s, { stem: [10, 24] }, { ink: "#000000" }, [
         {
-          kind: "circle",
-          cx: 30,
-          cy: 40,
-          r: 1 + families.indexOf(family),
+          kind: "rect",
+          x: 30,
+          y: 40,
+          height: 8,
+          rx: 0,
+          width: 1 + families.indexOf(family),
           fill: "ink",
         },
       ]),

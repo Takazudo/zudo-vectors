@@ -1,33 +1,8 @@
+import { gridCheck } from "../contract/grid.js";
+import { choices as states } from "../contract/controls.js";
 import { requireValue as check } from "../contract/geometry.js";
 import { scene, raster } from "./render.js";
 
-function grid(n) {
-  check(
-    !n.stroke && !n.rx && ["rect", "path"].includes(n.kind),
-    "Pixel needs filled orthogonal steps",
-  );
-  if (n.kind === "rect") {
-    check([n.x, n.y, n.width, n.height].every(Number.isInteger), "Pixel grid");
-    return;
-  }
-  let x, y, a, b;
-  for (const [cmd, ...args] of n.d) {
-    check(args.every(Number.isInteger), "Pixel grid");
-    if (cmd === "M") {
-      if (a !== undefined) check(a === x || b === y, "Diagonal closure");
-      [a, b] = [x, y] = args;
-    } else if (cmd === "H") x = args[0];
-    else if (cmd === "V") y = args[0];
-    else {
-      check(cmd === "Z" || cmd === "L", "Pixel curve");
-      const [u, v] = cmd === "Z" ? [a, b] : args;
-      check(u === x || v === y, "Pixel diagonal");
-      x = u;
-      y = v;
-    }
-  }
-  check(x === a || y === b, "Diagonal closure");
-}
 function diagonal({ d = [] }) {
   let x, y, start;
   for (const [cmd, ...args] of d) {
@@ -94,13 +69,7 @@ export function grammar(r) {
       );
       break;
     case "pixel":
-      check(
-        r.matrix.every(Number.isInteger) &&
-          r.matrix[0] * r.matrix[1] === 0 &&
-          r.matrix[2] * r.matrix[3] === 0,
-        "Pixel transform",
-      );
-      shapes.forEach(grid);
+      gridCheck(r);
       break;
     case "reverse":
       check(
@@ -231,7 +200,9 @@ export function* casesFor(spec) {
       continue;
     }
     const choices =
-      p.values ?? (p.type === "boolean" ? [false, true] : [p.min, p.max]);
+      p.type === "integer"
+        ? states(k, p)
+        : (p.values ?? (p.type === "boolean" ? [false, true] : [p.min, p.max]));
     presets[1][1][k] = choices[0];
     presets[2][1][k] = choices.at(-1);
     for (const value of choices) edges.push([k + "-" + value, { [k]: value }]);

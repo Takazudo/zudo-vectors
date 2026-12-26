@@ -27,7 +27,7 @@ const synthetic = mode === "fixtures";
 const payload = synthetic ? null : JSON.parse(readFileSync(0, "utf8"));
 const intake = synthetic
   ? { checked: 0, admitted: 0, release: "HOLD" }
-  : validate(payload);
+  : validate(payload, grammar);
 const subjects = new Map(payload?.subjects.map((s) => [s.id, s]));
 const cells = synthetic
   ? fixtures()
@@ -41,6 +41,7 @@ if (!synthetic)
 const summary = {
   scope: synthetic ? "synthetic" : (payload.assignment ?? "full"),
   ...intake,
+  binding: payload?.binding,
   head: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
   node: process.version,
   cells: cells.length,
@@ -80,7 +81,7 @@ for (const [s, c] of cells) {
         for (const paint of ["color", "mono"]) {
           const svg = scene(r, theme, paint);
           for (const size of ["native", 64, 160, 480, 960]) {
-            const w = size === "native" ? s.width : size;
+            const w = size === "native" ? r.width : size;
             for (const surface of ["transparent", theme]) {
               const image = raster(
                 svg,
@@ -157,6 +158,8 @@ for (const [s, c] of cells) {
           input,
           label,
           values: r.values,
+          effective: r.effective,
+          viewBox: r.viewBox,
           anchors: r.anchors,
           regions: r.regions,
           results,

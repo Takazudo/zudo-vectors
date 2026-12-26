@@ -1,3 +1,4 @@
+import { choices, units } from "./controls.js";
 // Browser-safe interpreter for plain JSON data. No filesystem or catalog imports.
 export const families = Object.freeze(
   "fine-line rounded chisel solid duotone folded pixel reverse copper prism".split(
@@ -112,7 +113,7 @@ const identity = [1, 0, 0, 1, 0, 0];
 
 // subject is trusted, validated planned metadata. A cell never declares its own input schema.
 export function resolve(subject, cell, overrides = {}, placement = identity) {
-  const { id, width, height, parameters: spec } = subject;
+  const { id, width, parameters: spec } = subject;
   fields(
     cell,
     "id family author origin license palette anchors regions nodes",
@@ -131,7 +132,7 @@ export function resolve(subject, cell, overrides = {}, placement = identity) {
       "Wrong binding " + name,
     );
     used.add(name);
-    return values[name];
+    return effective[name];
   }
   const names = keys(spec);
   fields(overrides, "", names.join(" "));
@@ -144,29 +145,42 @@ export function resolve(subject, cell, overrides = {}, placement = identity) {
       ),
     ]),
   );
-  function scalar(v) {
+  const pixel = cell.family === "pixel";
+  const effective = { ...values };
+  if (pixel)
+    for (const k of names) {
+      if (spec[k].type === "number" && k !== "fontSize") {
+        const u = units(k);
+        effective[k] = Math.round(values[k] * u) / u;
+      }
+    }
+  const height = effective.height ?? subject.height;
+  function scalar(v, context) {
+    if (pixel && v?.input === "fontSize")
+      check(context === "font", "Pixel fontSize is typographic");
     if (typeof v === "number") return number(v);
     if (Object.hasOwn(v, "cases")) {
       fields(v, "input cases");
-      const selected = input(v.input, "enum", "boolean", "integer");
-      const def = spec[v.input];
-      const options =
-        def.values ??
-        (def.type === "boolean"
-          ? [false, true]
-          : Array.from(
-              { length: def.max - def.min + 1 },
-              (_, i) => def.min + i,
-            ));
+      const selected = input(
+        v.input,
+        "enum",
+        "boolean",
+        "integer",
+        ...(pixel && v.input !== "fontSize" ? ["number"] : []),
+      );
+      const options = choices(v.input, spec[v.input], pixel);
       tuple(v.cases, options.length).forEach((x) => number(x));
       return v.cases[options.indexOf(selected)];
     }
     fields(v, "input", "scale offset");
-    return number(
+    const value = number(
       input(v.input, "number", "integer") *
         number(v.scale === undefined ? 1 : v.scale) +
         number(v.offset === undefined ? 0 : v.offset),
     );
+    return pixel && context !== "font" && context !== "opacity"
+      ? Math.round(value)
+      : value;
   }
   const matrix = tuple(
     cell.transform === undefined ? identity : cell.transform,
@@ -310,11 +324,24 @@ export function resolve(subject, cell, overrides = {}, placement = identity) {
     );
     let visible = true;
     if (Object.hasOwn(n, "when")) {
-      fields(n.when, "input equals");
-      const k = n.when.input;
-      visible =
-        input(k, "enum", "boolean", "integer") ===
-        parameter(spec[k], n.when.equals);
+      if (Object.hasOwn(n.when, "atLeast")) {
+        fields(n.when, "input atLeast");
+        const k = n.when.input;
+        check(pixel && k !== "fontSize", "Pixel tile threshold");
+        visible =
+          input(k, "integer", "number") >= parameter(spec[k], n.when.atLeast);
+      } else {
+        fields(n.when, "input equals");
+        const k = n.when.input;
+        visible =
+          input(
+            k,
+            "enum",
+            "boolean",
+            "integer",
+            ...(pixel && k !== "fontSize" ? ["number"] : []),
+          ) === parameter(spec[k], n.when.equals);
+      }
     }
     const node = { kind: n.kind };
     check(
@@ -331,7 +358,7 @@ export function resolve(subject, cell, overrides = {}, placement = identity) {
       );
     } else check(!Object.hasOwn(n, "strokeWidth"), "Stroke without role");
     if (Object.hasOwn(n, "opacity"))
-      node.opacity = number(scalar(n.opacity), 0.001, 1);
+      node.opacity = number(scalar(n.opacity, "opacity"), 0.001, 1);
     if (n.kind === "path") {
       check(
         Array.isArray(n.d) &&
@@ -378,7 +405,7 @@ export function resolve(subject, cell, overrides = {}, placement = identity) {
         "Unsafe text region",
       );
       node.region = n.region;
-      node.fontSize = number(scalar(n.fontSize), 1, 256);
+      node.fontSize = number(scalar(n.fontSize, "font"), 1, 256);
       if (Object.hasOwn(n, "fontFamily")) {
         check(n.fontFamily === "fontFamily", "Font");
         node.fontFamily = input(n.fontFamily, "enum");
@@ -433,6 +460,7 @@ export function resolve(subject, cell, overrides = {}, placement = identity) {
     aspect: width / height,
     viewBox: [0, 0, width, height],
     values,
+    effective,
     palette,
     anchors,
     regions,
