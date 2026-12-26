@@ -25,9 +25,14 @@ check(
 const digest = (data) => createHash("sha256").update(data).digest("hex");
 const synthetic = mode === "fixtures";
 const payload = synthetic ? null : JSON.parse(readFileSync(0, "utf8"));
+const paintStates = {};
 const intake = synthetic
   ? { checked: 0, admitted: 0, release: "HOLD" }
-  : validate(payload, grammar);
+  : validate(payload, (r) => {
+      grammar(r);
+      const key = r.id + "--" + r.family;
+      paintStates[key] = (paintStates[key] ?? 0) + 1;
+    });
 const subjects = new Map(payload?.subjects.map((s) => [s.id, s]));
 const cells = synthetic
   ? fixtures()
@@ -41,6 +46,7 @@ if (!synthetic)
 const summary = {
   scope: synthetic ? "synthetic" : (payload.assignment ?? "full"),
   ...intake,
+  paintStates,
   binding: payload?.binding,
   head: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
   node: process.version,

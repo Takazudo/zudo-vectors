@@ -1,3 +1,4 @@
+import { paintCheck } from "../review/render.js";
 import { gridCheck } from "./grid.js";
 import { combinations } from "./controls.js";
 import { createHash } from "node:crypto";
@@ -134,9 +135,17 @@ export function inspect(expectedCells, entries, checkGeometry) {
       remaining.delete(path);
       check(cell.family === f, "Wrong family");
       for (const values of samples(s.parameters)) resolve(s, cell, values);
+      const paint = paintCheck();
       for (const values of combinations(s.parameters, f === "pixel")) {
         const result = resolve(s, cell, values);
         if (f === "pixel") gridCheck(result);
+        try {
+          paint(result);
+        } catch (error) {
+          throw new Error(error.message + " at " + JSON.stringify(values), {
+            cause: error,
+          });
+        }
         checkGeometry?.(result);
       }
       const geometry = resolve(s, cell)

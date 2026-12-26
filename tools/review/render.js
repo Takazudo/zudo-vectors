@@ -109,8 +109,11 @@ export function scene(r, theme, mode) {
 function extent(svg, renderer) {
   const b = renderer.getBBox();
   check(b, "Empty drawing");
-  const w = renderer.width,
-    h = renderer.height;
+  // scene() writes logical units. Resvg width/height are rounded device pixels.
+  const box = /^<svg [^>]*viewBox="0 0 ([^ ]+) ([^"]+)"/.exec(svg);
+  check(box, "Expected logical viewBox");
+  const w = Number(box[1]),
+    h = Number(box[2]);
   if (
     b.x >= -0.01 &&
     b.y >= -0.01 &&
@@ -119,21 +122,76 @@ function extent(svg, renderer) {
   )
     return;
   const scale = Math.min(4, 2048 / Math.max(w, h));
+  // Align all four logical edges with pixel boundaries in the padded probe.
+  const columns = Math.ceil(w * scale),
+    rows = Math.ceil(h * scale);
   const pad = 8;
   const content = svg.slice(svg.indexOf(">") + 1, -6);
   const expanded = wrap(
-    Math.ceil(w * scale) + 2 * pad,
-    Math.ceil(h * scale) + 2 * pad,
-    `<g transform="translate(${pad} ${pad}) scale(${scale})">${content}</g>`,
+    columns + 2 * pad,
+    rows + 2 * pad,
+    `<g transform="translate(${pad} ${pad}) scale(${columns / w} ${rows / h})">${content}</g>`,
   );
   const image = new Resvg(expanded, { font: bare }).render();
   const p = image.pixels;
   for (let y = 0; y < image.height; y++)
     for (let x = 0; x < image.width; x++) {
-      if (x >= pad && x < pad + w * scale && y >= pad && y < pad + h * scale)
-        continue;
+      if (x >= pad && x < pad + columns && y >= pad && y < pad + rows) continue;
       check(p[(y * image.width + x) * 4 + 3] <= 8, "Paint outside viewBox");
     }
+}
+// Called after structural resolution and (for Pixel) orthogonal grid validation.
+// Text must fit its already enclosed local region. Filled linear paths stay in
+// the convex hull of their checked vertices. Neither needs an extra raster.
+export function paintCheck() {
+  const cache = new Set();
+  return (r) => {
+    if (r.family === "pixel") return;
+    for (const n of r.nodes) {
+      if (n.kind === "text" || (!n.fill && !n.strokeWidth)) continue;
+      if (n.kind !== "path") {
+        if (!n.strokeWidth) continue;
+        // A rounded rectangle is an inset rectangle plus a disk. Under an
+        // affine map, project each onto the two output axes independently.
+        const circle = n.kind === "circle";
+        const x = circle ? n.cx : n.x + n.width / 2,
+          y = circle ? n.cy : n.y + n.height / 2;
+        const radius = circle ? n.r : n.rx;
+        const half = n.strokeWidth / 2;
+        const extra = radius ? 0 : half;
+        const dx = circle ? 0 : n.width / 2 - radius + extra,
+          dy = circle ? 0 : n.height / 2 - radius + extra;
+        for (let i = 0; i < 2; i++) {
+          const a = r.matrix[i],
+            b = r.matrix[i + 2],
+            center = a * x + b * y + r.matrix[i + 4];
+          const reach =
+            Math.abs(a) * dx +
+            Math.abs(b) * dy +
+            (radius ? (radius + half) * Math.hypot(a, b) : 0);
+          check(
+            center - reach >= -1e-9 &&
+              center + reach <= (i ? r.height : r.width) + 1e-9,
+            "Paint outside viewBox",
+          );
+        }
+        continue;
+      }
+      if (!n.strokeWidth && !n.d.some(([cmd]) => "ACQ".includes(cmd))) continue;
+      // Curves, miters, dashes and caps use the same transformed SVG projection
+      // as review. Cache by exact geometry and canvas, independently per cell.
+      const key = JSON.stringify([r.viewBox, r.matrix, n]);
+      if (cache.has(key)) continue;
+      const svg = scene(
+        { ...r, nodes: [{ ...n, opacity: 1 }] },
+        "light",
+        "mono",
+      );
+      extent(svg, new Resvg(svg, { font: bare }));
+      if (cache.size >= 1024) cache.clear();
+      cache.add(key);
+    }
+  };
 }
 export function raster(svg, width, background, verify = true) {
   const renderer = new Resvg(svg, {

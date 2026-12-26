@@ -1,4 +1,4 @@
-import { choices, units } from "./controls.js";
+import { choices, quantize } from "./controls.js";
 // Browser-safe interpreter for plain JSON data. No filesystem or catalog imports.
 export const families = Object.freeze(
   "fine-line rounded chisel solid duotone folded pixel reverse copper prism".split(
@@ -150,8 +150,7 @@ export function resolve(subject, cell, overrides = {}, placement = identity) {
   if (pixel)
     for (const k of names) {
       if (spec[k].type === "number" && k !== "fontSize") {
-        const u = units(k);
-        effective[k] = Math.round(values[k] * u) / u;
+        effective[k] = quantize(k, values[k]);
       }
     }
   const height = effective.height ?? subject.height;

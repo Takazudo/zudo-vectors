@@ -31,6 +31,10 @@ python3 -B tools/staged.py full "$INTEGRATION_HEAD" --review evidence/full
 
 The last two commands require Task 06. Follow [intake](../contract/README.md) to check the PR base, head, added paths and file modes in the immutable submission commit. Never execute a contributor's checker. The optional flag sends the same duplicate-key-checked payload to the optical runner. It calls `validate` before creating output. A single V001–V040 assignment requires its exact 50 paths. Full requires all 2,000 and checks any ledger. Neither command writes approvals. Record the submitted head separately from the trusted checker head. Run from clean source and retain the JSON and sheets with the review.
 
+## Painted bounds
+
+Intake checks every finite geometry combination before optical sampling. In `summary.json`, `paintStates` counts these checks per submitted cell separately from the render count. Filled polygons stay within their validated vertices. Orthogonal Pixel shapes cannot carry strokes. For stroked rectangles and circles, project the outer shape onto each canvas axis after the transform. Curved or stroked paths use cached per-node SVG extents, with a padded optical check for conservative bounds. The comparison uses the logical viewBox even when device pixels round up or down. Text relies on the enclosed safe box and measured fit at render time. Reviewers should still check continuous interiors, subpixel clipping, and type legibility.
+
 ## Reading the evidence
 
 Open `index.html` locally. Compare ten family drawings per subject and 200 subjects per family in full mode, or five by ten in assignment mode. Read each row as light color, light mono, dark color, dark mono and a transparent enlargement. Each cell directory holds those PNG views for every case. Inspect `summary.json` first. Failures stop that cell and return a failing process. A partial folder or missing summary cannot establish a complete run. Resolve all warnings before approval.

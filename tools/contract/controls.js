@@ -2,6 +2,14 @@
 export function units(key) {
   return ["depth", "curvature"].includes(key) ? 100 : 1;
 }
+// Compare the original number against the correctly rounded decimal midpoint.
+// Multiplication alone can move an exact tie one ULP below the midpoint.
+export function quantize(key, value) {
+  const u = units(key);
+  if (u === 1) return Math.round(value);
+  const low = Math.floor(value * u);
+  return (value < (low + 0.5) / u ? low : low + 1) / u;
+}
 export function choices(key, p, pixel = false) {
   if (p.type === "enum") return p.values;
   if (p.type === "boolean") return [false, true];
