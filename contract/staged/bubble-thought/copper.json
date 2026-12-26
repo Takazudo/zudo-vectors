@@ -1,0 +1,351 @@
+{
+  "id": "bubble-thought",
+  "family": "copper",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original MIT drawing for zudo-vectors V008, bubble-thought — metal inlay. Constructed from the batch 04 brief without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28",
+    "spot": "#9a4919",
+    "bg": {
+      "input": "bg"
+    },
+    "type": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "tail": [
+      {
+        "input": "tailDirection",
+        "cases": [
+          36,
+          244,
+          36,
+          244
+        ]
+      },
+      {
+        "input": "tailDirection",
+        "cases": [
+          174,
+          174,
+          6,
+          6
+        ]
+      }
+    ]
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        58,
+        69,
+        164,
+        42
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "circle",
+      "opacity": 1,
+      "cx": 80,
+      "cy": 151,
+      "r": 10,
+      "when": {
+        "input": "tailDirection",
+        "equals": "bottom-left"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "circle",
+      "opacity": 1,
+      "cx": 54,
+      "cy": 166,
+      "r": 6,
+      "when": {
+        "input": "tailDirection",
+        "equals": "bottom-left"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "circle",
+      "opacity": 1,
+      "cx": 36,
+      "cy": 174,
+      "r": 4,
+      "when": {
+        "input": "tailDirection",
+        "equals": "bottom-left"
+      },
+      "fill": "spot"
+    },
+    {
+      "kind": "circle",
+      "opacity": 1,
+      "cx": 200,
+      "cy": 151,
+      "r": 10,
+      "when": {
+        "input": "tailDirection",
+        "equals": "bottom-right"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "circle",
+      "opacity": 1,
+      "cx": 226,
+      "cy": 166,
+      "r": 6,
+      "when": {
+        "input": "tailDirection",
+        "equals": "bottom-right"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "circle",
+      "opacity": 1,
+      "cx": 244,
+      "cy": 174,
+      "r": 4,
+      "when": {
+        "input": "tailDirection",
+        "equals": "bottom-right"
+      },
+      "fill": "spot"
+    },
+    {
+      "kind": "circle",
+      "opacity": 1,
+      "cx": 80,
+      "cy": 29,
+      "r": 10,
+      "when": {
+        "input": "tailDirection",
+        "equals": "top-left"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "circle",
+      "opacity": 1,
+      "cx": 54,
+      "cy": 14,
+      "r": 6,
+      "when": {
+        "input": "tailDirection",
+        "equals": "top-left"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "circle",
+      "opacity": 1,
+      "cx": 36,
+      "cy": 6,
+      "r": 4,
+      "when": {
+        "input": "tailDirection",
+        "equals": "top-left"
+      },
+      "fill": "spot"
+    },
+    {
+      "kind": "circle",
+      "opacity": 1,
+      "cx": 200,
+      "cy": 29,
+      "r": 10,
+      "when": {
+        "input": "tailDirection",
+        "equals": "top-right"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "circle",
+      "opacity": 1,
+      "cx": 226,
+      "cy": 14,
+      "r": 6,
+      "when": {
+        "input": "tailDirection",
+        "equals": "top-right"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "circle",
+      "opacity": 1,
+      "cx": 244,
+      "cy": 6,
+      "r": 4,
+      "when": {
+        "input": "tailDirection",
+        "equals": "top-right"
+      },
+      "fill": "spot"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.26,
+      "d": [
+        [
+          "M",
+          37,
+          124
+        ],
+        [
+          "Q",
+          -8,
+          90,
+          38,
+          62
+        ],
+        [
+          "Q",
+          51,
+          17,
+          98,
+          47
+        ],
+        [
+          "Q",
+          140,
+          4,
+          188,
+          50
+        ],
+        [
+          "Q",
+          240,
+          17,
+          242,
+          69
+        ],
+        [
+          "Q",
+          288,
+          90,
+          248,
+          124
+        ],
+        [
+          "Q",
+          215,
+          152,
+          177,
+          136
+        ],
+        [
+          "Q",
+          140,
+          155,
+          95,
+          138
+        ],
+        [
+          "Q",
+          54,
+          147,
+          37,
+          124
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "bg"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          37,
+          124
+        ],
+        [
+          "Q",
+          -8,
+          90,
+          38,
+          62
+        ],
+        [
+          "Q",
+          51,
+          17,
+          98,
+          47
+        ],
+        [
+          "Q",
+          140,
+          4,
+          188,
+          50
+        ],
+        [
+          "Q",
+          240,
+          17,
+          242,
+          69
+        ],
+        [
+          "Q",
+          288,
+          90,
+          248,
+          124
+        ],
+        [
+          "Q",
+          215,
+          152,
+          177,
+          136
+        ],
+        [
+          "Q",
+          140,
+          155,
+          95,
+          138
+        ],
+        [
+          "Q",
+          54,
+          147,
+          37,
+          124
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "stroke": "ink",
+      "strokeWidth": 3
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "text",
+      "fontSize": 29,
+      "content": [
+        "text"
+      ],
+      "fill": "type"
+    }
+  ]
+}

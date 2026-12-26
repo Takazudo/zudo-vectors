@@ -1,0 +1,740 @@
+{
+  "id": "bubble-outline",
+  "family": "pixel",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original MIT drawing for zudo-vectors V008, bubble-outline — integer stair blocks. Constructed from the batch 04 brief without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    },
+    "type": {
+      "input": "color"
+    }
+  },
+  "anchors": {
+    "tail": [
+      {
+        "input": "tailPosition",
+        "cases": [
+          39,
+          241,
+          39,
+          241
+        ]
+      },
+      {
+        "input": "tailPosition",
+        "cases": [
+          123,
+          123,
+          7,
+          7
+        ]
+      }
+    ]
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        38,
+        49,
+        204,
+        32
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          22,
+          28
+        ],
+        [
+          "L",
+          258,
+          28
+        ],
+        [
+          "L",
+          258,
+          36
+        ],
+        [
+          "L",
+          274,
+          36
+        ],
+        [
+          "L",
+          274,
+          94
+        ],
+        [
+          "L",
+          258,
+          94
+        ],
+        [
+          "L",
+          75,
+          102
+        ],
+        [
+          "L",
+          75,
+          111
+        ],
+        [
+          "L",
+          59,
+          111
+        ],
+        [
+          "L",
+          59,
+          119
+        ],
+        [
+          "L",
+          44,
+          119
+        ],
+        [
+          "L",
+          44,
+          125
+        ],
+        [
+          "L",
+          36,
+          125
+        ],
+        [
+          "L",
+          36,
+          102
+        ],
+        [
+          "L",
+          258,
+          102
+        ],
+        [
+          "L",
+          22,
+          102
+        ],
+        [
+          "L",
+          22,
+          94
+        ],
+        [
+          "L",
+          6,
+          94
+        ],
+        [
+          "L",
+          6,
+          36
+        ],
+        [
+          "L",
+          22,
+          36
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 6
+          },
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 28
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": 274
+          },
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 28
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": 274
+          },
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": 102
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 6
+          },
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": 102
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "tailPosition",
+        "equals": "bottom-left"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          258,
+          28
+        ],
+        [
+          "L",
+          22,
+          28
+        ],
+        [
+          "L",
+          22,
+          36
+        ],
+        [
+          "L",
+          6,
+          36
+        ],
+        [
+          "L",
+          6,
+          94
+        ],
+        [
+          "L",
+          22,
+          94
+        ],
+        [
+          "L",
+          205,
+          102
+        ],
+        [
+          "L",
+          205,
+          111
+        ],
+        [
+          "L",
+          221,
+          111
+        ],
+        [
+          "L",
+          221,
+          119
+        ],
+        [
+          "L",
+          236,
+          119
+        ],
+        [
+          "L",
+          236,
+          125
+        ],
+        [
+          "L",
+          244,
+          125
+        ],
+        [
+          "L",
+          244,
+          102
+        ],
+        [
+          "L",
+          22,
+          102
+        ],
+        [
+          "L",
+          258,
+          102
+        ],
+        [
+          "L",
+          258,
+          94
+        ],
+        [
+          "L",
+          274,
+          94
+        ],
+        [
+          "L",
+          274,
+          36
+        ],
+        [
+          "L",
+          258,
+          36
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": 274
+          },
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 28
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 6
+          },
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 28
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 6
+          },
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": 102
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": 274
+          },
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": 102
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "tailPosition",
+        "equals": "bottom-right"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          22,
+          102
+        ],
+        [
+          "L",
+          258,
+          102
+        ],
+        [
+          "L",
+          258,
+          94
+        ],
+        [
+          "L",
+          274,
+          94
+        ],
+        [
+          "L",
+          274,
+          36
+        ],
+        [
+          "L",
+          258,
+          36
+        ],
+        [
+          "L",
+          75,
+          28
+        ],
+        [
+          "L",
+          75,
+          19
+        ],
+        [
+          "L",
+          59,
+          19
+        ],
+        [
+          "L",
+          59,
+          11
+        ],
+        [
+          "L",
+          44,
+          11
+        ],
+        [
+          "L",
+          44,
+          5
+        ],
+        [
+          "L",
+          36,
+          5
+        ],
+        [
+          "L",
+          36,
+          28
+        ],
+        [
+          "L",
+          258,
+          28
+        ],
+        [
+          "L",
+          22,
+          28
+        ],
+        [
+          "L",
+          22,
+          36
+        ],
+        [
+          "L",
+          6,
+          36
+        ],
+        [
+          "L",
+          6,
+          94
+        ],
+        [
+          "L",
+          22,
+          94
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 6
+          },
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": 102
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": 274
+          },
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": 102
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": 274
+          },
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 28
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 6
+          },
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 28
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "tailPosition",
+        "equals": "top-left"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          258,
+          102
+        ],
+        [
+          "L",
+          22,
+          102
+        ],
+        [
+          "L",
+          22,
+          94
+        ],
+        [
+          "L",
+          6,
+          94
+        ],
+        [
+          "L",
+          6,
+          36
+        ],
+        [
+          "L",
+          22,
+          36
+        ],
+        [
+          "L",
+          205,
+          28
+        ],
+        [
+          "L",
+          205,
+          19
+        ],
+        [
+          "L",
+          221,
+          19
+        ],
+        [
+          "L",
+          221,
+          11
+        ],
+        [
+          "L",
+          236,
+          11
+        ],
+        [
+          "L",
+          236,
+          5
+        ],
+        [
+          "L",
+          244,
+          5
+        ],
+        [
+          "L",
+          244,
+          28
+        ],
+        [
+          "L",
+          22,
+          28
+        ],
+        [
+          "L",
+          258,
+          28
+        ],
+        [
+          "L",
+          258,
+          36
+        ],
+        [
+          "L",
+          274,
+          36
+        ],
+        [
+          "L",
+          274,
+          94
+        ],
+        [
+          "L",
+          258,
+          94
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": 274
+          },
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": 102
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 6
+          },
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": 102
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 6
+          },
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 28
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": 274
+          },
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 28
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "when": {
+        "input": "tailPosition",
+        "equals": "top-right"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "text",
+      "fontSize": 25,
+      "content": [
+        "text"
+      ],
+      "fill": "type"
+    }
+  ]
+}
