@@ -10,7 +10,8 @@
     },
     "ink": {
       "input": "textColor"
-    }
+    },
+    "lining": "#e4e9ef"
   },
   "anchors": {
     "center": [
@@ -49,6 +50,16 @@
       "rx": 7,
       "stroke": "accent",
       "strokeWidth": 3
+    },
+    {
+      "kind": "rect",
+      "x": 43,
+      "y": 3,
+      "width": 194,
+      "height": 34,
+      "rx": 17,
+      "fill": "lining",
+      "opacity": 0.49
     },
     {
       "kind": "rect",
