@@ -1,0 +1,264 @@
+{
+  "id": "arrow",
+  "family": "pixel",
+  "author": "Moya / Codex V010",
+  "origin": "Original arrow geometry for zudo-vectors #12, constructed from the written brief with integer tile runs.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "anchors": {
+    "start": [
+      {
+        "input": "direction",
+        "cases": [
+          -51,
+          -15,
+          -51,
+          -15
+        ]
+      },
+      0
+    ],
+    "tip": [
+      {
+        "input": "direction",
+        "cases": [
+          51,
+          15,
+          51,
+          15
+        ]
+      },
+      0
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          -51,
+          -15,
+          -51,
+          -15
+        ]
+      },
+      "y": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": 0
+      },
+      "width": {
+        "input": "direction",
+        "cases": [
+          67,
+          20,
+          67,
+          20
+        ]
+      },
+      "height": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          45,
+          13,
+          45,
+          13
+        ]
+      },
+      "y": -2,
+      "width": {
+        "input": "direction",
+        "cases": [
+          6,
+          2,
+          6,
+          2
+        ]
+      },
+      "height": 4,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          38,
+          11,
+          38,
+          11
+        ]
+      },
+      "y": -5,
+      "width": {
+        "input": "direction",
+        "cases": [
+          7,
+          2,
+          7,
+          2
+        ]
+      },
+      "height": 10,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          31,
+          9,
+          31,
+          9
+        ]
+      },
+      "y": -8,
+      "width": {
+        "input": "direction",
+        "cases": [
+          7,
+          2,
+          7,
+          2
+        ]
+      },
+      "height": 16,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          25,
+          7,
+          25,
+          7
+        ]
+      },
+      "y": -11,
+      "width": {
+        "input": "direction",
+        "cases": [
+          6,
+          2,
+          6,
+          2
+        ]
+      },
+      "height": 22,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          19,
+          5,
+          19,
+          5
+        ]
+      },
+      "y": -14,
+      "width": {
+        "input": "direction",
+        "cases": [
+          6,
+          2,
+          6,
+          2
+        ]
+      },
+      "height": 28,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": {
+        "input": "direction",
+        "cases": [
+          12,
+          3,
+          12,
+          3
+        ]
+      },
+      "y": -17,
+      "width": {
+        "input": "direction",
+        "cases": [
+          7,
+          2,
+          7,
+          2
+        ]
+      },
+      "height": 34,
+      "rx": 0,
+      "fill": "ink"
+    }
+  ],
+  "transform": [
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        1,
+        0,
+        -1
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        -1,
+        0,
+        1
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    60,
+    20
+  ]
+}
