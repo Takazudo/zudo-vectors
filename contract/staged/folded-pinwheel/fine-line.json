@@ -24,25 +24,6 @@
       "d": [
         [
           "M",
-          177,
-          180
-        ],
-        [
-          "L",
-          233,
-          180
-        ]
-      ],
-      "stroke": "ink",
-      "strokeWidth": 4,
-      "linejoin": "round",
-      "linecap": "round"
-    },
-    {
-      "kind": "path",
-      "d": [
-        [
-          "M",
           201.0,
           166.0
         ],
