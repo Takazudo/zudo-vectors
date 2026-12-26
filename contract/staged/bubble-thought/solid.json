@@ -822,19 +822,19 @@
           {
             "input": "tailDirection",
             "cases": [
-              53,
-              227,
-              53,
-              227
+              49,
+              231,
+              49,
+              231
             ]
           },
           {
             "input": "tailDirection",
             "cases": [
-              37,
-              37,
-              143,
-              143
+              55,
+              55,
+              125,
+              125
             ]
           }
         ],
@@ -843,19 +843,19 @@
           {
             "input": "tailDirection",
             "cases": [
-              235,
-              45,
-              235,
-              45
+              69,
+              211,
+              69,
+              211
             ]
           },
           {
             "input": "tailDirection",
             "cases": [
-              37,
-              37,
-              143,
-              143
+              42,
+              42,
+              138,
+              138
             ]
           }
         ],
@@ -864,19 +864,19 @@
           {
             "input": "tailDirection",
             "cases": [
-              235,
-              45,
-              235,
-              45
+              213,
+              67,
+              213,
+              67
             ]
           },
           {
             "input": "tailDirection",
             "cases": [
-              83,
-              83,
-              97,
-              97
+              42,
+              42,
+              138,
+              138
             ]
           }
         ],
@@ -885,52 +885,10 @@
           {
             "input": "tailDirection",
             "cases": [
-              218,
-              62,
-              218,
-              62
-            ]
-          },
-          {
-            "input": "tailDirection",
-            "cases": [
-              100,
-              100,
-              80,
-              80
-            ]
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "tailDirection",
-            "cases": [
-              36,
-              244,
-              36,
-              244
-            ]
-          },
-          {
-            "input": "tailDirection",
-            "cases": [
-              100,
-              100,
-              80,
-              80
-            ]
-          }
-        ],
-        [
-          "L",
-          {
-            "input": "tailDirection",
-            "cases": [
-              36,
-              244,
-              36,
-              244
+              229,
+              51,
+              229,
+              51
             ]
           },
           {
@@ -940,6 +898,90 @@
               54,
               126,
               126
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailDirection",
+            "cases": [
+              229,
+              51,
+              229,
+              51
+            ]
+          },
+          {
+            "input": "tailDirection",
+            "cases": [
+              86,
+              86,
+              94,
+              94
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailDirection",
+            "cases": [
+              213,
+              67,
+              213,
+              67
+            ]
+          },
+          {
+            "input": "tailDirection",
+            "cases": [
+              99,
+              99,
+              81,
+              81
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailDirection",
+            "cases": [
+              57,
+              223,
+              57,
+              223
+            ]
+          },
+          {
+            "input": "tailDirection",
+            "cases": [
+              99,
+              99,
+              81,
+              81
+            ]
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "tailDirection",
+            "cases": [
+              49,
+              231,
+              49,
+              231
+            ]
+          },
+          {
+            "input": "tailDirection",
+            "cases": [
+              91,
+              91,
+              89,
+              89
             ]
           }
         ],
