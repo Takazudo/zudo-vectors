@@ -34,13 +34,13 @@
     "label": {
       "kind": "text",
       "box": [
-        22,
-        2,
-        256,
+        27,
+        3,
+        246,
         {
           "input": "height",
           "scale": 1,
-          "offset": -4
+          "offset": -5
         }
       ]
     },
