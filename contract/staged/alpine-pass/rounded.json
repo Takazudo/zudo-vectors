@@ -1,0 +1,161 @@
+{
+  "id": "alpine-pass",
+  "family": "rounded",
+  "author": "OpenAI Codex (V025)",
+  "origin": "Original rounded landscape composed in vector coordinates for batch 13. Switchbacks below twin snowfields.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "trail": [
+      89.6,
+      294.0
+    ],
+    "pass": [
+      302.4,
+      111.0
+    ],
+    "peak": [
+      425.6,
+      21.0
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          14,
+          204
+        ],
+        [
+          "Q",
+          113,
+          106,
+          137,
+          64
+        ],
+        [
+          "Q",
+          154,
+          37,
+          178,
+          65
+        ],
+        [
+          "Q",
+          232,
+          124,
+          302,
+          111
+        ],
+        [
+          "Q",
+          345,
+          102,
+          403,
+          37
+        ],
+        [
+          "Q",
+          426,
+          12,
+          449,
+          46
+        ],
+        [
+          "L",
+          545,
+          185
+        ],
+        [
+          "M",
+          103,
+          110
+        ],
+        [
+          "Q",
+          133,
+          85,
+          149,
+          107
+        ],
+        [
+          "Q",
+          168,
+          125,
+          190,
+          82
+        ],
+        [
+          "M",
+          375,
+          68
+        ],
+        [
+          "Q",
+          398,
+          91,
+          413,
+          68
+        ],
+        [
+          "Q",
+          435,
+          48,
+          464,
+          72
+        ],
+        [
+          "M",
+          302,
+          111
+        ],
+        [
+          "C",
+          64,
+          159,
+          547,
+          160,
+          343,
+          198
+        ],
+        [
+          "Q",
+          133,
+          232,
+          90,
+          290
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 14,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          155,
+          287
+        ],
+        [
+          "Q",
+          213,
+          246,
+          355,
+          226
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 14,
+      "linecap": "round",
+      "linejoin": "round"
+    }
+  ]
+}

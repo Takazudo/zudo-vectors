@@ -1,0 +1,146 @@
+{
+  "id": "sea-arch",
+  "family": "rounded",
+  "author": "OpenAI Codex (V025)",
+  "origin": "Original rounded landscape composed in vector coordinates for batch 13. Eroded vault framing the horizon.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "base": [
+      223.2,
+      258.1
+    ],
+    "opening": [
+      265.05,
+      194.3
+    ]
+  },
+  "regions": {
+    "window": {
+      "kind": "negative",
+      "box": [
+        253,
+        181,
+        25,
+        22
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          18,
+          224
+        ],
+        [
+          "Q",
+          49,
+          196,
+          50,
+          114
+        ],
+        [
+          "Q",
+          52,
+          15,
+          178,
+          48
+        ],
+        [
+          "Q",
+          207,
+          60,
+          243,
+          55
+        ],
+        [
+          "Q",
+          417,
+          57,
+          438,
+          221
+        ],
+        [
+          "L",
+          357,
+          221
+        ],
+        [
+          "C",
+          353,
+          59,
+          153,
+          75,
+          142,
+          221
+        ],
+        [
+          "L",
+          18,
+          224
+        ],
+        [
+          "M",
+          185,
+          155
+        ],
+        [
+          "L",
+          316,
+          155
+        ],
+        [
+          "M",
+          98,
+          129
+        ],
+        [
+          "Q",
+          102,
+          87,
+          153,
+          84
+        ],
+        [
+          "M",
+          18,
+          253
+        ],
+        [
+          "L",
+          116,
+          253
+        ],
+        [
+          "M",
+          180,
+          258
+        ],
+        [
+          "L",
+          298,
+          258
+        ],
+        [
+          "M",
+          352,
+          251
+        ],
+        [
+          "L",
+          439,
+          251
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 14,
+      "linecap": "round",
+      "linejoin": "round"
+    }
+  ]
+}

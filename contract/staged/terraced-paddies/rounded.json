@@ -1,0 +1,159 @@
+{
+  "id": "terraced-paddies",
+  "family": "rounded",
+  "author": "OpenAI Codex (V025)",
+  "origin": "Original rounded landscape composed in vector coordinates for batch 13. Stepped contour banks with reflected light.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "ridge": [
+      247.5,
+      36.4
+    ],
+    "pool": [
+      176.0,
+      226.8
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          73,
+          77
+        ],
+        [
+          "Q",
+          221,
+          6,
+          465,
+          53
+        ],
+        [
+          "M",
+          55,
+          87
+        ],
+        [
+          "C",
+          93,
+          153,
+          350,
+          32,
+          508,
+          105
+        ],
+        [
+          "M",
+          34,
+          129
+        ],
+        [
+          "C",
+          88,
+          198,
+          332,
+          78,
+          522,
+          148
+        ],
+        [
+          "M",
+          21,
+          173
+        ],
+        [
+          "C",
+          89,
+          245,
+          322,
+          119,
+          532,
+          196
+        ],
+        [
+          "M",
+          20,
+          222
+        ],
+        [
+          "C",
+          108,
+          302,
+          324,
+          170,
+          525,
+          250
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 14,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          183,
+          68
+        ],
+        [
+          "L",
+          220,
+          63
+        ],
+        [
+          "M",
+          306,
+          107
+        ],
+        [
+          "L",
+          341,
+          105
+        ],
+        [
+          "M",
+          162,
+          159
+        ],
+        [
+          "L",
+          202,
+          154
+        ],
+        [
+          "M",
+          370,
+          190
+        ],
+        [
+          "L",
+          404,
+          191
+        ],
+        [
+          "M",
+          152,
+          230
+        ],
+        [
+          "L",
+          191,
+          226
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 14,
+      "linecap": "round",
+      "linejoin": "round"
+    }
+  ]
+}

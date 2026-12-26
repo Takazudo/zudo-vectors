@@ -1,0 +1,134 @@
+{
+  "id": "sand-dunes",
+  "family": "fine-line",
+  "author": "OpenAI Codex (V025)",
+  "origin": "Original fine-line landscape composed in vector coordinates for batch 13. Opposed dune crests with lee ripples.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "crest": [
+      224.2,
+      65.25
+    ],
+    "basin": [
+      424.8,
+      162.0
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          12,
+          140
+        ],
+        [
+          "Q",
+          127,
+          54,
+          224,
+          65
+        ],
+        [
+          "Q",
+          282,
+          68,
+          350,
+          105
+        ],
+        [
+          "M",
+          310,
+          87
+        ],
+        [
+          "Q",
+          464,
+          17,
+          576,
+          103
+        ],
+        [
+          "M",
+          16,
+          188
+        ],
+        [
+          "C",
+          162,
+          187,
+          191,
+          64,
+          371,
+          112
+        ],
+        [
+          "Q",
+          450,
+          135,
+          577,
+          125
+        ],
+        [
+          "M",
+          184,
+          213
+        ],
+        [
+          "C",
+          319,
+          133,
+          406,
+          201,
+          577,
+          145
+        ],
+        [
+          "M",
+          219,
+          199
+        ],
+        [
+          "Q",
+          279,
+          167,
+          359,
+          184
+        ],
+        [
+          "M",
+          262,
+          204
+        ],
+        [
+          "Q",
+          321,
+          186,
+          405,
+          196
+        ],
+        [
+          "M",
+          335,
+          209
+        ],
+        [
+          "Q",
+          461,
+          203,
+          523,
+          177
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 5,
+      "linecap": "round",
+      "linejoin": "round"
+    }
+  ]
+}

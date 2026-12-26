@@ -1,0 +1,129 @@
+{
+  "id": "river-delta",
+  "family": "rounded",
+  "author": "OpenAI Codex (V025)",
+  "origin": "Original rounded landscape composed in vector coordinates for batch 13. Forking tidal channels around shoals.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "inlet": [
+      225.4,
+      14.0
+    ],
+    "outlet": [
+      352.8,
+      339.5
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          225,
+          14
+        ],
+        [
+          "C",
+          262,
+          177,
+          92,
+          141,
+          28,
+          296
+        ],
+        [
+          "M",
+          239,
+          89
+        ],
+        [
+          "C",
+          286,
+          146,
+          411,
+          146,
+          465,
+          272
+        ],
+        [
+          "M",
+          226,
+          122
+        ],
+        [
+          "Q",
+          281,
+          211,
+          170,
+          330
+        ],
+        [
+          "M",
+          277,
+          129
+        ],
+        [
+          "C",
+          369,
+          199,
+          299,
+          257,
+          354,
+          335
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 14,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          103,
+          285
+        ],
+        [
+          "Q",
+          143,
+          266,
+          175,
+          223
+        ],
+        [
+          "M",
+          258,
+          315
+        ],
+        [
+          "Q",
+          293,
+          260,
+          289,
+          226
+        ],
+        [
+          "M",
+          388,
+          217
+        ],
+        [
+          "L",
+          427,
+          273
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 14,
+      "linecap": "round",
+      "linejoin": "round"
+    }
+  ]
+}
