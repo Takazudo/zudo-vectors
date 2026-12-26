@@ -1,0 +1,425 @@
+{
+  "id": "note-scribble-ring",
+  "family": "chisel",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original chisel vector construction for note-scribble-ring from batch 08 composition brief, V015.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "anchors": {
+    "top-center": [
+      100.0,
+      12
+    ]
+  },
+  "regions": {
+    "window": {
+      "kind": "inner",
+      "box": [
+        58,
+        52,
+        84,
+        36
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "jitter",
+            "offset": 100.0,
+            "scale": 0.34
+          },
+          {
+            "input": "jitter",
+            "offset": 16.0,
+            "scale": 0.0
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 141.0,
+            "scale": 0.0
+          },
+          {
+            "input": "jitter",
+            "offset": 21.8,
+            "scale": 0.21
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 171.01,
+            "scale": -0.34
+          },
+          {
+            "input": "jitter",
+            "offset": 40.51,
+            "scale": -0.364
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 182.0,
+            "scale": 0.0
+          },
+          {
+            "input": "jitter",
+            "offset": 67.13,
+            "scale": 0.42
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 171.01,
+            "scale": 0.34
+          },
+          {
+            "input": "jitter",
+            "offset": 94.51,
+            "scale": -0.364
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 141.0,
+            "scale": -0.0
+          },
+          {
+            "input": "jitter",
+            "offset": 115.33,
+            "scale": 0.21
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 100.0,
+            "scale": -0.34
+          },
+          {
+            "input": "jitter",
+            "offset": 124.0,
+            "scale": 0.0
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 59.0,
+            "scale": -0.0
+          },
+          {
+            "input": "jitter",
+            "offset": 118.2,
+            "scale": -0.21
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 28.99,
+            "scale": 0.34
+          },
+          {
+            "input": "jitter",
+            "offset": 99.49,
+            "scale": 0.364
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 18.0,
+            "scale": 0.0
+          },
+          {
+            "input": "jitter",
+            "offset": 72.87,
+            "scale": -0.42
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 28.99,
+            "scale": -0.34
+          },
+          {
+            "input": "jitter",
+            "offset": 45.49,
+            "scale": 0.364
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 59.0,
+            "scale": -0.0
+          },
+          {
+            "input": "jitter",
+            "offset": 24.67,
+            "scale": -0.21
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 100.0,
+            "scale": 0.34
+          },
+          {
+            "input": "jitter",
+            "offset": 16.0,
+            "scale": -0.0
+          }
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "linecap": "square",
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "jitter",
+            "offset": 132.04,
+            "scale": -0.2
+          },
+          {
+            "input": "jitter",
+            "offset": 31.64,
+            "scale": 0.059
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 161.44,
+            "scale": -0.275
+          },
+          {
+            "input": "jitter",
+            "offset": 49.19,
+            "scale": -0.259
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 175.45,
+            "scale": 0.2
+          },
+          {
+            "input": "jitter",
+            "offset": 72.31,
+            "scale": 0.39
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 170.32,
+            "scale": 0.275
+          },
+          {
+            "input": "jitter",
+            "offset": 94.82,
+            "scale": -0.416
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 147.41,
+            "scale": -0.2
+          },
+          {
+            "input": "jitter",
+            "offset": 110.68,
+            "scale": 0.33
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 112.88,
+            "scale": -0.275
+          },
+          {
+            "input": "jitter",
+            "offset": 115.63,
+            "scale": -0.157
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 75.96,
+            "scale": 0.2
+          },
+          {
+            "input": "jitter",
+            "offset": 108.36,
+            "scale": -0.059
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 46.56,
+            "scale": 0.275
+          },
+          {
+            "input": "jitter",
+            "offset": 90.81,
+            "scale": 0.259
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 32.55,
+            "scale": -0.2
+          },
+          {
+            "input": "jitter",
+            "offset": 67.69,
+            "scale": -0.39
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 37.68,
+            "scale": -0.275
+          },
+          {
+            "input": "jitter",
+            "offset": 45.18,
+            "scale": 0.416
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 60.59,
+            "scale": 0.2
+          },
+          {
+            "input": "jitter",
+            "offset": 29.32,
+            "scale": -0.33
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 95.12,
+            "scale": 0.275
+          },
+          {
+            "input": "jitter",
+            "offset": 24.37,
+            "scale": 0.157
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "jitter",
+            "offset": 132.04,
+            "scale": -0.2
+          },
+          {
+            "input": "jitter",
+            "offset": 31.64,
+            "scale": 0.059
+          }
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "linecap": "square",
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          128.0,
+          110.0
+        ],
+        [
+          "L",
+          162.0,
+          115.0
+        ],
+        [
+          "L",
+          186.0,
+          98.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "linecap": "square",
+      "linejoin": "bevel"
+    }
+  ]
+}

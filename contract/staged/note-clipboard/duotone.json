@@ -1,0 +1,385 @@
+{
+  "id": "note-clipboard",
+  "family": "duotone",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original duotone vector construction for note-clipboard from batch 08 composition brief, V015.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "clipColor"
+    },
+    "page": {
+      "input": "bg"
+    },
+    "type": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "top-center": [
+      120.0,
+      12
+    ]
+  },
+  "regions": {
+    "label": {
+      "kind": "text",
+      "box": [
+        26,
+        98,
+        188,
+        52
+      ]
+    },
+    "window": {
+      "kind": "inner",
+      "box": [
+        30,
+        151,
+        180,
+        7
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "x": 14,
+      "y": 29,
+      "width": 212,
+      "height": 235,
+      "rx": 15,
+      "stroke": "ink",
+      "strokeWidth": 7
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          25.0,
+          42.0
+        ],
+        [
+          "L",
+          215.0,
+          42.0
+        ],
+        [
+          "L",
+          215.0,
+          245.0
+        ],
+        [
+          "L",
+          199.0,
+          256.0
+        ],
+        [
+          "L",
+          25.0,
+          256.0
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          26.0,
+          98.0
+        ],
+        [
+          "L",
+          214.0,
+          98.0
+        ],
+        [
+          "L",
+          214.0,
+          160.0
+        ],
+        [
+          "L",
+          26.0,
+          160.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.39,
+      "fill": "page",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          192.0,
+          254.0
+        ],
+        [
+          "L",
+          212.0,
+          230.0
+        ],
+        [
+          "L",
+          212.0,
+          254.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          72.0,
+          49.0
+        ],
+        [
+          "L",
+          72.0,
+          18.0
+        ],
+        [
+          "L",
+          104.0,
+          18.0
+        ],
+        [
+          "Q",
+          120.0,
+          4.0,
+          136.0,
+          18.0
+        ],
+        [
+          "L",
+          168.0,
+          18.0
+        ],
+        [
+          "L",
+          168.0,
+          49.0
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          109,
+          32
+        ],
+        [
+          "C",
+          109,
+          22.689999999999998,
+          131,
+          22.689999999999998,
+          131,
+          32
+        ],
+        [
+          "C",
+          131,
+          41.31,
+          109,
+          41.31,
+          109,
+          32
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          36.0,
+          68.0
+        ],
+        [
+          "L",
+          204.0,
+          68.0
+        ]
+      ],
+      "opacity": 0.45,
+      "when": {
+        "input": "showLines",
+        "equals": true
+      },
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          36.0,
+          88.0
+        ],
+        [
+          "L",
+          204.0,
+          88.0
+        ]
+      ],
+      "opacity": 0.45,
+      "when": {
+        "input": "showLines",
+        "equals": true
+      },
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          36.0,
+          168.0
+        ],
+        [
+          "L",
+          204.0,
+          168.0
+        ]
+      ],
+      "opacity": 0.45,
+      "when": {
+        "input": "showLines",
+        "equals": true
+      },
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          36.0,
+          188.0
+        ],
+        [
+          "L",
+          204.0,
+          188.0
+        ]
+      ],
+      "opacity": 0.45,
+      "when": {
+        "input": "showLines",
+        "equals": true
+      },
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          36.0,
+          208.0
+        ],
+        [
+          "L",
+          204.0,
+          208.0
+        ]
+      ],
+      "opacity": 0.45,
+      "when": {
+        "input": "showLines",
+        "equals": true
+      },
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          36.0,
+          228.0
+        ],
+        [
+          "L",
+          204.0,
+          228.0
+        ]
+      ],
+      "opacity": 0.45,
+      "when": {
+        "input": "showLines",
+        "equals": true
+      },
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          36.0,
+          248.0
+        ],
+        [
+          "L",
+          204.0,
+          248.0
+        ]
+      ],
+      "opacity": 0.45,
+      "when": {
+        "input": "showLines",
+        "equals": true
+      },
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "text",
+      "region": "label",
+      "fontSize": 34,
+      "content": [
+        "text"
+      ],
+      "fill": "type"
+    }
+  ]
+}
