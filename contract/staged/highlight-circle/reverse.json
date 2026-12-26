@@ -1,0 +1,5872 @@
+{
+  "id": "highlight-circle",
+  "family": "reverse",
+  "author": "Moya / Codex V010",
+  "origin": "Original highlight-circle geometry for zudo-vectors #12, constructed from the written brief with pierced silhouettes.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "anchors": {
+    "start": [
+      12,
+      60
+    ],
+    "end": [
+      108,
+      60
+    ]
+  },
+  "regions": {
+    "aperture": {
+      "kind": "negative",
+      "box": [
+        44,
+        48,
+        32,
+        24
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "thickness",
+            "scale": 0.5,
+            "offset": 113.0
+          },
+          {
+            "input": "thickness",
+            "scale": 0.0,
+            "offset": 60.0
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4993147673772869,
+            "offset": 112.92736534199241
+          },
+          {
+            "input": "thickness",
+            "scale": 0.026167978121471914,
+            "offset": 62.77380568087602
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.49726094768413664,
+            "offset": 112.70966045451848
+          },
+          {
+            "input": "thickness",
+            "scale": 0.05226423163382673,
+            "offset": 65.54000855318563
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4938441702975689,
+            "offset": 112.3474820515423
+          },
+          {
+            "input": "thickness",
+            "scale": 0.07821723252011543,
+            "offset": 68.29102664713224
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.48907380036690284,
+            "offset": 111.8418228388917
+          },
+          {
+            "input": "thickness",
+            "scale": 0.10395584540887966,
+            "offset": 71.01931961334124
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.48296291314453416,
+            "offset": 111.19406879332061
+          },
+          {
+            "input": "thickness",
+            "scale": 0.12940952255126037,
+            "offset": 73.7174093904336
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.47552825814757677,
+            "offset": 110.40599536364314
+          },
+          {
+            "input": "thickness",
+            "scale": 0.1545084971874737,
+            "offset": 76.3779007018722
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.46679021324860087,
+            "offset": 109.47976260435169
+          },
+          {
+            "input": "thickness",
+            "scale": 0.17918397477265013,
+            "offset": 78.99350132590092
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.45677272882130043,
+            "offset": 108.41790925505785
+          },
+          {
+            "input": "thickness",
+            "scale": 0.20336832153790008,
+            "offset": 81.55704208301741
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.44550326209418395,
+            "offset": 107.2233457819835
+          },
+          {
+            "input": "thickness",
+            "scale": 0.22699524986977337,
+            "offset": 84.06149648619598
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.43301270189221935,
+            "offset": 105.89934640057525
+          },
+          {
+            "input": "thickness",
+            "scale": 0.24999999999999997,
+            "offset": 86.5
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.419335283972712,
+            "offset": 104.44954010110747
+          },
+          {
+            "input": "thickness",
+            "scale": 0.2723195175075135,
+            "offset": 88.86586885579644
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4045084971874737,
+            "offset": 102.87790070187222
+          },
+          {
+            "input": "thickness",
+            "scale": 0.29389262614623657,
+            "offset": 91.15261837150108
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.38857298072848545,
+            "offset": 101.18873595721945
+          },
+          {
+            "input": "thickness",
+            "scale": 0.31466019552491875,
+            "offset": 93.35398072564138
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.3715724127386971,
+            "offset": 99.38667575030189
+          },
+          {
+            "input": "thickness",
+            "scale": 0.3345653031794291,
+            "offset": 95.4639221370195
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.3535533905932738,
+            "offset": 97.47665940288702
+          },
+          {
+            "input": "thickness",
+            "scale": 0.35355339059327373,
+            "offset": 97.47665940288701
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.3345653031794291,
+            "offset": 95.4639221370195
+          },
+          {
+            "input": "thickness",
+            "scale": 0.37157241273869707,
+            "offset": 99.38667575030189
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.31466019552491875,
+            "offset": 93.35398072564138
+          },
+          {
+            "input": "thickness",
+            "scale": 0.3885729807284854,
+            "offset": 101.18873595721945
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.29389262614623657,
+            "offset": 91.15261837150108
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4045084971874737,
+            "offset": 102.87790070187222
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.2723195175075136,
+            "offset": 88.86586885579644
+          },
+          {
+            "input": "thickness",
+            "scale": 0.41933528397271197,
+            "offset": 104.44954010110746
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.25000000000000006,
+            "offset": 86.5
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4330127018922193,
+            "offset": 105.89934640057524
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.2269952498697734,
+            "offset": 84.06149648619598
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4455032620941839,
+            "offset": 107.22334578198348
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.2033683215379002,
+            "offset": 81.55704208301742
+          },
+          {
+            "input": "thickness",
+            "scale": 0.45677272882130043,
+            "offset": 108.41790925505785
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.17918397477265008,
+            "offset": 78.99350132590091
+          },
+          {
+            "input": "thickness",
+            "scale": 0.46679021324860087,
+            "offset": 109.47976260435169
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.15450849718747373,
+            "offset": 76.37790070187222
+          },
+          {
+            "input": "thickness",
+            "scale": 0.47552825814757677,
+            "offset": 110.40599536364314
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.12940952255126037,
+            "offset": 73.7174093904336
+          },
+          {
+            "input": "thickness",
+            "scale": 0.48296291314453416,
+            "offset": 111.19406879332061
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.10395584540887962,
+            "offset": 71.01931961334124
+          },
+          {
+            "input": "thickness",
+            "scale": 0.48907380036690284,
+            "offset": 111.8418228388917
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.07821723252011546,
+            "offset": 68.29102664713224
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4938441702975689,
+            "offset": 112.3474820515423
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.05226423163382673,
+            "offset": 65.54000855318563
+          },
+          {
+            "input": "thickness",
+            "scale": 0.49726094768413664,
+            "offset": 112.70966045451848
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.026167978121471983,
+            "offset": 62.77380568087603
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4993147673772869,
+            "offset": 112.92736534199241
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 3.061616997868383e-17,
+            "offset": 60.0
+          },
+          {
+            "input": "thickness",
+            "scale": 0.5,
+            "offset": 113.0
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.02616797812147192,
+            "offset": 57.22619431912398
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4993147673772869,
+            "offset": 112.92736534199241
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.052264231633826666,
+            "offset": 54.45999144681437
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4972609476841367,
+            "offset": 112.70966045451848
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.07821723252011552,
+            "offset": 51.70897335286776
+          },
+          {
+            "input": "thickness",
+            "scale": 0.49384417029756883,
+            "offset": 112.3474820515423
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.10395584540887956,
+            "offset": 48.98068038665877
+          },
+          {
+            "input": "thickness",
+            "scale": 0.48907380036690284,
+            "offset": 111.8418228388917
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.12940952255126043,
+            "offset": 46.2825906095664
+          },
+          {
+            "input": "thickness",
+            "scale": 0.48296291314453416,
+            "offset": 111.19406879332061
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.15450849718747367,
+            "offset": 43.62209929812779
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4755282581475768,
+            "offset": 110.40599536364314
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.17918397477265013,
+            "offset": 41.006498674099085
+          },
+          {
+            "input": "thickness",
+            "scale": 0.46679021324860087,
+            "offset": 109.47976260435169
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.20336832153790002,
+            "offset": 38.44295791698259
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4567727288213005,
+            "offset": 108.41790925505785
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.22699524986977335,
+            "offset": 35.93850351380402
+          },
+          {
+            "input": "thickness",
+            "scale": 0.44550326209418395,
+            "offset": 107.2233457819835
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.2499999999999999,
+            "offset": 33.500000000000014
+          },
+          {
+            "input": "thickness",
+            "scale": 0.43301270189221935,
+            "offset": 105.89934640057525
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.27231951750751354,
+            "offset": 31.134131144203565
+          },
+          {
+            "input": "thickness",
+            "scale": 0.41933528397271197,
+            "offset": 104.44954010110746
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.2938926261462365,
+            "offset": 28.84738162849893
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4045084971874737,
+            "offset": 102.87790070187222
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.31466019552491864,
+            "offset": 26.646019274358622
+          },
+          {
+            "input": "thickness",
+            "scale": 0.3885729807284855,
+            "offset": 101.18873595721946
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.33456530317942895,
+            "offset": 24.536077862980534
+          },
+          {
+            "input": "thickness",
+            "scale": 0.37157241273869723,
+            "offset": 99.3866757503019
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.35355339059327373,
+            "offset": 22.523340597112984
+          },
+          {
+            "input": "thickness",
+            "scale": 0.3535533905932738,
+            "offset": 97.47665940288702
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.3715724127386972,
+            "offset": 20.613324249698103
+          },
+          {
+            "input": "thickness",
+            "scale": 0.334565303179429,
+            "offset": 95.46392213701947
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.38857298072848545,
+            "offset": 18.811264042780543
+          },
+          {
+            "input": "thickness",
+            "scale": 0.3146601955249187,
+            "offset": 93.35398072564138
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.40450849718747367,
+            "offset": 17.122099298127793
+          },
+          {
+            "input": "thickness",
+            "scale": 0.2938926261462366,
+            "offset": 91.15261837150108
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.41933528397271197,
+            "offset": 15.550459898892534
+          },
+          {
+            "input": "thickness",
+            "scale": 0.27231951750751365,
+            "offset": 88.86586885579645
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.43301270189221935,
+            "offset": 14.100653599424746
+          },
+          {
+            "input": "thickness",
+            "scale": 0.24999999999999997,
+            "offset": 86.5
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4455032620941839,
+            "offset": 12.77665421801651
+          },
+          {
+            "input": "thickness",
+            "scale": 0.22699524986977343,
+            "offset": 84.06149648619598
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4567727288213005,
+            "offset": 11.58209074494215
+          },
+          {
+            "input": "thickness",
+            "scale": 0.20336832153790002,
+            "offset": 81.55704208301741
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4667902132486008,
+            "offset": 10.520237395648316
+          },
+          {
+            "input": "thickness",
+            "scale": 0.17918397477265033,
+            "offset": 78.99350132590094
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.47552825814757677,
+            "offset": 9.594004636356864
+          },
+          {
+            "input": "thickness",
+            "scale": 0.15450849718747375,
+            "offset": 76.37790070187222
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4829629131445341,
+            "offset": 8.805931206679382
+          },
+          {
+            "input": "thickness",
+            "scale": 0.1294095225512605,
+            "offset": 73.71740939043362
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.48907380036690284,
+            "offset": 8.158177161108298
+          },
+          {
+            "input": "thickness",
+            "scale": 0.10395584540887966,
+            "offset": 71.01931961334124
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.49384417029756883,
+            "offset": 7.652517948457707
+          },
+          {
+            "input": "thickness",
+            "scale": 0.07821723252011549,
+            "offset": 68.29102664713224
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.49726094768413664,
+            "offset": 7.290339545481515
+          },
+          {
+            "input": "thickness",
+            "scale": 0.05226423163382687,
+            "offset": 65.54000855318564
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4993147673772869,
+            "offset": 7.072634658007587
+          },
+          {
+            "input": "thickness",
+            "scale": 0.026167978121472125,
+            "offset": 62.773805680876045
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.5,
+            "offset": 7.0
+          },
+          {
+            "input": "thickness",
+            "scale": 6.123233995736766e-17,
+            "offset": 60.00000000000001
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4993147673772869,
+            "offset": 7.072634658007587
+          },
+          {
+            "input": "thickness",
+            "scale": -0.026167978121471782,
+            "offset": 57.22619431912399
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.49726094768413664,
+            "offset": 7.290339545481515
+          },
+          {
+            "input": "thickness",
+            "scale": -0.05226423163382675,
+            "offset": 54.459991446814364
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4938441702975689,
+            "offset": 7.6525179484576995
+          },
+          {
+            "input": "thickness",
+            "scale": -0.07821723252011537,
+            "offset": 51.70897335286777
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.48907380036690284,
+            "offset": 8.158177161108298
+          },
+          {
+            "input": "thickness",
+            "scale": -0.10395584540887953,
+            "offset": 48.98068038665877
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4829629131445342,
+            "offset": 8.805931206679375
+          },
+          {
+            "input": "thickness",
+            "scale": -0.12940952255126018,
+            "offset": 46.28259060956642
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.47552825814757677,
+            "offset": 9.594004636356864
+          },
+          {
+            "input": "thickness",
+            "scale": -0.15450849718747386,
+            "offset": 43.62209929812777
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.46679021324860087,
+            "offset": 10.520237395648309
+          },
+          {
+            "input": "thickness",
+            "scale": -0.17918397477265022,
+            "offset": 41.00649867409908
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.45677272882130054,
+            "offset": 11.582090744942143
+          },
+          {
+            "input": "thickness",
+            "scale": -0.2033683215378999,
+            "offset": 38.44295791698261
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.44550326209418406,
+            "offset": 12.776654218016489
+          },
+          {
+            "input": "thickness",
+            "scale": -0.22699524986977312,
+            "offset": 35.93850351380405
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4330127018922193,
+            "offset": 14.100653599424753
+          },
+          {
+            "input": "thickness",
+            "scale": -0.25000000000000006,
+            "offset": 33.49999999999999
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.419335283972712,
+            "offset": 15.550459898892527
+          },
+          {
+            "input": "thickness",
+            "scale": -0.27231951750751354,
+            "offset": 31.134131144203565
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4045084971874738,
+            "offset": 17.12209929812778
+          },
+          {
+            "input": "thickness",
+            "scale": -0.2938926261462365,
+            "offset": 28.84738162849893
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.3885729807284855,
+            "offset": 18.811264042780536
+          },
+          {
+            "input": "thickness",
+            "scale": -0.3146601955249186,
+            "offset": 26.64601927435863
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.3715724127386971,
+            "offset": 20.613324249698103
+          },
+          {
+            "input": "thickness",
+            "scale": -0.3345653031794291,
+            "offset": 24.536077862980513
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.35355339059327384,
+            "offset": 22.52334059711297
+          },
+          {
+            "input": "thickness",
+            "scale": -0.35355339059327373,
+            "offset": 22.523340597112984
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.33456530317942923,
+            "offset": 24.5360778629805
+          },
+          {
+            "input": "thickness",
+            "scale": -0.371572412738697,
+            "offset": 20.613324249698117
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.3146601955249186,
+            "offset": 26.64601927435863
+          },
+          {
+            "input": "thickness",
+            "scale": -0.38857298072848556,
+            "offset": 18.81126404278053
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.2938926261462366,
+            "offset": 28.84738162849892
+          },
+          {
+            "input": "thickness",
+            "scale": -0.40450849718747367,
+            "offset": 17.122099298127793
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.2723195175075135,
+            "offset": 31.13413114420357
+          },
+          {
+            "input": "thickness",
+            "scale": -0.419335283972712,
+            "offset": 15.550459898892527
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.2500000000000002,
+            "offset": 33.49999999999997
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4330127018922192,
+            "offset": 14.100653599424767
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.22699524986977346,
+            "offset": 35.938503513804015
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4455032620941839,
+            "offset": 12.77665421801651
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.20336832153790005,
+            "offset": 38.44295791698259
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4567727288213005,
+            "offset": 11.58209074494215
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.17918397477265036,
+            "offset": 41.00649867409906
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4667902132486008,
+            "offset": 10.520237395648316
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.15450849718747378,
+            "offset": 43.62209929812778
+          },
+          {
+            "input": "thickness",
+            "scale": -0.47552825814757677,
+            "offset": 9.594004636356864
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.12940952255126031,
+            "offset": 46.282590609566405
+          },
+          {
+            "input": "thickness",
+            "scale": -0.48296291314453416,
+            "offset": 8.805931206679382
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.1039558454088799,
+            "offset": 48.98068038665873
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4890738003669028,
+            "offset": 8.158177161108306
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.07821723252011552,
+            "offset": 51.70897335286776
+          },
+          {
+            "input": "thickness",
+            "scale": -0.49384417029756883,
+            "offset": 7.652517948457707
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.05226423163382712,
+            "offset": 54.45999144681433
+          },
+          {
+            "input": "thickness",
+            "scale": -0.49726094768413664,
+            "offset": 7.290339545481515
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.026167978121471713,
+            "offset": 57.226194319124
+          },
+          {
+            "input": "thickness",
+            "scale": -0.49931476737728697,
+            "offset": 7.07263465800758
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -9.184850993605148e-17,
+            "offset": 59.99999999999999
+          },
+          {
+            "input": "thickness",
+            "scale": -0.5,
+            "offset": 7.0
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.02616797812147153,
+            "offset": 62.77380568087598
+          },
+          {
+            "input": "thickness",
+            "scale": -0.49931476737728697,
+            "offset": 7.07263465800758
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.05226423163382694,
+            "offset": 65.54000855318566
+          },
+          {
+            "input": "thickness",
+            "scale": -0.49726094768413664,
+            "offset": 7.290339545481515
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.07821723252011534,
+            "offset": 68.29102664713223
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4938441702975689,
+            "offset": 7.6525179484576995
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.10395584540887971,
+            "offset": 71.01931961334125
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4890738003669028,
+            "offset": 8.158177161108306
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.12940952255126015,
+            "offset": 73.71740939043357
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4829629131445342,
+            "offset": 8.805931206679375
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.15450849718747361,
+            "offset": 76.3779007018722
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4755282581475768,
+            "offset": 9.594004636356857
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.1791839747726502,
+            "offset": 78.99350132590092
+          },
+          {
+            "input": "thickness",
+            "scale": -0.46679021324860087,
+            "offset": 10.520237395648309
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.20336832153789988,
+            "offset": 81.5570420830174
+          },
+          {
+            "input": "thickness",
+            "scale": -0.45677272882130054,
+            "offset": 11.582090744942143
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.22699524986977332,
+            "offset": 84.06149648619598
+          },
+          {
+            "input": "thickness",
+            "scale": -0.445503262094184,
+            "offset": 12.776654218016496
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.25000000000000006,
+            "offset": 86.5
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4330127018922193,
+            "offset": 14.100653599424753
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.2723195175075133,
+            "offset": 88.8658688557964
+          },
+          {
+            "input": "thickness",
+            "scale": -0.41933528397271214,
+            "offset": 15.550459898892512
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.29389262614623646,
+            "offset": 91.15261837150106
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4045084971874738,
+            "offset": 17.12209929812778
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.3146601955249184,
+            "offset": 93.35398072564135
+          },
+          {
+            "input": "thickness",
+            "scale": -0.3885729807284857,
+            "offset": 18.811264042780522
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.33456530317942923,
+            "offset": 95.4639221370195
+          },
+          {
+            "input": "thickness",
+            "scale": -0.371572412738697,
+            "offset": 20.613324249698117
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.3535533905932737,
+            "offset": 97.47665940288701
+          },
+          {
+            "input": "thickness",
+            "scale": -0.35355339059327384,
+            "offset": 22.52334059711297
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.37157241273869684,
+            "offset": 99.38667575030186
+          },
+          {
+            "input": "thickness",
+            "scale": -0.3345653031794294,
+            "offset": 24.536077862980484
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.38857298072848556,
+            "offset": 101.18873595721948
+          },
+          {
+            "input": "thickness",
+            "scale": -0.3146601955249186,
+            "offset": 26.64601927435863
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.40450849718747367,
+            "offset": 102.8779007018722
+          },
+          {
+            "input": "thickness",
+            "scale": -0.2938926261462367,
+            "offset": 28.847381628498912
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.419335283972712,
+            "offset": 104.44954010110747
+          },
+          {
+            "input": "thickness",
+            "scale": -0.2723195175075135,
+            "offset": 31.13413114420357
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4330127018922192,
+            "offset": 105.89934640057524
+          },
+          {
+            "input": "thickness",
+            "scale": -0.2500000000000002,
+            "offset": 33.49999999999997
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4455032620941839,
+            "offset": 107.22334578198348
+          },
+          {
+            "input": "thickness",
+            "scale": -0.22699524986977349,
+            "offset": 35.93850351380401
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4567727288213005,
+            "offset": 108.41790925505785
+          },
+          {
+            "input": "thickness",
+            "scale": -0.20336832153790008,
+            "offset": 38.44295791698259
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.46679021324860076,
+            "offset": 109.47976260435168
+          },
+          {
+            "input": "thickness",
+            "scale": -0.17918397477265038,
+            "offset": 41.00649867409906
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.47552825814757677,
+            "offset": 110.40599536364314
+          },
+          {
+            "input": "thickness",
+            "scale": -0.1545084971874738,
+            "offset": 43.62209929812778
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.48296291314453416,
+            "offset": 111.19406879332061
+          },
+          {
+            "input": "thickness",
+            "scale": -0.12940952255126034,
+            "offset": 46.282590609566405
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4890738003669028,
+            "offset": 111.84182283889169
+          },
+          {
+            "input": "thickness",
+            "scale": -0.10395584540887993,
+            "offset": 48.980680386658726
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.49384417029756883,
+            "offset": 112.3474820515423
+          },
+          {
+            "input": "thickness",
+            "scale": -0.07821723252011556,
+            "offset": 51.70897335286775
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.49726094768413664,
+            "offset": 112.70966045451848
+          },
+          {
+            "input": "thickness",
+            "scale": -0.05226423163382715,
+            "offset": 54.45999144681432
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.49931476737728697,
+            "offset": 112.92736534199241
+          },
+          {
+            "input": "thickness",
+            "scale": -0.02616797812147174,
+            "offset": 57.226194319124
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.5,
+            "offset": 113.0
+          },
+          {
+            "input": "thickness",
+            "scale": -1.2246467991473532e-16,
+            "offset": 59.999999999999986
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.5,
+            "offset": 103.0
+          },
+          {
+            "input": "thickness",
+            "scale": 1.2246467991473532e-16,
+            "offset": 59.99999999999999
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.49931476737728697,
+            "offset": 102.94106999444668
+          },
+          {
+            "input": "thickness",
+            "scale": 0.02616797812147174,
+            "offset": 57.74955388155343
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.49726094768413664,
+            "offset": 102.76444150083574
+          },
+          {
+            "input": "thickness",
+            "scale": 0.05226423163382715,
+            "offset": 55.50527607949086
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.49384417029756883,
+            "offset": 102.47059864559091
+          },
+          {
+            "input": "thickness",
+            "scale": 0.07821723252011556,
+            "offset": 53.27331800327006
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4890738003669028,
+            "offset": 102.06034683155363
+          },
+          {
+            "input": "thickness",
+            "scale": 0.10395584540887993,
+            "offset": 51.05979729483633
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.48296291314453416,
+            "offset": 101.53481053042994
+          },
+          {
+            "input": "thickness",
+            "scale": 0.12940952255126034,
+            "offset": 48.87078106059161
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.47552825814757677,
+            "offset": 100.8954302006916
+          },
+          {
+            "input": "thickness",
+            "scale": 0.1545084971874738,
+            "offset": 46.71226924187725
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.46679021324860076,
+            "offset": 100.14395833937967
+          },
+          {
+            "input": "thickness",
+            "scale": 0.17918397477265038,
+            "offset": 44.59017816955207
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4567727288213005,
+            "offset": 99.28245467863184
+          },
+          {
+            "input": "thickness",
+            "scale": 0.20336832153790008,
+            "offset": 42.51032434774059
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4455032620941839,
+            "offset": 98.31328054009981
+          },
+          {
+            "input": "thickness",
+            "scale": 0.22699524986977349,
+            "offset": 40.478408511199476
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4330127018922192,
+            "offset": 97.23909236273084
+          },
+          {
+            "input": "thickness",
+            "scale": 0.2500000000000002,
+            "offset": 38.499999999999986
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.419335283972712,
+            "offset": 96.06283442165324
+          },
+          {
+            "input": "thickness",
+            "scale": 0.2723195175075135,
+            "offset": 36.58052149435384
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.40450849718747367,
+            "offset": 94.78773075812273
+          },
+          {
+            "input": "thickness",
+            "scale": 0.2938926261462367,
+            "offset": 34.72523415142365
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.38857298072848556,
+            "offset": 93.41727634264976
+          },
+          {
+            "input": "thickness",
+            "scale": 0.3146601955249186,
+            "offset": 32.939223184857
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.37157241273869684,
+            "offset": 91.95522749552794
+          },
+          {
+            "input": "thickness",
+            "scale": 0.3345653031794294,
+            "offset": 31.227383926569072
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.3535533905932737,
+            "offset": 90.40559159102153
+          },
+          {
+            "input": "thickness",
+            "scale": 0.35355339059327384,
+            "offset": 29.59440840897845
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.33456530317942923,
+            "offset": 88.77261607343091
+          },
+          {
+            "input": "thickness",
+            "scale": 0.371572412738697,
+            "offset": 28.044772504472057
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.3146601955249184,
+            "offset": 87.06077681514299
+          },
+          {
+            "input": "thickness",
+            "scale": 0.3885729807284857,
+            "offset": 26.58272365735023
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.29389262614623646,
+            "offset": 85.27476584857634
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4045084971874738,
+            "offset": 25.21226924187725
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.2723195175075133,
+            "offset": 83.41947850564614
+          },
+          {
+            "input": "thickness",
+            "scale": 0.41933528397271214,
+            "offset": 23.937165578346757
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.25000000000000006,
+            "offset": 81.5
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4330127018922193,
+            "offset": 22.760907637269142
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.22699524986977332,
+            "offset": 79.52159148880051
+          },
+          {
+            "input": "thickness",
+            "scale": 0.445503262094184,
+            "offset": 21.686719459900175
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.20336832153789988,
+            "offset": 77.4896756522594
+          },
+          {
+            "input": "thickness",
+            "scale": 0.45677272882130054,
+            "offset": 20.717545321368156
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.1791839747726502,
+            "offset": 75.40982183044791
+          },
+          {
+            "input": "thickness",
+            "scale": 0.46679021324860087,
+            "offset": 19.856041660620328
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.15450849718747361,
+            "offset": 73.28773075812273
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4755282581475768,
+            "offset": 19.104569799308393
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.12940952255126015,
+            "offset": 71.12921893940837
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4829629131445342,
+            "offset": 18.465189469570056
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.10395584540887971,
+            "offset": 68.94020270516366
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4890738003669028,
+            "offset": 17.939653168446362
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.07821723252011534,
+            "offset": 66.72668199672992
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4938441702975689,
+            "offset": 17.529401354409075
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.05226423163382694,
+            "offset": 64.49472392050912
+          },
+          {
+            "input": "thickness",
+            "scale": 0.49726094768413664,
+            "offset": 17.23555849916425
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.02616797812147153,
+            "offset": 62.250446118446554
+          },
+          {
+            "input": "thickness",
+            "scale": 0.49931476737728697,
+            "offset": 17.05893000555332
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 9.184850993605148e-17,
+            "offset": 59.99999999999999
+          },
+          {
+            "input": "thickness",
+            "scale": 0.5,
+            "offset": 17.0
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.026167978121471713,
+            "offset": 57.74955388155343
+          },
+          {
+            "input": "thickness",
+            "scale": 0.49931476737728697,
+            "offset": 17.05893000555332
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.05226423163382712,
+            "offset": 55.50527607949087
+          },
+          {
+            "input": "thickness",
+            "scale": 0.49726094768413664,
+            "offset": 17.23555849916425
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.07821723252011552,
+            "offset": 53.27331800327006
+          },
+          {
+            "input": "thickness",
+            "scale": 0.49384417029756883,
+            "offset": 17.52940135440908
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.1039558454088799,
+            "offset": 51.05979729483633
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4890738003669028,
+            "offset": 17.939653168446362
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.12940952255126031,
+            "offset": 48.87078106059161
+          },
+          {
+            "input": "thickness",
+            "scale": 0.48296291314453416,
+            "offset": 18.465189469570063
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.15450849718747378,
+            "offset": 46.71226924187725
+          },
+          {
+            "input": "thickness",
+            "scale": 0.47552825814757677,
+            "offset": 19.1045697993084
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.17918397477265036,
+            "offset": 44.59017816955207
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4667902132486008,
+            "offset": 19.856041660620328
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.20336832153790005,
+            "offset": 42.51032434774059
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4567727288213005,
+            "offset": 20.717545321368156
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.22699524986977346,
+            "offset": 40.47840851119948
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4455032620941839,
+            "offset": 21.686719459900182
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.2500000000000002,
+            "offset": 38.499999999999986
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4330127018922192,
+            "offset": 22.76090763726915
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.2723195175075135,
+            "offset": 36.58052149435384
+          },
+          {
+            "input": "thickness",
+            "scale": 0.419335283972712,
+            "offset": 23.937165578346765
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.2938926261462366,
+            "offset": 34.72523415142365
+          },
+          {
+            "input": "thickness",
+            "scale": 0.40450849718747367,
+            "offset": 25.212269241877266
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.3146601955249186,
+            "offset": 32.939223184857
+          },
+          {
+            "input": "thickness",
+            "scale": 0.38857298072848556,
+            "offset": 26.582723657350243
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.33456530317942923,
+            "offset": 31.227383926569086
+          },
+          {
+            "input": "thickness",
+            "scale": 0.371572412738697,
+            "offset": 28.044772504472057
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.35355339059327384,
+            "offset": 29.59440840897845
+          },
+          {
+            "input": "thickness",
+            "scale": 0.35355339059327373,
+            "offset": 29.59440840897846
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.3715724127386971,
+            "offset": 28.044772504472046
+          },
+          {
+            "input": "thickness",
+            "scale": 0.3345653031794291,
+            "offset": 31.227383926569097
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.3885729807284855,
+            "offset": 26.582723657350243
+          },
+          {
+            "input": "thickness",
+            "scale": 0.3146601955249186,
+            "offset": 32.939223184857
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4045084971874738,
+            "offset": 25.21226924187725
+          },
+          {
+            "input": "thickness",
+            "scale": 0.2938926261462365,
+            "offset": 34.72523415142366
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.419335283972712,
+            "offset": 23.937165578346765
+          },
+          {
+            "input": "thickness",
+            "scale": 0.27231951750751354,
+            "offset": 36.58052149435383
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4330127018922193,
+            "offset": 22.760907637269142
+          },
+          {
+            "input": "thickness",
+            "scale": 0.25000000000000006,
+            "offset": 38.5
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.44550326209418406,
+            "offset": 21.686719459900168
+          },
+          {
+            "input": "thickness",
+            "scale": 0.22699524986977312,
+            "offset": 40.47840851119951
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.45677272882130054,
+            "offset": 20.717545321368156
+          },
+          {
+            "input": "thickness",
+            "scale": 0.2033683215378999,
+            "offset": 42.51032434774061
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.46679021324860087,
+            "offset": 19.856041660620328
+          },
+          {
+            "input": "thickness",
+            "scale": 0.17918397477265022,
+            "offset": 44.59017816955208
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.47552825814757677,
+            "offset": 19.1045697993084
+          },
+          {
+            "input": "thickness",
+            "scale": 0.15450849718747386,
+            "offset": 46.71226924187725
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4829629131445342,
+            "offset": 18.465189469570056
+          },
+          {
+            "input": "thickness",
+            "scale": 0.12940952255126018,
+            "offset": 48.870781060591625
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.48907380036690284,
+            "offset": 17.939653168446355
+          },
+          {
+            "input": "thickness",
+            "scale": 0.10395584540887953,
+            "offset": 51.05979729483636
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4938441702975689,
+            "offset": 17.529401354409075
+          },
+          {
+            "input": "thickness",
+            "scale": 0.07821723252011537,
+            "offset": 53.27331800327008
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.49726094768413664,
+            "offset": 17.23555849916425
+          },
+          {
+            "input": "thickness",
+            "scale": 0.05226423163382675,
+            "offset": 55.5052760794909
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4993147673772869,
+            "offset": 17.05893000555333
+          },
+          {
+            "input": "thickness",
+            "scale": 0.026167978121471782,
+            "offset": 57.749553881553425
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.5,
+            "offset": 17.0
+          },
+          {
+            "input": "thickness",
+            "scale": -6.123233995736766e-17,
+            "offset": 60.00000000000001
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4993147673772869,
+            "offset": 17.05893000555333
+          },
+          {
+            "input": "thickness",
+            "scale": -0.026167978121472125,
+            "offset": 62.250446118446604
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.49726094768413664,
+            "offset": 17.23555849916425
+          },
+          {
+            "input": "thickness",
+            "scale": -0.05226423163382687,
+            "offset": 64.49472392050912
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.49384417029756883,
+            "offset": 17.52940135440908
+          },
+          {
+            "input": "thickness",
+            "scale": -0.07821723252011549,
+            "offset": 66.72668199672994
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.48907380036690284,
+            "offset": 17.939653168446355
+          },
+          {
+            "input": "thickness",
+            "scale": -0.10395584540887966,
+            "offset": 68.94020270516366
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4829629131445341,
+            "offset": 18.46518946957007
+          },
+          {
+            "input": "thickness",
+            "scale": -0.1294095225512605,
+            "offset": 71.1292189394084
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.47552825814757677,
+            "offset": 19.1045697993084
+          },
+          {
+            "input": "thickness",
+            "scale": -0.15450849718747375,
+            "offset": 73.28773075812275
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4667902132486008,
+            "offset": 19.856041660620328
+          },
+          {
+            "input": "thickness",
+            "scale": -0.17918397477265033,
+            "offset": 75.40982183044792
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4567727288213005,
+            "offset": 20.717545321368156
+          },
+          {
+            "input": "thickness",
+            "scale": -0.20336832153790002,
+            "offset": 77.4896756522594
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4455032620941839,
+            "offset": 21.686719459900182
+          },
+          {
+            "input": "thickness",
+            "scale": -0.22699524986977343,
+            "offset": 79.52159148880051
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.43301270189221935,
+            "offset": 22.760907637269135
+          },
+          {
+            "input": "thickness",
+            "scale": -0.24999999999999997,
+            "offset": 81.5
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.41933528397271197,
+            "offset": 23.93716557834677
+          },
+          {
+            "input": "thickness",
+            "scale": -0.27231951750751365,
+            "offset": 83.41947850564617
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.40450849718747367,
+            "offset": 25.212269241877266
+          },
+          {
+            "input": "thickness",
+            "scale": -0.2938926261462366,
+            "offset": 85.27476584857635
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.38857298072848545,
+            "offset": 26.58272365735025
+          },
+          {
+            "input": "thickness",
+            "scale": -0.3146601955249187,
+            "offset": 87.06077681514302
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.3715724127386972,
+            "offset": 28.044772504472043
+          },
+          {
+            "input": "thickness",
+            "scale": -0.334565303179429,
+            "offset": 88.7726160734309
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.35355339059327373,
+            "offset": 29.59440840897846
+          },
+          {
+            "input": "thickness",
+            "scale": -0.3535533905932738,
+            "offset": 90.40559159102155
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.33456530317942895,
+            "offset": 31.22738392656911
+          },
+          {
+            "input": "thickness",
+            "scale": -0.37157241273869723,
+            "offset": 91.95522749552796
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.31466019552491864,
+            "offset": 32.939223184857
+          },
+          {
+            "input": "thickness",
+            "scale": -0.3885729807284855,
+            "offset": 93.41727634264976
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.2938926261462365,
+            "offset": 34.72523415142366
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4045084971874737,
+            "offset": 94.78773075812273
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.27231951750751354,
+            "offset": 36.58052149435383
+          },
+          {
+            "input": "thickness",
+            "scale": -0.41933528397271197,
+            "offset": 96.06283442165324
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.2499999999999999,
+            "offset": 38.500000000000014
+          },
+          {
+            "input": "thickness",
+            "scale": -0.43301270189221935,
+            "offset": 97.23909236273087
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.22699524986977335,
+            "offset": 40.47840851119949
+          },
+          {
+            "input": "thickness",
+            "scale": -0.44550326209418395,
+            "offset": 98.31328054009981
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.20336832153790002,
+            "offset": 42.5103243477406
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4567727288213005,
+            "offset": 99.28245467863184
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.17918397477265013,
+            "offset": 44.59017816955209
+          },
+          {
+            "input": "thickness",
+            "scale": -0.46679021324860087,
+            "offset": 100.14395833937968
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.15450849718747367,
+            "offset": 46.712269241877266
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4755282581475768,
+            "offset": 100.8954302006916
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.12940952255126043,
+            "offset": 48.870781060591604
+          },
+          {
+            "input": "thickness",
+            "scale": -0.48296291314453416,
+            "offset": 101.53481053042994
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.10395584540887956,
+            "offset": 51.05979729483636
+          },
+          {
+            "input": "thickness",
+            "scale": -0.48907380036690284,
+            "offset": 102.06034683155364
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.07821723252011552,
+            "offset": 53.27331800327006
+          },
+          {
+            "input": "thickness",
+            "scale": -0.49384417029756883,
+            "offset": 102.47059864559091
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.052264231633826666,
+            "offset": 55.505276079490905
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4972609476841367,
+            "offset": 102.76444150083576
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.02616797812147192,
+            "offset": 57.74955388155342
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4993147673772869,
+            "offset": 102.94106999444668
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -3.061616997868383e-17,
+            "offset": 60.0
+          },
+          {
+            "input": "thickness",
+            "scale": -0.5,
+            "offset": 103.0
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.026167978121471983,
+            "offset": 62.25044611844659
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4993147673772869,
+            "offset": 102.94106999444668
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.05226423163382673,
+            "offset": 64.4947239205091
+          },
+          {
+            "input": "thickness",
+            "scale": -0.49726094768413664,
+            "offset": 102.76444150083574
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.07821723252011546,
+            "offset": 66.72668199672992
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4938441702975689,
+            "offset": 102.47059864559093
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.10395584540887962,
+            "offset": 68.94020270516364
+          },
+          {
+            "input": "thickness",
+            "scale": -0.48907380036690284,
+            "offset": 102.06034683155364
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.12940952255126037,
+            "offset": 71.12921893940839
+          },
+          {
+            "input": "thickness",
+            "scale": -0.48296291314453416,
+            "offset": 101.53481053042994
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.15450849718747373,
+            "offset": 73.28773075812273
+          },
+          {
+            "input": "thickness",
+            "scale": -0.47552825814757677,
+            "offset": 100.8954302006916
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.17918397477265008,
+            "offset": 75.40982183044791
+          },
+          {
+            "input": "thickness",
+            "scale": -0.46679021324860087,
+            "offset": 100.14395833937968
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.2033683215379002,
+            "offset": 77.48967565225942
+          },
+          {
+            "input": "thickness",
+            "scale": -0.45677272882130043,
+            "offset": 99.28245467863184
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.2269952498697734,
+            "offset": 79.52159148880051
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4455032620941839,
+            "offset": 98.31328054009981
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.25000000000000006,
+            "offset": 81.5
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4330127018922193,
+            "offset": 97.23909236273086
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.2723195175075136,
+            "offset": 83.41947850564617
+          },
+          {
+            "input": "thickness",
+            "scale": -0.41933528397271197,
+            "offset": 96.06283442165324
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.29389262614623657,
+            "offset": 85.27476584857635
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4045084971874737,
+            "offset": 94.78773075812273
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.31466019552491875,
+            "offset": 87.06077681514302
+          },
+          {
+            "input": "thickness",
+            "scale": -0.3885729807284854,
+            "offset": 93.41727634264974
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.3345653031794291,
+            "offset": 88.7726160734309
+          },
+          {
+            "input": "thickness",
+            "scale": -0.37157241273869707,
+            "offset": 91.95522749552795
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.3535533905932738,
+            "offset": 90.40559159102155
+          },
+          {
+            "input": "thickness",
+            "scale": -0.35355339059327373,
+            "offset": 90.40559159102153
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.3715724127386971,
+            "offset": 91.95522749552795
+          },
+          {
+            "input": "thickness",
+            "scale": -0.3345653031794291,
+            "offset": 88.7726160734309
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.38857298072848545,
+            "offset": 93.41727634264976
+          },
+          {
+            "input": "thickness",
+            "scale": -0.31466019552491875,
+            "offset": 87.06077681514302
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4045084971874737,
+            "offset": 94.78773075812273
+          },
+          {
+            "input": "thickness",
+            "scale": -0.29389262614623657,
+            "offset": 85.27476584857635
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.419335283972712,
+            "offset": 96.06283442165324
+          },
+          {
+            "input": "thickness",
+            "scale": -0.2723195175075135,
+            "offset": 83.41947850564617
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.43301270189221935,
+            "offset": 97.23909236273087
+          },
+          {
+            "input": "thickness",
+            "scale": -0.24999999999999997,
+            "offset": 81.5
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.44550326209418395,
+            "offset": 98.31328054009981
+          },
+          {
+            "input": "thickness",
+            "scale": -0.22699524986977337,
+            "offset": 79.52159148880051
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.45677272882130043,
+            "offset": 99.28245467863184
+          },
+          {
+            "input": "thickness",
+            "scale": -0.20336832153790008,
+            "offset": 77.48967565225941
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.46679021324860087,
+            "offset": 100.14395833937968
+          },
+          {
+            "input": "thickness",
+            "scale": -0.17918397477265013,
+            "offset": 75.40982183044791
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.47552825814757677,
+            "offset": 100.8954302006916
+          },
+          {
+            "input": "thickness",
+            "scale": -0.1545084971874737,
+            "offset": 73.28773075812273
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.48296291314453416,
+            "offset": 101.53481053042994
+          },
+          {
+            "input": "thickness",
+            "scale": -0.12940952255126037,
+            "offset": 71.12921893940839
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.48907380036690284,
+            "offset": 102.06034683155364
+          },
+          {
+            "input": "thickness",
+            "scale": -0.10395584540887966,
+            "offset": 68.94020270516366
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4938441702975689,
+            "offset": 102.47059864559093
+          },
+          {
+            "input": "thickness",
+            "scale": -0.07821723252011543,
+            "offset": 66.72668199672992
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.49726094768413664,
+            "offset": 102.76444150083574
+          },
+          {
+            "input": "thickness",
+            "scale": -0.05226423163382673,
+            "offset": 64.4947239205091
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4993147673772869,
+            "offset": 102.94106999444668
+          },
+          {
+            "input": "thickness",
+            "scale": -0.026167978121471914,
+            "offset": 62.25044611844658
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.5,
+            "offset": 103.0
+          },
+          {
+            "input": "thickness",
+            "scale": -0.0,
+            "offset": 60.0
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "dashed",
+        "equals": false
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "thickness",
+            "scale": 0.49209780398462094,
+            "offset": 112.16236722236982
+          },
+          {
+            "input": "thickness",
+            "scale": -0.08854237015979165,
+            "offset": 50.614508763062084
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4959630465632831,
+            "offset": 112.57208293570801
+          },
+          {
+            "input": "thickness",
+            "scale": -0.06340864644247415,
+            "offset": 53.27868347709774
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.49854544269535134,
+            "offset": 112.84581692570724
+          },
+          {
+            "input": "thickness",
+            "scale": -0.03811091139944253,
+            "offset": 55.96024339165909
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.49983831281523167,
+            "offset": 112.98286115841455
+          },
+          {
+            "input": "thickness",
+            "scale": -0.0127145995620227,
+            "offset": 58.65225244642559
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.49983831281523167,
+            "offset": 112.98286115841455
+          },
+          {
+            "input": "thickness",
+            "scale": 0.0127145995620227,
+            "offset": 61.34774755357441
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.49854544269535134,
+            "offset": 112.84581692570724
+          },
+          {
+            "input": "thickness",
+            "scale": 0.03811091139944254,
+            "offset": 64.03975660834091
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4959630465632831,
+            "offset": 112.57208293570801
+          },
+          {
+            "input": "thickness",
+            "scale": 0.06340864644247414,
+            "offset": 66.72131652290226
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.49209780398462094,
+            "offset": 112.16236722236982
+          },
+          {
+            "input": "thickness",
+            "scale": 0.08854237015979165,
+            "offset": 69.38549123693791
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.49209780398462094,
+            "offset": 102.3204111426774
+          },
+          {
+            "input": "thickness",
+            "scale": -0.08854237015979165,
+            "offset": 67.61464383374208
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4959630465632831,
+            "offset": 102.65282200444236
+          },
+          {
+            "input": "thickness",
+            "scale": -0.06340864644247414,
+            "offset": 65.45314359405278
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.49854544269535134,
+            "offset": 102.8749080718002
+          },
+          {
+            "input": "thickness",
+            "scale": -0.03811091139944254,
+            "offset": 63.277538380352055
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.49983831281523167,
+            "offset": 102.98609490210993
+          },
+          {
+            "input": "thickness",
+            "scale": -0.0127145995620227,
+            "offset": 61.09345556233395
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.49983831281523167,
+            "offset": 102.98609490210993
+          },
+          {
+            "input": "thickness",
+            "scale": 0.0127145995620227,
+            "offset": 58.90654443766605
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.49854544269535134,
+            "offset": 102.8749080718002
+          },
+          {
+            "input": "thickness",
+            "scale": 0.03811091139944253,
+            "offset": 56.722461619647945
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4959630465632831,
+            "offset": 102.65282200444236
+          },
+          {
+            "input": "thickness",
+            "scale": 0.06340864644247415,
+            "offset": 54.546856405947224
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.49209780398462094,
+            "offset": 102.3204111426774
+          },
+          {
+            "input": "thickness",
+            "scale": 0.08854237015979165,
+            "offset": 52.38535616625792
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "dashed",
+        "equals": true
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "thickness",
+            "scale": 0.4704403844771127,
+            "offset": 109.86668075457395
+          },
+          {
+            "input": "thickness",
+            "scale": 0.16936896012264566,
+            "offset": 77.95310977300043
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4612209208833647,
+            "offset": 108.88941761363665
+          },
+          {
+            "input": "thickness",
+            "scale": 0.19306802464287312,
+            "offset": 80.46521061214455
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.45080847401485463,
+            "offset": 107.7856982455746
+          },
+          {
+            "input": "thickness",
+            "scale": 0.21626770391438047,
+            "offset": 82.92437661492433
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.43922997646375495,
+            "offset": 106.55837750515803
+          },
+          {
+            "input": "thickness",
+            "scale": 0.23890799018795766,
+            "offset": 85.32424695992351
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.42651537690173225,
+            "offset": 105.21062995158363
+          },
+          {
+            "input": "thickness",
+            "scale": 0.260930322627274,
+            "offset": 87.65861419849105
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4126975626154121,
+            "offset": 103.74594163723367
+          },
+          {
+            "input": "thickness",
+            "scale": 0.28227773878097084,
+            "offset": 89.92144031078291
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.3978122744408905,
+            "offset": 102.1681010907344
+          },
+          {
+            "input": "thickness",
+            "scale": 0.3028950219204099,
+            "offset": 92.10687232356345
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.3818980143173211,
+            "offset": 100.48118951763604
+          },
+          {
+            "input": "thickness",
+            "scale": 0.32272884386197526,
+            "offset": 94.20925744936937
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.3818980143173211,
+            "offset": 92.84322923128963
+          },
+          {
+            "input": "thickness",
+            "scale": -0.32272884386197526,
+            "offset": 87.75468057212987
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.3978122744408905,
+            "offset": 94.21185560191658
+          },
+          {
+            "input": "thickness",
+            "scale": -0.3028950219204099,
+            "offset": 86.04897188515525
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4126975626154121,
+            "offset": 95.49199038492543
+          },
+          {
+            "input": "thickness",
+            "scale": -0.28227773878097084,
+            "offset": 84.2758855351635
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.42651537690173225,
+            "offset": 96.68032241354896
+          },
+          {
+            "input": "thickness",
+            "scale": -0.260930322627274,
+            "offset": 82.44000774594556
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.43922997646375495,
+            "offset": 97.77377797588292
+          },
+          {
+            "input": "thickness",
+            "scale": -0.23890799018795766,
+            "offset": 80.54608715616436
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.45080847401485463,
+            "offset": 98.7695287652775
+          },
+          {
+            "input": "thickness",
+            "scale": -0.21626770391438047,
+            "offset": 78.59902253663672
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4612209208833647,
+            "offset": 99.66499919596936
+          },
+          {
+            "input": "thickness",
+            "scale": -0.19306802464287312,
+            "offset": 76.60385011928709
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4704403844771127,
+            "offset": 100.45787306503169
+          },
+          {
+            "input": "thickness",
+            "scale": -0.16936896012264566,
+            "offset": 74.56573057054753
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "dashed",
+        "equals": true
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "thickness",
+            "scale": 0.3227288438619753,
+            "offset": 94.20925744936937
+          },
+          {
+            "input": "thickness",
+            "scale": 0.38189801431732107,
+            "offset": 100.48118951763604
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.30289502192041,
+            "offset": 92.10687232356346
+          },
+          {
+            "input": "thickness",
+            "scale": 0.39781227444089046,
+            "offset": 102.16810109073438
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.2822777387809709,
+            "offset": 89.92144031078291
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4126975626154121,
+            "offset": 103.74594163723367
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.260930322627274,
+            "offset": 87.65861419849105
+          },
+          {
+            "input": "thickness",
+            "scale": 0.42651537690173225,
+            "offset": 105.21062995158363
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.23890799018795777,
+            "offset": 85.32424695992353
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4392299764637549,
+            "offset": 106.55837750515802
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.21626770391438052,
+            "offset": 82.92437661492434
+          },
+          {
+            "input": "thickness",
+            "scale": 0.45080847401485463,
+            "offset": 107.7856982455746
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.19306802464287326,
+            "offset": 80.46521061214457
+          },
+          {
+            "input": "thickness",
+            "scale": 0.46122092088336464,
+            "offset": 108.88941761363665
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.16936896012264574,
+            "offset": 77.95310977300045
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4704403844771127,
+            "offset": 109.86668075457395
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.16936896012264574,
+            "offset": 74.56573057054753
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4704403844771127,
+            "offset": 100.45787306503169
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.19306802464287326,
+            "offset": 76.6038501192871
+          },
+          {
+            "input": "thickness",
+            "scale": -0.46122092088336464,
+            "offset": 99.66499919596936
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.21626770391438052,
+            "offset": 78.59902253663672
+          },
+          {
+            "input": "thickness",
+            "scale": -0.45080847401485463,
+            "offset": 98.7695287652775
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.23890799018795777,
+            "offset": 80.54608715616436
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4392299764637549,
+            "offset": 97.77377797588292
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.260930322627274,
+            "offset": 82.44000774594556
+          },
+          {
+            "input": "thickness",
+            "scale": -0.42651537690173225,
+            "offset": 96.68032241354896
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.2822777387809709,
+            "offset": 84.2758855351635
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4126975626154121,
+            "offset": 95.49199038492543
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.30289502192041,
+            "offset": 86.04897188515525
+          },
+          {
+            "input": "thickness",
+            "scale": -0.39781227444089046,
+            "offset": 94.21185560191658
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.3227288438619753,
+            "offset": 87.75468057212987
+          },
+          {
+            "input": "thickness",
+            "scale": -0.38189801431732107,
+            "offset": 92.84322923128961
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "dashed",
+        "equals": true
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "thickness",
+            "scale": 0.08854237015979169,
+            "offset": 69.38549123693792
+          },
+          {
+            "input": "thickness",
+            "scale": 0.49209780398462094,
+            "offset": 112.16236722236982
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.06340864644247414,
+            "offset": 66.72131652290226
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4959630465632831,
+            "offset": 112.57208293570801
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.03811091139944259,
+            "offset": 64.03975660834091
+          },
+          {
+            "input": "thickness",
+            "scale": 0.49854544269535134,
+            "offset": 112.84581692570724
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.012714599562022694,
+            "offset": 61.34774755357441
+          },
+          {
+            "input": "thickness",
+            "scale": 0.49983831281523167,
+            "offset": 112.98286115841455
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.012714599562022633,
+            "offset": 58.6522524464256
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4998383128152317,
+            "offset": 112.98286115841456
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.038110911399442525,
+            "offset": 55.96024339165909
+          },
+          {
+            "input": "thickness",
+            "scale": 0.49854544269535134,
+            "offset": 112.84581692570724
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.06340864644247408,
+            "offset": 53.27868347709774
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4959630465632831,
+            "offset": 112.57208293570801
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.08854237015979163,
+            "offset": 50.61450876306209
+          },
+          {
+            "input": "thickness",
+            "scale": 0.492097803984621,
+            "offset": 112.16236722236982
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.08854237015979163,
+            "offset": 52.38535616625792
+          },
+          {
+            "input": "thickness",
+            "scale": -0.492097803984621,
+            "offset": 102.32041114267741
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.06340864644247408,
+            "offset": 54.54685640594723
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4959630465632831,
+            "offset": 102.65282200444236
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.038110911399442525,
+            "offset": 56.722461619647945
+          },
+          {
+            "input": "thickness",
+            "scale": -0.49854544269535134,
+            "offset": 102.8749080718002
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.012714599562022633,
+            "offset": 58.90654443766606
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4998383128152317,
+            "offset": 102.98609490210993
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.012714599562022694,
+            "offset": 61.09345556233395
+          },
+          {
+            "input": "thickness",
+            "scale": -0.49983831281523167,
+            "offset": 102.98609490210993
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.03811091139944259,
+            "offset": 63.27753838035206
+          },
+          {
+            "input": "thickness",
+            "scale": -0.49854544269535134,
+            "offset": 102.8749080718002
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.06340864644247414,
+            "offset": 65.45314359405278
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4959630465632831,
+            "offset": 102.65282200444236
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.08854237015979169,
+            "offset": 67.61464383374208
+          },
+          {
+            "input": "thickness",
+            "scale": -0.49209780398462094,
+            "offset": 102.3204111426774
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "dashed",
+        "equals": true
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "thickness",
+            "scale": -0.16936896012264557,
+            "offset": 42.046890226999565
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4704403844771128,
+            "offset": 109.86668075457396
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.1930680246428731,
+            "offset": 39.534789387855454
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4612209208833647,
+            "offset": 108.88941761363665
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.21626770391438047,
+            "offset": 37.07562338507567
+          },
+          {
+            "input": "thickness",
+            "scale": 0.45080847401485463,
+            "offset": 107.7856982455746
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.23890799018795764,
+            "offset": 34.675753040076486
+          },
+          {
+            "input": "thickness",
+            "scale": 0.43922997646375495,
+            "offset": 106.55837750515803
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.2609303226272739,
+            "offset": 32.34138580150896
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4265153769017323,
+            "offset": 105.21062995158363
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.2822777387809707,
+            "offset": 30.07855968921711
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4126975626154122,
+            "offset": 103.7459416372337
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.3028950219204099,
+            "offset": 27.89312767643655
+          },
+          {
+            "input": "thickness",
+            "scale": 0.3978122744408905,
+            "offset": 102.1681010907344
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.3227288438619752,
+            "offset": 25.790742550630625
+          },
+          {
+            "input": "thickness",
+            "scale": 0.3818980143173212,
+            "offset": 100.48118951763604
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.3227288438619752,
+            "offset": 32.24531942787013
+          },
+          {
+            "input": "thickness",
+            "scale": -0.3818980143173212,
+            "offset": 92.84322923128963
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.3028950219204099,
+            "offset": 33.951028114844746
+          },
+          {
+            "input": "thickness",
+            "scale": -0.3978122744408905,
+            "offset": 94.21185560191658
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.2822777387809707,
+            "offset": 35.72411446483652
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4126975626154122,
+            "offset": 95.49199038492546
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.2609303226272739,
+            "offset": 37.55999225405445
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4265153769017323,
+            "offset": 96.68032241354898
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.23890799018795764,
+            "offset": 39.45391284383564
+          },
+          {
+            "input": "thickness",
+            "scale": -0.43922997646375495,
+            "offset": 97.77377797588292
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.21626770391438047,
+            "offset": 41.400977463363276
+          },
+          {
+            "input": "thickness",
+            "scale": -0.45080847401485463,
+            "offset": 98.7695287652775
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.1930680246428731,
+            "offset": 43.39614988071291
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4612209208833647,
+            "offset": 99.66499919596936
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.16936896012264557,
+            "offset": 45.434269429452485
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4704403844771128,
+            "offset": 100.45787306503169
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "dashed",
+        "equals": true
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "thickness",
+            "scale": -0.3818980143173211,
+            "offset": 19.51881048236396
+          },
+          {
+            "input": "thickness",
+            "scale": 0.32272884386197526,
+            "offset": 94.20925744936937
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.39781227444089046,
+            "offset": 17.83189890926561
+          },
+          {
+            "input": "thickness",
+            "scale": 0.30289502192040996,
+            "offset": 92.10687232356346
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.41269756261541213,
+            "offset": 16.254058362766315
+          },
+          {
+            "input": "thickness",
+            "scale": 0.2822777387809708,
+            "offset": 89.9214403107829
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.42651537690173225,
+            "offset": 14.78937004841638
+          },
+          {
+            "input": "thickness",
+            "scale": 0.26093032262727395,
+            "offset": 87.65861419849104
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.43922997646375495,
+            "offset": 13.441622494841972
+          },
+          {
+            "input": "thickness",
+            "scale": 0.2389079901879577,
+            "offset": 85.32424695992351
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4508084740148546,
+            "offset": 12.214301754425414
+          },
+          {
+            "input": "thickness",
+            "scale": 0.21626770391438055,
+            "offset": 82.92437661492434
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4612209208833647,
+            "offset": 11.11058238636334
+          },
+          {
+            "input": "thickness",
+            "scale": 0.19306802464287307,
+            "offset": 80.46521061214455
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4704403844771127,
+            "offset": 10.133319245426051
+          },
+          {
+            "input": "thickness",
+            "scale": 0.16936896012264566,
+            "offset": 77.95310977300043
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4704403844771127,
+            "offset": 19.54212693496831
+          },
+          {
+            "input": "thickness",
+            "scale": -0.16936896012264566,
+            "offset": 74.56573057054753
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4612209208833647,
+            "offset": 20.335000804030635
+          },
+          {
+            "input": "thickness",
+            "scale": -0.19306802464287307,
+            "offset": 76.60385011928709
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4508084740148546,
+            "offset": 21.230471234722508
+          },
+          {
+            "input": "thickness",
+            "scale": -0.21626770391438055,
+            "offset": 78.59902253663672
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.43922997646375495,
+            "offset": 22.226222024117078
+          },
+          {
+            "input": "thickness",
+            "scale": -0.2389079901879577,
+            "offset": 80.54608715616436
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.42651537690173225,
+            "offset": 23.31967758645103
+          },
+          {
+            "input": "thickness",
+            "scale": -0.26093032262727395,
+            "offset": 82.44000774594556
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.41269756261541213,
+            "offset": 24.508009615074556
+          },
+          {
+            "input": "thickness",
+            "scale": -0.2822777387809708,
+            "offset": 84.2758855351635
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.39781227444089046,
+            "offset": 25.788144398083418
+          },
+          {
+            "input": "thickness",
+            "scale": -0.30289502192040996,
+            "offset": 86.04897188515525
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.3818980143173211,
+            "offset": 27.15677076871038
+          },
+          {
+            "input": "thickness",
+            "scale": -0.32272884386197526,
+            "offset": 87.75468057212987
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "dashed",
+        "equals": true
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "thickness",
+            "scale": -0.49209780398462094,
+            "offset": 7.8376327776301835
+          },
+          {
+            "input": "thickness",
+            "scale": 0.08854237015979172,
+            "offset": 69.38549123693792
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.49596304656328305,
+            "offset": 7.4279170642919965
+          },
+          {
+            "input": "thickness",
+            "scale": 0.06340864644247428,
+            "offset": 66.72131652290227
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.49854544269535134,
+            "offset": 7.15418307429276
+          },
+          {
+            "input": "thickness",
+            "scale": 0.03811091139944251,
+            "offset": 64.03975660834091
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.49983831281523167,
+            "offset": 7.017138841585442
+          },
+          {
+            "input": "thickness",
+            "scale": 0.012714599562022725,
+            "offset": 61.34774755357441
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4998383128152317,
+            "offset": 7.017138841585435
+          },
+          {
+            "input": "thickness",
+            "scale": -0.012714599562022602,
+            "offset": 58.65225244642561
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.49854544269535134,
+            "offset": 7.15418307429276
+          },
+          {
+            "input": "thickness",
+            "scale": -0.038110911399442386,
+            "offset": 55.960243391659105
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4959630465632831,
+            "offset": 7.427917064291989
+          },
+          {
+            "input": "thickness",
+            "scale": -0.06340864644247415,
+            "offset": 53.27868347709774
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.492097803984621,
+            "offset": 7.837632777630176
+          },
+          {
+            "input": "thickness",
+            "scale": -0.08854237015979159,
+            "offset": 50.61450876306209
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.492097803984621,
+            "offset": 17.679588857322592
+          },
+          {
+            "input": "thickness",
+            "scale": 0.08854237015979159,
+            "offset": 52.38535616625792
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4959630465632831,
+            "offset": 17.34717799555765
+          },
+          {
+            "input": "thickness",
+            "scale": 0.06340864644247415,
+            "offset": 54.546856405947224
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.49854544269535134,
+            "offset": 17.125091928199787
+          },
+          {
+            "input": "thickness",
+            "scale": 0.038110911399442386,
+            "offset": 56.72246161964795
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4998383128152317,
+            "offset": 17.013905097890074
+          },
+          {
+            "input": "thickness",
+            "scale": 0.012714599562022602,
+            "offset": 58.90654443766606
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.49983831281523167,
+            "offset": 17.013905097890074
+          },
+          {
+            "input": "thickness",
+            "scale": -0.012714599562022725,
+            "offset": 61.09345556233396
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.49854544269535134,
+            "offset": 17.125091928199787
+          },
+          {
+            "input": "thickness",
+            "scale": -0.03811091139944251,
+            "offset": 63.277538380352055
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.49596304656328305,
+            "offset": 17.347177995557658
+          },
+          {
+            "input": "thickness",
+            "scale": -0.06340864644247428,
+            "offset": 65.45314359405279
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.49209780398462094,
+            "offset": 17.6795888573226
+          },
+          {
+            "input": "thickness",
+            "scale": -0.08854237015979172,
+            "offset": 67.6146438337421
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "dashed",
+        "equals": true
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "thickness",
+            "scale": -0.4704403844771128,
+            "offset": 10.133319245426044
+          },
+          {
+            "input": "thickness",
+            "scale": -0.16936896012264555,
+            "offset": 42.04689022699957
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.46122092088336475,
+            "offset": 11.110582386363333
+          },
+          {
+            "input": "thickness",
+            "scale": -0.19306802464287295,
+            "offset": 39.53478938785547
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.45080847401485463,
+            "offset": 12.214301754425406
+          },
+          {
+            "input": "thickness",
+            "scale": -0.21626770391438044,
+            "offset": 37.07562338507567
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.439229976463755,
+            "offset": 13.441622494841972
+          },
+          {
+            "input": "thickness",
+            "scale": -0.2389079901879576,
+            "offset": 34.67575304007649
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4265153769017323,
+            "offset": 14.789370048416373
+          },
+          {
+            "input": "thickness",
+            "scale": -0.26093032262727384,
+            "offset": 32.34138580150898
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.41269756261541224,
+            "offset": 16.2540583627663
+          },
+          {
+            "input": "thickness",
+            "scale": -0.2822777387809707,
+            "offset": 30.07855968921711
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.39781227444089057,
+            "offset": 17.831898909265597
+          },
+          {
+            "input": "thickness",
+            "scale": -0.30289502192040985,
+            "offset": 27.893127676436556
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.3818980143173212,
+            "offset": 19.518810482363953
+          },
+          {
+            "input": "thickness",
+            "scale": -0.32272884386197515,
+            "offset": 25.790742550630632
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.3818980143173212,
+            "offset": 27.15677076871038
+          },
+          {
+            "input": "thickness",
+            "scale": 0.32272884386197515,
+            "offset": 32.245319427870136
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.39781227444089057,
+            "offset": 25.78814439808341
+          },
+          {
+            "input": "thickness",
+            "scale": 0.30289502192040985,
+            "offset": 33.95102811484475
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.41269756261541224,
+            "offset": 24.50800961507455
+          },
+          {
+            "input": "thickness",
+            "scale": 0.2822777387809707,
+            "offset": 35.72411446483652
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4265153769017323,
+            "offset": 23.31967758645102
+          },
+          {
+            "input": "thickness",
+            "scale": 0.26093032262727384,
+            "offset": 37.55999225405445
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.439229976463755,
+            "offset": 22.22622202411707
+          },
+          {
+            "input": "thickness",
+            "scale": 0.2389079901879576,
+            "offset": 39.453912843835646
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.45080847401485463,
+            "offset": 21.2304712347225
+          },
+          {
+            "input": "thickness",
+            "scale": 0.21626770391438044,
+            "offset": 41.40097746336328
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.46122092088336475,
+            "offset": 20.335000804030635
+          },
+          {
+            "input": "thickness",
+            "scale": 0.19306802464287295,
+            "offset": 43.396149880712926
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4704403844771128,
+            "offset": 19.5421269349683
+          },
+          {
+            "input": "thickness",
+            "scale": 0.16936896012264555,
+            "offset": 45.434269429452485
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "dashed",
+        "equals": true
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "thickness",
+            "scale": -0.3227288438619753,
+            "offset": 25.79074255063062
+          },
+          {
+            "input": "thickness",
+            "scale": -0.38189801431732107,
+            "offset": 19.518810482363968
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.30289502192041,
+            "offset": 27.893127676436542
+          },
+          {
+            "input": "thickness",
+            "scale": -0.39781227444089046,
+            "offset": 17.83189890926561
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.28227773878097095,
+            "offset": 30.07855968921708
+          },
+          {
+            "input": "thickness",
+            "scale": -0.412697562615412,
+            "offset": 16.25405836276633
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.26093032262727417,
+            "offset": 32.341385801508935
+          },
+          {
+            "input": "thickness",
+            "scale": -0.42651537690173214,
+            "offset": 14.789370048416394
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.2389079901879579,
+            "offset": 34.67575304007646
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4392299764637548,
+            "offset": 13.441622494841994
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.21626770391438077,
+            "offset": 37.07562338507564
+          },
+          {
+            "input": "thickness",
+            "scale": -0.45080847401485447,
+            "offset": 12.214301754425428
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.1930680246428735,
+            "offset": 39.53478938785541
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4612209208833645,
+            "offset": 11.110582386363362
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.1693689601226461,
+            "offset": 42.04689022699951
+          },
+          {
+            "input": "thickness",
+            "scale": -0.47044038447711256,
+            "offset": 10.133319245426065
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.1693689601226461,
+            "offset": 45.434269429452435
+          },
+          {
+            "input": "thickness",
+            "scale": 0.47044038447711256,
+            "offset": 19.542126934968323
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.1930680246428735,
+            "offset": 43.39614988071288
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4612209208833645,
+            "offset": 20.33500080403065
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.21626770391438077,
+            "offset": 41.400977463363255
+          },
+          {
+            "input": "thickness",
+            "scale": 0.45080847401485447,
+            "offset": 21.230471234722515
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.2389079901879579,
+            "offset": 39.453912843835624
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4392299764637548,
+            "offset": 22.226222024117092
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.26093032262727417,
+            "offset": 37.55999225405442
+          },
+          {
+            "input": "thickness",
+            "scale": 0.42651537690173214,
+            "offset": 23.319677586451036
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.28227773878097095,
+            "offset": 35.7241144648365
+          },
+          {
+            "input": "thickness",
+            "scale": 0.412697562615412,
+            "offset": 24.508009615074563
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.30289502192041,
+            "offset": 33.95102811484474
+          },
+          {
+            "input": "thickness",
+            "scale": 0.39781227444089046,
+            "offset": 25.788144398083418
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.3227288438619753,
+            "offset": 32.24531942787012
+          },
+          {
+            "input": "thickness",
+            "scale": 0.38189801431732107,
+            "offset": 27.156770768710388
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "dashed",
+        "equals": true
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "thickness",
+            "scale": -0.08854237015979154,
+            "offset": 50.6145087630621
+          },
+          {
+            "input": "thickness",
+            "scale": -0.492097803984621,
+            "offset": 7.837632777630176
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.0634086464424741,
+            "offset": 53.27868347709774
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4959630465632831,
+            "offset": 7.427917064291989
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.03811091139944254,
+            "offset": 55.96024339165909
+          },
+          {
+            "input": "thickness",
+            "scale": -0.49854544269535134,
+            "offset": 7.15418307429276
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.012714599562022755,
+            "offset": 58.652252446425585
+          },
+          {
+            "input": "thickness",
+            "scale": -0.49983831281523167,
+            "offset": 7.017138841585442
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.012714599562022573,
+            "offset": 61.34774755357439
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4998383128152317,
+            "offset": 7.017138841585435
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.03811091139944236,
+            "offset": 64.0397566083409
+          },
+          {
+            "input": "thickness",
+            "scale": -0.49854544269535134,
+            "offset": 7.15418307429276
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.0634086464424739,
+            "offset": 66.72131652290223
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4959630465632831,
+            "offset": 7.427917064291989
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.08854237015979134,
+            "offset": 69.38549123693788
+          },
+          {
+            "input": "thickness",
+            "scale": -0.492097803984621,
+            "offset": 7.837632777630176
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.08854237015979134,
+            "offset": 67.61464383374205
+          },
+          {
+            "input": "thickness",
+            "scale": 0.492097803984621,
+            "offset": 17.679588857322592
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.0634086464424739,
+            "offset": 65.45314359405276
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4959630465632831,
+            "offset": 17.34717799555765
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.03811091139944236,
+            "offset": 63.27753838035204
+          },
+          {
+            "input": "thickness",
+            "scale": 0.49854544269535134,
+            "offset": 17.125091928199787
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.012714599562022573,
+            "offset": 61.09345556233394
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4998383128152317,
+            "offset": 17.013905097890074
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.012714599562022755,
+            "offset": 58.90654443766604
+          },
+          {
+            "input": "thickness",
+            "scale": 0.49983831281523167,
+            "offset": 17.013905097890074
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.03811091139944254,
+            "offset": 56.722461619647945
+          },
+          {
+            "input": "thickness",
+            "scale": 0.49854544269535134,
+            "offset": 17.125091928199787
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.0634086464424741,
+            "offset": 54.546856405947224
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4959630465632831,
+            "offset": 17.34717799555765
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.08854237015979154,
+            "offset": 52.38535616625793
+          },
+          {
+            "input": "thickness",
+            "scale": 0.492097803984621,
+            "offset": 17.679588857322592
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "dashed",
+        "equals": true
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "thickness",
+            "scale": 0.16936896012264593,
+            "offset": 77.95310977300048
+          },
+          {
+            "input": "thickness",
+            "scale": -0.47044038447711267,
+            "offset": 10.133319245426058
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.19306802464287334,
+            "offset": 80.46521061214457
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4612209208833646,
+            "offset": 11.110582386363355
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.2162677039143806,
+            "offset": 82.92437661492434
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4508084740148546,
+            "offset": 12.214301754425414
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.23890799018795777,
+            "offset": 85.32424695992353
+          },
+          {
+            "input": "thickness",
+            "scale": -0.4392299764637549,
+            "offset": 13.44162249484198
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.260930322627274,
+            "offset": 87.65861419849105
+          },
+          {
+            "input": "thickness",
+            "scale": -0.42651537690173225,
+            "offset": 14.78937004841638
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.28227773878097084,
+            "offset": 89.92144031078291
+          },
+          {
+            "input": "thickness",
+            "scale": -0.41269756261541213,
+            "offset": 16.254058362766315
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.30289502192040985,
+            "offset": 92.10687232356344
+          },
+          {
+            "input": "thickness",
+            "scale": -0.39781227444089057,
+            "offset": 17.831898909265597
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.32272884386197515,
+            "offset": 94.20925744936937
+          },
+          {
+            "input": "thickness",
+            "scale": -0.3818980143173212,
+            "offset": 19.518810482363953
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.32272884386197515,
+            "offset": 87.75468057212987
+          },
+          {
+            "input": "thickness",
+            "scale": 0.3818980143173212,
+            "offset": 27.15677076871038
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.30289502192040985,
+            "offset": 86.04897188515525
+          },
+          {
+            "input": "thickness",
+            "scale": 0.39781227444089057,
+            "offset": 25.78814439808341
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.28227773878097084,
+            "offset": 84.2758855351635
+          },
+          {
+            "input": "thickness",
+            "scale": 0.41269756261541213,
+            "offset": 24.508009615074556
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.260930322627274,
+            "offset": 82.44000774594556
+          },
+          {
+            "input": "thickness",
+            "scale": 0.42651537690173225,
+            "offset": 23.31967758645103
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.23890799018795777,
+            "offset": 80.54608715616436
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4392299764637549,
+            "offset": 22.226222024117078
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.2162677039143806,
+            "offset": 78.59902253663674
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4508084740148546,
+            "offset": 21.230471234722508
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.19306802464287334,
+            "offset": 76.6038501192871
+          },
+          {
+            "input": "thickness",
+            "scale": 0.4612209208833646,
+            "offset": 20.33500080403065
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.16936896012264593,
+            "offset": 74.56573057054754
+          },
+          {
+            "input": "thickness",
+            "scale": 0.47044038447711267,
+            "offset": 19.54212693496831
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "dashed",
+        "equals": true
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "thickness",
+            "scale": 0.38189801431732107,
+            "offset": 100.48118951763604
+          },
+          {
+            "input": "thickness",
+            "scale": -0.3227288438619753,
+            "offset": 25.79074255063062
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.39781227444089046,
+            "offset": 102.16810109073438
+          },
+          {
+            "input": "thickness",
+            "scale": -0.30289502192041,
+            "offset": 27.893127676436542
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.412697562615412,
+            "offset": 103.74594163723367
+          },
+          {
+            "input": "thickness",
+            "scale": -0.282277738780971,
+            "offset": 30.078559689217073
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.42651537690173214,
+            "offset": 105.2106299515836
+          },
+          {
+            "input": "thickness",
+            "scale": -0.26093032262727417,
+            "offset": 32.341385801508935
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4392299764637548,
+            "offset": 106.558377505158
+          },
+          {
+            "input": "thickness",
+            "scale": -0.23890799018795794,
+            "offset": 34.67575304007646
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.45080847401485447,
+            "offset": 107.78569824557457
+          },
+          {
+            "input": "thickness",
+            "scale": -0.2162677039143808,
+            "offset": 37.07562338507563
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.4612209208833645,
+            "offset": 108.88941761363664
+          },
+          {
+            "input": "thickness",
+            "scale": -0.19306802464287354,
+            "offset": 39.534789387855405
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": 0.47044038447711256,
+            "offset": 109.86668075457393
+          },
+          {
+            "input": "thickness",
+            "scale": -0.16936896012264613,
+            "offset": 42.04689022699951
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.47044038447711256,
+            "offset": 100.45787306503168
+          },
+          {
+            "input": "thickness",
+            "scale": 0.16936896012264613,
+            "offset": 45.434269429452435
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4612209208833645,
+            "offset": 99.66499919596936
+          },
+          {
+            "input": "thickness",
+            "scale": 0.19306802464287354,
+            "offset": 43.396149880712876
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.45080847401485447,
+            "offset": 98.76952876527749
+          },
+          {
+            "input": "thickness",
+            "scale": 0.2162677039143808,
+            "offset": 41.40097746336325
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.4392299764637548,
+            "offset": 97.77377797588291
+          },
+          {
+            "input": "thickness",
+            "scale": 0.23890799018795794,
+            "offset": 39.45391284383562
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.42651537690173214,
+            "offset": 96.68032241354896
+          },
+          {
+            "input": "thickness",
+            "scale": 0.26093032262727417,
+            "offset": 37.55999225405442
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.412697562615412,
+            "offset": 95.49199038492543
+          },
+          {
+            "input": "thickness",
+            "scale": 0.282277738780971,
+            "offset": 35.72411446483649
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.39781227444089046,
+            "offset": 94.21185560191658
+          },
+          {
+            "input": "thickness",
+            "scale": 0.30289502192041,
+            "offset": 33.95102811484474
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "thickness",
+            "scale": -0.38189801431732107,
+            "offset": 92.84322923128961
+          },
+          {
+            "input": "thickness",
+            "scale": 0.3227288438619753,
+            "offset": 32.24531942787012
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "dashed",
+        "equals": true
+      }
+    }
+  ]
+}

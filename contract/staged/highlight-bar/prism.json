@@ -1,0 +1,289 @@
+{
+  "id": "highlight-bar",
+  "family": "prism",
+  "author": "Moya / Codex V010",
+  "origin": "Original highlight-bar geometry for zudo-vectors #12, constructed from the written brief with overlapping spectral facets.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "fg"
+    },
+    "base": {
+      "input": "bg"
+    },
+    "side": "#196fa1",
+    "gem": "#6649ac"
+  },
+  "anchors": {
+    "start": [
+      0,
+      {
+        "input": "height",
+        "scale": 0.5,
+        "offset": 0
+      }
+    ],
+    "end": [
+      300,
+      {
+        "input": "height",
+        "scale": 0.5,
+        "offset": 0
+      }
+    ]
+  },
+  "regions": {
+    "label": {
+      "kind": "text",
+      "box": [
+        22,
+        2,
+        256,
+        {
+          "input": "height",
+          "scale": 1,
+          "offset": -4
+        }
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 0,
+      "width": 300,
+      "height": {
+        "input": "height",
+        "scale": 1,
+        "offset": 0
+      },
+      "rx": {
+        "input": "borderRadius",
+        "scale": 1,
+        "offset": 0
+      },
+      "fill": "base",
+      "opacity": 0.19
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          0,
+          0
+        ],
+        [
+          "L",
+          16,
+          0
+        ],
+        [
+          "L",
+          5,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          0,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": 0
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.76,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          4,
+          0
+        ],
+        [
+          "L",
+          22,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          7,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": 0
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "gem",
+      "opacity": 0.72,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          4,
+          0
+        ],
+        [
+          "L",
+          16,
+          0
+        ],
+        [
+          "L",
+          10,
+          {
+            "input": "height",
+            "scale": 0.5,
+            "offset": 0
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.65,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          278,
+          0
+        ],
+        [
+          "L",
+          294,
+          0
+        ],
+        [
+          "L",
+          283,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          278,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": 0
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.76,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          282,
+          0
+        ],
+        [
+          "L",
+          300,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          285,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": 0
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "gem",
+      "opacity": 0.72,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          282,
+          0
+        ],
+        [
+          "L",
+          294,
+          0
+        ],
+        [
+          "L",
+          288,
+          {
+            "input": "height",
+            "scale": 0.5,
+            "offset": 0
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.65,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "region": "label",
+      "fill": "ink",
+      "content": [
+        "text"
+      ],
+      "fontSize": {
+        "input": "height",
+        "scale": 0.66,
+        "offset": 0
+      }
+    }
+  ]
+}

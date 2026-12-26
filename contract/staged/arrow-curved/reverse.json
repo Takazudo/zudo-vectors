@@ -1,0 +1,181 @@
+{
+  "id": "arrow-curved",
+  "family": "reverse",
+  "author": "Moya / Codex V010",
+  "origin": "Original arrow-curved geometry for zudo-vectors #12, constructed from the written brief with pierced silhouettes.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "anchors": {
+    "start": [
+      -91,
+      0
+    ],
+    "tip": [
+      91,
+      0
+    ]
+  },
+  "regions": {
+    "aperture": {
+      "kind": "negative",
+      "box": [
+        75.32,
+        {
+          "input": "curvature",
+          "scale": -13.16,
+          "offset": -1
+        },
+        3,
+        2
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -91,
+          0
+        ],
+        [
+          "Q",
+          -12.32,
+          {
+            "input": "curvature",
+            "scale": -73,
+            "offset": 0
+          },
+          66.36,
+          {
+            "input": "curvature",
+            "scale": -23.1616,
+            "offset": 0
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.85,
+        "offset": 7
+      },
+      "linejoin": "round",
+      "linecap": "round",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          63,
+          {
+            "input": "curvature",
+            "scale": -26.32,
+            "offset": -16
+          }
+        ],
+        [
+          "L",
+          91,
+          {
+            "input": "curvature",
+            "scale": -0.0,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          63,
+          {
+            "input": "curvature",
+            "scale": -26.32,
+            "offset": 16
+          }
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          71.12,
+          {
+            "input": "curvature",
+            "scale": -18.687199999999997,
+            "offset": -4.96
+          }
+        ],
+        [
+          "L",
+          83.16,
+          {
+            "input": "curvature",
+            "scale": -7.3696,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          71.12,
+          {
+            "input": "curvature",
+            "scale": -18.687199999999997,
+            "offset": 4.96
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd"
+    }
+  ],
+  "transform": [
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        0.8,
+        0,
+        -0.8
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        -1,
+        0,
+        1
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    100,
+    80
+  ]
+}

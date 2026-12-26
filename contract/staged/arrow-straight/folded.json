@@ -1,0 +1,168 @@
+{
+  "id": "arrow-straight",
+  "family": "folded",
+  "author": "Moya / Codex V010",
+  "origin": "Original arrow-straight geometry for zudo-vectors #12, constructed from the written brief with turned paper facets.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    },
+    "side": "#ad4924"
+  },
+  "anchors": {
+    "start": [
+      -91,
+      0
+    ],
+    "tip": [
+      91,
+      0
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -91,
+          0
+        ],
+        [
+          "L",
+          63.72,
+          0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.85,
+        "offset": 2
+      },
+      "linejoin": "round",
+      "linecap": "round",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          60,
+          -10
+        ],
+        [
+          "L",
+          91,
+          0
+        ],
+        [
+          "L",
+          64.34,
+          1.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          64.34,
+          1.0
+        ],
+        [
+          "L",
+          91,
+          0
+        ],
+        [
+          "L",
+          55.970000000000006,
+          10.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.88,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          64.34,
+          1.0
+        ],
+        [
+          "L",
+          55.970000000000006,
+          10.0
+        ],
+        [
+          "L",
+          65.89,
+          5.4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.65,
+      "fillRule": "evenodd"
+    }
+  ],
+  "transform": [
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        0.4,
+        0,
+        -0.4
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        -1,
+        0,
+        1
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    100,
+    40
+  ]
+}

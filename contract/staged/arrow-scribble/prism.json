@@ -1,0 +1,248 @@
+{
+  "id": "arrow-scribble",
+  "family": "prism",
+  "author": "Moya / Codex V010",
+  "origin": "Original arrow-scribble geometry for zudo-vectors #12, constructed from the written brief with overlapping spectral facets.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    },
+    "side": "#196fa1",
+    "gem": "#6649ac"
+  },
+  "anchors": {
+    "start": [
+      -91,
+      0
+    ],
+    "tip": [
+      91,
+      0
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -91,
+          0
+        ],
+        [
+          "C",
+          -65,
+          -28,
+          -43,
+          29,
+          -19,
+          5
+        ],
+        [
+          "C",
+          10,
+          -19,
+          27,
+          18,
+          59.32,
+          0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.85,
+        "offset": 1
+      },
+      "linejoin": "round",
+      "linecap": "round",
+      "opacity": 0.82
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -91,
+          0
+        ],
+        [
+          "C",
+          -65,
+          -28,
+          -43,
+          29,
+          -19,
+          5
+        ],
+        [
+          "C",
+          10,
+          -19,
+          27,
+          18,
+          59.32,
+          0
+        ]
+      ],
+      "stroke": "gem",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.45,
+        "offset": 1
+      },
+      "linejoin": "round",
+      "linecap": "round",
+      "opacity": 0.62
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          46,
+          -24
+        ],
+        [
+          "L",
+          87,
+          0
+        ],
+        [
+          "L",
+          50,
+          27
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.25,
+        "offset": 1
+      },
+      "linejoin": "round",
+      "linecap": "round",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          47.800000000000004,
+          -21.0
+        ],
+        [
+          "L",
+          91,
+          0
+        ],
+        [
+          "L",
+          62.2,
+          7.56
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.8,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          58.6,
+          -10.08
+        ],
+        [
+          "L",
+          91,
+          0
+        ],
+        [
+          "L",
+          55,
+          21
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "gem",
+      "opacity": 0.75,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          63.64,
+          -7.140000000000001
+        ],
+        [
+          "L",
+          91,
+          0
+        ],
+        [
+          "L",
+          66.16,
+          7.77
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.62,
+      "fillRule": "evenodd"
+    }
+  ],
+  "transform": [
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        0.4,
+        0,
+        -0.4
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        -1,
+        0,
+        1
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    100,
+    40
+  ]
+}

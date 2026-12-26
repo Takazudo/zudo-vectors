@@ -1,0 +1,193 @@
+{
+  "id": "arrow-straight",
+  "family": "prism",
+  "author": "Moya / Codex V010",
+  "origin": "Original arrow-straight geometry for zudo-vectors #12, constructed from the written brief with overlapping spectral facets.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    },
+    "side": "#196fa1",
+    "gem": "#6649ac"
+  },
+  "anchors": {
+    "start": [
+      -91,
+      0
+    ],
+    "tip": [
+      91,
+      0
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -91,
+          0
+        ],
+        [
+          "L",
+          63.72,
+          0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.85,
+        "offset": 1
+      },
+      "linejoin": "round",
+      "linecap": "round",
+      "opacity": 0.82
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -91,
+          0
+        ],
+        [
+          "L",
+          63.72,
+          0
+        ]
+      ],
+      "stroke": "gem",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.45,
+        "offset": 1
+      },
+      "linejoin": "round",
+      "linecap": "round",
+      "opacity": 0.62
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          53.800000000000004,
+          -10.0
+        ],
+        [
+          "L",
+          91,
+          0
+        ],
+        [
+          "L",
+          66.2,
+          3.5999999999999996
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.8,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          63.099999999999994,
+          -4.8
+        ],
+        [
+          "L",
+          91,
+          0
+        ],
+        [
+          "L",
+          60,
+          10
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "gem",
+      "opacity": 0.75,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          67.44,
+          -3.4000000000000004
+        ],
+        [
+          "L",
+          91,
+          0
+        ],
+        [
+          "L",
+          69.61,
+          3.7
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.62,
+      "fillRule": "evenodd"
+    }
+  ],
+  "transform": [
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        0.4,
+        0,
+        -0.4
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        -1,
+        0,
+        1
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    100,
+    40
+  ]
+}

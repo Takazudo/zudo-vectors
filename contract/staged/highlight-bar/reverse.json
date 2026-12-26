@@ -1,0 +1,142 @@
+{
+  "id": "highlight-bar",
+  "family": "reverse",
+  "author": "Moya / Codex V010",
+  "origin": "Original highlight-bar geometry for zudo-vectors #12, constructed from the written brief with pierced silhouettes.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "fg"
+    },
+    "base": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "start": [
+      0,
+      {
+        "input": "height",
+        "scale": 0.5,
+        "offset": 0
+      }
+    ],
+    "end": [
+      300,
+      {
+        "input": "height",
+        "scale": 0.5,
+        "offset": 0
+      }
+    ]
+  },
+  "regions": {
+    "label": {
+      "kind": "text",
+      "box": [
+        22,
+        2,
+        256,
+        {
+          "input": "height",
+          "scale": 1,
+          "offset": -4
+        }
+      ]
+    },
+    "aperture": {
+      "kind": "negative",
+      "box": [
+        20.5,
+        5,
+        1,
+        5
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 0,
+      "width": 20,
+      "height": {
+        "input": "height",
+        "scale": 1,
+        "offset": 0
+      },
+      "rx": {
+        "input": "borderRadius",
+        "scale": 1,
+        "offset": 0
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": 280,
+      "y": 0,
+      "width": 20,
+      "height": {
+        "input": "height",
+        "scale": 1,
+        "offset": 0
+      },
+      "rx": {
+        "input": "borderRadius",
+        "scale": 1,
+        "offset": 0
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": 10,
+      "y": 0,
+      "width": 280,
+      "height": 2,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": 10,
+      "y": {
+        "input": "height",
+        "scale": 1,
+        "offset": -2
+      },
+      "width": 280,
+      "height": 2,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": 22,
+      "y": 2,
+      "width": 256,
+      "height": {
+        "input": "height",
+        "scale": 1,
+        "offset": -4
+      },
+      "rx": 0,
+      "fill": "base",
+      "opacity": 0.14
+    },
+    {
+      "kind": "text",
+      "region": "label",
+      "fill": "ink",
+      "content": [
+        "text"
+      ],
+      "fontSize": {
+        "input": "height",
+        "scale": 0.66,
+        "offset": 0
+      }
+    }
+  ]
+}

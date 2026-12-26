@@ -1,0 +1,2937 @@
+{
+  "id": "arrow-chevron",
+  "family": "prism",
+  "author": "Moya / Codex V010",
+  "origin": "Original arrow-chevron geometry for zudo-vectors #12, constructed from the written brief with overlapping spectral facets.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    },
+    "side": "#196fa1",
+    "gem": "#6649ac"
+  },
+  "anchors": {
+    "start": [
+      {
+        "input": "count",
+        "cases": [
+          37,
+          19,
+          1,
+          -17,
+          -35,
+          -53
+        ]
+      },
+      -19
+    ],
+    "tip": [
+      {
+        "input": "gap",
+        "scale": -0.5,
+        "offset": 54
+      },
+      0
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          37,
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": -16
+          }
+        ],
+        [
+          "L",
+          44,
+          -16
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 54
+          },
+          1
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 46
+          },
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "gem",
+      "opacity": 0.74,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 1
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          37,
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 16
+          }
+        ],
+        [
+          "L",
+          41,
+          7
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 48
+          },
+          -5
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 54
+          },
+          0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.77,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 1
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 45
+          },
+          -6
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 54
+          },
+          0
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 46
+          },
+          5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.65,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 1
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          37,
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": -16
+          }
+        ],
+        [
+          "L",
+          44,
+          -16
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 54
+          },
+          1
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 46
+          },
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "gem",
+      "opacity": 0.74,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 2
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          37,
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 16
+          }
+        ],
+        [
+          "L",
+          41,
+          7
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 48
+          },
+          -5
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 54
+          },
+          0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.77,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 2
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 45
+          },
+          -6
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 54
+          },
+          0
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 46
+          },
+          5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.65,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 2
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          19,
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": -16
+          }
+        ],
+        [
+          "L",
+          26,
+          -16
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 36
+          },
+          1
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 28
+          },
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "gem",
+      "opacity": 0.74,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 2
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          19,
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 16
+          }
+        ],
+        [
+          "L",
+          23,
+          7
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 30
+          },
+          -5
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 36
+          },
+          0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.77,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 2
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 27
+          },
+          -6
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 36
+          },
+          0
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 28
+          },
+          5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.65,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 2
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          37,
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": -16
+          }
+        ],
+        [
+          "L",
+          44,
+          -16
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 54
+          },
+          1
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 46
+          },
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "gem",
+      "opacity": 0.74,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 3
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          37,
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 16
+          }
+        ],
+        [
+          "L",
+          41,
+          7
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 48
+          },
+          -5
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 54
+          },
+          0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.77,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 3
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 45
+          },
+          -6
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 54
+          },
+          0
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 46
+          },
+          5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.65,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 3
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          19,
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": -16
+          }
+        ],
+        [
+          "L",
+          26,
+          -16
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 36
+          },
+          1
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 28
+          },
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "gem",
+      "opacity": 0.74,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 3
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          19,
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 16
+          }
+        ],
+        [
+          "L",
+          23,
+          7
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 30
+          },
+          -5
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 36
+          },
+          0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.77,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 3
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 27
+          },
+          -6
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 36
+          },
+          0
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 28
+          },
+          5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.65,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 3
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          1,
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": -16
+          }
+        ],
+        [
+          "L",
+          8,
+          -16
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 18
+          },
+          1
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 10
+          },
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "gem",
+      "opacity": 0.74,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 3
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          1,
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 16
+          }
+        ],
+        [
+          "L",
+          5,
+          7
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 12
+          },
+          -5
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 18
+          },
+          0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.77,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 3
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 9
+          },
+          -6
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 18
+          },
+          0
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 10
+          },
+          5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.65,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 3
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          37,
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": -16
+          }
+        ],
+        [
+          "L",
+          44,
+          -16
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 54
+          },
+          1
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 46
+          },
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "gem",
+      "opacity": 0.74,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 4
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          37,
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 16
+          }
+        ],
+        [
+          "L",
+          41,
+          7
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 48
+          },
+          -5
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 54
+          },
+          0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.77,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 4
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 45
+          },
+          -6
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 54
+          },
+          0
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 46
+          },
+          5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.65,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 4
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          19,
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": -16
+          }
+        ],
+        [
+          "L",
+          26,
+          -16
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 36
+          },
+          1
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 28
+          },
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "gem",
+      "opacity": 0.74,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 4
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          19,
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 16
+          }
+        ],
+        [
+          "L",
+          23,
+          7
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 30
+          },
+          -5
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 36
+          },
+          0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.77,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 4
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 27
+          },
+          -6
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 36
+          },
+          0
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 28
+          },
+          5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.65,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 4
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          1,
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": -16
+          }
+        ],
+        [
+          "L",
+          8,
+          -16
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 18
+          },
+          1
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 10
+          },
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "gem",
+      "opacity": 0.74,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 4
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          1,
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 16
+          }
+        ],
+        [
+          "L",
+          5,
+          7
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 12
+          },
+          -5
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 18
+          },
+          0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.77,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 4
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 9
+          },
+          -6
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 18
+          },
+          0
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 10
+          },
+          5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.65,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 4
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -17,
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": -16
+          }
+        ],
+        [
+          "L",
+          -10,
+          -16
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 0
+          },
+          1
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -8
+          },
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "gem",
+      "opacity": 0.74,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 4
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -17,
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 16
+          }
+        ],
+        [
+          "L",
+          -13,
+          7
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -6
+          },
+          -5
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 0
+          },
+          0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.77,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 4
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -9
+          },
+          -6
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 0
+          },
+          0
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -8
+          },
+          5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.65,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 4
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          37,
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": -16
+          }
+        ],
+        [
+          "L",
+          44,
+          -16
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 54
+          },
+          1
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 46
+          },
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "gem",
+      "opacity": 0.74,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 5
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          37,
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 16
+          }
+        ],
+        [
+          "L",
+          41,
+          7
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 48
+          },
+          -5
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 54
+          },
+          0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.77,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 5
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 45
+          },
+          -6
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 54
+          },
+          0
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 46
+          },
+          5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.65,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 5
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          19,
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": -16
+          }
+        ],
+        [
+          "L",
+          26,
+          -16
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 36
+          },
+          1
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 28
+          },
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "gem",
+      "opacity": 0.74,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 5
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          19,
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 16
+          }
+        ],
+        [
+          "L",
+          23,
+          7
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 30
+          },
+          -5
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 36
+          },
+          0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.77,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 5
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 27
+          },
+          -6
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 36
+          },
+          0
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 28
+          },
+          5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.65,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 5
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          1,
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": -16
+          }
+        ],
+        [
+          "L",
+          8,
+          -16
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 18
+          },
+          1
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 10
+          },
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "gem",
+      "opacity": 0.74,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 5
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          1,
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 16
+          }
+        ],
+        [
+          "L",
+          5,
+          7
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 12
+          },
+          -5
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 18
+          },
+          0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.77,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 5
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 9
+          },
+          -6
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 18
+          },
+          0
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 10
+          },
+          5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.65,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 5
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -17,
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": -16
+          }
+        ],
+        [
+          "L",
+          -10,
+          -16
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 0
+          },
+          1
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -8
+          },
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "gem",
+      "opacity": 0.74,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 5
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -17,
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 16
+          }
+        ],
+        [
+          "L",
+          -13,
+          7
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -6
+          },
+          -5
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 0
+          },
+          0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.77,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 5
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -9
+          },
+          -6
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 0
+          },
+          0
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -8
+          },
+          5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.65,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 5
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -35,
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": -16
+          }
+        ],
+        [
+          "L",
+          -28,
+          -16
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -18
+          },
+          1
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -26
+          },
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "gem",
+      "opacity": 0.74,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 5
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -35,
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 16
+          }
+        ],
+        [
+          "L",
+          -31,
+          7
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -24
+          },
+          -5
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -18
+          },
+          0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.77,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 5
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -27
+          },
+          -6
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -18
+          },
+          0
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -26
+          },
+          5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.65,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 5
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          37,
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": -16
+          }
+        ],
+        [
+          "L",
+          44,
+          -16
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 54
+          },
+          1
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 46
+          },
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "gem",
+      "opacity": 0.74,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 6
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          37,
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 16
+          }
+        ],
+        [
+          "L",
+          41,
+          7
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 48
+          },
+          -5
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 54
+          },
+          0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.77,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 6
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 45
+          },
+          -6
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 54
+          },
+          0
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 46
+          },
+          5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.65,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 6
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          19,
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": -16
+          }
+        ],
+        [
+          "L",
+          26,
+          -16
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 36
+          },
+          1
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 28
+          },
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "gem",
+      "opacity": 0.74,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 6
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          19,
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 16
+          }
+        ],
+        [
+          "L",
+          23,
+          7
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 30
+          },
+          -5
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 36
+          },
+          0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.77,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 6
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 27
+          },
+          -6
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 36
+          },
+          0
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 28
+          },
+          5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.65,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 6
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          1,
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": -16
+          }
+        ],
+        [
+          "L",
+          8,
+          -16
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 18
+          },
+          1
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 10
+          },
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "gem",
+      "opacity": 0.74,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 6
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          1,
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 16
+          }
+        ],
+        [
+          "L",
+          5,
+          7
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 12
+          },
+          -5
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 18
+          },
+          0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.77,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 6
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 9
+          },
+          -6
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 18
+          },
+          0
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 10
+          },
+          5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.65,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 6
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -17,
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": -16
+          }
+        ],
+        [
+          "L",
+          -10,
+          -16
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 0
+          },
+          1
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -8
+          },
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "gem",
+      "opacity": 0.74,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 6
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -17,
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 16
+          }
+        ],
+        [
+          "L",
+          -13,
+          7
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -6
+          },
+          -5
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 0
+          },
+          0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.77,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 6
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -9
+          },
+          -6
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": 0
+          },
+          0
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -8
+          },
+          5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.65,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 6
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -35,
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": -16
+          }
+        ],
+        [
+          "L",
+          -28,
+          -16
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -18
+          },
+          1
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -26
+          },
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "gem",
+      "opacity": 0.74,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 6
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -35,
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 16
+          }
+        ],
+        [
+          "L",
+          -31,
+          7
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -24
+          },
+          -5
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -18
+          },
+          0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.77,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 6
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -27
+          },
+          -6
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -18
+          },
+          0
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -26
+          },
+          5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.65,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 6
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -53,
+          {
+            "input": "thickness",
+            "scale": -1,
+            "offset": -16
+          }
+        ],
+        [
+          "L",
+          -46,
+          -16
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -36
+          },
+          1
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -44
+          },
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "gem",
+      "opacity": 0.74,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 6
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -53,
+          {
+            "input": "thickness",
+            "scale": 1,
+            "offset": 16
+          }
+        ],
+        [
+          "L",
+          -49,
+          7
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -42
+          },
+          -5
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -36
+          },
+          0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.77,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 6
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -45
+          },
+          -6
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -36
+          },
+          0
+        ],
+        [
+          "L",
+          {
+            "input": "gap",
+            "scale": -0.5,
+            "offset": -44
+          },
+          5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.65,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "count",
+        "equals": 6
+      }
+    }
+  ],
+  "transform": [
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        0.6666666666666666,
+        0,
+        -0.6666666666666666
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        -1,
+        0,
+        1
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    60,
+    40
+  ]
+}
