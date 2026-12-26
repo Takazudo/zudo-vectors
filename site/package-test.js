@@ -65,6 +65,70 @@ try {
       write: false,
     }).outputFiles[0].text,
   });
+  // Live edits may use different installed fonts. Compare clipped and
+  // unclipped pixels in this browser rather than assuming matching outlines.
+  const sample = checks.find(
+    (c) => c.leaf.id === "probe-strip" && c.leaf.family === "pixel",
+  ).leaf;
+  const edits = await p.evaluate(async (leaf) => {
+    async function pixels(svg, w, h) {
+      const image = new Image();
+      image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(image, 0, 0, w, h);
+      return ctx.getImageData(0, 0, w, h).data;
+    }
+    const results = [];
+    for (const [label, height, tilt] of [
+      ["夏の特別販売".repeat(16), 24],
+      ["é".repeat(48), 80],
+      ["<script>{} &\nURL https://x.y", 40],
+      ["見本\nSALE", 80, 45],
+      ["夏の特別販売".repeat(16), 80, -45],
+    ]) {
+      const copy = structuredClone(leaf);
+      if (tilt) copy.cell.nodes.find((n) => n.kind === "text").tilt = tilt;
+      const parameters = { height, label };
+      const svg = pkg.toSVG(copy, { parameters });
+      const doc = new DOMParser().parseFromString(svg, "image/svg+xml");
+      const lines = [...doc.querySelectorAll("text")];
+      if (
+        !lines.length ||
+        lines.map((n) => n.textContent).join("") !==
+          label.replaceAll("\n", "") ||
+        doc.querySelector("script")
+      )
+        throw Error("Missing span");
+      if (
+        tilt &&
+        !lines.every((n) =>
+          n.getAttribute("transform").startsWith("rotate(" + tilt + " "),
+        )
+      )
+        throw Error("Missing tilt");
+      const r = pkg.geometry(copy, parameters);
+      if (r.values.label !== label) throw Error("Changed raw input");
+      for (const w of [r.width, 64, 160, 480, 960]) {
+        const h = Math.round(w / r.aspect);
+        const a = await pixels(svg, w, h);
+        const b = await pixels(
+          svg.replaceAll('overflow="hidden"', 'overflow="visible"'),
+          w,
+          h,
+        );
+        if (a.some((v, i) => v !== b[i]))
+          throw Error("Clipped text at " + w + " " + label.slice(0, 4));
+        results.push(w);
+      }
+    }
+    return results.length;
+  }, sample);
+  assert.equal(edits, 25);
+  console.log("Browser edited text clip comparisons", edits);
   const result = await p.evaluate((rows) => {
     CanvasRenderingContext2D.prototype.measureText = () => {
       throw Error("Unexpected live text measurement");

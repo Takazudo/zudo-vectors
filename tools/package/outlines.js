@@ -11,7 +11,7 @@ function type(n, r, paint) {
     .map((data) => {
       if (
         typeof data !== "string" ||
-        !/^transform="translate\([-+.0-9e ]+\) scale\([-+.0-9e]+\)">/.test(
+        !/^transform="(?:rotate\(-?45 [-+.0-9e]+ [-+.0-9e]+\) )?translate\([-+.0-9e ]+\) scale\([-+.0-9e]+\)">/.test(
           data,
         ) ||
         data

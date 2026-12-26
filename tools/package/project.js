@@ -30,8 +30,7 @@ for (const subject of data.subjects) {
     for (const n of r.nodes) {
       if (n.kind !== "text" || !n.text.trim()) continue;
       const data = textLines(n, r).map(
-        ({ tx, ty, scale, ink }) =>
-          `transform="translate(${tx} ${ty}) scale(${scale})">${ink.outlines}</g>`,
+        ({ transform, ink }) => `transform="${transform}">${ink.outlines}</g>`,
       );
       outlines.push([
         JSON.stringify([n, r.regions[n.region].box]),

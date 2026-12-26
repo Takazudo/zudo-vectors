@@ -193,3 +193,44 @@ test("real font bounds, combined price and body limits, Pixel and isolated visib
   r.regions.second = r.regions[n.region];
   assert.throws(() => checkText(r), /Overlapping/);
 });
+
+test("only text may tilt and Pixel keeps its matrix, grid and anchors", () => {
+  const [s, c] = strip("pixel");
+  const baseline = resolve(s, c);
+  const text = c.nodes.find((n) => n.kind === "text");
+  const values = ["bottom-left", "bottom-right", "top-left", "top-right"];
+  s.parameters.position = { type: "enum", values, default: values[0] };
+  text.tilt = { input: "position", cases: [45, -45, -45, 45] };
+  for (const position of values) {
+    const r = resolve(s, c, { position, label: "特別販売\nSALE" });
+    assert.deepEqual(r.anchors, baseline.anchors);
+    assert.deepEqual(r.matrix, baseline.matrix);
+    grammar(r);
+    checkText(r);
+    const svg = scene(r, "dark", "mono");
+    assert.equal(svg.split("rotate(").length, 3);
+    raster(svg, 160);
+  }
+  text.tilt.cases[3] = 44;
+  assert.throws(() => resolve(s, c), /Text tilt/);
+  text.tilt.cases[3] = 45;
+  c.nodes[0].tilt = 45;
+  assert.throws(() => resolve(s, c), /Unexpected tilt/);
+  delete c.nodes[0].tilt;
+  const r = resolve(s, c);
+  r.matrix = [1, 1, 0, 1, 0, 0];
+  assert.throws(() => grammar(r), /Pixel transform/);
+});
+
+test("one visible label cannot stand in for a missing input", () => {
+  const [s, c] = strip("fine-line");
+  s.parameters.secondary = { ...s.parameters.label, default: "別" };
+  s.parameters.enabled = { type: "boolean", default: false };
+  c.nodes.push({
+    ...c.nodes.at(-1),
+    content: ["secondary"],
+    when: { input: "enabled", equals: true },
+  });
+  assert.throws(() => resolve(s, c), /Missing text span secondary/);
+  assert.equal(resolve(s, c, { secondary: "" }).values.secondary, "");
+});

@@ -32,8 +32,7 @@ export function project(r, fixture = false) {
   const nodes = r.nodes.flatMap((n) => {
     if (n.kind !== "text") return [n];
     if (!n.text.trim()) return [];
-    return textLines(n, r).map(({ tx, ty, scale, ink }) => {
-      const transform = `translate(${tx} ${ty}) scale(${scale})`;
+    return textLines(n, r).map(({ transform, ink }) => {
       const paths = Array.from(
         ink.outlines.matchAll(/<path +d="([MLCQZ0-9e+. -]+)"\/>/g),
         (m) => m[1],

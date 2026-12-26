@@ -69,15 +69,22 @@ function shape(n, text) {
 }
 export function textLines(n, r) {
   const box = r.regions[n.region].box;
-  return layout(n, box, (text) => shape(n, text)).lines.filter((l) => l.ink);
+  const [x, y, w, h] = box;
+  const prefix = n.tilt ? `rotate(${n.tilt} ${x + w / 2} ${y + h / 2}) ` : "";
+  return layout(n, box, (text) => shape(n, text))
+    .lines.filter((l) => l.ink)
+    .map((l) => ({
+      ...l,
+      transform: prefix + `translate(${l.tx} ${l.ty}) scale(${l.scale})`,
+    }));
 }
 function type(n, r, paint) {
   if (!n.text.trim()) return "";
   const [x, y, w, h] = r.regions[n.region].box;
   const body = textLines(n, r)
     .map(
-      ({ tx, ty, scale, ink }) =>
-        `<g ${paint} transform="translate(${tx} ${ty}) scale(${scale})">${ink.outlines}</g>`,
+      ({ transform, ink }) =>
+        `<g ${paint} transform="${transform}">${ink.outlines}</g>`,
     )
     .join("");
   const bounds = new Resvg(wrap(r.width, r.height, body), {
@@ -98,25 +105,43 @@ export function checkText(r) {
   for (const n of r.nodes) {
     if (n.kind !== "text" || !n.text.trim()) continue;
     const [x, y, w, h] = r.regions[n.region].box;
+    let lastBottom = -Infinity;
     for (const { ink, tx, ty, scale } of textLines(n, r)) {
       const margin = 2 * (n.strokeWidth ?? 0);
-      const left = tx + scale * (ink.x - margin),
+      let left = tx + scale * (ink.x - margin),
         top = ty + scale * (ink.y - margin);
-      const right = left + scale * (ink.width + 2 * margin),
+      let right = left + scale * (ink.width + 2 * margin),
         bottom = top + scale * (ink.height + 2 * margin);
+      check(top >= lastBottom, "Overlapping text lines");
+      lastBottom = bottom;
+      if (n.tilt) {
+        const cx = x + w / 2,
+          cy = y + h / 2;
+        const dx = (left + right) / 2 - cx,
+          dy = (top + bottom) / 2 - cy;
+        const sign = Math.sign(n.tilt);
+        const u = cx + (dx - sign * dy) * Math.SQRT1_2,
+          v = cy + (dy + sign * dx) * Math.SQRT1_2;
+        const half = ((right - left + bottom - top) * Math.SQRT1_2) / 2;
+        left = u - half;
+        right = u + half;
+        top = v - half;
+        bottom = v + half;
+      }
       check(
         left >= x && top >= y && right <= x + w && bottom <= y + h,
         "Text escaped safe box",
       );
       for (const b of occupied)
         check(
-          right <= b.left ||
+          n === b.node ||
+            right <= b.left ||
             left >= b.right ||
             bottom <= b.top ||
             top >= b.bottom,
           "Overlapping text",
         );
-      occupied.push({ left, top, right, bottom });
+      occupied.push({ node: n, left, top, right, bottom });
     }
   }
 }

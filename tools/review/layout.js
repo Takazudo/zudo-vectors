@@ -33,6 +33,15 @@ function wrapParagraph(parts, capacity) {
 }
 
 export function layout(n, [x, y, w, h], measure) {
+  if (n.tilt) {
+    // A diagonal strip with width + height = sqrt(2) * shorter side
+    // rotates entirely inside the original safe box at either diagonal.
+    const unit = (Math.SQRT2 * Math.min(w, h)) / 5;
+    x += (w - 4 * unit) / 2;
+    y += (h - unit) / 2;
+    w = 4 * unit;
+    h = unit;
+  }
   const pad = 4 * (n.strokeWidth ?? 0);
   const gap = n.fontSize * 0.16;
   const paragraphs = n.text.split(/\r\n|[\r\n\u2028\u2029]/u);
