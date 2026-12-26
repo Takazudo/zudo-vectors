@@ -2,7 +2,7 @@ import { reviewedOutlines } from "../tools/package/glyphs.js";
 // Exercise the sibling package task's isolated probes. Never read staged art
 // or use the fixture to satisfy package, gallery or deployment admission.
 import { buildSync } from "esbuild";
-import { chromium } from "playwright";
+import { chromium, firefox, webkit } from "playwright";
 import assert from "node:assert/strict";
 import { Resvg } from "@resvg/resvg-js";
 import { resolve } from "node:path";
@@ -54,9 +54,19 @@ console.log("Package probe raster comparisons", cases);
 
 // A default export must use the measured paths even in a browser that has
 // no Noto installation. Deliberately make canvas measurement unavailable.
-const browser = await chromium.launch();
+const engine = process.argv[3] ?? "chromium";
+const browser = await { chromium, firefox, webkit }[engine].launch();
+console.log(engine, browser.version());
 try {
   const p = await browser.newPage();
+  // Let Firefox resolve Japanese fallback before comparing ink. Cold
+  // canvas metrics can describe a placeholder instead of the loaded face.
+  await p.setContent(
+    '<p lang="ja" style="font: 24px sans-serif">特別販売 夏の あ</p>',
+  );
+  await p.evaluate(async () => {
+    await document.fonts.ready;
+  });
   await p.addScriptTag({
     content: buildSync({
       entryPoints: [resolve(dist, "svg.js")],
@@ -82,6 +92,16 @@ try {
       const ctx = canvas.getContext("2d");
       ctx.drawImage(image, 0, 0, w, h);
       return ctx.getImageData(0, 0, w, h).data;
+    }
+    async function checkClip(svg, w, h, label) {
+      const a = await pixels(svg, w, h);
+      const b = await pixels(
+        svg.replaceAll('overflow="hidden"', 'overflow="visible"'),
+        w,
+        h,
+      );
+      if (a.some((v, i) => v !== b[i]))
+        throw Error("Clipped text at " + w + " " + label);
     }
     const results = [];
     for (const [label, height, tilt] of [
@@ -115,20 +135,73 @@ try {
       if (r.values.label !== label) throw Error("Changed raw input");
       for (const w of [r.width, 64, 160, 480, 960]) {
         const h = Math.round(w / r.aspect);
-        const a = await pixels(svg, w, h);
-        const b = await pixels(
-          svg.replaceAll('overflow="hidden"', 'overflow="visible"'),
-          w,
-          h,
-        );
-        if (a.some((v, i) => v !== b[i]))
-          throw Error("Clipped text at " + w + " " + label.slice(0, 4));
+        await checkClip(svg, w, h, label.slice(0, 4));
+        results.push(w);
+      }
+    }
+    // A 36-unit header on a 280×200 memo occupies just over eight
+    // device pixels at 64×46. Probe the real export at its native aspect.
+    const memo = {
+      subject: {
+        id: "probe-memo",
+        width: 280,
+        height: 200,
+        connections: [],
+        parameters: { header: { type: "text", min: 0, max: 96, default: "" } },
+      },
+      cell: {
+        id: "probe-memo",
+        family: "chisel",
+        author: "Test",
+        origin: "Memo header probe",
+        license: "MIT",
+        anchors: {},
+        palette: { paper: "#f7f6f3", ink: "#332e28" },
+        regions: { header: { kind: "text", box: [35, 25, 210, 36] } },
+        nodes: [
+          {
+            kind: "rect",
+            x: 0,
+            y: 0,
+            width: 280,
+            height: 200,
+            rx: 0,
+            fill: "paper",
+          },
+          {
+            kind: "text",
+            region: "header",
+            content: ["header"],
+            fontSize: 24,
+            fill: "ink",
+          },
+        ],
+      },
+      outlines: [],
+    };
+    for (const header of [
+      "夏\nあ",
+      "夏\n夏",
+      "特別販売\n夏の",
+      "夏の\n販売",
+      "SALE\n夏の",
+    ]) {
+      const svg = pkg.toSVG(memo, { parameters: { header } });
+      const parsed = new DOMParser().parseFromString(svg, "image/svg+xml");
+      if (
+        [...parsed.querySelectorAll("text")]
+          .map((t) => t.textContent)
+          .join("\n") !== header
+      )
+        throw Error("Missing memo header text");
+      for (const w of [64, 160, 280, 480, 960]) {
+        await checkClip(svg, w, Math.round((w * 200) / 280), header);
         results.push(w);
       }
     }
     return results.length;
   }, sample);
-  assert.equal(edits, 25);
+  assert.equal(edits, 50);
   console.log("Browser edited text clip comparisons", edits);
   const faces = structuredClone(sample);
   const values = ["sans-serif", "serif", "monospace"];

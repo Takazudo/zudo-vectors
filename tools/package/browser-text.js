@@ -23,7 +23,14 @@ function measure(n, r, paint) {
   if (lines.length > 1 || scale < 1) {
     const [a, b, c, d] = r.matrix;
     const dx = Math.min(w * 0.12, r.width / (64 * Math.hypot(a, b)));
-    const dy = Math.min(h * 0.12, r.width / (64 * Math.hypot(c, d)));
+    // A second baseline can put ink against both vertical clip edges.
+    // Allow a half-pixel of rounding in addition to the hinting pixel,
+    // in local units at 64px. Leave single lines and horizontal fit alone.
+    const pixelY = r.width / (64 * Math.hypot(c, d));
+    const dy =
+      lines.length > 1
+        ? Math.min(h * 0.18, 1.5 * pixelY)
+        : Math.min(h * 0.12, pixelY);
     lines = layout(
       n,
       [x + dx, y + dy, w - 2 * dx, h - 2 * dy],

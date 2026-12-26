@@ -234,3 +234,19 @@ test("one visible label cannot stand in for a missing input", () => {
   assert.throws(() => resolve(s, c), /Missing text span secondary/);
   assert.equal(resolve(s, c, { secondary: "" }).values.secondary, "");
 });
+
+test("Noto Japanese lines avoid a leading middle dot", () => {
+  const text = "夏・秋・冬・春".repeat(12);
+  const node = {
+    region: "label",
+    fontSize: 36,
+    fontFamily: "sans-serif",
+    text,
+  };
+  const lines = textLines(node, {
+    regions: { label: { box: [29, 59, 182, 135] } },
+  });
+  assert(lines.length > 1);
+  assert.equal(lines.map((l) => l.text).join(""), text);
+  assert(lines.every((l) => !l.text.startsWith("・")));
+});

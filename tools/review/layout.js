@@ -3,7 +3,7 @@
 const segmenter = new Intl.Segmenter("ja", { granularity: "grapheme" });
 const opening = /[（『「【〈《〔［“‘(\[]$/u;
 const closing =
-  /^[、。，．！？：；）』」】〉》〕］”’ーぁぃぅぇぉっゃゅょァィゥェォッャュョ.,!?:;)\]]/u;
+  /^[・、。，．！？：；）』」】〉》〕］”’ーぁぃぅぇぉっゃゅょァィゥェォッャュョ.,!?:;)\]]/u;
 function wrapParagraph(parts, capacity) {
   const lines = [];
   for (let start = 0; start < parts.length;) {

@@ -205,6 +205,10 @@ export function resolve(subject, cell, overrides = {}, placement = identity) {
   fields(cell.anchors, subject.connections.map(([key]) => key).join(" "));
   for (const [key, px, py] of subject.connections) {
     const args = tuple(cell.anchors[key], 2).map(scalar);
+    // Inspect local coordinates before the caller's placement. Fixed anchors
+    // must retain the exact percentages checked in drawing space below.
+    if (pixel && px === undefined)
+      check(args.every(Number.isInteger), "Pixel anchor grid " + key);
     anchors[key] = point(...args);
     const [x, y] = project(matrix, ...args);
     if (px !== undefined)
@@ -223,7 +227,9 @@ export function resolve(subject, cell, overrides = {}, placement = identity) {
     fields(r, "kind box");
     check(["inner", "text", "negative"].includes(r.kind), "Region kind");
     kinds.add(r.kind);
-    const [x, y, w, h] = tuple(r.box, 4).map(scalar);
+    const box = tuple(r.box, 4).map(scalar);
+    if (pixel) check(box.every(Number.isInteger), "Pixel region grid " + key);
+    const [x, y, w, h] = box;
     number(w, 0.001);
     number(h, 0.001);
     regions[key] = {
