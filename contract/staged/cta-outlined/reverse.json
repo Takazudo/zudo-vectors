@@ -1,0 +1,156 @@
+{
+  "id": "cta-outlined",
+  "family": "reverse",
+  "author": "Moya (Codex)",
+  "origin": "Original V002 drawing for Outlined action button with a recessed counterform. Drawn from the catalog brief without source artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "edge": {
+      "input": "borderColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      110,
+      28
+    ]
+  },
+  "regions": {
+    "copy": {
+      "kind": "text",
+      "box": [
+        26,
+        12,
+        168,
+        32
+      ]
+    },
+    "play": {
+      "kind": "negative",
+      "box": [
+        8,
+        27,
+        3,
+        2
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "x": 5,
+      "y": 5,
+      "width": 210,
+      "height": 46,
+      "rx": 21,
+      "stroke": "edge",
+      "strokeWidth": {
+        "input": "borderWidth"
+      }
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "d": [
+        [
+          "M",
+          10,
+          15
+        ],
+        [
+          "H",
+          12
+        ],
+        [
+          "A",
+          10,
+          10,
+          0,
+          0,
+          1,
+          22,
+          25
+        ],
+        [
+          "V",
+          31
+        ],
+        [
+          "A",
+          10,
+          10,
+          0,
+          0,
+          1,
+          12,
+          41
+        ],
+        [
+          "H",
+          10
+        ],
+        [
+          "A",
+          10,
+          10,
+          0,
+          0,
+          1,
+          0,
+          31
+        ],
+        [
+          "V",
+          25
+        ],
+        [
+          "A",
+          10,
+          10,
+          0,
+          0,
+          1,
+          10,
+          15
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          7,
+          21
+        ],
+        [
+          "L",
+          17,
+          28
+        ],
+        [
+          "L",
+          7,
+          35
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 1
+    },
+    {
+      "kind": "text",
+      "region": "copy",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      },
+      "fill": "ink"
+    }
+  ]
+}

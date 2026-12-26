@@ -1,0 +1,454 @@
+{
+  "id": "label-price-tag",
+  "family": "prism",
+  "author": "Moya (Codex)",
+  "origin": "Original V002 drawing for Punched price tag with overlapping lake and violet facets. Drawn from the catalog brief without source artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "stock": {
+      "input": "bg"
+    },
+    "lake": "#196fa1",
+    "iris": "#6649ac"
+  },
+  "anchors": {
+    "hole": [
+      9,
+      28
+    ]
+  },
+  "regions": {
+    "copy": {
+      "kind": "text",
+      "box": [
+        26,
+        9,
+        118,
+        38
+      ]
+    },
+    "eye": {
+      "kind": "negative",
+      "box": [
+        7,
+        26,
+        4,
+        4
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "fill": "stock",
+      "d": [
+        [
+          "M",
+          0,
+          14
+        ],
+        [
+          "L",
+          14,
+          0
+        ],
+        [
+          "L",
+          160,
+          0
+        ],
+        [
+          "L",
+          160,
+          56
+        ],
+        [
+          "L",
+          14,
+          56
+        ],
+        [
+          "L",
+          0,
+          42
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          9,
+          23
+        ],
+        [
+          "H",
+          9
+        ],
+        [
+          "A",
+          5,
+          5,
+          0,
+          0,
+          1,
+          14,
+          28
+        ],
+        [
+          "V",
+          28
+        ],
+        [
+          "A",
+          5,
+          5,
+          0,
+          0,
+          1,
+          9,
+          33
+        ],
+        [
+          "H",
+          9
+        ],
+        [
+          "A",
+          5,
+          5,
+          0,
+          0,
+          1,
+          4,
+          28
+        ],
+        [
+          "V",
+          28
+        ],
+        [
+          "A",
+          5,
+          5,
+          0,
+          0,
+          1,
+          9,
+          23
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.27
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "d": [
+        [
+          "M",
+          0,
+          14
+        ],
+        [
+          "L",
+          14,
+          0
+        ],
+        [
+          "L",
+          160,
+          0
+        ],
+        [
+          "L",
+          160,
+          56
+        ],
+        [
+          "L",
+          14,
+          56
+        ],
+        [
+          "L",
+          0,
+          42
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          9,
+          23
+        ],
+        [
+          "H",
+          9
+        ],
+        [
+          "A",
+          5,
+          5,
+          0,
+          0,
+          1,
+          14,
+          28
+        ],
+        [
+          "V",
+          28
+        ],
+        [
+          "A",
+          5,
+          5,
+          0,
+          0,
+          1,
+          9,
+          33
+        ],
+        [
+          "H",
+          9
+        ],
+        [
+          "A",
+          5,
+          5,
+          0,
+          0,
+          1,
+          4,
+          28
+        ],
+        [
+          "V",
+          28
+        ],
+        [
+          "A",
+          5,
+          5,
+          0,
+          0,
+          1,
+          9,
+          23
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.13
+    },
+    {
+      "kind": "path",
+      "fill": "lake",
+      "d": [
+        [
+          "M",
+          0,
+          14
+        ],
+        [
+          "L",
+          14,
+          0
+        ],
+        [
+          "L",
+          160,
+          0
+        ],
+        [
+          "L",
+          160,
+          56
+        ],
+        [
+          "L",
+          14,
+          56
+        ],
+        [
+          "L",
+          0,
+          42
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          2,
+          16
+        ],
+        [
+          "L",
+          16,
+          2
+        ],
+        [
+          "L",
+          158,
+          2
+        ],
+        [
+          "L",
+          158,
+          54
+        ],
+        [
+          "L",
+          16,
+          54
+        ],
+        [
+          "L",
+          2,
+          40
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.83
+    },
+    {
+      "kind": "path",
+      "fill": "lake",
+      "d": [
+        [
+          "M",
+          141,
+          0
+        ],
+        [
+          "L",
+          150,
+          0
+        ],
+        [
+          "L",
+          160,
+          35
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.62
+    },
+    {
+      "kind": "path",
+      "fill": "iris",
+      "d": [
+        [
+          "M",
+          150,
+          0
+        ],
+        [
+          "L",
+          160,
+          35
+        ],
+        [
+          "L",
+          150,
+          56
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.64
+    },
+    {
+      "kind": "path",
+      "fill": "lake",
+      "d": [
+        [
+          "M",
+          150,
+          0
+        ],
+        [
+          "L",
+          160,
+          35
+        ],
+        [
+          "L",
+          150,
+          17
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.55
+    },
+    {
+      "kind": "text",
+      "region": "copy",
+      "content": [
+        "currency",
+        "price"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      },
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "d": [
+        [
+          "M",
+          24,
+          30
+        ],
+        [
+          "L",
+          146,
+          24
+        ],
+        [
+          "L",
+          146,
+          26
+        ],
+        [
+          "L",
+          24,
+          32
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 1,
+      "when": {
+        "input": "strikethrough",
+        "equals": true
+      }
+    }
+  ]
+}

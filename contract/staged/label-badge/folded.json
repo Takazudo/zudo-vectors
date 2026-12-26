@@ -1,0 +1,363 @@
+{
+  "id": "label-badge",
+  "family": "folded",
+  "author": "Moya (Codex)",
+  "origin": "Original V002 drawing for Status patch with a turned paper corner. Drawn from the catalog brief without source artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "fg"
+    },
+    "stock": {
+      "input": "bg"
+    },
+    "back": "#167462"
+  },
+  "anchors": {
+    "center": [
+      40,
+      14
+    ]
+  },
+  "regions": {
+    "copy": {
+      "kind": "text",
+      "box": [
+        10,
+        5,
+        60,
+        18
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "fill": "stock",
+      "d": [
+        [
+          "M",
+          3,
+          1
+        ],
+        [
+          "H",
+          77
+        ],
+        [
+          "A",
+          2,
+          2,
+          0,
+          0,
+          1,
+          79,
+          3
+        ],
+        [
+          "V",
+          25
+        ],
+        [
+          "A",
+          2,
+          2,
+          0,
+          0,
+          1,
+          77,
+          27
+        ],
+        [
+          "H",
+          3
+        ],
+        [
+          "A",
+          2,
+          2,
+          0,
+          0,
+          1,
+          1,
+          25
+        ],
+        [
+          "V",
+          3
+        ],
+        [
+          "A",
+          2,
+          2,
+          0,
+          0,
+          1,
+          3,
+          1
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.27
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "d": [
+        [
+          "M",
+          3,
+          1
+        ],
+        [
+          "H",
+          77
+        ],
+        [
+          "A",
+          2,
+          2,
+          0,
+          0,
+          1,
+          79,
+          3
+        ],
+        [
+          "V",
+          25
+        ],
+        [
+          "A",
+          2,
+          2,
+          0,
+          0,
+          1,
+          77,
+          27
+        ],
+        [
+          "H",
+          3
+        ],
+        [
+          "A",
+          2,
+          2,
+          0,
+          0,
+          1,
+          1,
+          25
+        ],
+        [
+          "V",
+          3
+        ],
+        [
+          "A",
+          2,
+          2,
+          0,
+          0,
+          1,
+          3,
+          1
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.13
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "d": [
+        [
+          "M",
+          3,
+          1
+        ],
+        [
+          "H",
+          77
+        ],
+        [
+          "A",
+          2,
+          2,
+          0,
+          0,
+          1,
+          79,
+          3
+        ],
+        [
+          "V",
+          25
+        ],
+        [
+          "A",
+          2,
+          2,
+          0,
+          0,
+          1,
+          77,
+          27
+        ],
+        [
+          "H",
+          3
+        ],
+        [
+          "A",
+          2,
+          2,
+          0,
+          0,
+          1,
+          1,
+          25
+        ],
+        [
+          "V",
+          3
+        ],
+        [
+          "A",
+          2,
+          2,
+          0,
+          0,
+          1,
+          3,
+          1
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          4,
+          4
+        ],
+        [
+          "L",
+          76,
+          4
+        ],
+        [
+          "L",
+          76,
+          24
+        ],
+        [
+          "L",
+          4,
+          24
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.83
+    },
+    {
+      "kind": "path",
+      "fill": "back",
+      "d": [
+        [
+          "M",
+          65,
+          1
+        ],
+        [
+          "L",
+          79,
+          1
+        ],
+        [
+          "L",
+          79,
+          11
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.64
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "d": [
+        [
+          "M",
+          65,
+          1
+        ],
+        [
+          "L",
+          79,
+          11
+        ],
+        [
+          "L",
+          68,
+          13
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.36
+    },
+    {
+      "kind": "path",
+      "fill": "back",
+      "d": [
+        [
+          "M",
+          65,
+          1
+        ],
+        [
+          "L",
+          79,
+          11
+        ],
+        [
+          "L",
+          65,
+          9
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.96
+    },
+    {
+      "kind": "text",
+      "region": "copy",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      },
+      "fill": "ink"
+    }
+  ]
+}

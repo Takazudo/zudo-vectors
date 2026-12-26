@@ -1,0 +1,242 @@
+{
+  "id": "label-sharp-rect",
+  "family": "prism",
+  "author": "Moya (Codex)",
+  "origin": "Original V002 drawing for Square label with overlapping lake and violet facets. Drawn from the catalog brief without source artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "stock": {
+      "input": "bg"
+    },
+    "lake": "#196fa1",
+    "iris": "#6649ac"
+  },
+  "anchors": {
+    "center": [
+      65,
+      18
+    ]
+  },
+  "regions": {
+    "copy": {
+      "kind": "text",
+      "box": [
+        13,
+        6,
+        104,
+        24
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "fill": "stock",
+      "d": [
+        [
+          "M",
+          0,
+          0
+        ],
+        [
+          "L",
+          130,
+          0
+        ],
+        [
+          "L",
+          130,
+          36
+        ],
+        [
+          "L",
+          0,
+          36
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.27
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "d": [
+        [
+          "M",
+          0,
+          0
+        ],
+        [
+          "L",
+          130,
+          0
+        ],
+        [
+          "L",
+          130,
+          36
+        ],
+        [
+          "L",
+          0,
+          36
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.13
+    },
+    {
+      "kind": "path",
+      "fill": "lake",
+      "d": [
+        [
+          "M",
+          0,
+          0
+        ],
+        [
+          "L",
+          130,
+          0
+        ],
+        [
+          "L",
+          130,
+          36
+        ],
+        [
+          "L",
+          0,
+          36
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          2,
+          2
+        ],
+        [
+          "L",
+          128,
+          2
+        ],
+        [
+          "L",
+          128,
+          34
+        ],
+        [
+          "L",
+          2,
+          34
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.83
+    },
+    {
+      "kind": "path",
+      "fill": "lake",
+      "d": [
+        [
+          "M",
+          115,
+          0
+        ],
+        [
+          "L",
+          122,
+          0
+        ],
+        [
+          "L",
+          130,
+          23
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.62
+    },
+    {
+      "kind": "path",
+      "fill": "iris",
+      "d": [
+        [
+          "M",
+          122,
+          0
+        ],
+        [
+          "L",
+          130,
+          23
+        ],
+        [
+          "L",
+          122,
+          36
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.64
+    },
+    {
+      "kind": "path",
+      "fill": "lake",
+      "d": [
+        [
+          "M",
+          122,
+          0
+        ],
+        [
+          "L",
+          130,
+          23
+        ],
+        [
+          "L",
+          122,
+          11
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.55
+    },
+    {
+      "kind": "text",
+      "region": "copy",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      },
+      "fill": "ink",
+      "uppercase": "uppercase"
+    }
+  ]
+}
