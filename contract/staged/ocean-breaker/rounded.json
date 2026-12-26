@@ -1,0 +1,180 @@
+{
+  "id": "ocean-breaker",
+  "family": "rounded",
+  "author": "Moya (Codex)",
+  "origin": "Original rounded vector drawing for V027 from the supplied ocean-breaker composition brief.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "crest": [
+      347.9,
+      60.0
+    ],
+    "foam": [
+      445.9,
+      249.0
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          19.0,
+          256.0
+        ],
+        [
+          "C",
+          139.0,
+          217.0,
+          172.0,
+          12.0,
+          326.0,
+          46.0
+        ],
+        [
+          "Q",
+          406.0,
+          62.0,
+          390.0,
+          103.0
+        ],
+        [
+          "Q",
+          372.0,
+          124.0,
+          352.0,
+          95.0
+        ],
+        [
+          "Q",
+          334.0,
+          138.0,
+          310.0,
+          109.0
+        ],
+        [
+          "C",
+          235.0,
+          77.0,
+          177.0,
+          205.0,
+          377.0,
+          233.0
+        ],
+        [
+          "Q",
+          448.0,
+          250.0,
+          400.0,
+          274.0
+        ],
+        [
+          "L",
+          138.0,
+          274.0
+        ],
+        [
+          "Q",
+          242.0,
+          212.0,
+          206.0,
+          142.0
+        ],
+        [
+          "Q",
+          155.0,
+          262.0,
+          19.0,
+          256.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "circle",
+      "cx": 383,
+      "cy": 211,
+      "r": 16,
+      "fill": "ink"
+    },
+    {
+      "kind": "circle",
+      "cx": 410,
+      "cy": 222,
+      "r": 23,
+      "fill": "ink"
+    },
+    {
+      "kind": "circle",
+      "cx": 446,
+      "cy": 249,
+      "r": 17,
+      "fill": "ink"
+    },
+    {
+      "kind": "circle",
+      "cx": 466,
+      "cy": 223,
+      "r": 9,
+      "fill": "ink"
+    },
+    {
+      "kind": "circle",
+      "cx": 441,
+      "cy": 184,
+      "r": 10,
+      "fill": "ink"
+    },
+    {
+      "kind": "circle",
+      "cx": 404,
+      "cy": 145,
+      "r": 11,
+      "fill": "ink"
+    },
+    {
+      "kind": "circle",
+      "cx": 358,
+      "cy": 139,
+      "r": 8,
+      "fill": "ink"
+    },
+    {
+      "kind": "circle",
+      "cx": 424,
+      "cy": 88,
+      "r": 10,
+      "fill": "ink"
+    },
+    {
+      "kind": "circle",
+      "cx": 395,
+      "cy": 39,
+      "r": 7,
+      "fill": "ink"
+    },
+    {
+      "kind": "circle",
+      "cx": 349,
+      "cy": 21,
+      "r": 9,
+      "fill": "ink"
+    },
+    {
+      "kind": "circle",
+      "cx": 85,
+      "cy": 153,
+      "r": 9,
+      "fill": "ink"
+    }
+  ]
+}

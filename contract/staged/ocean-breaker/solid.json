@@ -1,0 +1,209 @@
+{
+  "id": "ocean-breaker",
+  "family": "solid",
+  "author": "Moya (Codex)",
+  "origin": "Original solid vector drawing for V027 from the supplied ocean-breaker composition brief.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "crest": [
+      347.9,
+      60.0
+    ],
+    "foam": [
+      445.9,
+      249.0
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          44.0,
+          202.0
+        ],
+        [
+          "Q",
+          96.0,
+          109.0,
+          178.0,
+          80.0
+        ],
+        [
+          "Q",
+          120.0,
+          128.0,
+          97.0,
+          179.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          17.0,
+          247.0
+        ],
+        [
+          "C",
+          145.0,
+          225.0,
+          152.0,
+          14.0,
+          317.0,
+          43.0
+        ],
+        [
+          "Q",
+          382.0,
+          52.0,
+          399.0,
+          108.0
+        ],
+        [
+          "Q",
+          359.0,
+          81.0,
+          343.0,
+          115.0
+        ],
+        [
+          "Q",
+          326.0,
+          77.0,
+          302.0,
+          115.0
+        ],
+        [
+          "C",
+          235.0,
+          77.0,
+          187.0,
+          229.0,
+          374.0,
+          231.0
+        ],
+        [
+          "Q",
+          403.0,
+          237.0,
+          431.0,
+          274.0
+        ],
+        [
+          "L",
+          105.0,
+          274.0
+        ],
+        [
+          "Q",
+          201.0,
+          225.0,
+          206.0,
+          141.0
+        ],
+        [
+          "Q",
+          144.0,
+          257.0,
+          17.0,
+          247.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "circle",
+      "cx": 383,
+      "cy": 211,
+      "r": 14,
+      "fill": "ink"
+    },
+    {
+      "kind": "circle",
+      "cx": 410,
+      "cy": 222,
+      "r": 21,
+      "fill": "ink"
+    },
+    {
+      "kind": "circle",
+      "cx": 446,
+      "cy": 249,
+      "r": 15,
+      "fill": "ink"
+    },
+    {
+      "kind": "circle",
+      "cx": 466,
+      "cy": 223,
+      "r": 7,
+      "fill": "ink"
+    },
+    {
+      "kind": "circle",
+      "cx": 441,
+      "cy": 184,
+      "r": 8,
+      "fill": "ink"
+    },
+    {
+      "kind": "circle",
+      "cx": 404,
+      "cy": 145,
+      "r": 9,
+      "fill": "ink"
+    },
+    {
+      "kind": "circle",
+      "cx": 358,
+      "cy": 139,
+      "r": 6,
+      "fill": "ink"
+    },
+    {
+      "kind": "circle",
+      "cx": 424,
+      "cy": 88,
+      "r": 8,
+      "fill": "ink"
+    },
+    {
+      "kind": "circle",
+      "cx": 395,
+      "cy": 39,
+      "r": 5,
+      "fill": "ink"
+    },
+    {
+      "kind": "circle",
+      "cx": 349,
+      "cy": 21,
+      "r": 7,
+      "fill": "ink"
+    },
+    {
+      "kind": "circle",
+      "cx": 85,
+      "cy": 153,
+      "r": 7,
+      "fill": "ink"
+    }
+  ]
+}

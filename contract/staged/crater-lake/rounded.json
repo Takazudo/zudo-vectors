@@ -1,0 +1,119 @@
+{
+  "id": "crater-lake",
+  "family": "rounded",
+  "author": "Moya (Codex)",
+  "origin": "Original rounded vector drawing for V027 from the supplied crater-lake composition brief.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "rim": [
+      233.2,
+      27.0
+    ],
+    "lake": [
+      211.2,
+      153.0
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          314.0,
+          252.0
+        ],
+        [
+          "C",
+          84.0,
+          332.0,
+          8.0,
+          194.0,
+          38.0,
+          124.0
+        ],
+        [
+          "C",
+          98.0,
+          0.0,
+          467.0,
+          8.0,
+          389.0,
+          190.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 35.0,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          102.0,
+          148.0
+        ],
+        [
+          "C",
+          102.0,
+          77.0,
+          336.0,
+          75.0,
+          336.0,
+          149.0
+        ],
+        [
+          "C",
+          336.0,
+          225.0,
+          102.0,
+          226.0,
+          102.0,
+          148.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 18.0,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          177.0,
+          159.0
+        ],
+        [
+          "Q",
+          201.0,
+          114.0,
+          227.0,
+          143.0
+        ],
+        [
+          "Q",
+          279.0,
+          172.0,
+          177.0,
+          159.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    }
+  ]
+}
