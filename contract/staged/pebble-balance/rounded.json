@@ -47,7 +47,7 @@
         ]
       ],
       "stroke": "ink",
-      "strokeWidth": 13,
+      "strokeWidth": 10,
       "linejoin": "round",
       "linecap": "round"
     },
@@ -79,7 +79,7 @@
         ]
       ],
       "stroke": "ink",
-      "strokeWidth": 13,
+      "strokeWidth": 10,
       "linejoin": "round",
       "linecap": "round"
     },
@@ -111,7 +111,7 @@
         ]
       ],
       "stroke": "ink",
-      "strokeWidth": 13,
+      "strokeWidth": 10,
       "linejoin": "round",
       "linecap": "round"
     },
@@ -143,7 +143,7 @@
         ]
       ],
       "stroke": "ink",
-      "strokeWidth": 13,
+      "strokeWidth": 10,
       "linejoin": "round",
       "linecap": "round"
     }
