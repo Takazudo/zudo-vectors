@@ -1,0 +1,56 @@
+{
+  "id": "anvil-cloud",
+  "family": "chisel",
+  "author": "Moya V021 (OpenAI Codex)",
+  "origin": "Original chisel vector drawn from the batch 11 composition brief for Anvil thunderhead.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#6649ac"
+  },
+  "anchors": {
+    "base": [
+      230.4,
+      254.8
+    ],
+    "shelf": [
+      451.2,
+      53.2
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        ["M", 21, 81],
+        ["L", 67, 23],
+        ["H", 469],
+        ["L", 452, 54],
+        ["L", 344, 98],
+        ["L", 277, 106],
+        ["L", 247, 146],
+        ["L", 269, 178],
+        ["L", 329, 167],
+        ["L", 390, 229],
+        ["L", 358, 258],
+        ["H", 42],
+        ["L", 18, 232],
+        ["L", 71, 186],
+        ["L", 124, 181],
+        ["L", 157, 144],
+        ["L", 115, 111],
+        ["Z"],
+        ["M", 80, 64],
+        ["L", 122, 89],
+        ["L", 303, 54],
+        ["Z"],
+        ["M", 160, 228],
+        ["L", 243, 206],
+        ["L", 207, 186],
+        ["Z"]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    }
+  ]
+}
