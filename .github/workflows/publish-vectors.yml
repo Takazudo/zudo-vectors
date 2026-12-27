@@ -1,4 +1,4 @@
-name: Publish vectors (HOLD)
+name: Publish Vectors
 on:
   workflow_run:
     workflows: [Vector contracts]
@@ -10,7 +10,11 @@ concurrency:
   group: vectors-release
   cancel-in-progress: false
 
+env:
+  UPSTREAM: ${{ github.event.workflow_run.id }}
+
 jobs:
+  # Read only. This job can only stop work: prepare repeats every check.
   gate:
     if: >-
       github.repository == 'Takazudo/zudo-vectors' &&
@@ -29,26 +33,227 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
-      decision: ${{ steps.check.outputs.decision }}
+      candidate: ${{ steps.gate.outputs.candidate }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
-          ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - id: check
-        run: python3 -B tools/rehearse_release.py --gate
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          cache: false
+          install_args: python
+      - run: python3 -B tools/vectors_release.py gate
+        id: gate
 
-  # Reserved trust boundary. No first publish, tag, draft or token request.
-  submit:
+  prepare:
     needs: gate
     if: >-
-      false && github.run_attempt == '1' &&
-      needs.gate.result == 'success' && needs.gate.outputs.decision == 'READY'
+      github.repository == 'Takazudo/zudo-vectors' &&
+      github.event.repository.id == 1512335506 &&
+      github.event.workflow_run.repository.id == 1512335506 &&
+      github.event.workflow_run.head_repository.id == 1512335506 &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_sha == github.sha &&
+      github.event.workflow_run.workflow_id == 469846376 &&
+      github.event.workflow_run.path == '.github/workflows/contract.yml' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.run_attempt == 1 && github.run_attempt == '1' &&
+      needs.gate.outputs.candidate == '1'
     permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+      issues: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      binding: ${{ steps.gate.outputs.binding }}
+      ready: ${{ steps.gate.outputs.ready }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          cache: false
+      - run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk fonts-noto-core
+      - run: npm ci --ignore-scripts
+      - run: npm exec -- playwright install chromium --only-shell
+      - run: npm test
+      - run: python3 -B tools/rehearse_release.py
+      - run: python3 -B tools/vectors_release.py prepare
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  claim:
+    needs: prepare
+    if: github.run_attempt == '1' && needs.prepare.outputs.ready == '1'
+    permissions:
+      pull-requests: read
+      issues: read
+      actions: read
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      marker: ${{ steps.gate.outputs.marker }}
+      tag: ${{ steps.gate.outputs.tag }}
+      draft: ${{ steps.gate.outputs.draft }}
+      revision: ${{ steps.gate.outputs.revision }}
+      draftproof: ${{ steps.gate.outputs.draftproof }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          cache: false
+      - run: python3 -B tools/vectors_release.py claim
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BINDING: ${{ needs.prepare.outputs.binding }}
+
+  # GitHub requires push access to see drafts. This sibling only performs
+  # GET requests, never receives OIDC and never submits packages.
+  witness:
+    needs: [prepare, claim]
+    if: >-
+      github.run_attempt == '1' && needs.prepare.outputs.ready == '1' &&
+      needs.claim.result == 'success' && needs.claim.outputs.marker != ''
+    permissions:
+      pull-requests: read
+      issues: read
+      actions: read
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          cache: false
+      - name: Wait for upload step
+        run: python3 -B tools/vectors_release.py synchronize
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Verify live draft
+        run: python3 -B tools/vectors_release.py witness
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BINDING: ${{ needs.prepare.outputs.binding }}
+          MARKER: ${{ needs.claim.outputs.marker }}
+          TAG_OBJECT: ${{ needs.claim.outputs.tag }}
+          DRAFT: ${{ needs.claim.outputs.draft }}
+          REVISION: ${{ needs.claim.outputs.revision }}
+          DRAFT_PROOF: ${{ needs.claim.outputs.draftproof }}
+
+  submit:
+    needs: [prepare, claim]
+    if: >-
+      github.run_attempt == '1' && needs.prepare.outputs.ready == '1' &&
+      needs.claim.result == 'success' && needs.claim.outputs.marker != ''
+    permissions:
+      pull-requests: read
+      issues: read
+      actions: read
       contents: read
       id-token: write
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          cache: false
+      - run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk fonts-noto-core
+      - name: Rebuild pinned bytes without job credentials
+        run: |
+          env -i PATH="$PATH" HOME="$HOME" npm ci --ignore-scripts
+          env -i PATH="$PATH" HOME="$HOME" python3 -B tools/vectors_release.py rebuild
+      - name: Await fresh draft witness and publish once
+        run: python3 -B tools/vectors_release.py submit
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BINDING: ${{ needs.prepare.outputs.binding }}
+          MARKER: ${{ needs.claim.outputs.marker }}
+          TAG_OBJECT: ${{ needs.claim.outputs.tag }}
+          DRAFT: ${{ needs.claim.outputs.draft }}
+          REVISION: ${{ needs.claim.outputs.revision }}
+          DRAFT_PROOF: ${{ needs.claim.outputs.draftproof }}
+
+  verify:
+    needs: [prepare, claim, witness, submit]
+    if: github.run_attempt == '1' && needs.witness.result == 'success' && needs.submit.result == 'success'
+    permissions:
+      pull-requests: read
+      issues: read
+      actions: read
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    outputs:
+      verified: ${{ steps.gate.outputs.verified }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          cache: false
+      - run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk fonts-noto-core
+      - run: npm ci --ignore-scripts
+      - run: npm exec -- playwright install chromium --only-shell
+      - run: python3 -B tools/vectors_release.py verify
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BINDING: ${{ needs.prepare.outputs.binding }}
+          MARKER: ${{ needs.claim.outputs.marker }}
+          TAG_OBJECT: ${{ needs.claim.outputs.tag }}
+          DRAFT: ${{ needs.claim.outputs.draft }}
+          REVISION: ${{ needs.claim.outputs.revision }}
+          DRAFT_PROOF: ${{ needs.claim.outputs.draftproof }}
+
+  finalize:
+    needs: [prepare, claim, witness, submit, verify]
+    if: github.run_attempt == '1' && needs.verify.result == 'success' && needs.verify.outputs.verified != ''
+    permissions:
+      pull-requests: read
+      issues: read
+      actions: read
+      contents: write
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - run: exit 1
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          cache: false
+      - run: python3 -B tools/vectors_release.py finalize
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BINDING: ${{ needs.prepare.outputs.binding }}
+          MARKER: ${{ needs.claim.outputs.marker }}
+          TAG_OBJECT: ${{ needs.claim.outputs.tag }}
+          DRAFT: ${{ needs.claim.outputs.draft }}
+          REVISION: ${{ needs.claim.outputs.revision }}
+          DRAFT_PROOF: ${{ needs.claim.outputs.draftproof }}
+          VERIFIED: ${{ needs.verify.outputs.verified }}
