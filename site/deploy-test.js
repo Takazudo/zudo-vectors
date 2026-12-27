@@ -247,8 +247,15 @@ assert.throws(() =>
 
 const script = "/workers/scripts/zudo-vectors";
 const service = "/workers/services/zudo-vectors/environments/production";
+const latest = script + "/deployments?page=1&per_page=1";
+const servicePath = "/workers/services/zudo-vectors";
+const workerPath = "/workers/workers/zudo-vectors";
 const state = {
-  "/workers/workers/zudo-vectors": {
+  [servicePath]: {
+    default_environment: { environment: "production", script: { tags: [] } },
+  },
+  [workerPath]: {
+    tags: [],
     id: pins.VECTORS_SITE_WORKER_ID,
     name: worker.name,
     subdomain: flags,
@@ -260,7 +267,7 @@ const state = {
   [service + "/routes?show_zonename=true"]: [],
   [service + "/bindings"]: [],
   [script + "/schedules"]: { schedules: [] },
-  [script + "/deployments"]: { deployments: [prior] },
+  [latest]: { deployments: [prior] },
   [script + "/versions/" + newId]: { id: newId },
 };
 for (const key of Object.keys(state).filter((k) => !k.includes("/versions/"))) {
@@ -281,9 +288,7 @@ for (const fault of ["stale", "canceled", "changed", "tamper", "none"]) {
           : run
         : { object: { sha: fault === "stale" ? previous : head } },
     get: async (path) =>
-      path === script + "/deployments"
-        ? { deployments: [active] }
-        : state[path],
+      path === latest ? { deployments: [active] } : state[path],
     verify: () => {
       checked++;
       if (fault === "tamper") throw Error("asset mismatch");
@@ -312,5 +317,165 @@ for (const fault of ["stale", "canceled", "changed", "tamper", "none"]) {
       ["changed", "canceled"].includes(fault) ? ["upload"] : [],
     );
   }
+}
+function historyPage(total, active) {
+  return {
+    success: true,
+    result: { deployments: [active] },
+    result_info: {
+      page: 1,
+      per_page: 1,
+      count: 1,
+      total_count: total,
+      total_pages: total,
+    },
+  };
+}
+for (const total of [10, 11]) {
+  const writes = [];
+  let active = prior;
+  const reads = [];
+  const confirmed = await promote({
+    pins,
+    github: async (path) =>
+      path.startsWith("/actions/") ? run : { object: { sha: head } },
+    get: async (path) => {
+      if (path !== latest) return state[path];
+      const count = total + Number(active === next);
+      reads.push(count);
+      return result(historyPage(count, active), path);
+    },
+    verify: () => {},
+    upload: () => {
+      writes.push("upload");
+      return newId;
+    },
+    activate: async (body) => {
+      assert.deepEqual(body.versions, next.versions);
+      writes.push("activate");
+      active = next;
+      return next;
+    },
+  });
+  assert.deepEqual(reads, [total, total, total + 1]);
+  assert.deepEqual(writes, ["upload", "activate"]);
+  assert.equal(
+    activationDigest(confirmed, pins, head),
+    activationDigest(next, pins, head),
+  );
+}
+const first = historyPage(11, prior);
+for (const change of [
+  { page: 2 },
+  { per_page: 10 },
+  { count: 0 },
+  { total_count: 0 },
+  { total_pages: -1 },
+])
+  assert.throws(() =>
+    result(
+      { ...first, result_info: { ...first.result_info, ...change } },
+      latest,
+    ),
+  );
+for (const deployments of [
+  [],
+  [next, prior],
+  null,
+  [{ ...next, versions: [] }],
+]) {
+  assert.throws(() => result({ ...first, result: { deployments } }, latest));
+}
+for (const path of [
+  script + "/deployments",
+  service + "/routes?show_zonename=true",
+  service + "/bindings",
+  "/workers/domains?service=zudo-vectors",
+  "/zones/" + domain.zone_id + "/workers/routes",
+]) {
+  assert.throws(
+    () => result({ ...first, result: [] }, path),
+    /incomplete Cloudflare list/,
+  );
+}
+
+function tagState(workerTags, serviceTags) {
+  return {
+    ...state,
+    [workerPath]: { ...state[workerPath], tags: workerTags },
+    [servicePath]: {
+      default_environment: {
+        environment: "production",
+        script: { tags: serviceTags },
+      },
+    },
+  };
+}
+const ordinary = tagState(["docs", "static"], ["static", "docs"]);
+assert.equal(await inspect(pins, async (path) => ordinary[path]), prior);
+for (const incompatible of [
+  undefined,
+  null,
+  "docs",
+  [null],
+  ["cf:service=zudo-vectors"],
+  ["docs", "cf:environment=production"],
+]) {
+  for (const target of [
+    tagState(incompatible, incompatible),
+    tagState([], incompatible),
+    tagState(incompatible, []),
+  ]) {
+    const writes = [];
+    await assert.rejects(
+      promote({
+        pins,
+        github: async (path) =>
+          path.startsWith("/actions/") ? run : { object: { sha: head } },
+        get: async (path) => target[path],
+        verify: () => {},
+        upload: () => writes.push("upload"),
+        activate: () => writes.push("activate"),
+      }),
+      /Worker tags/,
+    );
+    assert.deepEqual(writes, []);
+  }
+}
+await assert.rejects(
+  inspect(pins, async (path) => tagState([], ["unconfirmed"])[path]),
+  /inconsistent Worker tags/,
+);
+// A grouping conflict appearing after upload must block activation. A stale
+// post-activation read must never be reported as a successful activation.
+for (const fault of ["late tags", "stale readback"]) {
+  const writes = [];
+  await assert.rejects(
+    promote({
+      pins,
+      github: async (path) =>
+        path.startsWith("/actions/") ? run : { object: { sha: head } },
+      get: async (path) => {
+        if (path === servicePath && writes.length && fault === "late tags")
+          return tagState([], ["cf:environment=production"])[path];
+        if (path === latest) return result(historyPage(11, prior), path);
+        return state[path];
+      },
+      verify: () => {},
+      upload: () => {
+        writes.push("upload");
+        return newId;
+      },
+      activate: async () => {
+        writes.push("activate");
+        return next;
+      },
+    }),
+    fault === "late tags" ? /Worker tags/ : /activation mismatch/,
+  );
+  assert.deepEqual(
+    writes,
+    fault === "late tags" ? ["upload"] : ["upload", "activate"],
+  );
 }
 console.log("Main deployment guard checks passed");

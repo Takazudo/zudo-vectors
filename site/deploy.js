@@ -172,13 +172,41 @@ export function activeVersion(deployment) {
 }
 
 const script = "/workers/scripts/" + worker.name;
+// Cloudflare documents the first deployment as the one serving traffic.
+const latest = script + "/deployments?page=1&per_page=1";
+
+// cf 1.1.0 reads service tags and can PATCH script-settings when the
+// standalone build would strip a dashboard grouping. Require both views.
+function compatibleTags(tags) {
+  assert(
+    Array.isArray(tags) &&
+      tags.every(
+        (tag) =>
+          typeof tag === "string" && !/^cf:(service|environment)=/.test(tag),
+      ),
+    "unknown or conflicting Worker tags",
+  );
+  return [...tags].sort();
+}
+
 export async function inspect(pins, get) {
-  const service =
-    "/workers/services/" + worker.name + "/environments/production";
+  const servicePath = "/workers/services/" + worker.name;
+  const service = servicePath + "/environments/production";
   const info = await get("/workers/workers/" + worker.name);
   assert(
     info.name === worker.name && info.id === pins.VECTORS_SITE_WORKER_ID,
     "unexpected Worker identity",
+  );
+  const current = (await get(servicePath)).default_environment;
+  assert.equal(
+    current?.environment,
+    "production",
+    "unexpected default environment",
+  );
+  assert.deepEqual(
+    compatibleTags(info.tags),
+    compatibleTags(current.script?.tags),
+    "inconsistent Worker tags",
   );
   const domains = await get("/workers/domains?service=" + worker.name);
   assertTarget(domains, info.subdomain, pins);
@@ -199,7 +227,7 @@ export async function inspect(pins, get) {
     [],
     "unexpected schedules",
   );
-  const active = (await get(script + "/deployments")).deployments[0];
+  const active = (await get(latest)).deployments[0];
   activeVersion(active);
   return active;
 }
@@ -320,12 +348,29 @@ async function request(url, token, payload) {
   assert(response.ok, "API request failed");
   return response.json();
 }
-export function result(envelope) {
+export function result(envelope, path) {
   assert(
     envelope.success === true && envelope.result != null,
     "Cloudflare request failed",
   );
   const page = envelope.result_info;
+  if (path === latest) {
+    // Only this GET requests a partial list. No older record can be active.
+    const rows = envelope.result.deployments;
+    assert(
+      page?.page === 1 &&
+        page.per_page === 1 &&
+        (page.count === undefined || page.count === 1) &&
+        [page.total_count, page.total_pages].every(
+          (n) => n === undefined || (Number.isSafeInteger(n) && n > 0),
+        ) &&
+        Array.isArray(rows) &&
+        rows.length === 1,
+      "expected first page with exactly one active deployment",
+    );
+    activeVersion(rows[0]);
+    return envelope.result;
+  }
   if (page)
     assert(
       !(
@@ -513,6 +558,7 @@ async function main() {
           pins.CLOUDFLARE_API_TOKEN,
           data,
         ),
+        path,
       );
     };
     const active = await promote({
