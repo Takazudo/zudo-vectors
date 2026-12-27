@@ -71,6 +71,30 @@ export function project(r, fixture = false) {
   };
 }
 
+// Package JSON writes -0 as 0. Compare the two JSON trees without changing
+// either input to geometry resolution or serializing away other differences.
+export function assertCellMatch(packaged, staged, path = "cell") {
+  if (packaged === staged) return; // Includes both signs of numeric zero.
+  if (
+    packaged === null ||
+    staged === null ||
+    typeof packaged !== "object" ||
+    typeof staged !== "object"
+  ) {
+    assert.equal(packaged, staged, path);
+    return;
+  }
+  assert.equal(
+    Object.getPrototypeOf(packaged),
+    Object.getPrototypeOf(staged),
+    path,
+  );
+  const keys = Reflect.ownKeys(staged);
+  assert.deepEqual(Reflect.ownKeys(packaged), keys, path);
+  for (const key of keys)
+    assertCellMatch(packaged[key], staged[key], path + "." + String(key));
+}
+
 export async function catalog(fixture) {
   if (!fixture) requireAdmission();
   const result = {};
@@ -147,7 +171,7 @@ export async function catalog(fixture) {
         assert.equal(leaf.id, subject.id);
         assert.equal(leaf.family, family);
         assert.deepEqual(leaf.subject, subject);
-        assert.deepEqual(leaf.cell, cell);
+        assertCellMatch(leaf.cell, cell, subject.id + "/" + family);
         const expected = resolve(subject, cell);
         const drawing = geometry(leaf);
         assert.deepEqual(drawing, expected);
