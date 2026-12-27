@@ -271,7 +271,7 @@ function sampleWorker(n) {
   };
 }
 
-async function simulate(fault, size = 165) {
+async function simulate(fault, size = 165, omitPages = () => false) {
   const pages = Math.ceil(size / 100);
   const reads = [];
   const writes = [];
@@ -420,12 +420,13 @@ async function simulate(fault, size = 165) {
           total_count: size,
           total_pages: pages,
         };
+        if (omitPages(reads.length)) delete info.total_pages;
         if (fault === "exists") rows[0] = worker;
         if (fault === "malformed worker") delete rows[0].id;
         if (fault === "partial") info.total_count = 1;
         if (fault === "worker count") info.count = 1;
         if (fault === "worker cursor") info.cursor = "more";
-        if (fault === "worker missing") delete info.total_pages;
+        if (fault === "worker missing") delete info.page;
         if (fault === "worker size") info.per_page = 10;
         if (reads.length === fault?.readNumber) fault.change(info, rows);
         return rows;
@@ -439,12 +440,14 @@ async function simulate(fault, size = 165) {
           writes.includes(activate) || fault === "version" ? [version] : [];
         info = page(2, versions.length);
         if (fault === "version count") info.count = 1;
+        if (fault === "version page total") delete info.total_pages;
         if (fault === "version missing") delete info.per_page;
         return versions;
       }
       if (path.endsWith("/deployments?page=1&per_page=1")) {
         info = page(1, 1);
         if (fault === "history pages") info.total_pages = 2;
+        if (fault === "history page total") delete info.total_pages;
         if (fault === "history missing") delete info.count;
         return {
           deployments: [
@@ -474,6 +477,7 @@ async function simulate(fault, size = 165) {
       info = page(100, value.length);
       if (fault === "DNS count") info.count = 1;
       if (fault === "DNS cursor") info.cursors = { after: "more" };
+      if (fault === "DNS page total") delete info.total_pages;
       if (fault === "DNS missing") info = undefined;
       if (fault === "DNS late metadata" && writes.includes(plan)) info.page = 0;
     }
@@ -557,8 +561,18 @@ async function simulate(fault, size = 165) {
   }
   return writes;
 }
+const pageTotals = [() => false, () => true];
 for (const size of [0, 1, 100, 101, 165, 200, 201, 300])
-  assert.deepEqual(await simulate(undefined, size), expected);
+  for (const omit of pageTotals)
+    assert.deepEqual(await simulate(undefined, size, omit), expected);
+
+// All combinations across two passes of 100 + 65 rows. A reported total
+// must agree even if a preceding page or pass omitted it.
+for (let mask = 1; mask < 15; mask++)
+  assert.deepEqual(
+    await simulate(undefined, 165, (read) => Boolean(mask & (1 << (read - 1)))),
+    expected,
+  );
 
 // Mutate later pages and the confirmation pass. No failed inventory may
 // reach the first write, even if its totals look plausible.
@@ -601,6 +615,17 @@ for (const [readNumber, reason, change, size] of [
     },
   ],
   [2, metadata, (p) => delete p.total_count],
+  [2, metadata, (p) => delete p.count],
+  [2, metadata, (p) => delete p.per_page],
+  [2, metadata, (p) => delete p.page],
+  [3, /invalid or excessive/, (p) => (p.total_count = 165.5)],
+  [3, /invalid or excessive/, (p) => (p.total_count = "165")],
+  [3, /invalid or excessive/, (p) => (p.total_count = -1)],
+  [3, /invalid or excessive/, (p) => (p.total_count = null)],
+  [4, inconsistent, (p) => (p.total_pages = null)],
+  [4, inconsistent, (p) => (p.total_pages = "2")],
+  [4, inconsistent, (p) => (p.total_pages = 2.5)],
+  [4, inconsistent, (p) => (p.total_pages = 3)],
   [2, metadata, (p) => (p.cursors = { after: "next" })],
   [2, duplicate, (_, rows) => (rows[0].id = sampleWorker(1).id)],
   [
@@ -619,7 +644,11 @@ for (const [readNumber, reason, change, size] of [
   [4, changed, (_, rows) => (rows[0].name = "renamed")],
   [4, changed, (_, rows) => rows.reverse()],
 ])
-  assert.deepEqual(await simulate({ readNumber, reason, change }, size), []);
+  for (const omit of pageTotals)
+    assert.deepEqual(
+      await simulate({ readNumber, reason, change }, size, omit),
+      [],
+    );
 
 for (const [count, faults] of [
   [
@@ -640,6 +669,7 @@ for (const [count, faults] of [
       "DNS count",
       "DNS cursor",
       "DNS missing",
+      "DNS page total",
       "routes page",
       "domains count",
     ],
@@ -653,6 +683,7 @@ for (const [count, faults] of [
       "version",
       "version count",
       "version missing",
+      "version page total",
     ],
   ],
   [2, ["unrequested", "empty", "missing"]],
@@ -668,6 +699,7 @@ for (const [count, faults] of [
       "schedule cursor",
       "history pages",
       "history missing",
+      "history page total",
     ],
   ],
   [

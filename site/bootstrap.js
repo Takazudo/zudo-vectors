@@ -258,24 +258,31 @@ async function inventoryPass(workerPage, account) {
   let total, pages;
   for (let index = 1; index <= maxPages; index++) {
     const { result: rows, result_info: info } = await workerPage(index);
-    checkMetadata(rows, info);
+    checkMetadata(rows, info, { workerInventory: true });
+    assert(info.per_page === pageSize, "inconsistent Worker page");
     if (index === 1) {
       total = info.total_count;
-      pages = info.total_pages;
       assert(
         Number.isSafeInteger(total) &&
           total >= 0 &&
-          total <= pageSize * maxPages &&
-          (pages === Math.ceil(total / pageSize) ||
-            (total === 0 && pages === 1)),
+          total <= pageSize * maxPages,
         "invalid or excessive Worker inventory",
       );
+      // List Workers may omit total_pages. Never let a returned page count
+      // extend or shorten the scan. Empty lists can report zero or one.
+      pages = Math.ceil(total / info.per_page);
+      if (total === 0 && info.total_pages === 1) pages = 1;
     }
+    if (Object.hasOwn(info, "total_pages"))
+      assert(
+        info.total_pages === pages,
+        index === 1
+          ? "invalid or excessive Worker inventory"
+          : "inconsistent Worker page",
+      );
     assert(
       info.page === index &&
-        info.per_page === pageSize &&
         info.total_count === total &&
-        info.total_pages === pages &&
         info.count === rows.length &&
         rows.length === Math.min(pageSize, total - entries.length),
       "inconsistent Worker page",
@@ -491,7 +498,7 @@ export async function bootstrap({
   return activationDigest(active, pins, env.GITHUB_SHA);
 }
 
-function checkMetadata(rows, page) {
+function checkMetadata(rows, page, { workerInventory = false } = {}) {
   assert(
     Array.isArray(rows) &&
       page &&
@@ -499,9 +506,12 @@ function checkMetadata(rows, page) {
       !Array.isArray(page),
     "missing list metadata",
   );
+  const keys = ["count", "page", "per_page", "total_count"];
+  if (!workerInventory || Object.hasOwn(page, "total_pages"))
+    keys.push("total_pages");
   assert.deepEqual(
     Object.keys(page).sort(),
-    ["count", "page", "per_page", "total_count", "total_pages"],
+    keys,
     "incomplete or unknown list metadata",
   );
 }

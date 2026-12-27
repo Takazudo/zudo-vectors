@@ -1,6 +1,28 @@
-# Canonical site deployment
+# Hosting and deployment
 
-The site starts on HOLD. This procedure supersedes the rehearsal-only site paragraph in the root release notes. Package publication remains on HOLD.
+The only public target is `https://zudo-vectors.zudolab.dev` on the dedicated
+`zudo-vectors` static assets Worker. [Pull requests](../.github/workflows/site.yml)
+verify the site and dry-run deployment without provider credentials. Use the
+[site commands](README.md) for local previews. [npm releases](../RELEASE.md)
+have a separate manifest and OIDC workflow. They do not provision the site.
+
+## One-time production setup
+
+Check for competing Pages projects, redirects and Git integrations. Keep HTML
+rewriting and analytics injection off this hostname so the served bytes match
+the receipt.
+
+- **No Worker or domain yet.** Keep automatic deployment on HOLD. Follow
+  [First site only](#first-site-only) once, then use the verified live IDs
+  for the operator preflight. Do not also create a Worker or attach a domain
+  by hand. Stop if only part of the target exists.
+- **Existing, verified site.** Skip bootstrap. Complete the operator preflight
+  before enabling [Canonical site](../.github/workflows/main-deploy.yml).
+
+After opt-in, ordinary pushes to `main` build, verify and deploy automatically
+through `site-production`. Leave the initial deployment ID pinned. Subsequent
+pushes verify the previous activation proof without another bootstrap, manual
+upload or npm release.
 
 ## Operator preflight
 
@@ -89,13 +111,16 @@ Worker IDs and names. For example, 165 Workers require pages of 100 and 65
 in each pass. Pages applications do not count toward the Worker inventory.
 
 The bootstrap accepts at most three pages per pass (300 Workers). Require
-`page`, `per_page`, `count`, `total_count` and `total_pages` on every page,
-even where the API marks metadata optional. Require exact counts, stable
-totals, unique immutable IDs and case-insensitively unique names. Stop before
-creation on any target collision, missing identity, inconsistent pagination,
-cursor, inventory change or exceeded limit. Never infer absence from a partial
-list. Two reads cannot lock the account. Keep exclusive access and the
-create-only request in place.
+`page`, `per_page`, `count` and `total_count` on every page. Only List Workers
+may omit `total_pages` from pagination metadata. Compute the page count as
+`ceil(total_count / per_page)` after verifying an integer total from 0 to 300
+and a page size of 100. Any reported `total_pages` must agree. For an empty
+inventory, read page one and accept zero or one reported page. Require exact
+row counts, stable totals, unique immutable IDs and case-insensitively unique
+names. Stop before creation on any target collision, missing identity,
+inconsistent pagination, cursor, inventory change or exceeded limit. Never
+infer absence from a partial list. Two reads cannot lock the account. Keep
+exclusive access and the create-only request in place.
 
 Version, deployment and DNS lists must provide complete first-page
 metadata. The requested page size, returned count, total count and total pages
