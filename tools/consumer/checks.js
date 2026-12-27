@@ -34,7 +34,18 @@ const paths = [
   "./lettering",
   "./lettering-worker.js",
 ];
-assert(manifest.private && manifest.sideEffects === false);
+assert.equal(manifest.sideEffects, false);
+const publicVersion = process.env.VECTORS_PUBLIC_VERSION;
+if (publicVersion) {
+  assert.equal(input.fixture, false);
+  assert.equal(manifest.version, publicVersion);
+  assert(!("private" in manifest));
+  assert.deepEqual(manifest.publishConfig, { access: "public" });
+  assert.deepEqual(manifest.repository, {
+    type: "git",
+    url: "git+https://github.com/Takazudo/zudo-vectors.git",
+  });
+} else assert.equal(manifest.private, true);
 for (const family of families) {
   assert(isFamily(family));
   const root = "./styles/" + family;
