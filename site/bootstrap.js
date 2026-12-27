@@ -1,0 +1,538 @@
+// First creation only. The ordinary main workflow never enters this module.
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { appendFileSync, readFileSync } from "node:fs";
+import { extname } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
+import { folder, hash, origin } from "./admission.js";
+import {
+  activationDigest,
+  activeVersion,
+  assertRevision,
+  assertRun,
+  assertZone,
+  inspect,
+  result,
+} from "./deploy.js";
+import {
+  assertCompressed,
+  verifyReceipt,
+  waitForReadback,
+} from "./readback.js";
+
+const repo = "Takazudo/zudo-vectors",
+  repoId = 1512335506;
+const workflow = ".github/workflows/bootstrap-site.yml";
+const name = "zudo-vectors",
+  host = "zudo-vectors.zudolab.dev",
+  zone = "zudolab.dev";
+const scripts = "/workers/scripts/" + name,
+  workers = "/workers/workers";
+const domains = "/workers/domains?",
+  latest = scripts + "/deployments?page=1&per_page=1";
+const flags = { enabled: false, previews_enabled: false };
+const assetConfig = {
+  html_handling: "force-trailing-slash",
+  not_found_handling: "404-page",
+};
+
+const id32 = /^(?!0{32}$)[0-9a-f]{32}$/;
+const sha256 = /^[0-9a-f]{64}$/;
+const mainRef = "refs/heads/main";
+
+export function authorize(env, event, head) {
+  assert(
+    env.GITHUB_ACTIONS === "true" &&
+      env.GITHUB_EVENT_NAME === "workflow_dispatch" &&
+      env.GITHUB_REPOSITORY === repo &&
+      env.GITHUB_REPOSITORY_ID === String(repoId) &&
+      env.GITHUB_REF === mainRef &&
+      env.GITHUB_WORKFLOW_REF === repo + "/" + workflow + "@" + mainRef &&
+      env.GITHUB_WORKFLOW_SHA === head &&
+      env.GITHUB_RUN_ATTEMPT === "1" &&
+      event.repository.id === repoId &&
+      event.repository.full_name === repo &&
+      ["main", mainRef].includes(event.ref) &&
+      event.inputs.confirm === "CREATE " + host &&
+      env.VECTORS_SITE_AUTODEPLOY === "" &&
+      env.GH_TOKEN?.trim(),
+  );
+  assertRevision(env.GITHUB_SHA, head, event.inputs.sha);
+  assert(sha256.test(event.inputs.receipt));
+  // The operator pins this run in a main-only environment while approval is pending.
+  assert(
+    /^[1-9]\d*$/.test(env.GITHUB_RUN_ID) &&
+      env.GITHUB_RUN_ID === env.VECTORS_BOOTSTRAP_RUN_ID &&
+      env.VECTORS_BOOTSTRAP_SHA === head &&
+      env.VECTORS_RECEIPT_SHA256 === event.inputs.receipt &&
+      /^[1-9]\d*$/.test(env.GITHUB_ACTOR_ID) &&
+      String(event.sender.id) === env.GITHUB_ACTOR_ID &&
+      id32.test(env.CLOUDFLARE_ACCOUNT_ID) &&
+      id32.test(env.VECTORS_ZONE_ID) &&
+      env.CLOUDFLARE_ACCOUNT_ID !== env.VECTORS_ZONE_ID &&
+      env.CLOUDFLARE_API_TOKEN?.trim(),
+  );
+}
+
+export async function checkRuns(env, github) {
+  const sha = env.GITHUB_SHA;
+  const own = await github("/actions/runs/" + env.GITHUB_RUN_ID);
+  assert(
+    String(own.id) === env.GITHUB_RUN_ID &&
+      own.run_attempt === 1 &&
+      own.path === workflow &&
+      own.event === "workflow_dispatch" &&
+      own.head_sha === sha &&
+      own.head_branch === "main" &&
+      own.repository.id === repoId &&
+      own.head_repository.id === repoId &&
+      String(own.actor.id) === env.GITHUB_ACTOR_ID &&
+      String(own.triggering_actor.id) === env.GITHUB_ACTOR_ID &&
+      own.status === "in_progress" &&
+      own.conclusion === null,
+  );
+  for (const [id, title] of [
+    [469846376, "vector-contract"],
+    [469970700, "Verify canonical gallery"],
+  ]) {
+    const list = await github(
+      "/actions/workflows/" +
+        id +
+        "/runs?event=push&branch=main&head_sha=" +
+        sha,
+    );
+    assert(list.total_count === 1 && list.workflow_runs.length === 1);
+    const [run] = list.workflow_runs;
+    assert(
+      Number.isSafeInteger(run.id) && run.id > 0 && run.workflow_id === id,
+    );
+    if (id === 469970700) assertRun(run, sha, false);
+    else
+      assert(
+        run.path === ".github/workflows/contract.yml" &&
+          run.head_sha === sha &&
+          run.head_branch === "main" &&
+          run.event === "push" &&
+          run.run_attempt === 1 &&
+          run.repository.id === repoId &&
+          run.head_repository.id === repoId &&
+          run.status === "completed" &&
+          run.conclusion === "success",
+      );
+    const { jobs, total_count } = await github(
+      "/actions/runs/" + run.id + "/jobs",
+    );
+    assert(
+      total_count === jobs.length &&
+        jobs.every(
+          (j) =>
+            j.head_sha === sha &&
+            j.run_attempt === 1 &&
+            j.status === "completed",
+        ),
+    );
+    const job = jobs.find((j) => j.name === title);
+    assert(job?.conclusion === "success");
+    if (id === 469970700) {
+      assert(
+        jobs.length === 3 &&
+          jobs
+            .filter((j) => j !== job)
+            .every((j) => j.conclusion === "skipped"),
+      );
+      assert(
+        job.steps.some(
+          (s) =>
+            s.name === "Keep production on HOLD" && s.conclusion === "success",
+        ),
+      );
+    } else assert(jobs.length === 1);
+  }
+  assertRevision(
+    sha,
+    own.head_sha,
+    (await github("/git/ref/heads/main")).object.sha,
+  );
+}
+
+const mime = {
+  html: "text/html",
+  js: "text/javascript",
+  css: "text/css",
+  json: "application/json",
+  svg: "image/svg+xml",
+  jpg: "image/jpeg",
+  woff2: "font/woff2",
+  txt: "text/plain",
+};
+// Direct Uploads uses a 32-hex content key. Keep full receipt verification separate.
+export function assets(receipt, read) {
+  const manifest = {},
+    files = new Map();
+  let headers;
+  assert.equal(receipt.origin, origin);
+  assert.equal(Object.keys(receipt.files).length, 259);
+  for (const [path, record] of Object.entries(receipt.files)) {
+    const bytes = read(path);
+    assert(
+      bytes.length > 0 &&
+        bytes.length === record.bytes &&
+        hash(bytes) === record.sha256,
+    );
+    const content = bytes.toString("base64");
+    if (path === "_headers") {
+      headers = content;
+      continue;
+    }
+    const ext = extname(path).slice(1);
+    assert(Object.hasOwn(mime, ext));
+    const key = hash(content + ext).slice(0, 32);
+    const item = { content, type: mime[ext] };
+    if (files.has(key)) assert.deepEqual(files.get(key), item);
+    files.set(key, item);
+    manifest["/" + path] = { hash: key, size: bytes.length };
+  }
+  assert(
+    headers &&
+      manifest["/index.html"] &&
+      manifest["/ja/index.html"] &&
+      Object.keys(manifest).length === 258,
+  );
+  return { manifest, files, headers };
+}
+
+async function upload({ manifest, files }, write) {
+  const session = await write("POST", scripts + "/assets-upload-session", {
+    manifest,
+  });
+  const { jwt, buckets } = session;
+  assert(typeof jwt === "string" && jwt && Array.isArray(buckets));
+  const requested = buckets.flat();
+  assert(
+    requested.length === files.size &&
+      requested.length === new Set(requested).size &&
+      requested.every((key) => files.has(key)) &&
+      buckets.every((bucket) => Array.isArray(bucket) && bucket.length),
+  );
+  let completion;
+  for (const [index, bucket] of buckets.entries()) {
+    const form = new FormData();
+    for (const key of bucket) {
+      const { content, type } = files.get(key);
+      form.append(key, new Blob([content], { type }), key);
+    }
+    const final = index === buckets.length - 1;
+    const data = await write(
+      "POST",
+      "/workers/assets/upload?base64=true",
+      form,
+      jwt,
+      final ? 201 : 202,
+    );
+    if (!final) assert.deepEqual(data, {});
+    else {
+      assert(typeof data.jwt === "string" && data.jwt);
+      completion = data.jwt;
+    }
+  }
+  return completion;
+}
+
+function isolated(worker, id) {
+  assert(id32.test(id) && worker.id === id && worker.name === name);
+  assert.equal(worker.subdomain.enabled, false);
+  assert.equal(worker.subdomain.previews_enabled, false);
+  assert.deepEqual(worker.tags, []);
+  assert.deepEqual(worker.tail_consumers, []);
+}
+
+export async function bootstrap({ env, get, write, verify, proofReadback }) {
+  const zoneId = env.VECTORS_ZONE_ID,
+    zonePath = "/zones/" + zoneId;
+  const originSpec = {
+    hostname: host,
+    zone_id: zoneId,
+    enabled: true,
+    previews_enabled: false,
+  };
+  const byName = domains + "service=" + name,
+    byHost = domains + "hostname=" + host;
+  async function clear() {
+    const info = await get(zonePath);
+    assert(
+      info.id === zoneId &&
+        info.name === zone &&
+        info.status === "active" &&
+        info.account.id === env.CLOUDFLARE_ACCOUNT_ID,
+    );
+    assertZone(await get(zonePath + "/workers/routes"));
+    for (const dns of [host, "*." + zone])
+      assert.deepEqual(
+        await get(zonePath + "/dns_records?name=" + encodeURIComponent(dns)),
+        [],
+      );
+    for (const query of [byName, byHost])
+      assert.deepEqual(await get(query), []);
+  }
+  const pkg = verify();
+  await clear();
+  // No undocumented interpretation of a generic HTTP 404 as absence.
+  const all = await get(workers + "?page=1&per_page=100");
+  assert(
+    Array.isArray(all) &&
+      all.every(
+        (w) => typeof w.name === "string" && w.name.toLowerCase() !== name,
+      ),
+  );
+  const worker = await write("POST", workers, {
+    name,
+    subdomain: flags,
+    tags: [],
+    tail_consumers: [],
+  });
+  isolated(worker, worker.id);
+  const resource = workers + "/" + worker.id;
+  async function empty() {
+    isolated(await get(workers + "/" + name), worker.id);
+    assert.deepEqual(await get(resource + "/versions?page=1&per_page=2"), []);
+  }
+  await empty();
+  const jwt = await upload(pkg, write);
+  await clear();
+  await empty();
+  const version = await write("POST", resource + "/versions?deploy=true", {
+    compatibility_date: "2026-12-17",
+    bindings: [],
+    assets: { jwt, config: assetConfig },
+    modules: [
+      {
+        name: "_headers",
+        content_type: "text/plain",
+        content_base64: pkg.headers,
+      },
+    ],
+    annotations: {
+      "workers/message": "zudo-vectors bootstrap " + env.GITHUB_SHA,
+    },
+  });
+  assert.equal(version.number, 1);
+  assert.deepEqual(version.urls, []);
+  assert.deepEqual(version.bindings, []);
+  assert(
+    !version.main_module &&
+      version.assets?.config?.html_handling === assetConfig.html_handling &&
+      version.assets.config.not_found_handling ===
+        assetConfig.not_found_handling,
+  );
+  const [active] = (await get(latest)).deployments;
+  assert(activeVersion(active) === version.id && active.id !== version.id);
+  const service = "/workers/services/" + name + "/environments/production";
+  async function privateWorker() {
+    isolated(await get(workers + "/" + name), worker.id);
+    const versions = await get(resource + "/versions?page=1&per_page=2");
+    assert(versions.length === 1 && versions[0].id === version.id);
+    const environment = (await get("/workers/services/" + name))
+      .default_environment;
+    assert.equal(environment.environment, "production");
+    assert.deepEqual(environment.script.tags, []);
+    const subdomain = await get(scripts + "/subdomain");
+    assert(subdomain.enabled === false && subdomain.previews_enabled === false);
+    assert.deepEqual(await get(service + "/routes?show_zonename=true"), []);
+    assert.deepEqual(await get(service + "/bindings"), []);
+    assert.deepEqual((await get(scripts + "/schedules")).schedules, []);
+    const [current] = (await get(latest)).deployments;
+    assert(current.id === active.id && activeVersion(current) === version.id);
+  }
+  await privateWorker();
+  // cf 1.1.0's unattended domain command enables both conflict overrides.
+  // Use its changeset protocol, reject unknowns, and never request replacement.
+  const changes = await write(
+    "POST",
+    scripts + "/domains/changeset?replace_state=true",
+    [originSpec],
+  );
+  for (const key of ["removed", "updated", "conflicting"])
+    assert.deepEqual(changes[key], []);
+  assert(Array.isArray(changes.added) && changes.added.length === 1);
+  const [add] = changes.added;
+  assert(
+    add.hostname === host &&
+      add.zone_id === zoneId &&
+      add.zone_name === zone &&
+      add.service === name &&
+      add.environment === "production" &&
+      add.enabled === true &&
+      add.previews_enabled === false,
+  );
+  await clear();
+  await privateWorker();
+  await write("PUT", scripts + "/domains/records", {
+    override_scope: false,
+    override_existing_origin: false,
+    override_existing_dns_record: false,
+    origins: [originSpec],
+  });
+  const [domain] = await get(byName);
+  assert(domain.zone_id === zoneId && id32.test(domain.id));
+  const pins = {
+    ...env,
+    VECTORS_SITE_WORKER_ID: worker.id,
+    VECTORS_SITE_DOMAIN_ID: domain.id,
+  };
+  async function confirmed() {
+    await privateWorker();
+    const actual = await inspect(pins, get);
+    assert(actual.id === active.id && activeVersion(actual) === version.id);
+  }
+  await confirmed();
+  await proofReadback();
+  await confirmed();
+  return activationDigest(active, pins, env.GITHUB_SHA);
+}
+
+// No automatic retry, redirect, provider output or token forwarding.
+export function transport(env, fresh, send = fetch) {
+  async function api(method, path, body, uploadToken, status) {
+    const files = path === "/workers/assets/upload?base64=true";
+    assert(
+      files === Boolean(uploadToken) && files === body instanceof FormData,
+    );
+    const prefix = path.startsWith("/zones/")
+      ? ""
+      : "/accounts/" + env.CLOUDFLARE_ACCOUNT_ID;
+    const response = await send(
+      "https://api.cloudflare.com/client/v4" + prefix + path,
+      {
+        method,
+        redirect: "error",
+        signal: AbortSignal.timeout(60000),
+        headers: {
+          Authorization: "Bearer " + (uploadToken || env.CLOUDFLARE_API_TOKEN),
+          ...(!body || files ? {} : { "Content-Type": "application/json" }),
+        },
+        body: files ? body : JSON.stringify(body),
+      },
+    );
+    assert(response.ok && (!status || response.status === status));
+    const envelope = await response.json();
+    assert(envelope.success === true && !envelope.errors?.length);
+    if (method === "PUT" && path === scripts + "/domains/records") return;
+    if (path === latest) assert.equal(envelope.result_info?.total_count, 1);
+    if (path.includes("?page=1&per_page=") && path !== latest) {
+      const page = envelope.result_info;
+      assert(
+        page?.page === 1 &&
+          Array.isArray(envelope.result) &&
+          page.total_count === envelope.result.length,
+      );
+    }
+    return result(envelope, path);
+  }
+  return {
+    get: (path) => api("GET", path),
+    write: async (...args) => {
+      await fresh();
+      return api(...args);
+    },
+  };
+}
+
+function git(...args) {
+  return execFileSync("git", args, {
+    encoding: "utf8",
+    timeout: 30000,
+    env: { PATH: process.env.PATH },
+  }).trim();
+}
+function checkedAssets(digest) {
+  const receipt = verifyReceipt(digest);
+  assert(
+    receipt.commit === git("rev-parse", "HEAD") &&
+      receipt.tree === git("rev-parse", "HEAD^{tree}"),
+  );
+  assert.equal(git("status", "--porcelain", "--untracked-files=all"), "");
+  return {
+    receipt,
+    pkg: assets(receipt, (path) => readFileSync(folder + "/assets/" + path)),
+  };
+}
+async function main() {
+  const env = process.env;
+  assert(process.argv.length === 3);
+  const digest = env.VECTORS_RECEIPT_SHA256;
+  if (process.argv[2] === "--verify") {
+    checkedAssets(digest);
+    console.log("Bootstrap inventory verified", digest);
+    return;
+  }
+  assert.equal(process.argv[2], "--create-once");
+  authorize(
+    env,
+    JSON.parse(readFileSync(env.GITHUB_EVENT_PATH)),
+    git("rev-parse", "HEAD"),
+  );
+  const { receipt, pkg } = checkedAssets(digest);
+  const github = async (path) => {
+    const response = await fetch(
+      "https://api.github.com/repos/" + repo + path,
+      {
+        redirect: "error",
+        signal: AbortSignal.timeout(15000),
+        headers: { Authorization: "Bearer " + env.GH_TOKEN },
+      },
+    );
+    assert(response.ok);
+    return response.json();
+  };
+  const fresh = () => checkRuns(env, github);
+  await fresh();
+  const proof = await bootstrap({
+    env,
+    ...transport(env, fresh),
+    verify: () => pkg,
+    proofReadback: async () => {
+      // Wait only for initial public DNS and certificate propagation. Never repeat a write.
+      for (let i = 0; ; i++) {
+        try {
+          const response = await fetch(origin + "/", {
+            redirect: "error",
+            signal: AbortSignal.timeout(10000),
+          });
+          await response.body?.cancel();
+          assert.equal(response.status, 200);
+          break;
+        } catch (e) {
+          if (
+            i >= 11 ||
+            ![
+              "ENOTFOUND",
+              "EAI_AGAIN",
+              "ERR_TLS_CERT_ALTNAME_INVALID",
+              "ECONNRESET",
+            ].includes(e.cause?.code)
+          )
+            throw e;
+          await delay(10000);
+        }
+      }
+      await waitForReadback(origin, receipt);
+      await assertCompressed(origin);
+    },
+  });
+  await fresh();
+  appendFileSync(
+    env.GITHUB_STEP_SUMMARY,
+    "Canonical HTTPS readback passed. Activation SHA-256 " + proof + "\n",
+  );
+}
+if (import.meta.main) {
+  try {
+    await main();
+  } catch (error) {
+    if (process.argv[2] === "--verify") throw error;
+    console.error(
+      "Bootstrap stopped. Inspect Worker, versions, deployments, domain, DNS and TLS privately. Do not retry.",
+    );
+    process.exitCode = 1;
+  }
+}

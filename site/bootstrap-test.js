@@ -1,0 +1,437 @@
+// No network. Exercise real request methods, response validation and handoff.
+import assert from "node:assert/strict";
+import {
+  assets,
+  authorize,
+  bootstrap,
+  checkRuns,
+  transport,
+} from "./bootstrap.js";
+import { activationDigest, assertPrior } from "./deploy.js";
+import { hash, origin } from "./admission.js";
+
+const sha = "a".repeat(40),
+  receipt = "b".repeat(64),
+  account = "1".repeat(32),
+  zone = "2".repeat(32);
+const host = "zudo-vectors.zudolab.dev",
+  name = "zudo-vectors",
+  repo = "Takazudo/zudo-vectors";
+const workflow = ".github/workflows/bootstrap-site.yml",
+  repository = { full_name: repo, id: 1512335506 };
+const env = {
+  GITHUB_ACTIONS: "true",
+  GITHUB_RUN_ATTEMPT: "1",
+  GITHUB_RUN_ID: "42",
+  GITHUB_ACTOR_ID: "7",
+  GITHUB_SHA: sha,
+  GITHUB_REF: "refs/heads/main",
+  GITHUB_WORKFLOW_SHA: sha,
+  GITHUB_WORKFLOW_REF: repo + "/" + workflow + "@refs/heads/main",
+  GITHUB_REPOSITORY: repo,
+  GITHUB_REPOSITORY_ID: String(repository.id),
+  GITHUB_EVENT_NAME: "workflow_dispatch",
+  VECTORS_SITE_AUTODEPLOY: "",
+  VECTORS_BOOTSTRAP_SHA: sha,
+  VECTORS_BOOTSTRAP_RUN_ID: "42",
+  VECTORS_RECEIPT_SHA256: receipt,
+  VECTORS_ZONE_ID: zone,
+  CLOUDFLARE_ACCOUNT_ID: account,
+  CLOUDFLARE_API_TOKEN: "worker-mock",
+  GH_TOKEN: "github-mock",
+};
+const event = {
+  repository,
+  ref: "main",
+  sender: { id: 7 },
+  inputs: { sha, receipt, confirm: "CREATE " + host },
+};
+authorize(env, event, sha);
+for (const key of Object.keys(env))
+  assert.throws(() => authorize({ ...env, [key]: undefined }, event, sha), key);
+for (const change of [
+  { GITHUB_RUN_ATTEMPT: "2" },
+  { GITHUB_RUN_ID: "43" },
+  { GITHUB_REF: "refs/heads/other" },
+  { GITHUB_EVENT_NAME: "push" },
+  { VECTORS_SITE_AUTODEPLOY: "true" },
+  { GITHUB_ACTOR_ID: "8" },
+  { VECTORS_ZONE_ID: account },
+])
+  assert.throws(() => authorize({ ...env, ...change }, event, sha));
+for (const input of [
+  { sha: "f".repeat(40) },
+  { confirm: "CREATE other" },
+  { receipt: "c".repeat(64) },
+])
+  assert.throws(() =>
+    authorize(env, { ...event, inputs: { ...event.inputs, ...input } }, sha),
+  );
+
+const shared = {
+  head_sha: sha,
+  head_branch: "main",
+  repository,
+  head_repository: repository,
+  run_attempt: 1,
+};
+const own = {
+  ...shared,
+  id: 42,
+  path: workflow,
+  event: "workflow_dispatch",
+  actor: event.sender,
+  triggering_actor: event.sender,
+  status: "in_progress",
+  conclusion: null,
+};
+const good = {
+  ...shared,
+  event: "push",
+  status: "completed",
+  conclusion: "success",
+};
+const contract = {
+  ...good,
+  id: 1,
+  workflow_id: 469846376,
+  path: ".github/workflows/contract.yml",
+};
+const site = {
+  ...good,
+  id: 2,
+  workflow_id: 469970700,
+  path: ".github/workflows/main-deploy.yml",
+};
+const runs = {
+  "/actions/runs/42": own,
+  "/git/ref/heads/main": { object: { sha } },
+};
+for (const run of [contract, site]) {
+  runs[
+    "/actions/workflows/" +
+      run.workflow_id +
+      "/runs?event=push&branch=main&head_sha=" +
+      sha
+  ] = { total_count: 1, workflow_runs: [run] };
+  runs["/actions/runs/" + run.id + "/jobs"] =
+    run === contract
+      ? { total_count: 1, jobs: [{ ...good, name: "vector-contract" }] }
+      : {
+          total_count: 3,
+          jobs: [
+            {
+              ...good,
+              name: "Verify canonical gallery",
+              steps: [
+                { name: "Keep production on HOLD", conclusion: "success" },
+              ],
+            },
+            { ...good, name: "deploy", conclusion: "skipped" },
+            { ...good, name: "proof", conclusion: "skipped" },
+          ],
+        };
+}
+await checkRuns(env, (path) => runs[path]);
+for (const change of [
+  (x) => (x["/git/ref/heads/main"].object.sha = "b".repeat(40)),
+  (x) => (x["/actions/runs/42"].status = "cancelled"),
+  (x) => (x["/actions/runs/42"].run_attempt = 2),
+  (x) => (x["/actions/runs/1/jobs"].jobs[0].conclusion = "failure"),
+  (x) => (x["/actions/runs/2/jobs"].jobs[0].steps = []),
+  (x) => (x["/actions/runs/2/jobs"].jobs[1].conclusion = "success"),
+  (x) =>
+    (Object.values(x).find(
+      (v) => v.workflow_runs,
+    ).workflow_runs[0].run_attempt = 2),
+]) {
+  const copy = structuredClone(runs);
+  change(copy);
+  await assert.rejects(checkRuns(env, (path) => copy[path]));
+}
+
+const paths = [
+  "_headers",
+  "index.html",
+  "ja/index.html",
+  ...Array.from({ length: 256 }, (_, i) => i + ".json"),
+];
+const file = (path) => Buffer.from("example " + path);
+const files = Object.fromEntries(
+  paths.map((p) => [p, { bytes: file(p).length, sha256: hash(file(p)) }]),
+);
+const pkg = assets({ origin, files }, file);
+assert(!pkg.manifest["/_headers"] && Object.keys(pkg.manifest).length === 258);
+assert.throws(() => assets({ origin, files: {} }, file));
+assert.throws(() =>
+  assets({ origin, files }, (p) =>
+    file(p === "ja/index.html" ? "index.html" : p),
+  ),
+);
+const ids = [...pkg.files.keys()];
+const flags = { enabled: false, previews_enabled: false };
+const worker = {
+  id: "3".repeat(32),
+  name,
+  tags: [],
+  subdomain: flags,
+  tail_consumers: [],
+};
+const domain = {
+  id: "4".repeat(32),
+  hostname: host,
+  zone_id: zone,
+  zone_name: "zudolab.dev",
+  enabled: true,
+  previews_enabled: false,
+  environment: "production",
+  service: name,
+};
+const version = {
+  number: 1,
+  id: "01234567-89ab-cdef-abcd-123456789012",
+  urls: [],
+  bindings: [],
+  assets: {
+    config: {
+      html_handling: "force-trailing-slash",
+      not_found_handling: "404-page",
+    },
+  },
+};
+const active = {
+  id: "5".repeat(32),
+  strategy: "percentage",
+  versions: [{ version_id: version.id, percentage: 100 }],
+};
+const workers = "/workers/workers",
+  script = "/workers/scripts/" + name,
+  resource = workers + "/" + worker.id;
+const service = "/workers/services/" + name;
+const create = workers,
+  session = script + "/assets-upload-session",
+  bucket = "/workers/assets/upload?base64=true";
+const activate = resource + "/versions?deploy=true",
+  plan = script + "/domains/changeset?replace_state=true",
+  attach = script + "/domains/records";
+const expected = [create, session, bucket, bucket, activate, plan, attach];
+const route = {
+  hostname: host,
+  zone_id: zone,
+  enabled: true,
+  previews_enabled: false,
+};
+
+async function simulate(fault) {
+  const writes = [];
+  let fresh = 0,
+    readback = false;
+  async function send(url, options) {
+    const prefix = "https://api.cloudflare.com/client/v4";
+    assert(url.startsWith(prefix));
+    const path = url.slice(prefix.length).replace("/accounts/" + account, "");
+    assert.equal(options.redirect, "error");
+    assert.equal(
+      options.headers.Authorization,
+      "Bearer " + (path === bucket ? "upload-mock" : "worker-mock"),
+    );
+    let status = 200,
+      info;
+    const data = () => {
+      if (options.method !== "GET") {
+        writes.push(path);
+        assert.equal(fresh, writes.length);
+        assert.equal(expected[writes.length - 1], path);
+        assert.equal(options.method, path === attach ? "PUT" : "POST");
+        if (path === bucket) {
+          assert(options.body instanceof FormData);
+          if (fault === "bucket") throw Error("lost response");
+          status = writes.length === 3 ? 202 : 201;
+          return status === 201
+            ? { jwt: "done" }
+            : fault === "early token"
+              ? { jwt: "bad" }
+              : {};
+        }
+        const body = JSON.parse(options.body);
+        if (path === create) {
+          assert.deepEqual(body, {
+            name,
+            subdomain: flags,
+            tags: [],
+            tail_consumers: [],
+          });
+          if (fault === "409") status = 409;
+          return fault === "preview"
+            ? { ...worker, subdomain: { ...flags, previews_enabled: true } }
+            : worker;
+        }
+        if (path === session) {
+          assert.deepEqual(body, { manifest: pkg.manifest });
+          return {
+            jwt: "upload-mock",
+            buckets:
+              fault === "empty"
+                ? []
+                : fault === "missing"
+                  ? [ids.slice(1)]
+                  : fault === "unrequested"
+                    ? [["wrong"]]
+                    : [ids.slice(0, 100), ids.slice(100)],
+          };
+        }
+        if (path === activate) {
+          assert.deepEqual(body.assets, {
+            jwt: "done",
+            config: version.assets.config,
+          });
+          assert.deepEqual(body.modules, [
+            {
+              content_base64: pkg.headers,
+              name: "_headers",
+              content_type: "text/plain",
+            },
+          ]);
+          assert.deepEqual(body.bindings, []);
+          assert(!body.main_module);
+          return fault === "url"
+            ? { ...version, urls: ["unexpected"] }
+            : version;
+        }
+        if (path === plan) {
+          assert.deepEqual(body, [route]);
+          const changes = {
+            added: [domain],
+            removed: [],
+            updated: [],
+            conflicting: [],
+          };
+          if (["conflicting", "removed", "updated"].includes(fault))
+            changes[fault].push(domain);
+          if (fault === "other domain") changes.added.push(domain);
+          return changes;
+        }
+        assert.deepEqual(body, {
+          override_scope: false,
+          override_existing_origin: false,
+          override_existing_dns_record: false,
+          origins: [route],
+        });
+        if (fault === "lost PUT") throw Error("lost response");
+        return null;
+      }
+      if (path === "/zones/" + zone)
+        return {
+          id: zone,
+          name: "zudolab.dev",
+          status: "active",
+          account: { id: fault === "account" ? "other" : account },
+        };
+      if (path.endsWith("/workers/routes"))
+        return fault === "route" ? [{ pattern: "*.zudolab.dev/*" }] : [];
+      if (path.includes("/dns_records?"))
+        return fault === "DNS" ||
+          (fault === "late DNS" && writes.includes(plan))
+          ? [{}]
+          : [];
+      if (path.startsWith("/workers/domains?"))
+        return writes.includes(attach) || fault === "domain" ? [domain] : [];
+      if (path === workers + "?page=1&per_page=100") {
+        info = {
+          page: 1,
+          total_count: fault === "partial" || fault === "exists" ? 1 : 0,
+        };
+        return fault === "exists" ? [worker] : [];
+      }
+      if (path === workers + "/" + name)
+        return fault === "wrong ID"
+          ? { ...worker, id: "6".repeat(32) }
+          : worker;
+      if (path === resource + "/versions?page=1&per_page=2") {
+        const versions =
+          writes.includes(activate) || fault === "version" ? [version] : [];
+        info = { page: 1, total_count: versions.length };
+        return versions;
+      }
+      if (path.endsWith("/deployments?page=1&per_page=1")) {
+        info = { page: 1, per_page: 1, total_count: 1 };
+        return {
+          deployments: [
+            fault === "switched" && readback
+              ? { ...active, id: "6".repeat(32) }
+              : active,
+          ],
+        };
+      }
+      if (path === script + "/subdomain")
+        return fault === "workers.dev" ? { ...flags, enabled: true } : flags;
+      if (path === service)
+        return {
+          default_environment: {
+            environment: "production",
+            script: { tags: [] },
+          },
+        };
+      if (path.endsWith("/bindings")) return fault === "binding" ? [{}] : [];
+      if (path.endsWith("/routes?show_zonename=true")) return [];
+      if (path.endsWith("/schedules"))
+        return { schedules: fault === "schedule" ? [{}] : [] };
+      assert.fail(path);
+    };
+    const value = data();
+    return Response.json(
+      { success: status < 300, result: value, result_info: info },
+      { status },
+    );
+  }
+  const run = bootstrap({
+    env,
+    ...transport(
+      env,
+      async () => {
+        fresh++;
+        if (fault === "stale" && fresh === 7) throw Error("head moved");
+      },
+      send,
+    ),
+    verify: () => pkg,
+    proofReadback: async () => {
+      readback = true;
+      if (fault === "TLS") throw Error("TLS");
+    },
+  });
+  if (fault) await assert.rejects(run);
+  else {
+    const pins = {
+      ...env,
+      VECTORS_SITE_WORKER_ID: worker.id,
+      VECTORS_SITE_DOMAIN_ID: domain.id,
+      VECTORS_SITE_INITIAL_DEPLOYMENT_ID: active.id,
+    };
+    assert.equal(await run, activationDigest(active, pins, sha));
+    assert(readback);
+    await assertPrior(
+      active,
+      pins,
+      () => assert.fail(),
+      () => assert.fail(),
+    );
+  }
+  return writes;
+}
+assert.deepEqual(await simulate(), expected);
+for (const [count, faults] of [
+  [0, ["account", "route", "DNS", "domain", "partial", "exists"]],
+  [1, ["409", "preview", "wrong ID", "version"]],
+  [2, ["unrequested", "empty", "missing"]],
+  [3, ["bucket", "early token"]],
+  [5, ["url", "binding", "workers.dev", "schedule"]],
+  [
+    6,
+    ["removed", "updated", "conflicting", "other domain", "late DNS", "stale"],
+  ],
+  [7, ["lost PUT", "switched", "TLS"]],
+])
+  for (const fault of faults)
+    assert.deepEqual(await simulate(fault), expected.slice(0, count), fault);
+console.log("First site bootstrap guard checks passed");

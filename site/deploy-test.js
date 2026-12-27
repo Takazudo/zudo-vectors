@@ -479,3 +479,4 @@ for (const fault of ["late tags", "stale readback"]) {
   );
 }
 console.log("Main deployment guard checks passed");
+await import("./bootstrap-test.js");

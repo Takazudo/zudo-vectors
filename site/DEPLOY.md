@@ -24,3 +24,67 @@ The verification job builds on the repository toolchain. It installs cf 1.1.0 se
 The production job verifies the same-run receipt digest, commit, tree, 259 asset files and CLI build output. It uploads a version without changing traffic, checks the target and current main again, and activates only that version. It never uses force or provisions routes. After checking canonical hashes, headers and compression, a credential-free job records a digest of the target IDs, commit, deployment and version. A later main push checks that exact digest against the successful ancestor run.
 
 On failure, disable opt-in and inspect the active version before any new push. A failed run can leave an unactivated version or a live version awaiting verification. Coordinate any rollback separately using the recorded prior version. Manual deployments, failed prior runs and unavailable run history require a new independent preflight before changing the approved deployment ID. Never retry a deployment job or override a conflict.
+
+## First site only
+
+The normal workflow cannot provision a missing Worker. The separate
+`bootstrap-site.yml` workflow accepts only a manual dispatch on reviewed main.
+Keep `VECTORS_SITE_AUTODEPLOY` unset throughout this procedure. A merge or PR
+cannot start the bootstrap. Never use this procedure to repair or replace a site.
+
+1. Obtain separate operator approval for first production and exclusive control
+   of the account target, zone, repository settings and main during the run.
+   Independently verify account ownership, the active zudolab.dev zone, absence
+   of the Worker, exact hostname, wildcard DNS and conflicting Worker routes.
+   Stop on any ambiguity. Confirm certificate issuance is available. The provider
+   offers no atomic lock across the final reads, creation and domain assignment.
+2. Before dispatch, protect a separate GitHub environment `site-bootstrap` for
+   main only with required reviewers and self-approval disabled. Set only this
+   environment's `CLOUDFLARE_ACCOUNT_ID`, `VECTORS_ZONE_ID` and
+   `VECTORS_BOOTSTRAP_SHA` to the reviewed IDs and full current main SHA.
+   Store a dedicated temporary `VECTORS_BOOTSTRAP_TOKEN` as an environment
+   secret. Scope Workers Scripts Edit to that account and Zone Read, DNS Read
+   and Workers Routes Read to that zone. Require Worker, version, deployment,
+   domain, service and schedule reads and Worker creation, assets upload,
+   version creation and custom-domain attachment. No DNS Edit, route writes,
+   global key, npm or repository write token. If the provider requires additional
+   privileges, stop for independent review. GitHub's job token uses only
+   contents and Actions read. No IDs or credentials belong in logs or PRs.
+3. Require successful first-attempt contract and canonical push runs on that
+   SHA. Check the canonical HOLD step succeeded and deployment was skipped.
+   Dispatch **First canonical site** once on main with the full `sha`, the I07
+   `receipt` digest from that rehearsal and `confirm` set to
+   `CREATE zudo-vectors.zudolab.dev`. The first job rebuilds and compares the
+   receipt without provider credentials. While environment approval is pending,
+   independently verify the actor, SHA, receipt, workflow and run number in the
+   URL. Pin its numeric run ID in the environment variable
+   `VECTORS_BOOTSTRAP_RUN_ID` before approving that exact job.
+4. Check the successful job summary against fresh private provider reads.
+   Require the new Worker ID, only the approved domain ID, the first active
+   deployment ID and its single 100% version ID. Recompute the lowercase
+   SHA-256 of UTF-8 `JSON.stringify([accountId, workerId, domainId, sha, deploymentId, versionId])`
+   and match the activation digest. Independently verify DNS, TLS and site
+   contents. Remove bootstrap authority and revoke the temporary token.
+   Only then pass the verified IDs to the normal operator preflight above,
+   using the deployment ID for `VECTORS_SITE_INITIAL_DEPLOYMENT_ID`.
+   Normal opt-in remains a separate approval.
+
+The credentialed step uses create-only Worker POST with both public subdomain
+flags off and [Direct Uploads](https://developers.cloudflare.com/workers/static-assets/direct-upload/).
+It requires a complete Worker list (at most 100), no versions, all unique assets
+requested, 258 files plus the checked `_headers` module, and a first version
+on the returned immutable Worker ID. It attaches no domain until that assets-only
+version is active and verified. In unattended mode cf 1.1.0 can enable conflict
+overrides. The bootstrap uses the [CLI domain changeset protocol](https://github.com/cloudflare/workers-sdk/blob/acc1aba9c1f0515ade1b228ed4c7f6ad8480c539/packages/deploy-helpers/src/triggers/publish-routes.ts)
+with all overrides false. It requires exactly one addition and no removals,
+updates or conflicts. These CLI-specific endpoints and beta response shapes
+require operator verification. Mocks cannot establish live compatibility.
+There is no fallback to an unconditional domain update.
+
+Every write is single-attempt. Only public DNS, certificate and stale edge
+reads have bounded waits. HTTPS verification checks all successful paths,
+localized 404s, headers, bytes and compression. A failure can leave an
+unrouted Worker, a staged upload, an active private version or a public domain
+pending verification. Freeze further dispatches, revoke the temporary token
+and inspect actual state before a separately reviewed recovery. Never rerun,
+blindly delete resources or infer success from partial state.
