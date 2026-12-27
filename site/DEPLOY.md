@@ -166,7 +166,16 @@ array length. Require zero rows before attachment and one matching domain
 afterwards. Missing metadata, extra keys (including `total_pages` or a
 cursor), contradictory counts and multiple rows stop the bootstrap.
 
-Version, deployment and DNS lists must provide complete first-page
+[List Worker Versions](https://developers.cloudflare.com/api/resources/workers/subresources/beta/subresources/workers/subresources/versions/methods/list/)
+uses the newly created Worker’s immutable ID and exactly `page=1&per_page=2`.
+Require both values in the response and require `count` and `total_count`
+to match the array length. Only `total_pages` may be omitted. If present,
+it must be one for a single version and zero or one for an empty list. Reject any extra field,
+cursor, partial result or second version. Require zero versions before upload
+and again before activation. Afterwards require exactly version number one
+with the ID returned by creation and verified in the active deployment.
+
+Deployment and DNS lists must provide complete first-page
 metadata. The requested page size, returned count, total count and total pages
 must agree with the actual rows. An empty list can report zero or one page.
 Single-page route, binding and schedule reads may omit pagination.
