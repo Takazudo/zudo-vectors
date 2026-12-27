@@ -56,6 +56,8 @@ def archive(raw, meta):
 
 
 def api(path, create=None, binary=False, *, finalize=False):
+    if ENV.get("GITHUB_JOB") == "witness":
+        require(create is None and not finalize, "read-only witness")
     # gh does read-only downloads including GitHub's signed artifact redirect.
     url = "repos/" + REPO + "/" + path
     if create is None:
@@ -173,6 +175,7 @@ def inspect(release):
     require([j["name"] for j in jobs["jobs"]] == ["vector-contract"], "jobs")
     (job,) = jobs["jobs"]
     same(job, run_id=rid, run_attempt=1, head_sha=sha, status="completed", conclusion="success")
+    require(type(job["id"]) is int and job["id"] > 0, "contract job identity")
     last = timestamp(job["started_at"])
     contract_end = timestamp(job["completed_at"])
     require(
@@ -223,6 +226,7 @@ def inspect(release):
         prepared=True,
     )
     binding = dict(
+        ciJob=job["id"], contractId=run["workflow_id"], publisherId=wf["id"], attempt=1,
         source=sha,
         tree=tree,
         ci=rid,
@@ -272,7 +276,86 @@ def published(package, release):
     return True
 
 
-def registration(package, release, consumed=lambda version: False):
+def audit_name(release):
+    return release.mark.removesuffix("/publish") + "/verified"
+
+
+def completion(binding, marker, tag, row, verified):
+    require(spec.HEX.fullmatch(verified), "registry verification digest")
+    return canonical(dict(binding=digest(binding.encode()), marker=marker, tag=tag,
+                          release=row["id"], revision=revision(row), verified=verified))
+
+
+def introduction(path):
+    commits = spec.git("log", "--first-parent", "--diff-filter=A", "--format=%H", "HEAD",
+                       "--", path).splitlines()
+    require(len(commits) == 1, "missing or reused record")
+    return commits[0]
+
+
+def consumed_without_upload(prior, binding, marker, op):
+    """A separate owner-merged recovery decision is required, even after a skipped upload."""
+    path = f"contract/release-outcomes/{prior.version}.json"
+    sha = introduction(path)
+    expected = dict(outcome="CONSUMED_WITHOUT_UPLOAD", version=prior.version, marker=marker,
+                    source=binding["source"], run=op["id"], manifest=prior.digest,
+                    receipt=digest(canonical(binding).encode()))
+    raw = (canonical(expected) + "\n").encode()
+    require(Path(path).read_bytes() == raw and
+            subprocess.check_output(["git", "show", sha + ":" + path]) == raw, "outcome drift")
+    commit = api("commits/" + sha)
+    same(commit, sha=sha)
+    require(len(commit["parents"]) == 2 and len(commit["files"]) == 1, "recovery merge")
+    same(commit["files"][0], filename=path, status="added")
+    merged, = [pr for pr in api(f"commits/{sha}/pulls") if pr.get("merge_commit_sha") == sha]
+    pr = api(f"pulls/{merged['number']}")
+    same(pr, merged=True, merge_commit_sha=sha, changed_files=1)
+    same(pr["merged_by"], login="Takazudo", id=128233)
+    same(pr["base"], ref="main", sha=commit["parents"][0]["sha"])
+    same(pr["base"]["repo"], id=RID, full_name=REPO)
+    same(pr["head"], sha=commit["parents"][1]["sha"])
+    require(timestamp(pr["merged_at"]) > timestamp(op["updated_at"]), "premature recovery")
+    require(not exact_ref(audit_name(prior)), "conflicting completed audit")
+
+
+def audit_prior(prior, row):
+    from release_evidence import annotated, historical_runs, PUBLISHER
+    sha = introduction(f"contract/releases/{prior.version}.json")
+    require(subprocess.check_output(["git", "show", f"{sha}:contract/releases/{prior.version}.json"])
+            == prior.raw, "altered prior manifest")
+    policy = prior.manifest["policy"]
+    marker, raw = annotated(api, prior.mark, sha, policy)
+    binding = parse(raw)
+    require(raw == canonical(binding), "noncanonical prior claim")
+    commit = api("commits/" + sha)
+    tree = spec.git("rev-parse", sha + "^{tree}")
+    same(binding, source=sha, tree=tree, publisherId=PUBLISHER, contractId=469846376, attempt=1,
+         package=NAME, version=prior.version,
+         manifest=prior.digest, sha256=prior.sha256)
+    require(spec.HEX.fullmatch(binding["proof"]) and
+            re.fullmatch(r"sha256:[0-9a-f]{64}", binding["archive"]), "prior proof")
+    expected = verify_merge_owner(commit, sha, prior, tree)
+    require(canonical(expected) == canonical(binding["admission"]), "stale prior admission")
+    op = historical_runs(api, prior, binding, row is not None)
+    tag, tag_binding = annotated(api, prior.tag, sha, policy)
+    require(tag_binding == raw, "mismatched predecessor tag")
+    if row is None:
+        consumed_without_upload(prior, binding, marker, op)
+        return
+    _, audit = annotated(api, audit_name(prior), sha, policy)
+    public = api("releases/tags/" + prior.tag)
+    same(public, tag_name=prior.tag, target_commitish=sha, draft=False, prerelease=False,
+         name=prior.title, body=prior.notes.read_text(), assets=[])
+    published_at(public)
+    require(timestamp(public["published_at"]) <= timestamp(op["updated_at"]), "late publication")
+    require(completion(raw, marker, tag, public, parse(audit)["verified"]) == audit, "prior audit")
+    # Re-fetch exact bytes and verify signed provenance against the original operation.
+    import vectors_registry as registry
+    verified = registry.audit_version(row, raw, prior, sha, str(op["id"]), verify=True)
+    require(verified[1] == parse(audit)["verified"], "registry audit changed")
+
+
+def registration(package, release):
     same(package, name=NAME)
     require(any(m["name"] == "takazudo" for m in package["maintainers"]), "scope maintainer")
     require(isinstance(package.get("time"), dict) and isinstance(package.get("versions"), dict),
@@ -295,7 +378,7 @@ def registration(package, release, consumed=lambda version: False):
         "already used",
     )
     require(all(spec.loose(v) < spec.core(release.version) for v in seen), "version order")
-    published_ = predecessor(package, release, consumed)
+    published_ = predecessor(package, release)
     if published_:
         require(package["dist-tags"] == {"latest": published_}, "latest predecessor")
     else:
@@ -311,16 +394,22 @@ def registration(package, release, consumed=lambda version: False):
                 "catalog already published")
 
 
-def predecessor(package, release, consumed):
+def predecessor(package, release):
     """Newest published ancestor. Skipped ancestors must be absent and claimed."""
     chain = {r.version: r for r in spec.manifests()}
     version = release.previous
+    newest = None
     while version is not None:
+        require(version in chain, "unclaimed predecessor")
+        prior = chain[version]
         if version in package["versions"]:
-            return version
-        require(version not in versions(package) and consumed(version), "unclaimed predecessor " + version)
-        version = chain[version].previous
-    return None
+            audit_prior(prior, package["versions"][version])
+            newest = newest or version
+        else:
+            require(version not in versions(package), "conflicting predecessor history")
+            audit_prior(prior, None)
+        version = prior.previous
+    return newest
 
 
 def exact_ref(name):
@@ -340,10 +429,6 @@ def all_releases():
         page += 1
 
 
-def marker_exists(version):
-    return bool(exact_ref("zudo-vectors-attempt/" + version + "/publish"))
-
-
 def release_intent(commit, sha, release):
     """Only the reviewed release PR merge adding this manifest can publish."""
     same(commit, sha=sha)
@@ -358,7 +443,9 @@ def release_intent(commit, sha, release):
     }
 
 
-def verify_merge_owner(commit, sha, release):
+def verify_merge_owner(commit, sha, release, tree):
+    from release_evidence import admission
+    require(release_intent(commit, sha, release), "not a release merge")
     pulls = api(f"commits/{sha}/pulls")
     matches = [pr for pr in pulls if pr["base"]["ref"] == "main"
                and pr.get("merge_commit_sha") == sha and pr.get("merged_at")]
@@ -372,38 +459,28 @@ def verify_merge_owner(commit, sha, release):
     same(pr["head"]["repo"], full_name=REPO, id=RID)
     same(pr, changed_files=3)
     head = pr["head"]["sha"]
-    same(api("git/commits/" + head)["tree"], sha=source()["tree"])
-    reviewed(pr, head, release)
+    same(api("git/commits/" + head)["tree"], sha=tree)
+    return admission(api, pr, tree, release)
 
 
-def reviewed(pr, head, release):
-    reviews = api(f"pulls/{pr['number']}/reviews?per_page=100")
-    require(len(reviews) < 100, "review pagination")
-    latest = {}
-    for review in reviews:
-        if review["state"] != "COMMENTED" and review["author_association"] in (
-                "OWNER", "MEMBER", "COLLABORATOR"):
-            latest[review["user"]["id"]] = review
-    require(not any(x["state"] == "CHANGES_REQUESTED" for x in latest.values()), "changes requested")
-    if any(user != pr["user"]["id"] and x["state"] == "APPROVED" and x["commit_id"] == head
-           and timestamp(x["submitted_at"]) <= timestamp(pr["merged_at"])
-           for user, x in latest.items()):
-        return
-    # Moya records the independent review when the owner account authors the PR.
-    # This is evidence from the review process, not a per-version provider switch.
-    comments = api(f"issues/{pr['number']}/comments?per_page=100")
-    require(len(comments) < 100, "review pagination")
-    records = [c for c in comments if c["user"]["id"] == 128233
-               and c["body"].startswith("vectors-release review ")]
-    require(records, "missing independent review")
-    record = records[-1]
-    same(record["user"], login="Takazudo", id=128233)
-    same(record, updated_at=record["created_at"])
-    prefix = f"vectors-release review PASS {head} {release.digest} "
-    require(record["body"].startswith(prefix) and record["body"][len(prefix):].strip(),
-            "independent review must identify head, manifest and evidence")
-    require(timestamp(pr["created_at"]) <= timestamp(record["created_at"])
-            <= timestamp(pr["merged_at"]), "late review")
+def accepted(release, binding):
+    data = parse(binding)
+    sha = ENV["GITHUB_SHA"]
+    same(data, source=sha, tree=source()["tree"])
+    current = verify_merge_owner(api("commits/" + sha), sha, release, data["tree"])
+    require(canonical(current) == canonical(data["admission"]), "changed admission")
+
+
+def bound_inspection(release):
+    from release_evidence import reviewed_proof
+    proof_bytes, raw = inspect(release)
+    result = parse(raw)
+    sha = result["source"]
+    result["admission"] = verify_merge_owner(api("commits/" + sha), sha, release, result["tree"])
+    review = result["admission"]
+    require(reviewed_proof(proof_bytes, review["head"]) == review["rehearsal"],
+            "independent rehearsal differs from main")
+    return proof_bytes, canonical(result)
 
 
 def tag_policy():
@@ -421,15 +498,12 @@ def package_document():
         return parse(r.read())
 
 
-def ready(release, after=False):
-    sha = ENV["GITHUB_SHA"]
-    commit = api("commits/" + sha)
-    require(release_intent(commit, sha, release), "not a release merge")
-    verify_merge_owner(commit, sha, release)
+def ready(release, binding, after=False):
+    accepted(release, binding)
     policy = tag_policy()
     retention(api(f"rulesets/{policy['id']}"), policy)
     if not after:
-        registration(package_document(), release, marker_exists)
+        registration(package_document(), release)
     branch = api("branches/main")
     same(branch, protected=True)
     checks = branch["protection"]["required_status_checks"]
@@ -523,6 +597,8 @@ def write_release(release, binding, tag, previous=None):
     same(result, assets=[], **data)
     require((result["published_at"] is None) == draft, "publication state")
     revision(result)
+    if not draft:
+        published_at(result)
     for delay in (0, .25, .75, 1.5, 3):
         if delay:
             time.sleep(delay)
@@ -541,10 +617,10 @@ def write_release(release, binding, tag, previous=None):
 
 
 def claim(binding, release):
-    for name in [release.mark, release.tag]:
+    for name in [release.mark, release.tag, audit_name(release)]:
         require(not exact_ref(name), "existing tag")
     require(listed(release, None) is None, "existing release")
-    ready(release)
+    ready(release, binding)
     marker = create_tag(release.mark, binding)
     tag = create_tag(release.tag, binding)
     result = write_release(release, binding, tag)
@@ -574,14 +650,29 @@ def rebuild(release):
             f.write(raw)
 
 
-def submit(binding, release):
+def witness(binding, release):
+    from release_evidence import active_upload, current_jobs
+    same(ENV, GITHUB_JOB="witness")
+    require(active_upload(current_jobs(api, int(ENV["GITHUB_RUN_ID"]), ENV["GITHUB_SHA"])["submit"])
+            is not None, "missing active upload")
+    ready(release, binding)
     verify_tag(release.mark, ENV["MARKER"], binding)
     verify_tag(release.tag, ENV["TAG_OBJECT"], binding)
     draft_id = int(ENV["DRAFT"])
-    # Draft visibility requires push access. Consume the verified readback
-    # directly from the successful same-run job without granting writes here.
     same(ENV, DRAFT_PROOF=draft_digest(binding, draft_id, release, ENV["REVISION"]))
-    ready(release)
+    row = api(f"releases/{draft_id}")
+    check_release(row, False, release)
+    require(api(f"releases/{draft_id}/assets") == [], "draft assets")
+    confirm(release, row)
+
+
+def submit(binding, release):
+    from release_evidence import rendezvous
+    verify_tag(release.mark, ENV["MARKER"], binding)
+    verify_tag(release.tag, ENV["TAG_OBJECT"], binding)
+    draft_id = int(ENV["DRAFT"])
+    same(ENV, DRAFT_PROOF=draft_digest(binding, draft_id, release, ENV["REVISION"]))
+    ready(release, binding)
     path = Path("evidence/submit.tgz")
     require(digest(path.read_bytes()) == release.sha256, "submission digest")
     require(all(ENV.get(k) for k in ("ACTIONS_ID_TOKEN_REQUEST_TOKEN", "ACTIONS_ID_TOKEN_REQUEST_URL")),
@@ -589,8 +680,12 @@ def submit(binding, release):
     env = {
         k: v
         for k, v in ENV.items()
-        if k.startswith(("GITHUB_", "ACTIONS_ID_TOKEN_"))
-        or k in ("PATH", "HOME", "CI", "RUNNER_ENVIRONMENT", "RUNNER_OS")
+        if k in ("PATH", "HOME", "CI", "RUNNER_ENVIRONMENT", "RUNNER_OS",
+                 "ACTIONS_ID_TOKEN_REQUEST_TOKEN", "ACTIONS_ID_TOKEN_REQUEST_URL",
+                 "GITHUB_ACTIONS", "GITHUB_WORKFLOW_REF", "GITHUB_REPOSITORY",
+                 "GITHUB_SERVER_URL", "GITHUB_EVENT_NAME", "GITHUB_REPOSITORY_ID",
+                 "GITHUB_REPOSITORY_OWNER_ID", "GITHUB_REF", "GITHUB_SHA",
+                 "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT")
     }
     env.update(
         NPM_CONFIG_USERCONFIG="/dev/null",
@@ -598,6 +693,9 @@ def submit(binding, release):
         NPM_CONFIG_FETCH_RETRIES="0",
     )
     require(subprocess.check_output(["npm", "--version"], env=env).strip() == b"11.9.0", "npm version")
+    observed = rendezvous(api, int(ENV["GITHUB_RUN_ID"]), ENV["GITHUB_SHA"], False)
+    same(api("branches/main")["commit"], sha=ENV["GITHUB_SHA"])
+    require(0 <= time.time() - observed <= 90, "expired witness")
     subprocess.run(
         [
             "npm",
@@ -616,6 +714,11 @@ def submit(binding, release):
     )
 
 
+def published_at(row):
+    require(timestamp(row["created_at"]) <= timestamp(row["published_at"])
+            <= timestamp(row["updated_at"]) <= time.time(), "publication timestamp")
+
+
 def check_release(row, published_, release):
     same(
         row,
@@ -629,7 +732,7 @@ def check_release(row, published_, release):
         assets=[],
     )
     if published_:
-        require(row["published_at"] is not None, "release not published")
+        published_at(row)
         revision(row)
     else:
         same(row, published_at=None)
@@ -643,7 +746,7 @@ def finish(binding, mode, release):
     if mode == "verify":
         verify_tag(release.mark, ENV["MARKER"], binding)
         verify_tag(release.tag, ENV["TAG_OBJECT"], binding)
-        ready(release, after=True)
+        ready(release, binding, after=True)
         raw, result = registry.wait_for_registry(binding, release)
         ENV.pop("GH_TOKEN", None)
         registry.installed(raw, release)
@@ -651,7 +754,7 @@ def finish(binding, mode, release):
         return
     _, result = registry.registry(binding, release)
     same(ENV, VERIFIED=result)
-    ready(release, after=True)
+    ready(release, binding, after=True)
     verify_tag(release.mark, ENV["MARKER"], binding)
     verify_tag(release.tag, ENV["TAG_OBJECT"], binding)
     path = "releases/" + str(int(ENV["DRAFT"]))
@@ -660,6 +763,8 @@ def finish(binding, mode, release):
     require(api(path + "/assets") == [], "unexpected release assets")
     result = write_release(release, binding, ENV["TAG_OBJECT"], previous=row)
     compare(api("releases/tags/" + release.tag), result)
+    create_tag(audit_name(release), completion(binding, ENV["MARKER"], ENV["TAG_OBJECT"],
+                                               result, ENV["VERIFIED"]))
 
 
 def held(release):
@@ -681,17 +786,29 @@ def prepare(release):
     if not release_intent(commit, sha, release):
         print("HOLD: this main commit did not merge the matching release manifest and notes")
         return
-    verify_merge_owner(commit, sha, release)
-    data, binding = inspect(release)
+    data, binding = bound_inspection(release)
     require(data == proof(release), "independent reports")
     output("binding", digest(binding.encode()))
-    ready(release)
+    ready(release, binding)
     output("ready", "1")
 
 
 def main(mode):
     source()
     release = spec.target()
+    if mode == "admission":
+        from release_evidence import admission
+        pr = api(f"pulls/{int(sys.argv[2])}")
+        same(pr, state="open", merged=False)
+        same(pr["head"], sha=source()["commit"])
+        require(release and release.prepared, "no candidate")
+        print(admission(api, pr, source()["tree"], release, preview=True))
+        return
+    if mode == "synchronize":
+        from release_evidence import rendezvous
+        require(ENV["GITHUB_JOB"] == "witness" and ENV["GITHUB_RUN_ATTEMPT"] == "1", "witness job")
+        rendezvous(api, int(ENV["GITHUB_RUN_ID"]), ENV["GITHUB_SHA"], True)
+        return
     if mode == "status":
         rows = spec.manifests()
         print(canonical(dict(**source(), previous=rows[-1].version if rows else None,
@@ -710,12 +827,14 @@ def main(mode):
         prepare(release)
         return
     require(release and release.prepared, "unprepared release")
-    data, binding = inspect(release)
+    data, binding = bound_inspection(release)
     same(ENV, BINDING=digest(binding.encode()))
     if mode == "claim":
         claim(binding, release)
     elif mode in ("verify", "finalize"):
         finish(binding, mode, release)
+    elif mode == "witness":
+        witness(binding, release)
     elif mode == "submit":
         submit(binding, release)
     else:

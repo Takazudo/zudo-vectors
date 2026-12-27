@@ -136,17 +136,23 @@ def public_resource(url):
 
 def registry(binding, release, verify=False):
     package = parse(fetch(DOCUMENT))
-    from vectors_release import NAME, marker_exists, registration, same, spec, versions
+    from vectors_release import NAME, registration, same, spec, versions
 
     same(package, name=NAME)
     require(all(spec.loose(v) <= spec.core(release.version) for v in versions(package)), "unexpected registry version")
     if release.version not in package["versions"]:
         require(release.version not in versions(package), "conflicting registry history")
-        registration(package, release, marker_exists)
+        registration(package, release)
         # Asking for the archive before npm lists it can leave a cached 404 behind.
         raise RegistryPending("version metadata not visible yet")
     require(package["dist-tags"] == {"latest": release.version}, "published tags")
-    row = package["versions"][release.version]
+    return audit_version(package["versions"][release.version], binding, release,
+                         os.environ["GITHUB_SHA"], os.environ["GITHUB_RUN_ID"], verify)
+
+
+def audit_version(row, binding, release, sha, run, verify):
+    from vectors_release import NAME, same
+    package = {"name": NAME, "dist-tags": {"latest": release.version}, "versions": {release.version: row}}
     same(row, name=NAME, version=release.version)
     require(not row.get("stub"), "stub")
     same(row["dist"], integrity=release.integrity, tarball=tarball(release.version))
@@ -168,7 +174,7 @@ def registry(binding, release, verify=False):
             same(row, **{key: pkg[key]})
         require(not row.get("private") and not row.get("scripts"), "unexpected registry metadata")
     if verify:
-        provenance(bundle, os.environ["GITHUB_SHA"], os.environ["GITHUB_RUN_ID"], archive,
+        provenance(bundle, sha, run, archive,
                    release.version, release.integrity, signatures)
     return raw, digest(json.dumps([binding, archive, bundle, signatures], sort_keys=True).encode())
 

@@ -14,6 +14,7 @@ from urllib.error import HTTPError
 from unittest.mock import patch
 
 import vectors_registry as registry
+import release_evidence as evidence
 import vectors_release as r
 import release_spec as spec
 
@@ -74,7 +75,7 @@ class UpstreamRun(unittest.TestCase):
                         started_at=f"2026-01-01T00:0{start}:00Z", completed_at=f"2026-01-01T00:0{end}:00Z")
 
         self.job = dict(
-            name="vector-contract", run_id=1, run_attempt=1, head_sha=sha, status="completed", conclusion="success",
+            id=5, name="vector-contract", run_id=1, run_attempt=1, head_sha=sha, status="completed", conclusion="success",
             started_at="2026-01-01T00:01:00Z", completed_at="2026-01-01T00:09:00Z",
             steps=[step(1, "Run npm test", 1, 3),
                    step(2, "Run python3 -B tools/rehearse_release.py", 3, 7)],
@@ -234,17 +235,12 @@ class Controls(unittest.TestCase):
         pr = dict(number=12, merged=True, merged_by=owner, merge_commit_sha=self.sha,
                   merged_at=stamp, created_at=stamp, changed_files=3,
                   head=dict(sha=self.head, repo=repo), base=dict(repo=repo, ref="main"))
-        approval = dict(user=owner, body=f"vectors-release review PASS {self.head} {release.digest} independent receipt",
-                        created_at=stamp, updated_at=stamp)
-        def check(comments):
-            with patch.object(r, "api", side_effect=[[pr], pr, dict(tree=dict(sha="t")), [], comments]), \
-                 patch.object(r, "source", return_value=dict(tree="t")):
-                r.verify_merge_owner(commit, self.sha, release)
-        check([approval])
-        for invalid in [[], [dict(approval, body=approval["body"].replace(self.head, "old"))], [dict(approval, body="approve")],
-                        [dict(approval, user=dict(id=2))], [dict(approval, updated_at="edited")]]:
-            with self.assertRaises(ValueError):
-                check(invalid)
+        with patch.object(r, "api", side_effect=[[pr], pr, dict(tree=dict(sha="t"))]), \
+             patch.object(evidence, "admission", return_value={"receipt": 1}):
+            self.assertEqual(r.verify_merge_owner(commit, self.sha, release, "t"), {"receipt": 1})
+        pr["merged_by"] = dict(id=2, login="other")
+        with patch.object(r, "api", side_effect=[[pr], pr]), self.assertRaises(ValueError):
+            r.verify_merge_owner(commit, self.sha, release, "t")
 
     def test_reservation_and_consumption(self):
         stage = "0.0.0-stage"
@@ -328,7 +324,12 @@ class Controls(unittest.TestCase):
         self.assertIn("workflows: [Vector contracts]", text)
         self.assertNotIn("workflow_dispatch", text)
         self.assertEqual(text.count("id-token: write"), 1)
-        self.assertEqual(text.count("contents: write"), 2)
+        self.assertEqual(text.count("contents: write"), 3)
+        witness = text.split("  witness:")[1].split("  submit:")[0]
+        self.assertIn("tools/vectors_release.py witness", witness)
+        self.assertNotIn("id-token:", witness)
+        self.assertNotIn("npm ", witness)
+        self.assertIn("needs.witness.result == 'success'", text)
         self.assertNotIn("contents: write", text.split("  submit:")[1].split("  verify:")[0])
         self.assertNotIn("secrets.", text)
 
@@ -424,8 +425,11 @@ class Controls(unittest.TestCase):
         rev = r.revision(self.draft())
         proof = r.draft_digest(self.binding, 7, self.release, rev)
         with patch.dict(r.ENV, REVISION=rev, DRAFT_PROOF=proof, DRAFT="7", MARKER="m", TAG_OBJECT="t",
+                        GH_TOKEN="blocked", GITHUB_TOKEN="blocked", GITHUB_RUN_ID="25",
                         ACTIONS_ID_TOKEN_REQUEST_TOKEN="fixture", ACTIONS_ID_TOKEN_REQUEST_URL="fixture"), \
              patch.object(r, "verify_tag"), patch.object(r, "ready"), \
+             patch.object(evidence, "rendezvous", return_value=r.time.time()), \
+             patch.object(r, "api", return_value=dict(commit=dict(sha=self.sha))), \
              patch.object(Path, "read_bytes", return_value=raw), \
              patch.object(subprocess, "check_output", return_value=b"11.9.0"), \
              patch.object(subprocess, "run", side_effect=TimeoutError) as send:
@@ -439,6 +443,7 @@ class Controls(unittest.TestCase):
             self.assertIn("--provenance", args[0])
             self.assertEqual(kwargs["env"]["NPM_CONFIG_FETCH_RETRIES"], "0")
             self.assertNotIn("GH_TOKEN", kwargs["env"])
+            self.assertNotIn("GITHUB_TOKEN", kwargs["env"])
 
     def test_consumed_or_published(self):
         first = self.release
@@ -448,16 +453,19 @@ class Controls(unittest.TestCase):
                        "versions": {first.version: dict(name=spec.NAME, version=first.version,
                                                        dist=dict(integrity=first.integrity))},
                        "time": {}, "dist-tags": {"latest": first.version}}
-            with patch.object(spec, "manifests", return_value=[first, second]):
+            with patch.object(spec, "manifests", return_value=[first, second]), patch.object(r, "audit_prior") as audit:
                 self.assertTrue(r.published(package, first))
                 with self.assertRaisesRegex(ValueError, "catalog already published"):
                     r.registration(package, second)
                 second.candidate = "f"*64
                 r.registration(package, second)
                 package["versions"].clear()
+                audit.side_effect = ValueError("unclaimed predecessor")
                 with self.assertRaisesRegex(ValueError, "unclaimed predecessor"):
-                    r.predecessor(package, second, lambda _: False)
-                self.assertIsNone(r.predecessor(package, second, lambda _: True))
+                    r.predecessor(package, second)
+                audit.side_effect = None
+                self.assertIsNone(r.predecessor(package, second))
+                audit.assert_called_with(first, None)
 
     def test_tag_and_revision_conflict(self):
         row = self.draft()
@@ -497,17 +505,267 @@ class Controls(unittest.TestCase):
                 spec.target()
             os.chdir(HERE)
 
-    def test_normal_review_bound_to_head(self):
-        pr = dict(number=4, user=dict(id=1), created_at="2026-01-01T00:00:00Z",
-                  merged_at="2026-01-01T00:02:00Z")
-        review = dict(user=dict(id=2), author_association="COLLABORATOR", state="APPROVED",
-                      commit_id=self.head, submitted_at="2026-01-01T00:01:00Z")
-        with patch.object(r, "api", return_value=[review]):
-            r.reviewed(pr, self.head, self.release)
-        for change in [dict(commit_id="stale"), dict(state="CHANGES_REQUESTED"),
-                       dict(state="DISMISSED"), dict(user=dict(id=1)), dict(author_association="NONE")]:
-            with patch.object(r, "api", side_effect=[[dict(review, **change)], []]), self.assertRaises(ValueError):
-                r.reviewed(pr, self.head, self.release)
+    def test_witness_draft(self):
+        draft = self.draft()
+        rev = r.revision(draft)
+        proof = r.draft_digest(self.binding, 7, self.release, rev)
+        with patch.dict(r.ENV, GITHUB_JOB="witness", GITHUB_RUN_ID="1", DRAFT="7",
+                        REVISION=rev, DRAFT_PROOF=proof, MARKER="m", TAG_OBJECT="t"), \
+             patch.object(evidence, "current_jobs", return_value={"submit": {}}), \
+             patch.object(evidence, "active_upload", return_value=1), \
+             patch.object(r, "ready"), patch.object(r, "verify_tag"):
+            with self.assertRaisesRegex(ValueError, "read-only"):
+                r.api("releases", draft)
+            for change in [dict(id=8), dict(tag_name="other"), dict(body="drift"), dict(draft=False),
+                           dict(updated_at="2026-01-01T00:00:04Z"), dict(target_commitish="main")]:
+                with patch.object(r, "api", return_value=dict(draft, **change)), self.assertRaises(ValueError):
+                    r.witness(self.binding, self.release)
+            with patch.object(r, "api", side_effect=[draft, [], [draft], dict(commit=dict(sha=self.sha)), draft]):
+                r.witness(self.binding, self.release)
+
+    def test_bad_publication_date(self):
+        for value in [None, "", 1, "not a date", "2000-01-01T00:00:01Z", "2999-01-01T00:00:00Z"]:
+            with self.assertRaises(ValueError):
+                r.published_at(dict(self.draft(), published_at=value))
+
+    def test_changed_admission_after_prepare(self):
+        raw = r.canonical(dict(source=self.sha, tree="tree", admission={"id": 1}))
+        with patch.object(r, "source", return_value={"tree": "tree"}), patch.object(r, "api"), \
+             patch.object(r, "verify_merge_owner", return_value={"id": 2}), self.assertRaises(ValueError):
+            r.accepted(self.release, raw)
+
+    def test_prior_requires_verified_registry_and_finalization(self):
+        prior = self.release
+        prior.manifest["policy"] = "p"
+        verified = "a"*64
+        published = dict(self.draft(), draft=False, updated_at=stamp(15), published_at=stamp(12))
+        bound = dict(source=self.sha, tree="tree", publisherId=evidence.PUBLISHER, contractId=469846376, attempt=1,
+                     package=r.NAME, version=prior.version, manifest=prior.digest, sha256=prior.sha256,
+                     proof="f"*64, archive="sha256:"+"a"*64, admission={"receipt": 1})
+        raw = r.canonical(bound)
+        complete = r.completion(raw, "marker", "tag", published, verified)
+        def check(audit=complete, recorded=verified):
+            with patch.object(r, "introduction", return_value=self.sha), patch.object(subprocess, "check_output", return_value=prior.raw), \
+                 patch.object(r, "api", side_effect=[{}, published]), \
+                 patch.object(spec, "git", return_value="tree"), \
+                 patch.object(r, "verify_merge_owner", return_value={"receipt": 1}), \
+                 patch.object(evidence, "historical_runs", return_value=dict(id=42, updated_at=stamp(20))), \
+                 patch.object(evidence, "annotated", side_effect=[("marker", raw), ("tag", raw), ("audit", audit)]), \
+                 patch.object(registry, "audit_version", return_value=(b"artifact", recorded)) as signed:
+                r.audit_prior(prior, {})
+                signed.assert_called_once_with({}, raw, prior, self.sha, "42", verify=True)
+        check()
+        with self.assertRaises(ValueError):
+            check(recorded="b"*64)
+        with self.assertRaises(ValueError):
+            check(audit=complete.replace("marker", "alien"))
+
+    def test_recovery_is_a_separate_owner_merge(self):
+        binding = dict(source=self.sha)
+        op = dict(id=52, updated_at=stamp(22))
+        decision = dict(outcome="CONSUMED_WITHOUT_UPLOAD", marker="m", version=self.release.version,
+                        run=52, source=self.sha, manifest=self.release.digest,
+                        receipt=r.digest(r.canonical(binding).encode()))
+        raw = (r.canonical(decision) + "\n").encode()
+        commit = dict(sha="outcome", parents=[dict(sha="base"), dict(sha="head")],
+                      files=[dict(filename="contract/release-outcomes/0.1.0.json", status="added")])
+        pr = dict(merged=True, merged_at=stamp(26), merge_commit_sha="outcome", number=13, changed_files=1,
+                  merged_by=dict(login="Takazudo", id=128233), head=dict(sha="head"),
+                  base=dict(ref="main", sha="base", repo=dict(id=r.RID, full_name=r.REPO)))
+        def check(body=raw, conflicts=None):
+            with patch.object(r, "introduction", return_value="outcome"), \
+                 patch.object(Path, "read_bytes", return_value=body), \
+                 patch.object(subprocess, "check_output", return_value=body), \
+                 patch.object(r, "api", side_effect=[commit, [pr], pr]), \
+                 patch.object(r, "exact_ref", return_value=conflicts or []):
+                r.consumed_without_upload(self.release, binding, "m", op)
+        check()
+        with self.assertRaises(ValueError):
+            check(raw.replace(b'52', b'99'))
+        with self.assertRaises(ValueError):
+            check(conflicts=["already finalized"])
+        with patch.dict(pr, merged_at=stamp(19)), self.assertRaises(ValueError):
+            check()
+        with patch.dict(pr["merged_by"], id=2), self.assertRaises(ValueError):
+            check()
+
+
+def stamp(sec):
+    return f"2026-01-01T00:00:{sec:02d}Z"
+
+
+class Evidence(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.head, self.tree, base = "a"*40, "b"*40, "c"*40
+        self.release = hypothetical(tmp.name, inventory="f"*64, base=base)
+        repo = dict(full_name=r.REPO, id=r.RID)
+        self.pr = dict(number=23, head=dict(sha=self.head, ref="release", repo=repo),
+                       base=dict(sha=base, ref="main", repo=repo), created_at=stamp(0),
+                       merged_at=stamp(40), merged=True)
+        self.runs, self.jobs = [], {}
+        for idx, wid in enumerate([evidence.CONTRACT, evidence.SITE]):
+            run = dict(id=idx+1, workflow_id=wid, head_sha=self.head, head_branch="release",
+                       head_commit=dict(id=self.head, tree_id=self.tree), event="pull_request",
+                       repository=repo, head_repository=repo, created_at=stamp(1), run_started_at=stamp(2),
+                       updated_at=stamp(25), conclusion="success", status="completed", run_attempt=1,
+                       path=[r.CI, ".github/workflows/site.yml"][idx], pull_requests=[self.pr])
+            self.runs.append(run)
+            self.jobs[idx+1] = [self.job(name, names, idx+1, i+5)
+                                for i, (name, names) in enumerate(evidence.JOBS.items())
+                                if (i == 0) == (idx == 0)]
+        facts = evidence.context(self.pr, self.tree, self.release)
+        report = dict(**facts, verdict="PASS", independent=True, inventory="f"*64,
+                      sha256=self.release.sha256, tests="PASS", consumer="PASS",
+                      rehearsal=r.digest(b"evidence"), disclosure="FAIL 8/18")
+        self.comments = [self.comment(30, "vectors-release review " + r.canonical(report))]
+        self.comments.append(self.comment(32, self.admission(True)))
+
+    def job(self, name, names, run, ident):
+        return dict(id=ident, name=name, run_id=run, head_sha=self.head, run_attempt=1,
+                    status="completed", conclusion="success", started_at=stamp(3), completed_at=stamp(22),
+                    steps=[dict(name=n, number=i+1, started_at=stamp(4+i), completed_at=stamp(5+i),
+                                status="completed", conclusion="success") for i, n in enumerate(names)])
+
+    def comment(self, ident, body):
+        return dict(user=dict(id=128233, login="Takazudo"), body=body,
+                    created_at=stamp(ident), updated_at=stamp(ident), id=ident,
+                    html_url=f"https://github.com/{r.REPO}/pull/23#issuecomment-{ident}")
+
+    def get(self, path):
+        if path.startswith("actions/runs?"):
+            return dict(total_count=len(self.runs), workflow_runs=self.runs)
+        if path.startswith("actions/runs/"):
+            rows = self.jobs[int(path.split("/")[2])]
+            return dict(total_count=len(rows), jobs=rows)
+        if "/reviews?" in path:
+            return []
+        if path.startswith("issues/comments/"):
+            return next(row for row in self.comments if row["id"] == int(path.split("/")[-1]))
+        if path.startswith("issues/23/comments?"):
+            return self.comments
+        raise AssertionError(path)
+
+    def admission(self, preview=False):
+        with patch.object(r, "proof", return_value=b"evidence"):
+            return evidence.admission(self.get, self.pr, self.tree, self.release, preview)
+
+    def test_reviewed_bytes(self):
+        report = dict(commit=self.head, tree=self.tree, reports={"browser": "original"})
+        reviewed = r.digest(json.dumps(report, sort_keys=True).encode())
+        main = dict(report, commit="e"*40)
+        review = dict(head=self.head, rehearsal=reviewed)
+        def check():
+            with patch.object(r, "inspect", return_value=(json.dumps(main).encode(), r.canonical(
+                     dict(source=main["commit"], tree=self.tree)))), patch.object(r, "api"), \
+                 patch.object(r, "verify_merge_owner", return_value=review):
+                r.bound_inspection(self.release)
+        check()
+        main["reports"]["browser"] = "changed"
+        with self.assertRaises(ValueError):
+            check()
+
+    def test_actual_jobs_required(self):
+        self.assertEqual(len(self.admission()["checks"]), 4)
+        for run in self.runs:
+            for change in [dict(run_attempt=2), dict(head_sha="old"), dict(conclusion="failure"),
+                           dict(event="push"), dict(updated_at=stamp(35)), dict(workflow_id=666)]:
+                with patch.dict(run, change), self.assertRaises(ValueError):
+                    self.admission()
+        for rows in self.jobs.values():
+            for job in rows:
+                for change in [dict(id=80), dict(run_attempt=2), dict(steps=[]), dict(conclusion="skipped"),
+                               dict(head_sha="other"), dict(name="substitute")]:
+                    with patch.dict(job, change), self.assertRaises(ValueError):
+                        self.admission()
+        self.runs.append(self.runs[0])
+        with self.assertRaises(ValueError):
+            self.admission()
+
+    def test_review_records(self):
+        report, admit = self.comments
+        for rows in [[], [admit], [report], [report, report, admit], [report, admit, admit],
+                     [report, admit, self.comment(38, "vectors-release withdraw")]]:
+            with patch.object(self, "comments", rows), self.assertRaises(ValueError):
+                self.admission()
+        for row in [report, admit]:
+            for change in [dict(body="vectors-release review PASS NO REVIEW"), dict(updated_at=stamp(33)),
+                           dict(user=dict(id=2, login="other")), dict(html_url="other"),
+                           dict(body=row["body"].replace(self.head, "d"*40)),
+                           dict(body=row["body"].replace("0.2.0", "0.3.0")),
+                           dict(body=row["body"].replace(self.tree, "d"*40))]:
+                with patch.dict(row, change), self.assertRaises(ValueError):
+                    self.admission()
+        with patch.dict(self.pr, merged_at=stamp(31)), self.assertRaises(ValueError):
+            self.admission()
+
+    def test_unrelated_marker(self):
+        name = self.release.mark
+        ref = dict(ref="refs/tags/"+name, object=dict(type="tag", sha="f"*40))
+        tag = dict(tag=name, sha="f"*40, object=dict(type="commit", sha=self.head),
+                   message=r.canonical(dict(binding="b", tagPolicySha256="p")))
+        def read():
+            return evidence.annotated(lambda path: ref if "ref/" in path else tag, name, self.head, "p")
+        self.assertEqual(read(), ("f"*40, "b"))
+        for obj, change in [(ref["object"], dict(type="commit")), (tag["object"], dict(sha="x"*40)),
+                            (tag, dict(message="{}")), (tag, dict(tag="v99"))]:
+            with patch.dict(obj, change), self.assertRaises((ValueError, KeyError)):
+                read()
+
+    def test_completed_or_explicitly_skipped(self):
+        ci = dict(self.runs[0], head_branch="main", event="push")
+        op = dict(ci, id=3, created_at=stamp(26), event="workflow_run",
+                  path=r.FLOW, workflow_id=evidence.PUBLISHER)
+        op.update(run_started_at=stamp(27), updated_at=stamp(55))
+        self.jobs[3] = [self.job(k, v, 3, i+10) for i, (k, v) in enumerate(evidence.PUBLISH_JOBS.items())]
+        for job in self.jobs[3]:
+            job.update(started_at=stamp(30), completed_at=stamp(48))
+            for i, step in enumerate(job["steps"]):
+                step.update(started_at=stamp(31+i), completed_at=stamp(32+i))
+        def read(path):
+            return {"actions/runs/1": ci, "actions/runs/3": op}.get(path) or self.get(path)
+        bound = dict(ci=1, ciJob=5, run=3, tree=self.tree, source=self.head)
+        def check(uploaded):
+            return evidence.historical_runs(read, self.release, bound, uploaded)
+        self.assertEqual(check(True), op)
+        for obj, change in [(op, dict(run_attempt=2)), (op, dict(head_sha="alien")),
+                            (ci, dict(workflow_id=55)), (self.jobs[3][3], dict(conclusion="skipped"))]:
+            with patch.dict(obj, change), self.assertRaises(ValueError):
+                check(True)
+        op["conclusion"] = "failure"
+        with self.assertRaises(ValueError):
+            check(True)
+        with self.assertRaises(ValueError):
+            check(False)
+        for job in self.jobs[3]:
+            if job["name"] in ("verify", "finalize"):
+                job["conclusion"] = "skipped"
+            if job["name"] == "submit":
+                job["conclusion"] = "failure"
+                upload = job["steps"][-1]
+        with self.assertRaises(ValueError):
+            check(False)
+        upload["conclusion"] = "skipped"
+        self.assertEqual(check(False), op)
+
+    def test_fresh_witness(self):
+        submit = self.job("submit", [evidence.UPLOAD], 3, 90)
+        submit.update(status="in_progress", conclusion=None)
+        submit["steps"][0].update(status="in_progress", conclusion=None)
+        witness = self.job("witness", evidence.PUBLISH_JOBS["witness"], 3, 91)
+        self.jobs[3] = [submit, witness]
+        def check(sec):
+            with patch.object(evidence.time, "time", return_value=r.timestamp(stamp(0))+sec):
+                return evidence.rendezvous(self.get, 3, self.head, False)
+        self.assertEqual(check(23), r.timestamp(stamp(5)))
+        with self.assertRaises(ValueError):
+            check(120)
+        for obj, change in [(witness, dict(run_attempt=2)), (witness, dict(head_sha="wrong")),
+                            (witness, dict(conclusion="failure")), (witness["steps"][1], dict(conclusion="skipped")),
+                            (submit["steps"][0], dict(started_at=stamp(10)))]:
+            with patch.dict(obj, change), self.assertRaises(ValueError):
+                check(23)
 
 
 if __name__ == "__main__":

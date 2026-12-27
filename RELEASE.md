@@ -29,18 +29,43 @@ Invoke l-make-release on clean current main with complete history and tags. Ordi
 1. Create a dedicated topic branch from origin/main. Commit only notes/X.Y.Z.md with headings `## English` and `## 日本語`, the changes and supplemental raster FAIL 8/18 disclosure.
 2. Run the pinned prerequisites and tests above, then `python3 -B tools/rehearse_release.py --prepare X.Y.Z`. It checks the notes-only commit, generates CHANGELOG.md as a newest-first index and writes contract/releases/X.Y.Z.json exclusively. Commit these two generated files together. A measurement-only run with `--measure X.Y.Z` creates no review files.
 3. Review the schema in tools/release_spec.py. Each record binds the unchanged main base, prior version, notes, policy, private baseline, package identity, hashes, byte lengths and inventory. Run `python3 -B tools/rehearse_release.py --active` again at the exact candidate commit. Open a release PR against main containing exactly the three paths.
-4. Require all current checks and an independent exact-head review. A trusted non-author GitHub approval on that head qualifies. For independent agent review under the same owner account, Moya records the result on the PR in an unedited comment of the following form. The final field must identify the independent review evidence. This is a review receipt, not a request for another owner decision.
+4. Obtain an independent review of the exact proposed head, including a clean active rehearsal, tests, consumer, byte inventory and known discrepancies. Record the two premerge comments below. If the base, head or evidence changes, stop and open a fresh release PR after investigation.
+5. Use a normal owner-account merge commit with the reviewed head as the expected SHA in the merge request. Confirm the unchanged main base immediately before merging. Both parents and the unchanged tree are checked again after merge. Code-only pushes stay on HOLD. A qualified merge automatically starts publication after the main contract run.
 
-```text
-vectors-release review PASS HEAD_SHA MANIFEST_SHA256 REVIEW_EVIDENCE
+## Review and admission
+
+Moya records the independent review result and manager admission under the Takazudo account. This is an explicit manager attestation of independent work. A shared account cannot prove a second human identity. A GitHub approval or arbitrary comment alone grants no authority.
+
+Post the independent review record as a single line beginning with `vectors-release review ` followed by compact, sorted JSON as encoded by `canonical` in tools/vectors_release.py. Use the independent reviewer’s actual results. Include exactly these fields.
+
+- `repo`, `repositoryId`, `pr`, `package`, `version`, `base`, `head`, `tree`, `manifest` (SHA-256 of the manifest file) and `integrity` as defined by `context` in tools/release_evidence.py.
+- `sha256` and `inventory` from the independently reproduced package, and `rehearsal` as SHA-256 of the independent reviewer’s exact-head evidence/rehearsal.json.
+- `independent` set to true, `verdict`, `tests` and `consumer` each set to `PASS`, and `disclosure` set to `FAIL 8/18`.
+
+After the first-attempt vector-contract, site-checks, firefox-checks and webkit-checks jobs succeed, run the following on the clean reviewed head with its own active rehearsal and read access to GitHub.
+
+```sh
+python3 -B tools/vectors_release.py admission PR_NUMBER
 ```
 
-Use a normal owner-account merge commit with the unchanged main base and reviewed PR head as parents. No squash, rebase or unrelated changes. Code-only pushes stay on HOLD. A qualified release merge automatically starts publication after the main contract run.
+Check the output and post it unchanged as the second comment. It records ADMIT, the report ID, URL, creation time and body digest, and exact workflow, run, attempt and job IDs. Neither comment may be edited. Record any withdrawal as `vectors-release withdraw`. Missing, conflicting, duplicate, stale or withdrawn records freeze the release. The manager must stop on any unresolved objection. The gate compares direct IDs with the discussion, checks executed steps and timestamps, and reproduces the review digest from main evidence with only the commit ID adjusted for the merge.
 
 ## One attempt
 
-The publisher validates the successful first main Vector contracts run and its artifact, fresh checkout, workflow IDs, owner merge, independent review and protected policy. Prepare reproduces the offline proof. Claim writes an immutable attempt marker, release tag and draft. Only submit has OIDC permission. It has read-only repository access and publishes the independently rebuilt tarball once. Verify checks npm signatures against TUF keys, Sigstore transparency and exact workflow provenance, downloaded bytes, metadata and installed consumer. Finalize rechecks the verified binding, tags and unchanged draft, then sends one explicit PATCH by ID and checks the response, direct ID, lists and public tag.
+Prepare verifies the successful first main Vector contracts run, executed job, artifact, workflow IDs, owner merge, admission, protected policy and independent reproduction. Every subsequent stage checks the same binding digest. Claim writes protected annotated attempt and version tags and creates a draft.
 
-Never retry a write or rerun a release workflow. A missing list entry or exact previous snapshot only permits bounded readback. Any uncertain outcome requires owner investigation. A claimed version is consumed even if no package appears. After investigation a successor must use a new version. Pass `--consumed PREVIOUS` to `--prepare` only for an explicitly resolved consumed predecessor with the same candidate. CI requires its retained attempt marker and absence from registry history. No automatic cleanup or retagging.
+Only submit receives OIDC. It has read-only repository access and rebuilds the pinned tarball. A separate sibling waits for the upload step and witnesses the exact draft ID, revision, assets, tag, claim, main and release list. GitHub requires push access to see drafts, so the witness has contents write permission but its API client allows only reads. It has no OIDC. Submit requires successful completion of that job on the same run and attempt, with the draft check started during the upload step and at most 90 seconds old. It checks main again and invokes npm once with GitHub API credentials excluded.
+
+Verify checks npm signatures against TUF keys, Sigstore transparency and exact workflow provenance, downloaded bytes, metadata and installed consumer. Finalize rechecks the verified binding, tags and unchanged draft, sends one explicit PATCH by ID and checks the response, timestamps, direct ID, lists and public tag. Only then does it record an annotated `zudo-vectors-attempt/X.Y.Z/verified` completion tag.
+
+## Recovery and predecessor checks
+
+Never retry a write or rerun a release workflow. A missing list entry or exact previous snapshot only permits bounded readback. Any uncertain outcome freezes successors pending owner investigation. Never delete, reuse or retarget a claim or version. Missing historical evidence, including expired Actions history, freezes the chain.
+
+For every predecessor the gate rechecks the original manifest introduction, accepted owner merge, review, protected annotated tags, original first-attempt CI and publisher runs and job execution. Published predecessors require a successful completed operation, the exact finalized release and completion tag, and fresh signature, provenance and byte verification tied to that operation. Registry integrity alone is insufficient.
+
+An unpublished claim is eligible for recovery only when the original operation failed or was cancelled after a successful claim, the upload step explicitly shows skipped, verify and finalize were skipped, and there is no registry history or completion marker. If the upload step started, freeze even if the registry appears empty.
+
+After investigation, authorize consumption in a separate normal owner-merged PR adding only contract/release-outcomes/X.Y.Z.json. Use canonical JSON plus one newline, containing exactly `outcome` set to `CONSUMED_WITHOUT_UPLOAD`, `version`, `marker` (publish tag object SHA), `source` (original merge SHA), `run` (numeric publisher ID), `manifest` (SHA-256) and `receipt` (SHA-256 of the original canonical binding string in that marker). The recovery merge must follow the completed operation. Only then prepare a new version, passing `--consumed PREVIOUS` to `--prepare` for an unchanged candidate.
 
 The site has independent deployment controls. This package workflow grants no deployment authority.

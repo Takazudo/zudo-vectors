@@ -119,6 +119,44 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BINDING: ${{ needs.prepare.outputs.binding }}
 
+  # GitHub requires push access to see drafts. This sibling only performs
+  # GET requests, never receives OIDC and never submits packages.
+  witness:
+    needs: [prepare, claim]
+    if: >-
+      github.run_attempt == '1' && needs.prepare.outputs.ready == '1' &&
+      needs.claim.result == 'success' && needs.claim.outputs.marker != ''
+    permissions:
+      pull-requests: read
+      issues: read
+      actions: read
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          cache: false
+      - name: Wait for upload step
+        run: python3 -B tools/vectors_release.py synchronize
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Verify live draft
+        run: python3 -B tools/vectors_release.py witness
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BINDING: ${{ needs.prepare.outputs.binding }}
+          MARKER: ${{ needs.claim.outputs.marker }}
+          TAG_OBJECT: ${{ needs.claim.outputs.tag }}
+          DRAFT: ${{ needs.claim.outputs.draft }}
+          REVISION: ${{ needs.claim.outputs.revision }}
+          DRAFT_PROOF: ${{ needs.claim.outputs.draftproof }}
+
   submit:
     needs: [prepare, claim]
     if: >-
@@ -145,7 +183,8 @@ jobs:
         run: |
           env -i PATH="$PATH" HOME="$HOME" npm ci --ignore-scripts
           env -i PATH="$PATH" HOME="$HOME" python3 -B tools/vectors_release.py rebuild
-      - run: python3 -B tools/vectors_release.py submit
+      - name: Await fresh draft witness and publish once
+        run: python3 -B tools/vectors_release.py submit
         id: gate
         env:
           GH_TOKEN: ${{ github.token }}
@@ -157,8 +196,8 @@ jobs:
           DRAFT_PROOF: ${{ needs.claim.outputs.draftproof }}
 
   verify:
-    needs: [prepare, claim, submit]
-    if: github.run_attempt == '1' && needs.submit.result == 'success'
+    needs: [prepare, claim, witness, submit]
+    if: github.run_attempt == '1' && needs.witness.result == 'success' && needs.submit.result == 'success'
     permissions:
       pull-requests: read
       issues: read
@@ -191,7 +230,7 @@ jobs:
           DRAFT_PROOF: ${{ needs.claim.outputs.draftproof }}
 
   finalize:
-    needs: [prepare, claim, submit, verify]
+    needs: [prepare, claim, witness, submit, verify]
     if: github.run_attempt == '1' && needs.verify.result == 'success' && needs.verify.outputs.verified != ''
     permissions:
       pull-requests: read
