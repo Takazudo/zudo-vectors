@@ -1,15 +1,7 @@
 name: Documentation site
 on:
   pull_request:
-    paths:
-      - "site/**"
-      - "package*.json"
-      - "contract/**"
-      - "tools/generate.py"
-      - "tools/consumer/render.js"
-      - "mise.toml"
-      - ".github/workflows/site.yml"
-      - ".github/workflows/main-deploy.yml"
+    branches: [main, moya/vectors-foundation]
 
 permissions:
   contents: read
@@ -27,8 +19,16 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
           persist-credentials: false
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - name: Install the Noto faces required for Japanese and Latin outlines
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk fonts-noto-core
+      - name: Record runner font resolution
+        run: |
+          fc-match system-ui
+          fc-match "Noto Sans"
+          fc-match "sans-serif:lang=ja"
       - run: npm ci --ignore-scripts
       - run: npm run format:md:check
       - run: npm exec -- playwright install chromium --only-shell
@@ -58,8 +58,16 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
           persist-credentials: false
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - name: Install the Noto faces required for Japanese and Latin outlines
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk fonts-noto-core
+      - name: Record runner font resolution
+        run: |
+          fc-match system-ui
+          fc-match "Noto Sans"
+          fc-match "sans-serif:lang=ja"
       - run: npm ci --ignore-scripts
       - run: npm exec -- playwright install --with-deps ${{ matrix.engine }}
       - run: npm run build
