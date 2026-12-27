@@ -1,0 +1,45 @@
+name: Production site rehearsal
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vectors-site-production
+  cancel-in-progress: false
+
+jobs:
+  site:
+    if: >-
+      github.repository == 'Takazudo/zudo-vectors' &&
+      github.event.repository.id == 1512335506 &&
+      github.ref == 'refs/heads/main' && github.event.after == github.sha &&
+      github.run_attempt == '1' && !github.event.deleted
+    name: Verify canonical gallery
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - run: npm ci --ignore-scripts
+      - run: npm exec -- playwright install chromium --only-shell
+      - run: npm run build
+      - run: node site/build.js
+      - run: node site/test.js
+      - run: node site/admission.js
+      - run: node site/admission-test.js
+      - name: Install the pinned Cloudflare CLI in the runner cache
+        run: npm exec --yes --package=cf@1.1.0 -- cf --version
+      - name: Test deployment guards
+        run: node site/deploy-test.js
+      - name: Verify the production package without credentials
+        run: node site/deploy.js --dry-run
+      - name: Refuse live deployment during HOLD
+        if: vars.VECTORS_SITE_AUTODEPLOY == 'true'
+        run: exit 1

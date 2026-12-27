@@ -1,3 +1,5 @@
-# Workflow sources
+# Vector workflows
 
-The two `.disabled` files preserve reference check steps for Task 29. Neither runs on GitHub Actions. The upstream production jobs depend on external identities and are excluded. Revisit all test prerequisites and permissions before enabling checks.
+Both PR checks target main and the integration branch. Full Git history is needed to check the admission source and checker. The site checks use the submitted head. Contract checks also run on main pushes.
+
+See [release controls](../../RELEASE.md) for why the automatic main jobs cannot publish or deploy.
