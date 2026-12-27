@@ -54,7 +54,7 @@ For a single upright label in a variable-height strip, the measured ink still fi
 
 After integration and independent admission of all 2,000 cells, run `npm run build`, `node site/build.js`, `node site/test.js` and the engine and paired tests without the fixture flag. The production builder requires the committed ledger via tools/check.py. It loads the generated metadata, build resolver and SVG module, compares resolved geometry to the contract, and checks default SVG bytes against the review renderer and each package file. Text-bearing details also include the typed package leaf for editing, enlargement and export. Edited mono labels use the package theme foreground. Static projections inherit currentColor in mono. The UI uses square thumbnail slots with the original viewBox. Saved drawings retain their natural dimensions.
 
-The expected tree has 44 HTML documents, 200 comparison JSON files and fourteen shared assets. Production admission checks the clean tree, full catalog and inventory before preparing the 259-file handoff with _headers. Only then can the production admission test and deployment rehearsal use a receipt. The site has no live deployment step.
+The expected tree has 44 HTML documents, 200 comparison JSON files and fourteen shared assets. Production admission checks the clean tree, full catalog and inventory before preparing the 259-file handoff with _headers. Only then can the production admission test and deployment rehearsal use a receipt. The [canonical deployment](DEPLOY.md) stays on HOLD until explicitly enabled.
 
 ## Source and attribution
 

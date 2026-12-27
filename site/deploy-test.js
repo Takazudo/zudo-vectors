@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import {
   activeVersion,
+  activationDigest,
   assertContext,
   assertOutput,
   assertPrior,
@@ -215,12 +216,28 @@ const success = {
   status: "completed",
   conclusion: "success",
 };
-await assertPrior(
-  managed,
-  pins,
-  async () => success,
-  (sha) => assert.equal(sha, previous),
+const proof = {
+  name: "Verified activation " + activationDigest(managed, pins, previous),
+  head_sha: previous,
+  run_attempt: 1,
+  status: "completed",
+  conclusion: "success",
+};
+const history = async (path) =>
+  path.endsWith("/jobs") ? { jobs: [proof] } : success;
+await assert.rejects(
+  assertPrior({ ...managed, id: "5".repeat(32) }, pins, history),
+  /unverified prior/,
 );
+await assert.rejects(
+  assertPrior(
+    managed,
+    { ...pins, VECTORS_SITE_WORKER_ID: "2".repeat(32) },
+    history,
+  ),
+  /unverified prior/,
+);
+await assertPrior(managed, pins, history, (sha) => assert.equal(sha, previous));
 await assert.rejects(assertPrior(managed, pins, async () => run));
 assert.equal(uploadedId("│  Worker Version ID: " + newId + "\n"), newId);
 assert.throws(() => uploadedId("Upload complete"));

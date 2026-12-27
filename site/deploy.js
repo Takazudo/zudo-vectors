@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import {
+  appendFileSync,
   cpSync,
   lstatSync,
   mkdtempSync,
@@ -203,6 +204,21 @@ export async function inspect(pins, get) {
   return active;
 }
 
+// The successful run records this digest after readback. A manually supplied
+// deployment message alone cannot authorize replacing that deployment.
+export function activationDigest(active, pins, sha) {
+  return hash(
+    JSON.stringify([
+      pins.CLOUDFLARE_ACCOUNT_ID,
+      pins.VECTORS_SITE_WORKER_ID,
+      pins.VECTORS_SITE_DOMAIN_ID,
+      sha,
+      active.id,
+      activeVersion(active),
+    ]),
+  );
+}
+
 // Only the separately approved bootstrap or a successful ancestor deployment
 // by this workflow may be replaced. Unknown manual changes require review.
 export async function assertPrior(active, pins, github, ancestor) {
@@ -216,6 +232,20 @@ export async function assertPrior(active, pins, github, ancestor) {
     "unknown active deployment",
   );
   assertRun(await github("/actions/runs/" + match[2]), match[1], false);
+  const { jobs } = await github("/actions/runs/" + match[2] + "/jobs");
+  const name =
+    "Verified activation " + activationDigest(active, pins, match[1]);
+  assert(
+    jobs.some(
+      (job) =>
+        job.name === name &&
+        job.run_attempt === 1 &&
+        job.head_sha === match[1] &&
+        job.status === "completed" &&
+        job.conclusion === "success",
+    ),
+    "unverified prior activation",
+  );
   ancestor(match[1]);
 }
 
@@ -236,7 +266,6 @@ export async function promote({ pins, github, get, upload, activate, verify }) {
   await assertPrior(prior, pins, github, (sha) =>
     git("merge-base", "--is-ancestor", sha, pins.GITHUB_SHA),
   );
-  console.log("Rollback deployment", prior.id, "version", activeVersion(prior));
   verify();
   await fresh();
   const version = upload();
@@ -274,6 +303,7 @@ export async function promote({ pins, github, get, upload, activate, verify }) {
       activeVersion(actual) === version,
     "activation mismatch",
   );
+  return actual;
 }
 
 async function request(url, token, payload) {
@@ -485,7 +515,7 @@ async function main() {
         ),
       );
     };
-    await promote({
+    const active = await promote({
       pins,
       github,
       get: (path) => api(path),
@@ -495,6 +525,10 @@ async function main() {
     });
     await waitForReadback(origin, receipt);
     await assertCompressed(origin);
+    appendFileSync(
+      pins.GITHUB_OUTPUT,
+      "proof=" + activationDigest(active, pins, head) + "\n",
+    );
     console.log("Canonical deploy verified", head);
   } finally {
     rmSync(tmp, { recursive: true, force: true });
