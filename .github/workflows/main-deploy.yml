@@ -108,10 +108,10 @@ jobs:
         env:
           VECTORS_SITE_AUTODEPLOY: ${{ vars.VECTORS_SITE_AUTODEPLOY }}
           VECTORS_RECEIPT_SHA256: ${{ needs.site.outputs.receipt }}
-          VECTORS_SITE_WORKER_ID: ${{ vars.VECTORS_SITE_WORKER_ID }}
-          VECTORS_SITE_DOMAIN_ID: ${{ vars.VECTORS_SITE_DOMAIN_ID }}
-          VECTORS_SITE_INITIAL_DEPLOYMENT_ID: ${{ vars.VECTORS_SITE_INITIAL_DEPLOYMENT_ID }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          VECTORS_SITE_WORKER_ID: ${{ secrets.VECTORS_SITE_WORKER_ID }}
+          VECTORS_SITE_DOMAIN_ID: ${{ secrets.VECTORS_SITE_DOMAIN_ID }}
+          VECTORS_SITE_INITIAL_DEPLOYMENT_ID: ${{ secrets.VECTORS_SITE_INITIAL_DEPLOYMENT_ID }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           GH_TOKEN: ${{ github.token }}
         run: '"$CF_NODE" site/deploy.js --deploy'

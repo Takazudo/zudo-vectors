@@ -33,6 +33,27 @@ assert.equal(
   "node site/bootstrap.js --create-once",
 );
 
+const mainWorkflow = readFileSync(".github/workflows/main-deploy.yml", "utf8");
+const promotion = mainWorkflow
+  .split("      - id: activate")[1]
+  .split("  receipt:")[0];
+assert(mainWorkflow.includes("environment: site-production"));
+for (const key of [
+  "CLOUDFLARE_ACCOUNT_ID",
+  "VECTORS_SITE_WORKER_ID",
+  "VECTORS_SITE_DOMAIN_ID",
+  "VECTORS_SITE_INITIAL_DEPLOYMENT_ID",
+  "CLOUDFLARE_API_TOKEN",
+]) {
+  assert.equal(mainWorkflow.split(key).length, 3);
+  assert(promotion.includes(key + ": ${{ secrets." + key + " }}"));
+}
+assert(promotion.includes("vars.VECTORS_SITE_AUTODEPLOY == 'true'"));
+assert.equal(
+  promotion.split("run: ").at(-1).trim(),
+  `'"$CF_NODE" site/deploy.js --deploy'`,
+);
+
 const env = {
   GITHUB_ACTIONS: "true",
   GITHUB_RUN_ATTEMPT: "1",
@@ -331,6 +352,9 @@ async function simulate(fault) {
           if (["conflicting", "removed", "updated"].includes(fault))
             changes[fault].push(domain);
           if (fault === "other domain") changes.added.push(domain);
+          if (fault === "pending") changes.pending = [domain];
+          if (fault === "unknown empty") changes.unknown = [];
+          if (fault === "missing category") delete changes.removed;
           return changes;
         }
         assert.deepEqual(body, {
@@ -435,10 +459,36 @@ async function simulate(fault) {
       info = page(10, 1);
     if (path.endsWith("/schedules") && fault === "schedule cursor")
       info = { ...page(10, 0), cursor: "more" };
-    return Response.json(
-      { success: status < 300, result: value, result_info: info },
-      { status },
-    );
+    const envelope = {
+      success: status < 300,
+      result: value,
+      result_info: info,
+      errors: [],
+      messages: [],
+    };
+    if (path === session) {
+      envelope.errors = null;
+      envelope.messages = null;
+    }
+    if (fault === "preflight error" && path === "/zones/" + zone)
+      envelope.errors = { code: 1000 };
+    if (path === plan) {
+      if (fault === "errors object") envelope.errors = { code: 1000 };
+      if (fault === "fake array") envelope.errors = { length: 0, code: 1000 };
+      if (fault === "errors string") envelope.errors = "";
+      if (fault === "errors absent") delete envelope.errors;
+      if (fault === "errors null") {
+        envelope.errors = null;
+        envelope.messages = null;
+      }
+      if (fault === "error list") envelope.errors = [{ code: 1000 }];
+      if (fault === "failed") envelope.success = false;
+      if (fault === "unknown envelope") envelope.pending = [domain];
+      if (fault === "warning") envelope.messages = [{ code: 1000 }];
+    }
+    if (fault === "attachment error" && path === attach)
+      envelope.errors = { code: 1000 };
+    return Response.json(envelope, { status });
   }
   const run = bootstrap({
     env,
@@ -487,6 +537,7 @@ for (const [count, faults] of [
       "partial",
       "exists",
       "malformed worker",
+      "preflight error",
       "worker count",
       "worker cursor",
       "worker missing",
@@ -531,6 +582,18 @@ for (const [count, faults] of [
       "updated",
       "conflicting",
       "other domain",
+      "errors object",
+      "fake array",
+      "errors string",
+      "errors absent",
+      "errors null",
+      "error list",
+      "failed",
+      "unknown envelope",
+      "warning",
+      "pending",
+      "unknown empty",
+      "missing category",
       "late DNS",
       "DNS late metadata",
       "stale",
@@ -540,6 +603,7 @@ for (const [count, faults] of [
     7,
     [
       "lost PUT",
+      "attachment error",
       "switched",
       "TLS",
       "host zone",

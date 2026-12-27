@@ -364,6 +364,13 @@ export async function bootstrap({ env, get, write, verify, proofReadback }) {
     scripts + "/domains/changeset?replace_state=true",
     [originSpec],
   );
+  // A new category might describe additional work even if the four familiar
+  // categories look safe. Never carry an unknown plan into domain attachment.
+  assert.deepEqual(
+    Object.keys(changes).sort(),
+    ["added", "conflicting", "removed", "updated"],
+    "unexpected domain changeset categories",
+  );
   for (const key of ["removed", "updated", "conflicting"])
     assert.deepEqual(changes[key], []);
   assert(Array.isArray(changes.added) && changes.added.length === 1);
@@ -469,6 +476,27 @@ function checkPage(path, envelope) {
   );
 }
 
+// Direct Uploads documents a null errors/messages pair for the initial
+// manifest session. A missing field or an object with no length is not an
+// empty error list. Never include provider data in failure messages.
+function checkEnvelope(envelope, method, path) {
+  const empty = (value) => Array.isArray(value) && value.length === 0;
+  const fields = ["success", "result", "errors", "messages"];
+  if (method === "GET") fields.push("result_info");
+  assert(
+    envelope?.success === true &&
+      Object.hasOwn(envelope, "result") &&
+      Object.keys(envelope).every((key) => fields.includes(key)) &&
+      ((empty(envelope.errors) &&
+        (!Object.hasOwn(envelope, "messages") || empty(envelope.messages))) ||
+        (method === "POST" &&
+          path === scripts + "/assets-upload-session" &&
+          envelope.errors === null &&
+          envelope.messages === null)),
+    "unsuccessful or ambiguous provider response",
+  );
+}
+
 // No automatic retry, redirect, provider output or token forwarding.
 export function transport(env, fresh, send = fetch) {
   async function api(method, path, body, uploadToken, status) {
@@ -500,7 +528,7 @@ export function transport(env, fresh, send = fetch) {
     );
     assert(response.ok && (!status || response.status === status));
     const envelope = await response.json();
-    assert(envelope.success === true && !envelope.errors?.length);
+    checkEnvelope(envelope, method, path);
     if (method === "PUT" && path === scripts + "/domains/records") return;
     if (method === "GET") checkPage(path, envelope);
     return result(envelope, path);

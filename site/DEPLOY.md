@@ -6,8 +6,9 @@ The site starts on HOLD. This procedure supersedes the rehearsal-only site parag
 
 1. Keep the repository variable `VECTORS_SITE_AUTODEPLOY` unset during review and the framework merge. Only a subsequent, ordinary first-attempt push to main can deploy. Pull requests and reruns have no deployment path.
 2. Independently verify the dedicated assets-only Worker `zudo-vectors` in the intended account. Require an approved active deployment serving one version at 100%, no bindings, schedules or Worker routes, and only the enabled production custom domain `zudo-vectors.zudolab.dev`. Verify TLS, ownership and DNS separately. Disable workers.dev, version URLs and domain previews. Check for competing zone routes. Record the known good deployment and version privately. If anything is unknown, stop.
-3. Preconfigure the GitHub environment `site-production` for main only. Set environment variables `CLOUDFLARE_ACCOUNT_ID`, `VECTORS_SITE_WORKER_ID` (immutable Worker ID), `VECTORS_SITE_DOMAIN_ID` (custom domain ID), and `VECTORS_SITE_INITIAL_DEPLOYMENT_ID` (approved deployment ID, distinct from its version ID). Store `CLOUDFLARE_API_TOKEN` only as an environment secret. Restrict it to Workers Scripts Edit on the intended account and Workers Routes Read on the intended zone. Verify read access to Worker details, domains, triggers, versions and deployments. Never put values in issues or logs.
-4. After independent approval, the operator may set the repository variable `VECTORS_SITE_AUTODEPLOY` to exactly `true`. Keep concurrent dashboard or CLI writers off this Worker. The provider API does not offer an atomic transaction spanning the last target check and activation.
+3. Protect the GitHub environment `site-production` for main only. Use environment secrets in `site-production` for `CLOUDFLARE_ACCOUNT_ID`, `VECTORS_SITE_WORKER_ID` (immutable Worker ID), `VECTORS_SITE_DOMAIN_ID` (custom domain ID), `VECTORS_SITE_INITIAL_DEPLOYMENT_ID` (approved deployment ID, distinct from its version ID) and `CLOUDFLARE_API_TOKEN`. Restrict the token to Workers Scripts Edit on the intended account and Workers Routes Read on the intended zone. Verify read access to Worker details, domains, triggers, versions and deployments. Never put values in issues or logs.
+4. While on HOLD, verify the four IDs privately against the approved target. Retire any previous ordinary variables containing those IDs. Leave same-named repository and organization secrets unset. The final promotion step alone receives these secrets. Keep debug tracing disabled. Never echo the values or pass them through job outputs or artifacts. The activation proof contains only a digest.
+5. After independent approval, the operator may set the repository variable `VECTORS_SITE_AUTODEPLOY` to exactly `true`. Keep concurrent dashboard or CLI writers off this Worker. The provider API does not offer an atomic transaction spanning the last target check and activation.
 
 ## Required provider responses
 
@@ -72,6 +73,13 @@ cannot start the bootstrap. Never use this procedure to repair or replace a site
    Only then pass the verified IDs to the normal operator preflight above,
    using the deployment ID for `VECTORS_SITE_INITIAL_DEPLOYMENT_ID`.
    Normal opt-in remains a separate approval.
+
+Require an explicit successful bootstrap response, a result field and an empty
+error array. Any messages must also be an empty array. The Direct Uploads
+manifest session alone may return the documented pair of null errors and null
+messages. Stop on missing errors, unknown response fields or malformed values.
+Only the four changeset categories `added`, `removed`, `updated` and
+`conflicting` are recognized. Additional categories stop domain attachment.
 
 Worker, version, deployment and DNS lists must provide complete first-page
 metadata. The requested page size, returned count, total count and total pages
