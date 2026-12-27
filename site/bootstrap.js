@@ -7,6 +7,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { folder, hash, origin } from "./admission.js";
 import {
   activationDigest,
+  assertTarget,
   activeVersion,
   assertRevision,
   assertRun,
@@ -257,7 +258,7 @@ export async function bootstrap({ env, get, write, verify, proofReadback }) {
   };
   const byName = domains + "service=" + name,
     byHost = domains + "hostname=" + host;
-  async function clear() {
+  async function verifyZone() {
     const info = await get(zonePath);
     assert(
       info.id === zoneId &&
@@ -265,10 +266,18 @@ export async function bootstrap({ env, get, write, verify, proofReadback }) {
         info.status === "active" &&
         info.account.id === env.CLOUDFLARE_ACCOUNT_ID,
     );
+  }
+  async function clear() {
+    await verifyZone();
     assertZone(await get(zonePath + "/workers/routes"));
     for (const dns of [host, "*." + zone])
       assert.deepEqual(
-        await get(zonePath + "/dns_records?name=" + encodeURIComponent(dns)),
+        await get(
+          zonePath +
+            "/dns_records?name=" +
+            encodeURIComponent(dns) +
+            "&page=1&per_page=100",
+        ),
         [],
       );
     for (const query of [byName, byHost])
@@ -281,7 +290,11 @@ export async function bootstrap({ env, get, write, verify, proofReadback }) {
   assert(
     Array.isArray(all) &&
       all.every(
-        (w) => typeof w.name === "string" && w.name.toLowerCase() !== name,
+        (w) =>
+          id32.test(w.id) &&
+          typeof w.name === "string" &&
+          w.name.trim() &&
+          w.name.toLowerCase() !== name,
       ),
   );
   const worker = await write("POST", workers, {
@@ -372,22 +385,88 @@ export async function bootstrap({ env, get, write, verify, proofReadback }) {
     override_existing_dns_record: false,
     origins: [originSpec],
   });
-  const [domain] = await get(byName);
-  assert(domain.zone_id === zoneId && id32.test(domain.id));
+  // Never derive a zone request from a provider-supplied domain until both
+  // the Worker and hostname lookup have been checked against the approved zone.
+  async function pinnedGet(path) {
+    const data = await get(path);
+    if (path === byName || path === byHost) {
+      assert(Array.isArray(data) && data.length === 1);
+      assert(
+        data[0].zone_id === zoneId && data[0].zone_name === zone,
+        "unexpected domain zone",
+      );
+    }
+    return data;
+  }
+  const attached = await pinnedGet(byName);
+  const [domain] = attached;
+  assert(id32.test(domain.id));
   const pins = {
     ...env,
     VECTORS_SITE_WORKER_ID: worker.id,
     VECTORS_SITE_DOMAIN_ID: domain.id,
   };
+  assertTarget(attached, flags, pins);
   async function confirmed() {
+    await verifyZone();
     await privateWorker();
-    const actual = await inspect(pins, get);
+    const actual = await inspect(pins, pinnedGet);
     assert(actual.id === active.id && activeVersion(actual) === version.id);
   }
   await confirmed();
   await proofReadback();
   await confirmed();
   return activationDigest(active, pins, env.GITHUB_SHA);
+}
+
+// Unlike ordinary deployment history, a bootstrap must prove the entire
+// response fits on the first page. Single-page endpoints may omit result_info
+// altogether. If supplied, never infer missing fields or ignore cursor signals.
+function checkPage(path, envelope) {
+  const url = new URL(path, "https://api.cloudflare.com");
+  const limit = url.searchParams.get("per_page");
+  const rows =
+    path === latest
+      ? envelope.result?.deployments
+      : path === scripts + "/schedules"
+        ? envelope.result?.schedules
+        : envelope.result;
+  const page = envelope.result_info;
+  if (limit === null && !Object.hasOwn(envelope, "result_info")) {
+    if (Array.isArray(rows))
+      assert(
+        path.startsWith(domains) ||
+          path.endsWith("/workers/routes") ||
+          path.endsWith("/routes?show_zonename=true") ||
+          path.endsWith("/bindings") ||
+          path === scripts + "/schedules",
+        "unexpected unpaged list",
+      );
+    return;
+  }
+  assert(
+    Array.isArray(rows) &&
+      page &&
+      typeof page === "object" &&
+      !Array.isArray(page),
+    "missing list metadata",
+  );
+  assert.deepEqual(
+    Object.keys(page).sort(),
+    ["count", "page", "per_page", "total_count", "total_pages"],
+    "incomplete or unknown list metadata",
+  );
+  assert(
+    page.page === 1 &&
+      Number.isSafeInteger(page.per_page) &&
+      page.per_page > 0 &&
+      (limit === null || String(page.per_page) === limit) &&
+      rows.length <= page.per_page &&
+      page.count === rows.length &&
+      page.total_count === rows.length &&
+      (page.total_pages === 1 || (rows.length === 0 && page.total_pages === 0)),
+    "inconsistent or incomplete list",
+  );
 }
 
 // No automatic retry, redirect, provider output or token forwarding.
@@ -397,6 +476,12 @@ export function transport(env, fresh, send = fetch) {
     assert(
       files === Boolean(uploadToken) && files === body instanceof FormData,
     );
+    if (path.startsWith("/zones/"))
+      assert.equal(
+        path.split("/")[2],
+        env.VECTORS_ZONE_ID,
+        "unapproved zone request",
+      );
     const prefix = path.startsWith("/zones/")
       ? ""
       : "/accounts/" + env.CLOUDFLARE_ACCOUNT_ID;
@@ -417,15 +502,7 @@ export function transport(env, fresh, send = fetch) {
     const envelope = await response.json();
     assert(envelope.success === true && !envelope.errors?.length);
     if (method === "PUT" && path === scripts + "/domains/records") return;
-    if (path === latest) assert.equal(envelope.result_info?.total_count, 1);
-    if (path.includes("?page=1&per_page=") && path !== latest) {
-      const page = envelope.result_info;
-      assert(
-        page?.page === 1 &&
-          Array.isArray(envelope.result) &&
-          page.total_count === envelope.result.length,
-      );
-    }
+    if (method === "GET") checkPage(path, envelope);
     return result(envelope, path);
   }
   return {

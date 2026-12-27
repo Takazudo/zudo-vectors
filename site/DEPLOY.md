@@ -39,11 +39,15 @@ cannot start the bootstrap. Never use this procedure to repair or replace a site
    Stop on any ambiguity. Confirm certificate issuance is available. The provider
    offers no atomic lock across the final reads, creation and domain assignment.
 2. Before dispatch, protect a separate GitHub environment `site-bootstrap` for
-   main only with required reviewers and self-approval disabled. Set only this
-   environment's `CLOUDFLARE_ACCOUNT_ID`, `VECTORS_ZONE_ID` and
-   `VECTORS_BOOTSTRAP_SHA` to the reviewed IDs and full current main SHA.
-   Store a dedicated temporary `VECTORS_BOOTSTRAP_TOKEN` as an environment
-   secret. Scope Workers Scripts Edit to that account and Zone Read, DNS Read
+   main only with required reviewers and self-approval disabled. Set the
+   environment variable `VECTORS_BOOTSTRAP_SHA` to the reviewed full main SHA.
+   Store the approved `CLOUDFLARE_ACCOUNT_ID`, `VECTORS_ZONE_ID` and dedicated
+   temporary `VECTORS_BOOTSTRAP_TOKEN` as **environment secrets** only in
+   `site-bootstrap`. Leave same-named repository and organization secrets unset.
+   GitHub can show ordinary step environment variables in public logs. Never
+   pass these IDs in dispatch inputs, variables, outputs, summaries or artifacts.
+   Only the final approved step receives them. Keep debug tracing disabled.
+   Scope Workers Scripts Edit to that account and Zone Read, DNS Read
    and Workers Routes Read to that zone. Require Worker, version, deployment,
    domain, service and schedule reads and Worker creation, assets upload,
    version creation and custom-domain attachment. No DNS Edit, route writes,
@@ -68,6 +72,14 @@ cannot start the bootstrap. Never use this procedure to repair or replace a site
    Only then pass the verified IDs to the normal operator preflight above,
    using the deployment ID for `VECTORS_SITE_INITIAL_DEPLOYMENT_ID`.
    Normal opt-in remains a separate approval.
+
+Worker, version, deployment and DNS lists must provide complete first-page
+metadata. The requested page size, returned count, total count and total pages
+must agree with the actual rows. An empty list can report zero or one page.
+Single-page domain, route, binding and schedule reads may omit pagination.
+Reject partial metadata, cursor signals and additional pages. Before and after
+HTTPS checks, verify the approved account and active zone again. Both Worker
+and hostname lookups must identify that exact zone and domain.
 
 The credentialed step uses create-only Worker POST with both public subdomain
 flags off and [Direct Uploads](https://developers.cloudflare.com/workers/static-assets/direct-upload/).

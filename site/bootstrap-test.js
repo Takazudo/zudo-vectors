@@ -1,5 +1,6 @@
 // No network. Exercise real request methods, response validation and handoff.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   assets,
   authorize,
@@ -19,6 +20,19 @@ const host = "zudo-vectors.zudolab.dev",
   repo = "Takazudo/zudo-vectors";
 const workflow = ".github/workflows/bootstrap-site.yml",
   repository = { full_name: repo, id: 1512335506 };
+// Step env values are printed by Actions before the process can mask them.
+const yaml = readFileSync(".github/workflows/bootstrap-site.yml", "utf8");
+const finalStep = yaml.slice(yaml.indexOf("- name: Create only"));
+assert(yaml.includes("environment: site-bootstrap"));
+for (const key of ["VECTORS_ZONE_ID", "CLOUDFLARE_ACCOUNT_ID"]) {
+  assert.equal(yaml.split(key).length, 3);
+  assert(finalStep.includes(key + ": ${{ secrets." + key + " }}"));
+}
+assert.equal(
+  finalStep.split("run: ").at(-1).trim(),
+  "node site/bootstrap.js --create-once",
+);
+
 const env = {
   GITHUB_ACTIONS: "true",
   GITHUB_RUN_ATTEMPT: "1",
@@ -222,6 +236,13 @@ const route = {
   previews_enabled: false,
 };
 
+const page = (per_page, count) => ({
+  page: 1,
+  per_page,
+  count,
+  total_count: count,
+  total_pages: count ? 1 : 0,
+});
 async function simulate(fault) {
   const writes = [];
   let fresh = 0,
@@ -230,6 +251,7 @@ async function simulate(fault) {
     const prefix = "https://api.cloudflare.com/client/v4";
     assert(url.startsWith(prefix));
     const path = url.slice(prefix.length).replace("/accounts/" + account, "");
+    if (path.startsWith("/zones/")) assert.equal(path.split("/")[2], zone);
     assert.equal(options.redirect, "error");
     assert.equal(
       options.headers.Authorization,
@@ -322,7 +344,7 @@ async function simulate(fault) {
       }
       if (path === "/zones/" + zone)
         return {
-          id: zone,
+          id: fault === "zone changed" && readback ? "9".repeat(32) : zone,
           name: "zudolab.dev",
           status: "active",
           account: { id: fault === "account" ? "other" : account },
@@ -334,13 +356,28 @@ async function simulate(fault) {
           (fault === "late DNS" && writes.includes(plan))
           ? [{}]
           : [];
-      if (path.startsWith("/workers/domains?"))
-        return writes.includes(attach) || fault === "domain" ? [domain] : [];
+      if (path.startsWith("/workers/domains?")) {
+        if (!writes.includes(attach) && fault !== "domain") return [];
+        const byHost = path.includes("?hostname=");
+        if (
+          (fault === "host zone" && byHost) ||
+          (fault === "late host zone" && readback && byHost) ||
+          (fault === "late service zone" && readback && !byHost)
+        )
+          return [{ ...domain, zone_id: "9".repeat(32) }];
+        return [domain];
+      }
       if (path === workers + "?page=1&per_page=100") {
-        info = {
-          page: 1,
-          total_count: fault === "partial" || fault === "exists" ? 1 : 0,
-        };
+        info = page(100, fault === "exists" ? 1 : 0);
+        if (fault === "malformed worker") {
+          info = page(100, 1);
+          return [{ name: "unidentified" }];
+        }
+        if (fault === "partial") info.total_count = 1;
+        if (fault === "worker count") info.count = 1;
+        if (fault === "worker cursor") info.cursor = "more";
+        if (fault === "worker missing") delete info.total_pages;
+        if (fault === "worker size") info.per_page = 10;
         return fault === "exists" ? [worker] : [];
       }
       if (path === workers + "/" + name)
@@ -350,11 +387,15 @@ async function simulate(fault) {
       if (path === resource + "/versions?page=1&per_page=2") {
         const versions =
           writes.includes(activate) || fault === "version" ? [version] : [];
-        info = { page: 1, total_count: versions.length };
+        info = page(2, versions.length);
+        if (fault === "version count") info.count = 1;
+        if (fault === "version missing") delete info.per_page;
         return versions;
       }
       if (path.endsWith("/deployments?page=1&per_page=1")) {
-        info = { page: 1, per_page: 1, total_count: 1 };
+        info = page(1, 1);
+        if (fault === "history pages") info.total_pages = 2;
+        if (fault === "history missing") delete info.count;
         return {
           deployments: [
             fault === "switched" && readback
@@ -379,6 +420,21 @@ async function simulate(fault) {
       assert.fail(path);
     };
     const value = data();
+    if (path.includes("/dns_records?")) {
+      info = page(100, value.length);
+      if (fault === "DNS count") info.count = 1;
+      if (fault === "DNS cursor") info.cursors = { after: "more" };
+      if (fault === "DNS missing") info = undefined;
+      if (fault === "DNS late metadata" && writes.includes(plan)) info.page = 0;
+    }
+    if (path.endsWith("/workers/routes") && fault === "routes page")
+      info = { page: 1 };
+    if (path.startsWith("/workers/domains?") && fault === "domains count")
+      info = page(10, 1);
+    if (path.endsWith("/bindings") && fault === "bindings count")
+      info = page(10, 1);
+    if (path.endsWith("/schedules") && fault === "schedule cursor")
+      info = { ...page(10, 0), cursor: "more" };
     return Response.json(
       { success: status < 300, result: value, result_info: info },
       { status },
@@ -421,17 +477,92 @@ async function simulate(fault) {
 }
 assert.deepEqual(await simulate(), expected);
 for (const [count, faults] of [
-  [0, ["account", "route", "DNS", "domain", "partial", "exists"]],
-  [1, ["409", "preview", "wrong ID", "version"]],
+  [
+    0,
+    [
+      "account",
+      "route",
+      "DNS",
+      "domain",
+      "partial",
+      "exists",
+      "malformed worker",
+      "worker count",
+      "worker cursor",
+      "worker missing",
+      "worker size",
+      "DNS count",
+      "DNS cursor",
+      "DNS missing",
+      "routes page",
+      "domains count",
+    ],
+  ],
+  [
+    1,
+    [
+      "409",
+      "preview",
+      "wrong ID",
+      "version",
+      "version count",
+      "version missing",
+    ],
+  ],
   [2, ["unrequested", "empty", "missing"]],
   [3, ["bucket", "early token"]],
-  [5, ["url", "binding", "workers.dev", "schedule"]],
+  [
+    5,
+    [
+      "url",
+      "binding",
+      "workers.dev",
+      "schedule",
+      "bindings count",
+      "schedule cursor",
+      "history pages",
+      "history missing",
+    ],
+  ],
   [
     6,
-    ["removed", "updated", "conflicting", "other domain", "late DNS", "stale"],
+    [
+      "removed",
+      "updated",
+      "conflicting",
+      "other domain",
+      "late DNS",
+      "DNS late metadata",
+      "stale",
+    ],
   ],
-  [7, ["lost PUT", "switched", "TLS"]],
+  [
+    7,
+    [
+      "lost PUT",
+      "switched",
+      "TLS",
+      "host zone",
+      "late host zone",
+      "late service zone",
+      "zone changed",
+    ],
+  ],
 ])
   for (const fault of faults)
     assert.deepEqual(await simulate(fault), expected.slice(0, count), fault);
+let sent = false;
+const locked = transport(
+  env,
+  () => assert.fail(),
+  () => {
+    sent = true;
+    assert.fail();
+  },
+);
+await assert.rejects(
+  locked.get("/zones/" + "9".repeat(32) + "/workers/routes"),
+  /unapproved zone/,
+);
+assert.equal(sent, false);
 console.log("First site bootstrap guard checks passed");

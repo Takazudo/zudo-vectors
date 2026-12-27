@@ -86,7 +86,7 @@ jobs:
           VECTORS_BOOTSTRAP_RUN_ID: ${{ vars.VECTORS_BOOTSTRAP_RUN_ID }}
           VECTORS_BOOTSTRAP_SHA: ${{ vars.VECTORS_BOOTSTRAP_SHA }}
           VECTORS_RECEIPT_SHA256: ${{ inputs.receipt }}
-          VECTORS_ZONE_ID: ${{ vars.VECTORS_ZONE_ID }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          VECTORS_ZONE_ID: ${{ secrets.VECTORS_ZONE_ID }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.VECTORS_BOOTSTRAP_TOKEN }}
         run: node site/bootstrap.js --create-once
