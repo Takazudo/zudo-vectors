@@ -379,6 +379,103 @@ const page = (per_page, count) => ({
   total_count: count,
   total_pages: count ? 1 : 0,
 });
+const domainInfo = (count) => ({
+  page: 1,
+  per_page: count,
+  count,
+  total_count: count,
+});
+const byName = "/workers/domains?service=" + name,
+  byHost = "/workers/domains?hostname=" + host;
+
+async function domainRead(path, result, result_info) {
+  const { get } = transport(
+    env,
+    () => assert.fail(),
+    async (_, options) => {
+      assert.equal(options.method, "GET");
+      return Response.json({
+        success: true,
+        errors: [],
+        messages: [],
+        result,
+        result_info,
+      });
+    },
+  );
+  return get(path);
+}
+
+for (const query of [byName, byHost]) {
+  for (const rows of [[], [domain]]) {
+    const n = rows.length;
+    const info = domainInfo(n);
+    assert.deepEqual(await domainRead(query, rows, info), rows);
+    for (const key of Object.keys(info)) {
+      for (const value of [
+        undefined,
+        null,
+        false,
+        String(info[key]),
+        -1,
+        0.5,
+        2,
+        1 - info[key],
+      ])
+        await assert.rejects(
+          domainRead(query, rows, { ...info, [key]: value }),
+          /domain metadata/,
+        );
+    }
+    for (const bad of [
+      undefined,
+      null,
+      [],
+      {},
+      domainInfo(1 - n),
+      { ...info, total_pages: 1 },
+      { ...info, total_pages: 0 },
+      { ...info, cursor: "" },
+      { ...info, cursors: { after: "next" } },
+      { ...info, next: null },
+      { ...info, unknown: true },
+    ])
+      await assert.rejects(domainRead(query, rows, bad), /domain metadata/);
+    for (const wrong of [
+      query + "&page=1",
+      query + "&per_page=1",
+      query + "&service=" + name,
+      query + "-other",
+      "/workers/domains",
+      "/workers/domains?zone_name=zudolab.dev",
+    ])
+      for (const meta of [info, undefined, page(1, n)])
+        await assert.rejects(domainRead(wrong, rows, meta), /domain filter/);
+  }
+  for (const bad of [null, {}, { length: 0 }, [domain, domain]])
+    await assert.rejects(
+      domainRead(query, bad, domainInfo(bad?.length ?? 0)),
+      /ambiguous domain list/,
+    );
+}
+
+// The domain convention must not propagate to other first-site lists.
+for (const [path, result] of [
+  ["/zones/" + zone + "/workers/routes", []],
+  ["/zones/" + zone + "/dns_records?name=" + host + "&page=1&per_page=100", []],
+  [service + "/environments/production/bindings", []],
+  [service + "/environments/production/routes?show_zonename=true", []],
+  [script + "/schedules", { schedules: [] }],
+  [resource + "/versions?page=1&per_page=2", [version]],
+  [script + "/deployments?page=1&per_page=1", { deployments: [active] }],
+]) {
+  const count = (result.schedules ?? result.deployments ?? result).length;
+  await assert.rejects(
+    domainRead(path, result, domainInfo(count)),
+    /list metadata/,
+  );
+}
+
 function sampleWorker(n) {
   return {
     id: n.toString(16).padStart(32, "0"),
@@ -505,12 +602,23 @@ async function simulate(fault, size = 165, omitPages = () => false) {
           ? [{}]
           : [];
       if (path.startsWith("/workers/domains?")) {
-        if (!writes.includes(attach) && fault !== "domain") return [];
-        const byHost = path.includes("?hostname=");
+        assert(path === byName || path === byHost);
         if (
-          (fault === "host zone" && byHost) ||
-          (fault === "late host zone" && readback && byHost) ||
-          (fault === "late service zone" && readback && !byHost)
+          !writes.includes(attach) &&
+          fault !== "domain" &&
+          !(path === byHost && fault === "host collision")
+        )
+          return [];
+        if (fault === "duplicate domains") return [domain, domain];
+        if (fault === "domain missing after attach") return [];
+        if (fault === "wrong domain service")
+          return [{ ...domain, service: "other" }];
+        if (fault === "wrong domain host")
+          return [{ ...domain, hostname: "other.zudolab.dev" }];
+        if (
+          (fault === "host zone" && path === byHost) ||
+          (fault === "late host zone" && readback && path === byHost) ||
+          (fault === "late service zone" && readback && path === byName)
         )
           return [{ ...domain, zone_id: "9".repeat(32) }];
         return [domain];
@@ -598,8 +706,16 @@ async function simulate(fault, size = 165, omitPages = () => false) {
     }
     if (path.endsWith("/workers/routes") && fault === "routes page")
       info = { page: 1 };
-    if (path.startsWith("/workers/domains?") && fault === "domains count")
-      info = page(10, 1);
+    if (path === byName || path === byHost) {
+      info = domainInfo(value.length);
+      if (fault === "domains count") info.count++;
+      if (fault === "domain metadata missing" && path === byHost)
+        info = undefined;
+      if (fault === "late domain metadata" && writes.includes(plan))
+        info.cursor = "next";
+      if (fault === "readback metadata" && readback && path === byHost)
+        delete info.per_page;
+    }
     if (path.endsWith("/bindings") && fault === "bindings count")
       info = page(10, 1);
     if (path.endsWith("/schedules") && fault === "schedule cursor")
@@ -805,6 +921,8 @@ for (const [count, faults] of [
       "DNS page total",
       "routes page",
       "domains count",
+      "domain metadata missing",
+      "host collision",
     ],
   ],
   [
@@ -855,6 +973,7 @@ for (const [count, faults] of [
       "unknown empty",
       "missing category",
       "late DNS",
+      "late domain metadata",
       "DNS late metadata",
       "stale",
       "late competition",
@@ -868,6 +987,11 @@ for (const [count, faults] of [
       "switched",
       "TLS",
       "host zone",
+      "readback metadata",
+      "duplicate domains",
+      "domain missing after attach",
+      "wrong domain service",
+      "wrong domain host",
       "late host zone",
       "late service zone",
       "zone changed",
