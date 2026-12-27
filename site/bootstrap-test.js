@@ -264,7 +264,16 @@ const page = (per_page, count) => ({
   total_count: count,
   total_pages: count ? 1 : 0,
 });
-async function simulate(fault) {
+function sampleWorker(n) {
+  return {
+    id: n.toString(16).padStart(32, "0"),
+    name: "sample-" + String(n).padStart(3, "0"),
+  };
+}
+
+async function simulate(fault, size = 165) {
+  const pages = Math.ceil(size / 100);
+  const reads = [];
   const writes = [];
   let fresh = 0,
     readback = false;
@@ -391,18 +400,35 @@ async function simulate(fault) {
           return [{ ...domain, zone_id: "9".repeat(32) }];
         return [domain];
       }
-      if (path === workers + "?page=1&per_page=100") {
-        info = page(100, fault === "exists" ? 1 : 0);
-        if (fault === "malformed worker") {
-          info = page(100, 1);
-          return [{ name: "unidentified" }];
-        }
+      if (path.startsWith(workers + "?")) {
+        const index = 1 + (reads.length % Math.max(1, pages));
+        assert.equal(
+          path,
+          workers + `?page=${index}&per_page=100&order_by=name&order=asc`,
+        );
+        assert.equal(writes.length, 0);
+        reads.push(index);
+        assert(reads.length <= 6);
+        const offset = (index - 1) * 100;
+        const rows = Array.from(
+          { length: Math.min(100, size - offset) },
+          (_, i) => sampleWorker(offset + i + 1),
+        );
+        info = {
+          ...page(100, rows.length),
+          page: index,
+          total_count: size,
+          total_pages: pages,
+        };
+        if (fault === "exists") rows[0] = worker;
+        if (fault === "malformed worker") delete rows[0].id;
         if (fault === "partial") info.total_count = 1;
         if (fault === "worker count") info.count = 1;
         if (fault === "worker cursor") info.cursor = "more";
         if (fault === "worker missing") delete info.total_pages;
         if (fault === "worker size") info.per_page = 10;
-        return fault === "exists" ? [worker] : [];
+        if (reads.length === fault?.readNumber) fault.change(info, rows);
+        return rows;
       }
       if (path === workers + "/" + name)
         return fault === "wrong ID"
@@ -506,7 +532,11 @@ async function simulate(fault) {
       if (fault === "TLS") throw Error("TLS");
     },
   });
-  if (fault) await assert.rejects(run);
+  if (fault?.readNumber) {
+    await assert.rejects(run, fault.reason);
+    assert.equal(reads.length, fault.readNumber);
+    assert.equal(fresh, 0);
+  } else if (fault) await assert.rejects(run);
   else {
     const pins = {
       ...env,
@@ -516,6 +546,8 @@ async function simulate(fault) {
     };
     assert.equal(await run, activationDigest(active, pins, sha));
     assert(readback);
+    const pass = Array.from({ length: Math.max(1, pages) }, (_, i) => i + 1);
+    assert.deepEqual(reads, [...pass, ...pass]);
     await assertPrior(
       active,
       pins,
@@ -525,7 +557,70 @@ async function simulate(fault) {
   }
   return writes;
 }
-assert.deepEqual(await simulate(), expected);
+for (const size of [0, 1, 100, 101, 165, 200, 201, 300])
+  assert.deepEqual(await simulate(undefined, size), expected);
+
+// Mutate later pages and the confirmation pass. No failed inventory may
+// reach the first write, even if its totals look plausible.
+const inconsistent = /inconsistent Worker page/;
+const metadata = /incomplete or unknown list metadata/;
+const duplicate = /duplicate Worker identity/;
+const identity = /invalid Worker identity/;
+const changed = /Worker inventory changed/;
+const collision = /Worker already exists/;
+for (const [readNumber, reason, change, size] of [
+  [1, /excessive Worker inventory/, () => {}, 301],
+  [1, /invalid or excessive/, (p) => (p.total_pages = 3)],
+  [
+    1,
+    inconsistent,
+    (p, rows) => {
+      rows.pop();
+      p.count--;
+    },
+  ],
+  [2, inconsistent, (p) => (p.page = 1)],
+  [2, inconsistent, (p) => (p.page = 3)],
+  [2, inconsistent, (p) => (p.per_page = 50)],
+  [2, inconsistent, (p) => (p.total_pages = 1)],
+  [
+    2,
+    inconsistent,
+    (p, rows) => {
+      p.total_count--;
+      rows.pop();
+      p.count--;
+    },
+  ],
+  [
+    2,
+    inconsistent,
+    (p, rows) => {
+      rows.length = 0;
+      p.count = 0;
+    },
+  ],
+  [2, metadata, (p) => delete p.total_count],
+  [2, metadata, (p) => (p.cursors = { after: "next" })],
+  [2, duplicate, (_, rows) => (rows[0].id = sampleWorker(1).id)],
+  [
+    2,
+    duplicate,
+    (_, rows) => (rows[0].name = sampleWorker(1).name.toUpperCase()),
+  ],
+  [2, duplicate, (_, rows) => (rows[1] = rows[0])],
+  [2, identity, (_, rows) => (rows[0].id = "0".repeat(32))],
+  [2, identity, (_, rows) => (rows[0].account_id = "9".repeat(32))],
+  [2, identity, (_, rows) => (rows[0].name = " ")],
+  [2, collision, (_, rows) => (rows.at(-1).name = name)],
+  [3, collision, (_, rows) => (rows.at(-1).name = name.toUpperCase()), 201],
+  [4, collision, (_, rows) => (rows.at(-1).name = name)],
+  [4, changed, (_, rows) => (rows[0].id = "9".repeat(32))],
+  [4, changed, (_, rows) => (rows[0].name = "renamed")],
+  [4, changed, (_, rows) => rows.reverse()],
+])
+  assert.deepEqual(await simulate({ readNumber, reason, change }, size), []);
+
 for (const [count, faults] of [
   [
     0,
