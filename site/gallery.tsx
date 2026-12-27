@@ -186,12 +186,21 @@ function Gallery({ galleryCategories, rows, family, families, lang, base, t }) {
               </a>
               <div class="inspectArt">
                 <div class="stamp">
-                  <div class="sample">{draw(leaf, 64)}</div>
+                  <div class="sample">{draw(leaf, 64, "sample-" + id)}</div>
                 </div>
                 <div class="sizes">
                   {[14, 16, 18, 24, 32].map((n) => (
                     <span>
-                      {draw(leaf, n)}
+                      <svg
+                        aria-hidden="true"
+                        focusable="false"
+                        width={n}
+                        height={n}
+                        fill="none"
+                        viewBox={leaf.viewBox.join(" ")}
+                      >
+                        <use href={"#sample-" + id} />
+                      </svg>
                       {n}
                     </span>
                   ))}

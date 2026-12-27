@@ -1,6 +1,6 @@
 import { jsx } from "@takazudo/zfb/zudo-react/jsx-runtime";
 import { icon } from "./render.js";
-function draw(leaf, n) {
+function draw(leaf, n, groupId = "") {
   return icon(
     (tag, attrs, children) =>
       jsx(tag, {
@@ -8,7 +8,8 @@ function draw(leaf, n) {
         ...(tag === "svg" && attrs.viewBox
           ? { focusable: "false", width: n, height: n }
           : {}),
-        children,
+        children:
+          tag === "svg" && groupId ? <g id={groupId}>{children}</g> : children,
       }),
     leaf,
   );
