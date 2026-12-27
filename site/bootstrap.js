@@ -247,7 +247,71 @@ function isolated(worker, id) {
   assert.deepEqual(worker.tail_consumers, []);
 }
 
-export async function bootstrap({ env, get, write, verify, proofReadback }) {
+// List Workers is the only bootstrap list allowed to span multiple pages.
+// Request numbers locally, never follow a returned URL or cursor.
+const pageSize = 100,
+  maxPages = 3;
+async function inventoryPass(workerPage, account) {
+  const ids = new Set(),
+    names = new Set(),
+    entries = [];
+  let total, pages;
+  for (let index = 1; index <= maxPages; index++) {
+    const { result: rows, result_info: info } = await workerPage(index);
+    checkMetadata(rows, info);
+    if (index === 1) {
+      total = info.total_count;
+      pages = info.total_pages;
+      assert(
+        Number.isSafeInteger(total) &&
+          total >= 0 &&
+          total <= pageSize * maxPages &&
+          (pages === Math.ceil(total / pageSize) ||
+            (total === 0 && pages === 1)),
+        "invalid or excessive Worker inventory",
+      );
+    }
+    assert(
+      info.page === index &&
+        info.per_page === pageSize &&
+        info.total_count === total &&
+        info.total_pages === pages &&
+        info.count === rows.length &&
+        rows.length === Math.min(pageSize, total - entries.length),
+      "inconsistent Worker page",
+    );
+    for (const row of rows) {
+      assert(
+        typeof row?.id === "string" &&
+          id32.test(row.id) &&
+          typeof row.name === "string" &&
+          /^[a-zA-Z0-9_-]+$/.test(row.name) &&
+          (!Object.hasOwn(row, "account_id") || row.account_id === account),
+        "invalid Worker identity",
+      );
+      const key = row.name.toLowerCase();
+      assert(key !== name, "Worker already exists");
+      assert(!ids.has(row.id) && !names.has(key), "duplicate Worker identity");
+      ids.add(row.id);
+      names.add(key);
+      entries.push([row.id, row.name]);
+    }
+    if (index === Math.max(1, pages)) {
+      assert(entries.length === total, "incomplete Worker inventory");
+      return { pages, entries };
+    }
+  }
+  assert.fail("Worker inventory limit reached");
+}
+
+export async function bootstrap({
+  env,
+  get,
+  workerPage,
+  write,
+  verify,
+  proofReadback,
+}) {
   const zoneId = env.VECTORS_ZONE_ID,
     zonePath = "/zones/" + zoneId;
   const originSpec = {
@@ -285,17 +349,18 @@ export async function bootstrap({ env, get, write, verify, proofReadback }) {
   }
   const pkg = verify();
   await clear();
-  // No undocumented interpretation of a generic HTTP 404 as absence.
-  const all = await get(workers + "?page=1&per_page=100");
+  // Numbered pages are not a snapshot. Require the same ordered identities
+  // twice, including the empty case. The create-only POST still guards races.
+  const first = await inventoryPass(workerPage, env.CLOUDFLARE_ACCOUNT_ID);
+  const second = await inventoryPass(workerPage, env.CLOUDFLARE_ACCOUNT_ID);
   assert(
-    Array.isArray(all) &&
-      all.every(
-        (w) =>
-          id32.test(w.id) &&
-          typeof w.name === "string" &&
-          w.name.trim() &&
-          w.name.toLowerCase() !== name,
+    first.pages === second.pages &&
+      first.entries.length === second.entries.length &&
+      first.entries.every(
+        ([id, label], i) =>
+          id === second.entries[i][0] && label === second.entries[i][1],
       ),
+    "Worker inventory changed between reads",
   );
   const worker = await write("POST", workers, {
     name,
@@ -426,9 +491,23 @@ export async function bootstrap({ env, get, write, verify, proofReadback }) {
   return activationDigest(active, pins, env.GITHUB_SHA);
 }
 
-// Unlike ordinary deployment history, a bootstrap must prove the entire
-// response fits on the first page. Single-page endpoints may omit result_info
-// altogether. If supplied, never infer missing fields or ignore cursor signals.
+function checkMetadata(rows, page) {
+  assert(
+    Array.isArray(rows) &&
+      page &&
+      typeof page === "object" &&
+      !Array.isArray(page),
+    "missing list metadata",
+  );
+  assert.deepEqual(
+    Object.keys(page).sort(),
+    ["count", "page", "per_page", "total_count", "total_pages"],
+    "incomplete or unknown list metadata",
+  );
+}
+
+// Other bootstrap lists must still fit on one page. Single-page endpoints may
+// omit result_info entirely. Never infer missing fields or follow cursors.
 function checkPage(path, envelope) {
   const url = new URL(path, "https://api.cloudflare.com");
   const limit = url.searchParams.get("per_page");
@@ -451,18 +530,7 @@ function checkPage(path, envelope) {
       );
     return;
   }
-  assert(
-    Array.isArray(rows) &&
-      page &&
-      typeof page === "object" &&
-      !Array.isArray(page),
-    "missing list metadata",
-  );
-  assert.deepEqual(
-    Object.keys(page).sort(),
-    ["count", "page", "per_page", "total_count", "total_pages"],
-    "incomplete or unknown list metadata",
-  );
+  checkMetadata(rows, page);
   assert(
     page.page === 1 &&
       Number.isSafeInteger(page.per_page) &&
@@ -499,7 +567,7 @@ function checkEnvelope(envelope, method, path) {
 
 // No automatic retry, redirect, provider output or token forwarding.
 export function transport(env, fresh, send = fetch) {
-  async function api(method, path, body, uploadToken, status) {
+  async function request(method, path, body, uploadToken, status) {
     const files = path === "/workers/assets/upload?base64=true";
     assert(
       files === Boolean(uploadToken) && files === body instanceof FormData,
@@ -529,11 +597,20 @@ export function transport(env, fresh, send = fetch) {
     assert(response.ok && (!status || response.status === status));
     const envelope = await response.json();
     checkEnvelope(envelope, method, path);
+    return envelope;
+  }
+  async function api(method, path, ...args) {
+    const envelope = await request(method, path, ...args);
     if (method === "PUT" && path === scripts + "/domains/records") return;
     if (method === "GET") checkPage(path, envelope);
     return result(envelope, path);
   }
   return {
+    workerPage: (index) =>
+      request(
+        "GET",
+        workers + `?page=${index}&per_page=${pageSize}&order_by=name&order=asc`,
+      ),
     get: (path) => api("GET", path),
     write: async (...args) => {
       await fresh();

@@ -81,7 +81,23 @@ messages. Stop on missing errors, unknown response fields or malformed values.
 Only the four changeset categories `added`, `removed`, `updated` and
 `conflicting` are recognized. Additional categories stop domain attachment.
 
-Worker, version, deployment and DNS lists must provide complete first-page
+Use the account's [List Workers](https://developers.cloudflare.com/api/resources/workers/subresources/beta/subresources/workers/methods/list/)
+endpoint. It supports numbered pages starting at one, up to 100 Workers per
+page, and ascending name order. Read the unfiltered inventory twice using
+`per_page=100&order_by=name&order=asc`. Each pass must return the same ordered
+Worker IDs and names. For example, 165 Workers require pages of 100 and 65
+in each pass. Pages applications do not count toward the Worker inventory.
+
+The bootstrap accepts at most three pages per pass (300 Workers). Require
+`page`, `per_page`, `count`, `total_count` and `total_pages` on every page,
+even where the API marks metadata optional. Require exact counts, stable
+totals, unique immutable IDs and case-insensitively unique names. Stop before
+creation on any target collision, missing identity, inconsistent pagination,
+cursor, inventory change or exceeded limit. Never infer absence from a partial
+list. Two reads cannot lock the account. Keep exclusive access and the
+create-only request in place.
+
+Version, deployment and DNS lists must provide complete first-page
 metadata. The requested page size, returned count, total count and total pages
 must agree with the actual rows. An empty list can report zero or one page.
 Single-page domain, route, binding and schedule reads may omit pagination.
@@ -91,7 +107,7 @@ and hostname lookups must identify that exact zone and domain.
 
 The credentialed step uses create-only Worker POST with both public subdomain
 flags off and [Direct Uploads](https://developers.cloudflare.com/workers/static-assets/direct-upload/).
-It requires a complete Worker list (at most 100), no versions, all unique assets
+It requires a verified Worker inventory, no versions, all unique assets
 requested, 258 files plus the checked `_headers` module, and a first version
 on the returned immutable Worker ID. It attaches no domain until that assets-only
 version is active and verified. In unattended mode cf 1.1.0 can enable conflict
