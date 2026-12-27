@@ -1,4 +1,4 @@
-"""Offline package checks. Measurement never grants authority or creates a manifest."""
+"""Offline package checks. Only --prepare creates review files. No release authority."""
 import argparse
 import base64
 import hashlib
@@ -89,6 +89,8 @@ def consumer(root, path, version):
     env = {k: v for k, v in os.environ.items() if k in (
         'PATH', 'HOME', 'TMPDIR', 'npm_config_cache', 'PLAYWRIGHT_BROWSERS_PATH', 'LD_LIBRARY_PATH')}
     env.update(VECTORS_PUBLIC_VERSION=version, npm_config_offline='true')
+    subprocess.run(['npm', 'ci', '--offline', '--ignore-scripts', '--no-audit'],
+                   cwd=root, env=env, check=True)
     subprocess.run(['node', 'tools/verify.js'], cwd=root, env=env, check=True)
     imports = parse((evidence / 'imports.json').read_bytes())
     require(imports == dict(fixture=False, checked=2000, exports=4016), 'public consumer')
@@ -127,13 +129,62 @@ def rehearse(version=None):
     return state
 
 
+def prepare(version, consumed=None):
+    """After a notes-only commit on a fresh topic branch, prepare two review files."""
+    source()
+    rows = spec.manifests()
+    latest = rows[-1] if rows else None
+    spec.core(version)
+    if latest:
+        require(spec.core(version) > spec.core(latest.version), 'version must increase')
+        if latest.candidate == PRIVATE:
+            require(consumed == latest.version, 'name the consumed predecessor explicitly')
+        else:
+            require(not consumed, 'unexpected consumption')
+    else:
+        require(version == '0.1.0' and not consumed, 'first version')
+    base = spec.git('rev-parse', 'origin/main')
+    notes = Path('notes') / (version + '.md')
+    require(spec.git('show', '-s', '--format=%P', 'HEAD') == base
+            and spec.git('diff', '--name-status', base, 'HEAD') == 'A\t' + str(notes),
+            'expected one notes-only commit on current origin/main')
+    policy = Path('contract/release-tag-policy.json')
+    require(policy.is_file() and not policy.is_symlink(), 'missing provider and tag policy')
+    path = spec.ROOT / (version + '.json')
+    index = Path('CHANGELOG.md')
+    require(not path.exists() and not spec.ROOT.is_symlink() and not index.is_symlink(),
+            'release path conflict')
+    if latest:
+        require(index.read_bytes() == spec.changelog(rows), 'unexpected changelog')
+    else:
+        require(not index.exists(), 'unexpected first changelog')
+    proof = rehearse(version)
+    row = {k: proof[k] for k in ('package', 'version', 'candidate', 'sha256', 'integrity',
+                                  'installed', 'packed', 'exports', 'files', 'inventory')}
+    row.update(schema=1, previous=latest.version if latest else None, base=base,
+               notes=str(notes), notesSha256=digest(notes.read_bytes()), policy=digest(policy.read_bytes()))
+    raw = spec.manifest_bytes(row)
+    spec.validate(row, raw, path.name)
+    spec.ROOT.mkdir(exist_ok=True)
+    with path.open('xb') as output:
+        output.write(raw)
+    index.write_bytes(spec.changelog(rows + [spec.Release(row, raw)]))
+    print('Review only', version, digest(raw), row['sha256'], row['integrity'])
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--gate', action='store_true')
+    mode.add_argument('--active', action='store_true')
+    mode.add_argument('--prepare', metavar='VERSION')
+    parser.add_argument('--consumed', metavar='PREVIOUS')
     mode.add_argument('--measure', metavar='VERSION')
     args = parser.parse_args()
-    if args.gate:
+    require(not args.consumed or args.prepare, '--consumed requires --prepare')
+    if args.prepare:
+        prepare(args.prepare, args.consumed)
+    elif args.gate:
         print(dict(**source(), decision='REVIEW' if spec.target() else 'HOLD'))
     else:
         print(json.dumps(rehearse(args.measure)))

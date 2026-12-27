@@ -24,23 +24,23 @@ Review a separate contract/release-tag-policy.json before creating the release b
 
 ## Dedicated release PR
 
-Only after separate authorization, start on the exact reviewed main base. Run `python3 -B tools/rehearse_release.py --measure X.Y.Z` there. This measures bytes without writing a manifest or granting release authority. The proposed first version is 0.1.0. Prepare exactly two additions in one commit.
+Invoke l-make-release on clean current main with complete history and tags. Ordinary qualified releases have standing authorization. No individual version approval, per-release variable or manual workflow dispatch is required. Verify origin/main, run `python3 -B tools/vectors_release.py status` and inspect the previous publication and any consumed attempts. The proposed first version is 0.1.0.
 
-- `notes/X.Y.Z.md` contains the reviewed changes and explicit supplemental raster FAIL 8/18 disclosure.
-- `contract/releases/X.Y.Z.json` uses the exact fields in tools/release_spec.py and its manifest_bytes serializer (sorted, two-space JSON, trailing newline). Use schema 1, the exact base commit, package name, version, previous (null for the first, otherwise the immediately preceding manifest version), notes path, notesSha256 and policy (SHA-256 of the policy file). Copy candidate, sha256, integrity, packed, installed, files, exports and inventory from the measurement. Inventory binds the sorted per-file byte lengths and hashes. Never copy historical approvals or release records.
-
-Open a same-repository release PR against main. Require current full CI and independent review. The owner must post exactly one unedited PR comment before merging, replacing each field with its literal value.
+1. Create a dedicated topic branch from origin/main. Commit only notes/X.Y.Z.md with headings `## English` and `## 日本語`, the changes and supplemental raster FAIL 8/18 disclosure.
+2. Run the pinned prerequisites and tests above, then `python3 -B tools/rehearse_release.py --prepare X.Y.Z`. It checks the notes-only commit, generates CHANGELOG.md as a newest-first index and writes contract/releases/X.Y.Z.json exclusively. Commit these two generated files together. A measurement-only run with `--measure X.Y.Z` creates no review files.
+3. Review the schema in tools/release_spec.py. Each record binds the unchanged main base, prior version, notes, policy, private baseline, package identity, hashes, byte lengths and inventory. Run `python3 -B tools/rehearse_release.py --active` again at the exact candidate commit. Open a release PR against main containing exactly the three paths.
+4. Require all current checks and an independent exact-head review. A trusted non-author GitHub approval on that head qualifies. For independent agent review under the same owner account, Moya records the result on the PR in an unedited comment of the following form. The final field must identify the independent review evidence. This is a review receipt, not a request for another owner decision.
 
 ```text
-vectors-release approve X.Y.Z HEAD_SHA MANIFEST_SHA256
+vectors-release review PASS HEAD_SHA MANIFEST_SHA256 REVIEW_EVIDENCE
 ```
 
-Moya must separately confirm trusted publishing and pin the exact PR head in the repository variable `VECTORS_NPM_APPROVED_HEAD`. A stale approval cannot carry over. Use an owner merge commit with the unchanged reviewed base as first parent and PR head as second parent. No squash, rebase or unrelated changes. Remove the approval variable after the operation.
+Use a normal owner-account merge commit with the unchanged main base and reviewed PR head as parents. No squash, rebase or unrelated changes. Code-only pushes stay on HOLD. A qualified release merge automatically starts publication after the main contract run.
 
 ## One attempt
 
-The publisher validates the successful first main Vector contracts run and its artifact, fresh checkout, workflow IDs, owner, provider pin and policy. Prepare reproduces the offline proof. Claim writes an immutable attempt marker, release tag and draft. Only submit has OIDC permission. It has read-only repository access and publishes the independently rebuilt tarball once. Verify checks npm signatures against TUF keys, Sigstore transparency and exact workflow provenance, downloaded bytes, metadata and installed consumer. Finalize rechecks the verified binding, tags and unchanged draft, then sends one explicit PATCH by ID and checks the response, direct ID, lists and public tag.
+The publisher validates the successful first main Vector contracts run and its artifact, fresh checkout, workflow IDs, owner merge, independent review and protected policy. Prepare reproduces the offline proof. Claim writes an immutable attempt marker, release tag and draft. Only submit has OIDC permission. It has read-only repository access and publishes the independently rebuilt tarball once. Verify checks npm signatures against TUF keys, Sigstore transparency and exact workflow provenance, downloaded bytes, metadata and installed consumer. Finalize rechecks the verified binding, tags and unchanged draft, then sends one explicit PATCH by ID and checks the response, direct ID, lists and public tag.
 
-Never retry a write or rerun a release workflow. A missing list entry or exact previous snapshot only permits bounded readback. Any uncertain outcome requires owner investigation. A claimed version is consumed even if no package appears. A successor must use a new version and name the consumed predecessor. No automatic cleanup or retagging.
+Never retry a write or rerun a release workflow. A missing list entry or exact previous snapshot only permits bounded readback. Any uncertain outcome requires owner investigation. A claimed version is consumed even if no package appears. After investigation a successor must use a new version. Pass `--consumed PREVIOUS` to `--prepare` only for an explicitly resolved consumed predecessor with the same candidate. CI requires its retained attempt marker and absence from registry history. No automatic cleanup or retagging.
 
 The site has independent deployment controls. This package workflow grants no deployment authority.

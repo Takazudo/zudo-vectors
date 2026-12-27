@@ -351,7 +351,8 @@ def release_intent(commit, sha, release):
         return False
     require(commit["parents"][0]["sha"] == release.manifest["base"], "wrong release base")
     files = commit.get("files", [])
-    return len(files) == 2 and {f["filename"]: f["status"] for f in files} == {
+    return len(files) == 3 and {f["filename"]: f["status"] for f in files} == {
+        "CHANGELOG.md": "modified" if release.previous else "added",
         f"contract/releases/{release.version}.json": "added",
         f"notes/{release.version}.md": "added",
     }
@@ -369,23 +370,40 @@ def verify_merge_owner(commit, sha, release):
     same(pr["head"], sha=commit["parents"][1]["sha"])
     same(pr["merged_by"], login="Takazudo", id=128233)
     same(pr["head"]["repo"], full_name=REPO, id=RID)
-    same(pr, changed_files=2)
+    same(pr, changed_files=3)
     head = pr["head"]["sha"]
-    same(ENV, VECTORS_NPM_APPROVED_HEAD=head)
     same(api("git/commits/" + head)["tree"], sha=source()["tree"])
-    # The owner commonly opens their own PR and cannot approve it via Reviews.
-    # Require one explicit, unedited, pre-merge approval of the exact head and manifest.
+    reviewed(pr, head, release)
+
+
+def reviewed(pr, head, release):
+    reviews = api(f"pulls/{pr['number']}/reviews?per_page=100")
+    require(len(reviews) < 100, "review pagination")
+    latest = {}
+    for review in reviews:
+        if review["state"] != "COMMENTED" and review["author_association"] in (
+                "OWNER", "MEMBER", "COLLABORATOR"):
+            latest[review["user"]["id"]] = review
+    require(not any(x["state"] == "CHANGES_REQUESTED" for x in latest.values()), "changes requested")
+    if any(user != pr["user"]["id"] and x["state"] == "APPROVED" and x["commit_id"] == head
+           and timestamp(x["submitted_at"]) <= timestamp(pr["merged_at"])
+           for user, x in latest.items()):
+        return
+    # Moya records the independent review when the owner account authors the PR.
+    # This is evidence from the review process, not a per-version provider switch.
     comments = api(f"issues/{pr['number']}/comments?per_page=100")
-    require(len(comments) < 100, "approval pagination")
-    decisions = [c for c in comments if c["user"]["id"] == 128233
-                 and c["body"].startswith("vectors-release ")]
-    require(len(decisions) == 1, "one owner decision required")
-    decision, = decisions
-    same(decision["user"], login="Takazudo", id=128233)
-    same(decision, body=f"vectors-release approve {release.version} {head} {release.digest}",
-         updated_at=decision["created_at"])
-    require(timestamp(pr["created_at"]) <= timestamp(decision["created_at"])
-            <= timestamp(pr["merged_at"]), "late approval")
+    require(len(comments) < 100, "review pagination")
+    records = [c for c in comments if c["user"]["id"] == 128233
+               and c["body"].startswith("vectors-release review ")]
+    require(records, "missing independent review")
+    record = records[-1]
+    same(record["user"], login="Takazudo", id=128233)
+    same(record, updated_at=record["created_at"])
+    prefix = f"vectors-release review PASS {head} {release.digest} "
+    require(record["body"].startswith(prefix) and record["body"][len(prefix):].strip(),
+            "independent review must identify head, manifest and evidence")
+    require(timestamp(pr["created_at"]) <= timestamp(record["created_at"])
+            <= timestamp(pr["merged_at"]), "late review")
 
 
 def tag_policy():
@@ -674,6 +692,11 @@ def prepare(release):
 def main(mode):
     source()
     release = spec.target()
+    if mode == "status":
+        rows = spec.manifests()
+        print(canonical(dict(**source(), previous=rows[-1].version if rows else None,
+                             decision="REVIEW" if release else "HOLD")))
+        return
     if mode == "rebuild":
         require(release and release.prepared, "unprepared release")
         rebuild(release)

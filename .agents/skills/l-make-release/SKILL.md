@@ -1,11 +1,11 @@
 ---
 name: l-make-release
-description: Prepare and review a dedicated zudo-vectors package release PR. Never publish from a workstation.
+description: Prepare a verified zudo-vectors changelog, notes and release PR from main for automatic CI publication.
 ---
 
-Read AGENTS.md and RELEASE.md. Confirm a separate owner request for the exact version and verify the clean main SHA. Stop on unresolved earlier attempts, provider or tag policy gaps, or unreviewed package changes. Keep the workbench and default output private.
+Read AGENTS.md, RELEASE.md and the latest owner instructions. Ordinary qualified releases have standing authorization. Do not ask for individual version approval. Never publish from a workstation.
 
-1. Rehearse offline from the approved base. Use the measurement command in RELEASE.md and compare the candidate digest and public inventory. Keep the 8/18 supplemental raster FAIL visible.
-2. On a dedicated topic branch add exactly the canonical version manifest and reviewed notes described in RELEASE.md. Open an explicit release PR against main. Include base, head, package and manifest hashes, CI evidence and any unresolved discrepancies. Never include credentials, settings changes or unrelated package changes.
-3. Require independent review, all current checks, exact owner approval and Moya's provider confirmation. Stop before merge unless separately authorized. Never create a tag, publish, approve a staged placeholder or dispatch a job manually.
-4. After an authorized merge, inspect the exact main contract and publisher runs. Report any uncertain result immediately. Do not retry, delete, retarget or reuse an attempt. Leave recovery to the owner.
+1. Start on clean, current main with full history and tags. Fetch origin and verify the exact main SHA. Run `python3 -B tools/vectors_release.py status`. Review changes since the latest manifest, choose the appropriate next stable version, and check earlier attempts, provider readiness and protected policy. The proposed initial version is 0.1.0. First-package setup and human 2FA belong to Moya and the owner. Stop on any unresolved prior attempt or setup gap.
+2. Branch from main. Commit only bilingual notes/X.Y.Z.md with English and Japanese sections and the supplemental strict raster FAIL 8/18 disclosure. Install the pinned prerequisites and run the tests in RELEASE.md. Run `python3 -B tools/rehearse_release.py --prepare X.Y.Z` to update CHANGELOG.md and generate the version manifest. Check the per-file inventory, release notes and hashes. Commit only those two generated files.
+3. Run `python3 -B tools/rehearse_release.py --active` on the candidate. Open an explicit release PR against main. Include base, head, tree, manifest SHA-256, package SHA-256 and integrity, consumer results and any unresolved discrepancies. Require full current CI and independent exact-head review. Any head change requires fresh review. Follow the normal authorized merge process. A qualified merge automatically runs CI and OIDC publication.
+4. Report exact run and release evidence. Freeze on any ambiguous outcome. Never dispatch individual stages, retry publication, delete or retarget a tag, approve a placeholder, change provider settings or handle credentials.

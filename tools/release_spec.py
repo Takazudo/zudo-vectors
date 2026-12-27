@@ -81,6 +81,7 @@ def validate(manifest, raw, name):
     require(path.is_file() and not path.is_symlink() and not path.parent.is_symlink(), "notes file")
     notes = path.read_bytes()
     require(b"FAIL" in notes and b"8/18" in notes, "supplemental raster disclosure")
+    require(b"## English" in notes and "## 日本語".encode() in notes, "bilingual release notes")
     require(digest(notes) == manifest["notesSha256"] and notes.strip(), "notes digest")
     for key in ("notesSha256", "candidate", "sha256", "inventory", "policy"):
         require(HEX.fullmatch(manifest[key]), "manifest digest " + key)
@@ -111,8 +112,13 @@ def git(*args):
     return subprocess.check_output(["git", *args], text=True).strip()
 
 
+def changelog(rows):
+    return ("# Changelog\n\n" + "".join(
+        f"- [{row.version}]({row.notes.as_posix()})\n" for row in reversed(rows))).encode()
+
+
 def target():
-    """Only the commit introducing the two reviewed files can be a candidate."""
+    """Only the commit introducing the reviewed release files can be a candidate."""
     rows = manifests()
     if not rows:
         require(not git("log", "-1", "--format=%H", "HEAD", "--", str(ROOT)), "removed history")
@@ -128,7 +134,10 @@ def target():
     require(git("rev-parse", base + "^{commit}") == base, "unknown base")
     subprocess.run(["git", "merge-base", "--is-ancestor", base, "HEAD"], check=True)
     require(git("diff", "--name-status", base, "HEAD").splitlines() ==
-            ["A\t" + path, "A\t" + str(latest.notes)], "release-only diff")
+            [("M" if latest.previous else "A") + "\tCHANGELOG.md",
+             "A\t" + path, "A\t" + str(latest.notes)], "release-only diff")
+    index = Path("CHANGELOG.md")
+    require(not index.is_symlink() and index.read_bytes() == changelog(rows), "changelog drift")
     require(not git("log", "-1", "--format=%H", base, "--", path), "reused manifest")
     require(digest(Path("contract/release-tag-policy.json").read_bytes()) ==
             latest.manifest["policy"], "policy pin")

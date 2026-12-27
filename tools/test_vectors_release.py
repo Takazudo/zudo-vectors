@@ -182,7 +182,7 @@ class Controls(unittest.TestCase):
         self.sha = "a"*40
         self.head = "c"*40
         self.binding = "test"
-        env = patch.dict(r.ENV, GITHUB_SHA=self.sha, VECTORS_NPM_APPROVED_HEAD=self.head)
+        env = patch.dict(r.ENV, GITHUB_SHA=self.sha)
         env.start()
         self.addCleanup(env.stop)
 
@@ -203,7 +203,7 @@ class Controls(unittest.TestCase):
             Path("notes").mkdir()
             spec.ROOT.mkdir(parents=True)
             notes = Path("notes/0.1.0.md")
-            notes.write_text("Supplemental raster FAIL 8/18")
+            notes.write_text("## English\nSupplemental raster FAIL 8/18\n## 日本語")
             row = manifest("0.1.0", None, base="a"*40, policy="b"*64, inventory="c"*64,
                            notesSha256=r.digest(notes.read_bytes()))
             path = spec.ROOT / "0.1.0.json"
@@ -219,11 +219,11 @@ class Controls(unittest.TestCase):
                 r.parse('{"version":"1","version":"2"}')
             os.chdir(HERE)
 
-    def test_merge_and_approval(self):
+    def test_merge_and_review(self):
         release = self.release
         commit = dict(sha=self.sha, parents=[dict(sha="b"*40), dict(sha=self.head)],
                       files=[dict(filename=f, status="added") for f in
-                             ("contract/releases/0.1.0.json", "notes/0.1.0.md")])
+                             ("CHANGELOG.md", "contract/releases/0.1.0.json", "notes/0.1.0.md")])
         self.assertTrue(r.release_intent(commit, self.sha, release))
         self.assertFalse(r.release_intent(dict(commit, files=[]), self.sha, release))
         with self.assertRaises(ValueError):
@@ -232,16 +232,16 @@ class Controls(unittest.TestCase):
         repo = dict(id=r.RID, full_name=r.REPO)
         stamp = "2026-01-01T00:01:00Z"
         pr = dict(number=12, merged=True, merged_by=owner, merge_commit_sha=self.sha,
-                  merged_at=stamp, created_at=stamp, changed_files=2,
+                  merged_at=stamp, created_at=stamp, changed_files=3,
                   head=dict(sha=self.head, repo=repo), base=dict(repo=repo, ref="main"))
-        approval = dict(user=owner, body=f"vectors-release approve 0.1.0 {self.head} {release.digest}",
+        approval = dict(user=owner, body=f"vectors-release review PASS {self.head} {release.digest} independent receipt",
                         created_at=stamp, updated_at=stamp)
         def check(comments):
-            with patch.object(r, "api", side_effect=[[pr], pr, dict(tree=dict(sha="t")), comments]), \
+            with patch.object(r, "api", side_effect=[[pr], pr, dict(tree=dict(sha="t")), [], comments]), \
                  patch.object(r, "source", return_value=dict(tree="t")):
                 r.verify_merge_owner(commit, self.sha, release)
         check([approval])
-        for invalid in [[], [approval]*2, [dict(approval, body="approve")],
+        for invalid in [[], [dict(approval, body=approval["body"].replace(self.head, "old"))], [dict(approval, body="approve")],
                         [dict(approval, user=dict(id=2))], [dict(approval, updated_at="edited")]]:
             with self.assertRaises(ValueError):
                 check(invalid)
@@ -470,6 +470,44 @@ class Controls(unittest.TestCase):
         bad = dict(ref="refs/tags/" + self.release.tag, object=dict(type="commit", sha=self.sha))
         with patch.object(r, "api", return_value=bad), patch.object(r, "tag_message"), self.assertRaises(ValueError):
             r.verify_tag(self.release.tag, self.sha, self.binding)
+
+
+    def test_prepare_only_writes_review_files(self):
+        from rehearse_release import prepare
+        with tempfile.TemporaryDirectory() as tmp:
+            self.addCleanup(os.chdir, HERE)
+            os.chdir(tmp)
+            Path("notes").mkdir()
+            Path("contract").mkdir()
+            r.TAG_POLICY.write_text("synthetic policy")
+            Path("notes/0.1.0.md").write_text("## English\\nFAIL 8/18\\n## 日本語")
+            proof = manifest("0.1.0", None, inventory="a"*64)
+            with patch("rehearse_release.source"), patch("rehearse_release.rehearse", return_value=proof), \
+                 patch.object(spec, "git", side_effect=["b"*40, "b"*40, "A\tnotes/0.1.0.md"]):
+                with self.assertRaises(ValueError):
+                    prepare("1.0.0")
+                prepare("0.1.0")
+            row, = spec.manifests()
+            self.assertEqual(row.manifest["base"], "b"*40)
+            self.assertEqual(Path("CHANGELOG.md").read_bytes(), spec.changelog([row]))
+            with patch.object(spec, "git", return_value="b"*40):
+                self.assertIsNone(spec.target())  # later maintenance commit
+            with patch.object(spec, "git", side_effect=["b"*40, "", "b"*40, "M\tsite/page.tsx"]), \
+                 patch.object(subprocess, "run"), self.assertRaises(ValueError):
+                spec.target()
+            os.chdir(HERE)
+
+    def test_normal_review_bound_to_head(self):
+        pr = dict(number=4, user=dict(id=1), created_at="2026-01-01T00:00:00Z",
+                  merged_at="2026-01-01T00:02:00Z")
+        review = dict(user=dict(id=2), author_association="COLLABORATOR", state="APPROVED",
+                      commit_id=self.head, submitted_at="2026-01-01T00:01:00Z")
+        with patch.object(r, "api", return_value=[review]):
+            r.reviewed(pr, self.head, self.release)
+        for change in [dict(commit_id="stale"), dict(state="CHANGES_REQUESTED"),
+                       dict(state="DISMISSED"), dict(user=dict(id=1)), dict(author_association="NONE")]:
+            with patch.object(r, "api", side_effect=[[dict(review, **change)], []]), self.assertRaises(ValueError):
+                r.reviewed(pr, self.head, self.release)
 
 
 if __name__ == "__main__":
