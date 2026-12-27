@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: vectors-site-bootstrap
@@ -24,10 +25,14 @@ concurrency:
 
 jobs:
   verify:
+    outputs:
+      run_id: ${{ steps.admit.outputs.run_id }}
     if: >-
       github.repository == 'Takazudo/zudo-vectors' && github.event.repository.id == 1512335506 &&
       github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
-      github.run_attempt == '1' && github.sha == inputs.sha &&
+      github.actor == 'Takazudo' && github.actor_id == '128233' && github.triggering_actor == 'Takazudo' &&
+      github.run_number == '1' && github.run_attempt == '1' && github.sha == inputs.sha &&
+      vars.VECTORS_BOOTSTRAP_APPROVAL != '' &&
       inputs.confirm == 'CREATE zudo-vectors.zudolab.dev' && vars.VECTORS_SITE_AUTODEPLOY == ''
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -44,8 +49,13 @@ jobs:
       - run: npm run build
       - run: node site/build.js
       - run: node site/admission.js
-      - run: node site/bootstrap.js --verify
+      - id: admit
+        name: Bind the approved first run to this verified receipt
+        run: node site/bootstrap.js --admit
         env:
+          GH_TOKEN: ${{ github.token }}
+          VECTORS_SITE_AUTODEPLOY: ${{ vars.VECTORS_SITE_AUTODEPLOY }}
+          VECTORS_BOOTSTRAP_APPROVAL: ${{ vars.VECTORS_BOOTSTRAP_APPROVAL }}
           VECTORS_RECEIPT_SHA256: ${{ inputs.receipt }}
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
@@ -58,12 +68,12 @@ jobs:
     needs: verify
     if: >-
       success() && !cancelled() && needs.verify.result == 'success' &&
+      needs.verify.outputs.run_id == github.run_id &&
       github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
-      github.run_attempt == '1' && github.sha == inputs.sha && vars.VECTORS_SITE_AUTODEPLOY == ''
+      github.actor == 'Takazudo' && github.actor_id == '128233' && github.triggering_actor == 'Takazudo' &&
+      github.run_number == '1' && github.run_attempt == '1' && github.sha == inputs.sha &&
+      vars.VECTORS_BOOTSTRAP_APPROVAL != '' && vars.VECTORS_SITE_AUTODEPLOY == ''
     environment: site-bootstrap
-    permissions:
-      contents: read
-      actions: read
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -79,12 +89,14 @@ jobs:
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
       - run: npm ci --ignore-scripts
       - name: Create only the approved first site and verify public HTTPS
-        if: success() && !cancelled() && github.run_attempt == '1' && vars.VECTORS_SITE_AUTODEPLOY == ''
+        if: >-
+          success() && !cancelled() && needs.verify.outputs.run_id == github.run_id &&
+          github.run_number == '1' && github.run_attempt == '1' && vars.VECTORS_SITE_AUTODEPLOY == ''
         env:
           GH_TOKEN: ${{ github.token }}
           VECTORS_SITE_AUTODEPLOY: ${{ vars.VECTORS_SITE_AUTODEPLOY }}
-          VECTORS_BOOTSTRAP_RUN_ID: ${{ vars.VECTORS_BOOTSTRAP_RUN_ID }}
-          VECTORS_BOOTSTRAP_SHA: ${{ vars.VECTORS_BOOTSTRAP_SHA }}
+          VECTORS_BOOTSTRAP_RUN_ID: ${{ needs.verify.outputs.run_id }}
+          VECTORS_BOOTSTRAP_APPROVAL: ${{ vars.VECTORS_BOOTSTRAP_APPROVAL }}
           VECTORS_RECEIPT_SHA256: ${{ inputs.receipt }}
           VECTORS_ZONE_ID: ${{ secrets.VECTORS_ZONE_ID }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

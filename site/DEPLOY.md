@@ -61,11 +61,26 @@ cannot start the bootstrap. Never use this procedure to repair or replace a site
    of the Worker, exact hostname, wildcard DNS and conflicting Worker routes.
    Stop on any ambiguity. Confirm certificate issuance is available. The provider
    offers no atomic lock across the final reads, creation and domain assignment.
-2. Before dispatch, protect a separate GitHub environment `site-bootstrap` for
-   main only with required reviewers and self-approval disabled. Set the
-   environment variable `VECTORS_BOOTSTRAP_SHA` to the reviewed full main SHA.
+2. Verify **First canonical site** has workflow ID `470303294`, the expected
+   path and **zero previous runs** across all branches. GitHub assigns each
+   [workflow run number](https://docs.github.com/en/actions/reference/workflows-and-actions/variables)
+   before jobs start. This procedure authorizes only run **1**, attempt **1**
+   of this workflow. A new dispatch increments the run number. A rerun keeps
+   that number and increments the attempt. Either consumes the opportunity,
+   even if a job was skipped. Never test by dispatching.
+3. Require successful first-attempt contract and canonical push runs on the
+   reviewed main SHA. Check the canonical HOLD step succeeded and deployment
+   and activation were skipped. Verify the exact git tree and the I07 receipt
+   SHA-256 printed by that canonical run against a clean rebuild. The operator
+   must check that log independently. The bootstrap checks the successful
+   jobs and reproduces the pinned receipt without downloading job logs.
+4. Protect a separate GitHub environment `site-bootstrap` for the `main`
+   **branch only**, excluding tags. No pending reviewer or timer is needed.
+   Leave existing protections intact. Audit every workflow on main for
+   access to this environment and keep the owner in control of all writers.
+   A branch restriction alone cannot restrict access to one workflow.
    Store the approved `CLOUDFLARE_ACCOUNT_ID`, `VECTORS_ZONE_ID` and dedicated
-   temporary `VECTORS_BOOTSTRAP_TOKEN` as **environment secrets** only in
+   short-lived `VECTORS_BOOTSTRAP_TOKEN` as **environment secrets** only in
    `site-bootstrap`. Leave same-named repository and organization secrets unset.
    GitHub can show ordinary step environment variables in public logs. Never
    pass these IDs in dispatch inputs, variables, outputs, summaries or artifacts.
@@ -76,22 +91,42 @@ cannot start the bootstrap. Never use this procedure to repair or replace a site
    version creation and custom-domain attachment. No DNS Edit, route writes,
    global key, npm or repository write token. If the provider requires additional
    privileges, stop for independent review. GitHub's job token uses only
-   contents and Actions read. No IDs or credentials belong in logs or PRs.
-3. Require successful first-attempt contract and canonical push runs on that
-   SHA. Check the canonical HOLD step succeeded and deployment was skipped.
-   Dispatch **First canonical site** once on main with the full `sha`, the I07
-   `receipt` digest from that rehearsal and `confirm` set to
-   `CREATE zudo-vectors.zudolab.dev`. The first job rebuilds and compares the
-   receipt without provider credentials. While environment approval is pending,
-   independently verify the actor, SHA, receipt, workflow and run number in the
-   URL. Pin its numeric run ID in the environment variable
-   `VECTORS_BOOTSTRAP_RUN_ID` before approving that exact job.
-4. Check the successful job summary against fresh private provider reads.
+   contents and Actions read. Keep provider IDs and credentials out of logs and PRs.
+5. Immediately before dispatch, set the **repository variable**
+   `VECTORS_BOOTSTRAP_APPROVAL` to this single line. Substitute the full
+   lowercase commit, tree, decimal GitHub run IDs from the two push run URLs
+   in that order, and lowercase I07 digest. Use single spaces. This public
+   authorization contains no account IDs, zone IDs or secrets. Do not set
+   same-named environment or organization variables.
+
+   ```text
+   CREATE zudo-vectors.zudolab.dev 470303294/1/1 <sha> <tree> <contract-run-id> <canonical-run-id> <receipt>
+   ```
+
+6. The repository owner `Takazudo` alone may now dispatch **First canonical
+   site** once on `main` with that `sha`, `receipt` and `confirm` set to
+   `CREATE zudo-vectors.zudolab.dev`. The operator selects the unique run
+   before dispatch. There is no run ID to guess or variable to change while
+   the workflow executes. The first job has no provider secrets. It checks
+   the signed-in actor, current main, exact rebuild, approval and
+   [workflow history](https://docs.github.com/en/rest/actions/workflow-runs#list-workflow-runs-for-a-workflow).
+   Only a matching, sole in-progress run can pass its GitHub run ID to the
+   production step. This is the ID assigned by GitHub to the selected run,
+   distinct from its workflow-local number. Both jobs check the handoff.
+   The final step repeats the evidence checks before provider access and
+   before every write. An additional visible run, changed main, cancellation
+   or uncertain response stops progress. Keep exclusive control throughout.
+   Treat the approval as fixed for that run. Changing a variable does not
+   reliably revoke an in-flight job. Cancel and revoke the temporary token
+   if approval is withdrawn. Neither can recall a request already sent.
+7. Remove the approval variable and temporary bootstrap access after the
+   attempt, including on failure. Revoke the short-lived token. On success,
+   check the job summary against fresh private provider reads.
    Require the new Worker ID, only the approved domain ID, the first active
    deployment ID and its single 100% version ID. Recompute the lowercase
    SHA-256 of UTF-8 `JSON.stringify([accountId, workerId, domainId, sha, deploymentId, versionId])`
    and match the activation digest. Independently verify DNS, TLS and site
-   contents. Remove bootstrap authority and revoke the temporary token.
+   contents.
    Only then pass the verified IDs to the normal operator preflight above,
    using the deployment ID for `VECTORS_SITE_INITIAL_DEPLOYMENT_ID`.
    Normal opt-in remains a separate approval.

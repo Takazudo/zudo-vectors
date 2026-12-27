@@ -23,7 +23,10 @@ import {
 
 const repo = "Takazudo/zudo-vectors",
   repoId = 1512335506;
-const workflow = ".github/workflows/bootstrap-site.yml";
+const workflow = ".github/workflows/bootstrap-site.yml",
+  workflowId = 470303294,
+  owner = "Takazudo",
+  ownerId = 128233;
 const name = "zudo-vectors",
   host = "zudo-vectors.zudolab.dev",
   zone = "zudolab.dev";
@@ -41,7 +44,7 @@ const id32 = /^(?!0{32}$)[0-9a-f]{32}$/;
 const sha256 = /^[0-9a-f]{64}$/;
 const mainRef = "refs/heads/main";
 
-export function authorize(env, event, head) {
+function assertDispatch(env, event, head) {
   assert(
     env.GITHUB_ACTIONS === "true" &&
       env.GITHUB_EVENT_NAME === "workflow_dispatch" &&
@@ -50,7 +53,14 @@ export function authorize(env, event, head) {
       env.GITHUB_REF === mainRef &&
       env.GITHUB_WORKFLOW_REF === repo + "/" + workflow + "@" + mainRef &&
       env.GITHUB_WORKFLOW_SHA === head &&
+      env.GITHUB_RUN_NUMBER === "1" &&
       env.GITHUB_RUN_ATTEMPT === "1" &&
+      /^[1-9]\d*$/.test(env.GITHUB_RUN_ID) &&
+      env.GITHUB_ACTOR === owner &&
+      env.GITHUB_ACTOR_ID === String(ownerId) &&
+      event.sender.id === ownerId &&
+      event.sender.login === owner &&
+      event.repository.owner.id === ownerId &&
       event.repository.id === repoId &&
       event.repository.full_name === repo &&
       ["main", mainRef].includes(event.ref) &&
@@ -59,15 +69,31 @@ export function authorize(env, event, head) {
       env.GH_TOKEN?.trim(),
   );
   assertRevision(env.GITHUB_SHA, head, event.inputs.sha);
-  assert(sha256.test(event.inputs.receipt));
-  // The operator pins this run in a main-only environment while approval is pending.
   assert(
-    /^[1-9]\d*$/.test(env.GITHUB_RUN_ID) &&
-      env.GITHUB_RUN_ID === env.VECTORS_BOOTSTRAP_RUN_ID &&
-      env.VECTORS_BOOTSTRAP_SHA === head &&
+    sha256.test(event.inputs.receipt) &&
       env.VECTORS_RECEIPT_SHA256 === event.inputs.receipt &&
-      /^[1-9]\d*$/.test(env.GITHUB_ACTOR_ID) &&
-      String(event.sender.id) === env.GITHUB_ACTOR_ID &&
+      env.VECTORS_BOOTSTRAP_APPROVAL?.trim(),
+  );
+}
+
+// The operator preselects workflow 470303294, run 1, attempt 1. Only the
+// admission job resolves that slot to a GitHub run ID. No provider secrets.
+export async function admit(env, event, head, tree, github) {
+  assertDispatch(env, event, head);
+  for (const key of [
+    "CLOUDFLARE_ACCOUNT_ID",
+    "VECTORS_ZONE_ID",
+    "CLOUDFLARE_API_TOKEN",
+  ])
+    assert(!Object.hasOwn(env, key));
+  await checkRuns(env, github, tree);
+  return env.GITHUB_RUN_ID;
+}
+
+export function authorize(env, event, head) {
+  assertDispatch(env, event, head);
+  assert(
+    env.GITHUB_RUN_ID === env.VECTORS_BOOTSTRAP_RUN_ID &&
       id32.test(env.CLOUDFLARE_ACCOUNT_ID) &&
       id32.test(env.VECTORS_ZONE_ID) &&
       env.CLOUDFLARE_ACCOUNT_ID !== env.VECTORS_ZONE_ID &&
@@ -75,23 +101,41 @@ export function authorize(env, event, head) {
   );
 }
 
-export async function checkRuns(env, github) {
+export async function checkRuns(env, github, tree) {
   const sha = env.GITHUB_SHA;
-  const own = await github("/actions/runs/" + env.GITHUB_RUN_ID);
-  assert(
-    String(own.id) === env.GITHUB_RUN_ID &&
-      own.run_attempt === 1 &&
-      own.path === workflow &&
-      own.event === "workflow_dispatch" &&
-      own.head_sha === sha &&
-      own.head_branch === "main" &&
-      own.repository.id === repoId &&
-      own.head_repository.id === repoId &&
-      String(own.actor.id) === env.GITHUB_ACTOR_ID &&
-      String(own.triggering_actor.id) === env.GITHUB_ACTOR_ID &&
-      own.status === "in_progress" &&
-      own.conclusion === null,
+  assert(/^[a-f0-9]{40}$/.test(tree));
+  const history = await github(
+    "/actions/workflows/" + workflowId + "/runs?per_page=2",
   );
+  assert(
+    history.total_count === 1 && history.workflow_runs.length === 1,
+    "expected this bootstrap run alone",
+  );
+  const [only] = history.workflow_runs;
+  const own = await github("/actions/runs/" + env.GITHUB_RUN_ID);
+  for (const run of [only, own])
+    assert(
+      Number.isSafeInteger(run.id) &&
+        String(run.id) === env.GITHUB_RUN_ID &&
+        run.workflow_id === workflowId &&
+        run.run_number === 1 &&
+        run.run_attempt === 1 &&
+        run.path === workflow &&
+        run.event === "workflow_dispatch" &&
+        run.head_sha === sha &&
+        run.head_branch === "main" &&
+        run.repository.id === repoId &&
+        run.head_repository.id === repoId &&
+        run.repository.full_name === repo &&
+        run.head_repository.full_name === repo &&
+        run.actor.id === ownerId &&
+        run.actor.login === owner &&
+        run.triggering_actor.id === ownerId &&
+        run.triggering_actor.login === owner &&
+        run.status === "in_progress" &&
+        run.conclusion === null,
+    );
+  const evidence = [];
   for (const [id, title] of [
     [469846376, "vector-contract"],
     [469970700, "Verify canonical gallery"],
@@ -107,6 +151,7 @@ export async function checkRuns(env, github) {
     assert(
       Number.isSafeInteger(run.id) && run.id > 0 && run.workflow_id === id,
     );
+    evidence.push(run.id);
     if (id === 469970700) assertRun(run, sha, false);
     else
       assert(
@@ -127,6 +172,7 @@ export async function checkRuns(env, github) {
       total_count === jobs.length &&
         jobs.every(
           (j) =>
+            j.run_id === run.id &&
             j.head_sha === sha &&
             j.run_attempt === 1 &&
             j.status === "completed",
@@ -149,6 +195,19 @@ export async function checkRuns(env, github) {
       );
     } else assert(jobs.length === 1);
   }
+  assert(
+    env.VECTORS_BOOTSTRAP_APPROVAL ===
+      [
+        "CREATE",
+        host,
+        workflowId + "/1/1",
+        sha,
+        tree,
+        ...evidence,
+        env.VECTORS_RECEIPT_SHA256,
+      ].join(" "),
+    "missing or stale first-site approval",
+  );
   assertRevision(
     sha,
     own.head_sha,
@@ -657,12 +716,10 @@ async function main() {
     console.log("Bootstrap inventory verified", digest);
     return;
   }
-  assert.equal(process.argv[2], "--create-once");
-  authorize(
-    env,
-    JSON.parse(readFileSync(env.GITHUB_EVENT_PATH)),
-    git("rev-parse", "HEAD"),
-  );
+  const admitting = process.argv[2] === "--admit";
+  if (!admitting) assert.equal(process.argv[2], "--create-once");
+  const event = JSON.parse(readFileSync(env.GITHUB_EVENT_PATH));
+  const head = git("rev-parse", "HEAD");
   const { receipt, pkg } = checkedAssets(digest);
   const github = async (path) => {
     const response = await fetch(
@@ -676,7 +733,20 @@ async function main() {
     assert(response.ok);
     return response.json();
   };
-  const fresh = () => checkRuns(env, github);
+  if (admitting) {
+    const id = await admit(env, event, head, receipt.tree, github);
+    appendFileSync(env.GITHUB_OUTPUT, "run_id=" + id + "\n");
+    console.log(
+      "First-site admission verified for run",
+      id,
+      head,
+      receipt.tree,
+      digest,
+    );
+    return;
+  }
+  authorize(env, event, head);
+  const fresh = () => checkRuns(env, github, receipt.tree);
   await fresh();
   const proof = await bootstrap({
     env,
