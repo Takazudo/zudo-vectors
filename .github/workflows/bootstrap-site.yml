@@ -1,0 +1,92 @@
+name: First canonical site
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Exact reviewed current main commit
+        required: true
+        type: string
+      receipt:
+        description: I07 receipt SHA-256 from the successful canonical main rehearsal
+        required: true
+        type: string
+      confirm:
+        description: Type CREATE zudo-vectors.zudolab.dev
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vectors-site-bootstrap
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: >-
+      github.repository == 'Takazudo/zudo-vectors' && github.event.repository.id == 1512335506 &&
+      github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
+      github.run_attempt == '1' && github.sha == inputs.sha &&
+      inputs.confirm == 'CREATE zudo-vectors.zudolab.dev' && vars.VECTORS_SITE_AUTODEPLOY == ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk fonts-noto-core
+      - run: npm ci --ignore-scripts
+      - run: node site/deploy-test.js
+      - run: npm run build
+      - run: node site/build.js
+      - run: node site/admission.js
+      - run: node site/bootstrap.js --verify
+        env:
+          VECTORS_RECEIPT_SHA256: ${{ inputs.receipt }}
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: bootstrap-${{ github.run_id }}
+          path: evidence/vectors/
+          if-no-files-found: error
+          retention-days: 1
+
+  provision:
+    needs: verify
+    if: >-
+      success() && !cancelled() && needs.verify.result == 'success' &&
+      github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
+      github.run_attempt == '1' && github.sha == inputs.sha && vars.VECTORS_SITE_AUTODEPLOY == ''
+    environment: site-bootstrap
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: bootstrap-${{ github.run_id }}
+          path: evidence/vectors/
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - run: npm ci --ignore-scripts
+      - name: Create only the approved first site and verify public HTTPS
+        if: success() && !cancelled() && github.run_attempt == '1' && vars.VECTORS_SITE_AUTODEPLOY == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VECTORS_SITE_AUTODEPLOY: ${{ vars.VECTORS_SITE_AUTODEPLOY }}
+          VECTORS_BOOTSTRAP_RUN_ID: ${{ vars.VECTORS_BOOTSTRAP_RUN_ID }}
+          VECTORS_BOOTSTRAP_SHA: ${{ vars.VECTORS_BOOTSTRAP_SHA }}
+          VECTORS_RECEIPT_SHA256: ${{ inputs.receipt }}
+          VECTORS_ZONE_ID: ${{ secrets.VECTORS_ZONE_ID }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.VECTORS_BOOTSTRAP_TOKEN }}
+        run: node site/bootstrap.js --create-once

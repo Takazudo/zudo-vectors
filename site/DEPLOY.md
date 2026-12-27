@@ -6,8 +6,9 @@ The site starts on HOLD. This procedure supersedes the rehearsal-only site parag
 
 1. Keep the repository variable `VECTORS_SITE_AUTODEPLOY` unset during review and the framework merge. Only a subsequent, ordinary first-attempt push to main can deploy. Pull requests and reruns have no deployment path.
 2. Independently verify the dedicated assets-only Worker `zudo-vectors` in the intended account. Require an approved active deployment serving one version at 100%, no bindings, schedules or Worker routes, and only the enabled production custom domain `zudo-vectors.zudolab.dev`. Verify TLS, ownership and DNS separately. Disable workers.dev, version URLs and domain previews. Check for competing zone routes. Record the known good deployment and version privately. If anything is unknown, stop.
-3. Preconfigure the GitHub environment `site-production` for main only. Set environment variables `CLOUDFLARE_ACCOUNT_ID`, `VECTORS_SITE_WORKER_ID` (immutable Worker ID), `VECTORS_SITE_DOMAIN_ID` (custom domain ID), and `VECTORS_SITE_INITIAL_DEPLOYMENT_ID` (approved deployment ID, distinct from its version ID). Store `CLOUDFLARE_API_TOKEN` only as an environment secret. Restrict it to Workers Scripts Edit on the intended account and Workers Routes Read on the intended zone. Verify read access to Worker details, domains, triggers, versions and deployments. Never put values in issues or logs.
-4. After independent approval, the operator may set the repository variable `VECTORS_SITE_AUTODEPLOY` to exactly `true`. Keep concurrent dashboard or CLI writers off this Worker. The provider API does not offer an atomic transaction spanning the last target check and activation.
+3. Protect the GitHub environment `site-production` for main only. Use environment secrets in `site-production` for `CLOUDFLARE_ACCOUNT_ID`, `VECTORS_SITE_WORKER_ID` (immutable Worker ID), `VECTORS_SITE_DOMAIN_ID` (custom domain ID), `VECTORS_SITE_INITIAL_DEPLOYMENT_ID` (approved deployment ID, distinct from its version ID) and `CLOUDFLARE_API_TOKEN`. Restrict the token to Workers Scripts Edit on the intended account and Workers Routes Read on the intended zone. Verify read access to Worker details, domains, triggers, versions and deployments. Never put values in issues or logs.
+4. While on HOLD, verify the four IDs privately against the approved target. Retire any previous ordinary variables containing those IDs. Leave same-named repository and organization secrets unset. The final promotion step alone receives these secrets. Keep debug tracing disabled. Never echo the values or pass them through job outputs or artifacts. The activation proof contains only a digest.
+5. After independent approval, the operator may set the repository variable `VECTORS_SITE_AUTODEPLOY` to exactly `true`. Keep concurrent dashboard or CLI writers off this Worker. The provider API does not offer an atomic transaction spanning the last target check and activation.
 
 ## Required provider responses
 
@@ -24,3 +25,86 @@ The verification job builds on the repository toolchain. It installs cf 1.1.0 se
 The production job verifies the same-run receipt digest, commit, tree, 259 asset files and CLI build output. It uploads a version without changing traffic, checks the target and current main again, and activates only that version. It never uses force or provisions routes. After checking canonical hashes, headers and compression, a credential-free job records a digest of the target IDs, commit, deployment and version. A later main push checks that exact digest against the successful ancestor run.
 
 On failure, disable opt-in and inspect the active version before any new push. A failed run can leave an unactivated version or a live version awaiting verification. Coordinate any rollback separately using the recorded prior version. Manual deployments, failed prior runs and unavailable run history require a new independent preflight before changing the approved deployment ID. Never retry a deployment job or override a conflict.
+
+## First site only
+
+The normal workflow cannot provision a missing Worker. The separate
+`bootstrap-site.yml` workflow accepts only a manual dispatch on reviewed main.
+Keep `VECTORS_SITE_AUTODEPLOY` unset throughout this procedure. A merge or PR
+cannot start the bootstrap. Never use this procedure to repair or replace a site.
+
+1. Obtain separate operator approval for first production and exclusive control
+   of the account target, zone, repository settings and main during the run.
+   Independently verify account ownership, the active zudolab.dev zone, absence
+   of the Worker, exact hostname, wildcard DNS and conflicting Worker routes.
+   Stop on any ambiguity. Confirm certificate issuance is available. The provider
+   offers no atomic lock across the final reads, creation and domain assignment.
+2. Before dispatch, protect a separate GitHub environment `site-bootstrap` for
+   main only with required reviewers and self-approval disabled. Set the
+   environment variable `VECTORS_BOOTSTRAP_SHA` to the reviewed full main SHA.
+   Store the approved `CLOUDFLARE_ACCOUNT_ID`, `VECTORS_ZONE_ID` and dedicated
+   temporary `VECTORS_BOOTSTRAP_TOKEN` as **environment secrets** only in
+   `site-bootstrap`. Leave same-named repository and organization secrets unset.
+   GitHub can show ordinary step environment variables in public logs. Never
+   pass these IDs in dispatch inputs, variables, outputs, summaries or artifacts.
+   Only the final approved step receives them. Keep debug tracing disabled.
+   Scope Workers Scripts Edit to that account and Zone Read, DNS Read
+   and Workers Routes Read to that zone. Require Worker, version, deployment,
+   domain, service and schedule reads and Worker creation, assets upload,
+   version creation and custom-domain attachment. No DNS Edit, route writes,
+   global key, npm or repository write token. If the provider requires additional
+   privileges, stop for independent review. GitHub's job token uses only
+   contents and Actions read. No IDs or credentials belong in logs or PRs.
+3. Require successful first-attempt contract and canonical push runs on that
+   SHA. Check the canonical HOLD step succeeded and deployment was skipped.
+   Dispatch **First canonical site** once on main with the full `sha`, the I07
+   `receipt` digest from that rehearsal and `confirm` set to
+   `CREATE zudo-vectors.zudolab.dev`. The first job rebuilds and compares the
+   receipt without provider credentials. While environment approval is pending,
+   independently verify the actor, SHA, receipt, workflow and run number in the
+   URL. Pin its numeric run ID in the environment variable
+   `VECTORS_BOOTSTRAP_RUN_ID` before approving that exact job.
+4. Check the successful job summary against fresh private provider reads.
+   Require the new Worker ID, only the approved domain ID, the first active
+   deployment ID and its single 100% version ID. Recompute the lowercase
+   SHA-256 of UTF-8 `JSON.stringify([accountId, workerId, domainId, sha, deploymentId, versionId])`
+   and match the activation digest. Independently verify DNS, TLS and site
+   contents. Remove bootstrap authority and revoke the temporary token.
+   Only then pass the verified IDs to the normal operator preflight above,
+   using the deployment ID for `VECTORS_SITE_INITIAL_DEPLOYMENT_ID`.
+   Normal opt-in remains a separate approval.
+
+Require an explicit successful bootstrap response, a result field and an empty
+error array. Any messages must also be an empty array. The Direct Uploads
+manifest session alone may return the documented pair of null errors and null
+messages. Stop on missing errors, unknown response fields or malformed values.
+Only the four changeset categories `added`, `removed`, `updated` and
+`conflicting` are recognized. Additional categories stop domain attachment.
+
+Worker, version, deployment and DNS lists must provide complete first-page
+metadata. The requested page size, returned count, total count and total pages
+must agree with the actual rows. An empty list can report zero or one page.
+Single-page domain, route, binding and schedule reads may omit pagination.
+Reject partial metadata, cursor signals and additional pages. Before and after
+HTTPS checks, verify the approved account and active zone again. Both Worker
+and hostname lookups must identify that exact zone and domain.
+
+The credentialed step uses create-only Worker POST with both public subdomain
+flags off and [Direct Uploads](https://developers.cloudflare.com/workers/static-assets/direct-upload/).
+It requires a complete Worker list (at most 100), no versions, all unique assets
+requested, 258 files plus the checked `_headers` module, and a first version
+on the returned immutable Worker ID. It attaches no domain until that assets-only
+version is active and verified. In unattended mode cf 1.1.0 can enable conflict
+overrides. The bootstrap uses the [CLI domain changeset protocol](https://github.com/cloudflare/workers-sdk/blob/acc1aba9c1f0515ade1b228ed4c7f6ad8480c539/packages/deploy-helpers/src/triggers/publish-routes.ts)
+with all overrides false. It requires exactly one addition and no removals,
+updates or conflicts. These CLI-specific endpoints and beta response shapes
+require operator verification. Mocks cannot establish live compatibility.
+There is no fallback to an unconditional domain update.
+
+Every write is single-attempt. Only public DNS, certificate and stale edge
+reads have bounded waits. HTTPS verification checks all successful paths,
+localized 404s, headers, bytes and compression. A failure can leave an
+unrouted Worker, a staged upload, an active private version or a public domain
+pending verification. Freeze further dispatches, revoke the temporary token
+and inspect actual state before a separately reviewed recovery. Never rerun,
+blindly delete resources or infer success from partial state.
