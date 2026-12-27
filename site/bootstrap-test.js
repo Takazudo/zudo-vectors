@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
+  admit,
   assets,
   authorize,
   bootstrap,
@@ -12,6 +13,7 @@ import { activationDigest, assertPrior } from "./deploy.js";
 import { hash, origin } from "./admission.js";
 
 const sha = "a".repeat(40),
+  tree = "c".repeat(40),
   receipt = "b".repeat(64),
   account = "1".repeat(32),
   zone = "2".repeat(32);
@@ -19,11 +21,36 @@ const host = "zudo-vectors.zudolab.dev",
   name = "zudo-vectors",
   repo = "Takazudo/zudo-vectors";
 const workflow = ".github/workflows/bootstrap-site.yml",
-  repository = { full_name: repo, id: 1512335506 };
+  owner = { id: 128233, login: "Takazudo" },
+  repository = { full_name: repo, id: 1512335506, owner };
 // Step env values are printed by Actions before the process can mask them.
 const yaml = readFileSync(".github/workflows/bootstrap-site.yml", "utf8");
 const finalStep = yaml.slice(yaml.indexOf("- name: Create only"));
+const verification = yaml.split("\n  provision:")[0];
+assert(!/secrets\.|environment:/.test(verification));
+assert(verification.includes("node site/bootstrap.js --admit"));
+assert(verification.includes("run_id: ${{ steps.admit.outputs.run_id }}"));
+assert(!yaml.includes("vars.VECTORS_BOOTSTRAP_RUN_ID"));
 assert(yaml.includes("environment: site-bootstrap"));
+assert.equal(
+  yaml.split("needs.verify.outputs.run_id == github.run_id").length,
+  3,
+);
+assert.equal(yaml.split("github.run_number == '1'").length, 4);
+assert.equal(yaml.split("github.actor_id == '128233'").length, 3);
+assert(
+  !yaml.slice(0, yaml.indexOf("- name: Create only")).includes("secrets."),
+);
+assert(
+  finalStep.includes(
+    "VECTORS_BOOTSTRAP_RUN_ID: ${{ needs.verify.outputs.run_id }}",
+  ),
+);
+assert(
+  finalStep.includes(
+    "CLOUDFLARE_API_TOKEN: ${{ secrets.VECTORS_BOOTSTRAP_TOKEN }}",
+  ),
+);
 for (const key of ["VECTORS_ZONE_ID", "CLOUDFLARE_ACCOUNT_ID"]) {
   assert.equal(yaml.split(key).length, 3);
   assert(finalStep.includes(key + ": ${{ secrets." + key + " }}"));
@@ -58,7 +85,9 @@ const env = {
   GITHUB_ACTIONS: "true",
   GITHUB_RUN_ATTEMPT: "1",
   GITHUB_RUN_ID: "42",
-  GITHUB_ACTOR_ID: "7",
+  GITHUB_ACTOR_ID: "128233",
+  GITHUB_ACTOR: "Takazudo",
+  GITHUB_RUN_NUMBER: "1",
   GITHUB_SHA: sha,
   GITHUB_REF: "refs/heads/main",
   GITHUB_WORKFLOW_SHA: sha,
@@ -67,7 +96,7 @@ const env = {
   GITHUB_REPOSITORY_ID: String(repository.id),
   GITHUB_EVENT_NAME: "workflow_dispatch",
   VECTORS_SITE_AUTODEPLOY: "",
-  VECTORS_BOOTSTRAP_SHA: sha,
+  VECTORS_BOOTSTRAP_APPROVAL: `CREATE ${host} 470303294/1/1 ${sha} ${tree} 1 2 ${receipt}`,
   VECTORS_BOOTSTRAP_RUN_ID: "42",
   VECTORS_RECEIPT_SHA256: receipt,
   VECTORS_ZONE_ID: zone,
@@ -78,7 +107,7 @@ const env = {
 const event = {
   repository,
   ref: "main",
-  sender: { id: 7 },
+  sender: owner,
   inputs: { sha, receipt, confirm: "CREATE " + host },
 };
 authorize(env, event, sha);
@@ -86,6 +115,9 @@ for (const key of Object.keys(env))
   assert.throws(() => authorize({ ...env, [key]: undefined }, event, sha), key);
 for (const change of [
   { GITHUB_RUN_ATTEMPT: "2" },
+  { GITHUB_RUN_NUMBER: "2" },
+  { GITHUB_ACTOR: "other" },
+  { VECTORS_BOOTSTRAP_RUN_ID: "41" },
   { GITHUB_RUN_ID: "43" },
   { GITHUB_REF: "refs/heads/other" },
   { GITHUB_EVENT_NAME: "push" },
@@ -113,6 +145,8 @@ const shared = {
 const own = {
   ...shared,
   id: 42,
+  run_number: 1,
+  workflow_id: 470303294,
   path: workflow,
   event: "workflow_dispatch",
   actor: event.sender,
@@ -138,7 +172,9 @@ const site = {
   workflow_id: 469970700,
   path: ".github/workflows/main-deploy.yml",
 };
+const history = "/actions/workflows/470303294/runs?per_page=2";
 const runs = {
+  [history]: { total_count: 1, workflow_runs: [structuredClone(own)] },
   "/actions/runs/42": own,
   "/git/ref/heads/main": { object: { sha } },
 };
@@ -149,40 +185,119 @@ for (const run of [contract, site]) {
       "/runs?event=push&branch=main&head_sha=" +
       sha
   ] = { total_count: 1, workflow_runs: [run] };
+  const job = { ...good, run_id: run.id };
   runs["/actions/runs/" + run.id + "/jobs"] =
     run === contract
-      ? { total_count: 1, jobs: [{ ...good, name: "vector-contract" }] }
+      ? { total_count: 1, jobs: [{ ...job, name: "vector-contract" }] }
       : {
           total_count: 3,
           jobs: [
             {
-              ...good,
+              ...job,
               name: "Verify canonical gallery",
               steps: [
                 { name: "Keep production on HOLD", conclusion: "success" },
               ],
             },
-            { ...good, name: "deploy", conclusion: "skipped" },
-            { ...good, name: "proof", conclusion: "skipped" },
+            { ...job, name: "deploy", conclusion: "skipped" },
+            { ...job, name: "proof", conclusion: "skipped" },
           ],
         };
 }
-await checkRuns(env, (path) => runs[path]);
+const read = (path) => runs[path];
+const unprivileged = { ...env };
+delete unprivileged.VECTORS_BOOTSTRAP_RUN_ID;
+const credentials = [
+  "CLOUDFLARE_ACCOUNT_ID",
+  "VECTORS_ZONE_ID",
+  "CLOUDFLARE_API_TOKEN",
+];
+for (const key of credentials) delete unprivileged[key];
+const admitted = await admit(unprivileged, event, sha, tree, read);
+assert.equal(admitted, "42");
+authorize({ ...env, VECTORS_BOOTSTRAP_RUN_ID: admitted }, event, sha);
+await checkRuns(env, read, tree);
+
+for (const key of credentials)
+  await assert.rejects(
+    admit({ ...unprivileged, [key]: env[key] }, event, sha, tree, read),
+  );
+for (const change of [
+  { GITHUB_RUN_NUMBER: "2" },
+  { GITHUB_RUN_ATTEMPT: "2" },
+  { GITHUB_RUN_ID: "43" },
+  { GITHUB_ACTOR_ID: "8", GITHUB_ACTOR: "other" },
+  { VECTORS_SITE_AUTODEPLOY: "true" },
+  { GITHUB_REF: "refs/heads/branch" },
+  { GITHUB_REPOSITORY: "other/fork" },
+  { GITHUB_WORKFLOW_SHA: tree },
+])
+  await assert.rejects(
+    admit({ ...unprivileged, ...change }, event, sha, tree, read),
+  );
+for (const change of [
+  { sender: { ...owner, id: 8 } },
+  { sender: { ...owner, login: "other" } },
+  { repository: { ...repository, owner: { id: 8 } } },
+  { ref: "other" },
+])
+  await assert.rejects(
+    admit(unprivileged, { ...event, ...change }, sha, tree, read),
+  );
+await assert.rejects(admit(unprivileged, event, sha, sha, read));
+const pin = env.VECTORS_BOOTSTRAP_APPROVAL;
+for (const value of [
+  undefined,
+  "",
+  pin + " ",
+  pin.replace(host, "other"),
+  pin.replace("470303294", "470303295"),
+  pin.replace("/1/1", "/2/1"),
+  pin.replace("/1/1", "/1/2"),
+  pin.replace(sha, tree),
+  pin.replace(tree, sha),
+  pin.replace(" 1 2 ", " 3 2 "),
+  pin.replace(" 1 2 ", " 1 3 "),
+  pin.replace(receipt, "d".repeat(64)),
+]) {
+  const change = { VECTORS_BOOTSTRAP_APPROVAL: value };
+  await assert.rejects(
+    admit({ ...unprivileged, ...change }, event, sha, tree, read),
+  );
+  await assert.rejects(checkRuns({ ...env, ...change }, read, tree));
+}
+
 for (const change of [
   (x) => (x["/git/ref/heads/main"].object.sha = "b".repeat(40)),
+  (x) => (x[history].total_count = 0),
+  (x) => (x[history].total_count = 2),
+  (x) => x[history].workflow_runs.push({ ...own, id: 43, run_number: 2 }),
+  (x) => (x[history].workflow_runs[0].id = 43),
+  (x) => (x[history].workflow_runs[0].actor = { ...owner, id: 8 }),
   (x) => (x["/actions/runs/42"].status = "cancelled"),
+  (x) => x["/actions/runs/42"].workflow_id++,
+  (x) => x["/actions/runs/42"].run_number++,
+  (x) => (x["/actions/runs/42"].actor = { ...owner, id: 8 }),
+  (x) => (x["/actions/runs/42"].triggering_actor = { ...owner, id: 8 }),
+  (x) => (x["/actions/runs/42"].head_repository = { ...repository, id: 8 }),
+  (x) => (x["/actions/runs/42"].head_branch = "branch"),
+  (x) => (x["/actions/runs/42"].event = "push"),
+  (x) => (x["/actions/runs/42"].head_sha = tree),
+  (x) => (x["/actions/runs/2/jobs"].jobs[0].run_id = 4),
   (x) => (x["/actions/runs/42"].run_attempt = 2),
   (x) => (x["/actions/runs/1/jobs"].jobs[0].conclusion = "failure"),
   (x) => (x["/actions/runs/2/jobs"].jobs[0].steps = []),
   (x) => (x["/actions/runs/2/jobs"].jobs[1].conclusion = "success"),
   (x) =>
     (Object.values(x).find(
-      (v) => v.workflow_runs,
+      (v) => v.workflow_runs?.[0].event === "push",
     ).workflow_runs[0].run_attempt = 2),
 ]) {
   const copy = structuredClone(runs);
   change(copy);
-  await assert.rejects(checkRuns(env, (path) => copy[path]));
+  const changed = (path) => copy[path];
+  await assert.rejects(admit(unprivileged, event, sha, tree, changed));
+  await assert.rejects(checkRuns(env, changed, tree));
 }
 
 const paths = [
@@ -526,6 +641,22 @@ async function simulate(fault, size = 165, omitPages = () => false) {
       env,
       async () => {
         fresh++;
+        if (
+          fault === "competition" ||
+          (fault === "late competition" && fresh === 7)
+        ) {
+          const competing = (path) =>
+            path === history
+              ? { ...runs[history], total_count: 2 }
+              : read(path);
+          await checkRuns(env, competing, tree);
+        }
+        if (fault === "withdrawn")
+          await checkRuns(
+            { ...env, VECTORS_BOOTSTRAP_APPROVAL: "" },
+            read,
+            tree,
+          );
         if (fault === "stale" && fresh === 7) throw Error("head moved");
       },
       send,
@@ -662,6 +793,8 @@ for (const [count, faults] of [
       "exists",
       "malformed worker",
       "preflight error",
+      "competition",
+      "withdrawn",
       "worker count",
       "worker cursor",
       "worker missing",
@@ -724,6 +857,7 @@ for (const [count, faults] of [
       "late DNS",
       "DNS late metadata",
       "stale",
+      "late competition",
     ],
   ],
   [
