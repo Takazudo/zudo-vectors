@@ -388,7 +388,7 @@ const domainInfo = (count) => ({
 const byName = "/workers/domains?service=" + name,
   byHost = "/workers/domains?hostname=" + host;
 
-async function domainRead(path, result, result_info) {
+async function listRead(path, result, result_info) {
   const { get } = transport(
     env,
     () => assert.fail(),
@@ -410,7 +410,7 @@ for (const query of [byName, byHost]) {
   for (const rows of [[], [domain]]) {
     const n = rows.length;
     const info = domainInfo(n);
-    assert.deepEqual(await domainRead(query, rows, info), rows);
+    assert.deepEqual(await listRead(query, rows, info), rows);
     for (const key of Object.keys(info)) {
       for (const value of [
         undefined,
@@ -423,7 +423,7 @@ for (const query of [byName, byHost]) {
         1 - info[key],
       ])
         await assert.rejects(
-          domainRead(query, rows, { ...info, [key]: value }),
+          listRead(query, rows, { ...info, [key]: value }),
           /domain metadata/,
         );
     }
@@ -440,7 +440,7 @@ for (const query of [byName, byHost]) {
       { ...info, next: null },
       { ...info, unknown: true },
     ])
-      await assert.rejects(domainRead(query, rows, bad), /domain metadata/);
+      await assert.rejects(listRead(query, rows, bad), /domain metadata/);
     for (const wrong of [
       query + "&page=1",
       query + "&per_page=1",
@@ -450,11 +450,11 @@ for (const query of [byName, byHost]) {
       "/workers/domains?zone_name=zudolab.dev",
     ])
       for (const meta of [info, undefined, page(1, n)])
-        await assert.rejects(domainRead(wrong, rows, meta), /domain filter/);
+        await assert.rejects(listRead(wrong, rows, meta), /domain filter/);
   }
   for (const bad of [null, {}, { length: 0 }, [domain, domain]])
     await assert.rejects(
-      domainRead(query, bad, domainInfo(bad?.length ?? 0)),
+      listRead(query, bad, domainInfo(bad?.length ?? 0)),
       /ambiguous domain list/,
     );
 }
@@ -471,10 +471,99 @@ for (const [path, result] of [
 ]) {
   const count = (result.schedules ?? result.deployments ?? result).length;
   await assert.rejects(
-    domainRead(path, result, domainInfo(count)),
+    listRead(path, result, domainInfo(count)),
     /list metadata/,
   );
 }
+
+const versionList = resource + "/versions?page=1&per_page=2";
+const second = {
+  ...version,
+  number: 2,
+  id: "11234567-89ab-cdef-abcd-123456789012",
+};
+for (const rows of [[], [version]]) {
+  const n = rows.length;
+  const info = { page: 1, per_page: 2, count: n, total_count: n };
+  for (const valid of [info, page(2, n), { ...info, total_pages: 1 }])
+    assert.deepEqual(await listRead(versionList, rows, valid), rows);
+  for (const key of Object.keys(info)) {
+    for (const value of [
+      undefined,
+      null,
+      false,
+      String(info[key]),
+      -1,
+      0.5,
+      info[key] + 1,
+    ])
+      await assert.rejects(
+        listRead(versionList, rows, { ...info, [key]: value }),
+        /version list metadata/,
+      );
+  }
+  for (const bad of [
+    undefined,
+    null,
+    [],
+    {},
+    { ...info, total_count: 64 },
+    { ...info, cursor: "" },
+    { ...info, cursors: { after: "next" } },
+    { ...info, unknown: true },
+    { ...info, total_pages: 2 },
+    { ...info, total_pages: null },
+    { ...info, total_pages: "1" },
+    { ...info, total_pages: false },
+    { ...info, total_pages: 0.5 },
+  ])
+    await assert.rejects(
+      listRead(versionList, rows, bad),
+      /version list metadata/,
+    );
+  for (const wrong of [
+    versionList.replace(worker.id, name),
+    versionList.replace(worker.id, "0".repeat(32)),
+    versionList.replace("page=1", "page=2"),
+    versionList.replace("per_page=2", "per_page=1"),
+    versionList + "&cursor=next",
+    versionList + "&page=1",
+    script + "/versions?page=1&per_page=2",
+  ])
+    await assert.rejects(listRead(wrong, rows, info), /version query/);
+}
+await assert.rejects(
+  listRead(versionList, [version], { ...page(2, 1), total_pages: 0 }),
+);
+for (const result of [null, {}, [version, second], [version, version]])
+  await assert.rejects(
+    listRead(versionList, result, page(2, 2)),
+    /ambiguous version list/,
+  );
+for (const bad of [null, {}, second, { number: 1, id: "" }, { id: version.id }])
+  await assert.rejects(
+    listRead(versionList, [bad], page(2, 1)),
+    /unexpected first version/,
+  );
+// A normal existing Worker can return a full first page of a larger list.
+// Neither that inventory nor its first deployment can qualify for bootstrap.
+await assert.rejects(
+  listRead(versionList, [version, second], {
+    page: 1,
+    per_page: 2,
+    count: 2,
+    total_count: 64,
+  }),
+  /ambiguous version list/,
+);
+await assert.rejects(
+  listRead(
+    script + "/deployments?page=1&per_page=1",
+    { deployments: [active] },
+    { page: 1, per_page: 1, count: 1, total_count: 64, total_pages: 64 },
+  ),
+  /inconsistent or incomplete list/,
+);
 
 function sampleWorker(n) {
   return {
@@ -483,7 +572,12 @@ function sampleWorker(n) {
   };
 }
 
-async function simulate(fault, size = 165, omitPages = () => false) {
+async function simulate(
+  fault,
+  size = 165,
+  omitPages = () => false,
+  omitVersionTotal = false,
+) {
   const pages = Math.ceil(size / 100);
   const reads = [];
   const writes = [];
@@ -658,12 +752,26 @@ async function simulate(fault, size = 165, omitPages = () => false) {
         return fault === "wrong ID"
           ? { ...worker, id: "6".repeat(32) }
           : worker;
-      if (path === resource + "/versions?page=1&per_page=2") {
+      if (path === versionList) {
         const versions =
           writes.includes(activate) || fault === "version" ? [version] : [];
         info = page(2, versions.length);
         if (fault === "version count") info.count = 1;
-        if (fault === "version page total") delete info.total_pages;
+        if (omitVersionTotal) delete info.total_pages;
+        if (fault === "version page total") info.total_pages = 2;
+        if (fault === "partial versions") info.total_count = 64;
+        if (fault === "late versions" && writes.includes(plan))
+          info.total_count = 2;
+        if (fault === "missing active version" && writes.includes(activate)) {
+          info = page(2, 0);
+          return [];
+        }
+        if (fault === "changed version" && writes.includes(activate))
+          return [{ ...version, id: second.id }];
+        if (fault === "wrong version number" && writes.includes(activate))
+          return [{ ...version, number: 2 }];
+        if (fault === "version readback drift" && readback)
+          info.total_count = 64;
         if (fault === "version missing") delete info.per_page;
         return versions;
       }
@@ -811,7 +919,11 @@ async function simulate(fault, size = 165, omitPages = () => false) {
 const pageTotals = [() => false, () => true];
 for (const size of [0, 1, 100, 101, 165, 200, 201, 300])
   for (const omit of pageTotals)
-    assert.deepEqual(await simulate(undefined, size, omit), expected);
+    for (const omitVersions of [true, false])
+      assert.deepEqual(
+        await simulate(undefined, size, omit, omitVersions),
+        expected,
+      );
 
 // All combinations across two passes of 100 + 65 rows. A reported total
 // must agree even if a preceding page or pass omitted it.
@@ -935,6 +1047,7 @@ for (const [count, faults] of [
       "version count",
       "version missing",
       "version page total",
+      "partial versions",
     ],
   ],
   [2, ["unrequested", "empty", "missing"]],
@@ -948,6 +1061,9 @@ for (const [count, faults] of [
       "schedule",
       "bindings count",
       "schedule cursor",
+      "missing active version",
+      "changed version",
+      "wrong version number",
       "history pages",
       "history missing",
       "history page total",
@@ -974,6 +1090,7 @@ for (const [count, faults] of [
       "missing category",
       "late DNS",
       "late domain metadata",
+      "late versions",
       "DNS late metadata",
       "stale",
       "late competition",
@@ -988,6 +1105,7 @@ for (const [count, faults] of [
       "TLS",
       "host zone",
       "readback metadata",
+      "version readback drift",
       "duplicate domains",
       "domain missing after attach",
       "wrong domain service",
@@ -999,7 +1117,12 @@ for (const [count, faults] of [
   ],
 ])
   for (const fault of faults)
-    assert.deepEqual(await simulate(fault), expected.slice(0, count), fault);
+    for (const omitVersions of [true, false])
+      assert.deepEqual(
+        await simulate(fault, 165, () => omitVersions, omitVersions),
+        expected.slice(0, count),
+        fault,
+      );
 let sent = false;
 const locked = transport(
   env,

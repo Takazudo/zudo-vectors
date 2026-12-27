@@ -36,6 +36,7 @@ const domains = "/workers/domains",
   byName = domains + "?service=" + name,
   byHost = domains + "?hostname=" + host,
   latest = scripts + "/deployments?page=1&per_page=1";
+const versionQuery = "/versions?page=1&per_page=2";
 const flags = { enabled: false, previews_enabled: false };
 const assetConfig = {
   html_handling: "force-trailing-slash",
@@ -438,7 +439,7 @@ export async function bootstrap({
   const resource = workers + "/" + worker.id;
   async function empty() {
     isolated(await get(workers + "/" + name), worker.id);
-    assert.deepEqual(await get(resource + "/versions?page=1&per_page=2"), []);
+    assert.deepEqual(await get(resource + versionQuery), []);
   }
   await empty();
   const jwt = await upload(pkg, write);
@@ -473,7 +474,7 @@ export async function bootstrap({
   const service = "/workers/services/" + name + "/environments/production";
   async function privateWorker() {
     isolated(await get(workers + "/" + name), worker.id);
-    const versions = await get(resource + "/versions?page=1&per_page=2");
+    const versions = await get(resource + versionQuery);
     assert(versions.length === 1 && versions[0].id === version.id);
     const environment = (await get("/workers/services/" + name))
       .default_environment;
@@ -598,6 +599,30 @@ function checkPage(path, envelope) {
       { page: 1, per_page: count, count, total_count: count },
       "incomplete or unexpected domain metadata",
     );
+    return;
+  }
+  // List Versions may omit total_pages. Only the new Worker's unfiltered
+  // first page can prove the complete zero- or one-version inventory here.
+  if (url.pathname.endsWith("/versions")) {
+    const id = url.pathname.split("/")[3];
+    assert(
+      id32.test(id) && path === workers + "/" + id + versionQuery,
+      "unexpected version query",
+    );
+    assert(Array.isArray(rows) && rows.length <= 1, "ambiguous version list");
+    const count = rows.length;
+    const expected = { page: 1, per_page: 2, count, total_count: count };
+    if (Object.hasOwn(page ?? {}, "total_pages"))
+      expected.total_pages = count === 0 && page.total_pages === 0 ? 0 : 1;
+    assert.deepEqual(page, expected, "unexpected version list metadata");
+    // privateWorker also matches the ID to the single active version.
+    if (count)
+      assert(
+        rows[0]?.number === 1 &&
+          typeof rows[0].id === "string" &&
+          rows[0].id.length > 0,
+        "unexpected first version",
+      );
     return;
   }
   if (limit === null && !Object.hasOwn(envelope, "result_info")) {
