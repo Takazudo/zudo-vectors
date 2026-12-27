@@ -220,6 +220,11 @@ try {
         [0, "rounded"],
       ]) {
         await plain.locator("nav.choices a").nth(index).click();
+        // The click can commit the route while the tree is still being parsed.
+        await plain.waitForURL(
+          guide + (variant === "rounded" ? "" : variant + "/") + "#reuse",
+          { waitUntil: "load" },
+        );
         assert.equal(
           await plain.locator(".tree svg").count(),
           variant === "off" ? 0 : 4,
