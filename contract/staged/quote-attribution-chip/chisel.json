@@ -1,0 +1,221 @@
+{
+  "id": "quote-attribution-chip",
+  "family": "chisel",
+  "author": "Zudo Vectors contributors (Codex)",
+  "origin": "Original chisel drawing of Speaker nameplate for #11, V007. Constructed from the composition brief.",
+  "license": "MIT",
+  "palette": {
+    "avatarColor": {
+      "input": "avatarColor"
+    },
+    "textColor": {
+      "input": "textColor"
+    },
+    "bg": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      130.0,
+      32.0
+    ]
+  },
+  "regions": {
+    "name": {
+      "kind": "text",
+      "box": [
+        84,
+        15,
+        142,
+        18
+      ]
+    },
+    "role": {
+      "kind": "text",
+      "box": [
+        84,
+        35,
+        142,
+        14
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          24,
+          6
+        ],
+        [
+          "L",
+          254,
+          6
+        ],
+        [
+          "L",
+          254,
+          40
+        ],
+        [
+          "L",
+          236,
+          58
+        ],
+        [
+          "L",
+          6,
+          58
+        ],
+        [
+          "L",
+          6,
+          24
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "bg",
+      "opacity": 0.3
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          24,
+          6
+        ],
+        [
+          "L",
+          254,
+          6
+        ],
+        [
+          "L",
+          254,
+          40
+        ],
+        [
+          "L",
+          236,
+          58
+        ],
+        [
+          "L",
+          6,
+          58
+        ],
+        [
+          "L",
+          6,
+          24
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          26,
+          11
+        ],
+        [
+          "L",
+          249,
+          11
+        ],
+        [
+          "L",
+          249,
+          38
+        ],
+        [
+          "L",
+          234,
+          53
+        ],
+        [
+          "L",
+          11,
+          53
+        ],
+        [
+          "L",
+          11,
+          26
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "avatarColor"
+    },
+    {
+      "kind": "circle",
+      "cx": 43,
+      "cy": 32,
+      "r": 19,
+      "fill": "avatarColor"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          65,
+          46
+        ],
+        [
+          "L",
+          73,
+          18
+        ],
+        [
+          "L",
+          80,
+          18
+        ],
+        [
+          "L",
+          72,
+          46
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "avatarColor"
+    },
+    {
+      "kind": "text",
+      "region": "name",
+      "fontSize": 18,
+      "content": [
+        "name"
+      ],
+      "fill": "textColor"
+    },
+    {
+      "kind": "text",
+      "region": "role",
+      "fontSize": 13,
+      "content": [
+        "role"
+      ],
+      "fill": "textColor"
+    }
+  ]
+}

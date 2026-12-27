@@ -1,0 +1,243 @@
+{
+  "id": "quote-card",
+  "family": "solid",
+  "author": "Zudo Vectors contributors (Codex)",
+  "origin": "Original solid drawing of Quotation card for #11, V007. Constructed from the composition brief.",
+  "license": "MIT",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "textColor": {
+      "input": "textColor"
+    },
+    "accentColor": {
+      "input": "accentColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      210.0,
+      110.0
+    ]
+  },
+  "regions": {
+    "quote": {
+      "kind": "text",
+      "box": [
+        39,
+        77,
+        342,
+        65
+      ]
+    },
+    "attribution": {
+      "kind": "text",
+      "box": [
+        196,
+        155,
+        177,
+        28
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          13,
+          11
+        ],
+        [
+          "L",
+          407,
+          11
+        ],
+        [
+          "L",
+          407,
+          201
+        ],
+        [
+          "L",
+          398,
+          201
+        ],
+        [
+          "L",
+          398,
+          209
+        ],
+        [
+          "L",
+          13,
+          209
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          28,
+          26
+        ],
+        [
+          "L",
+          392,
+          26
+        ],
+        [
+          "L",
+          392,
+          194
+        ],
+        [
+          "L",
+          28,
+          194
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "accentColor"
+    },
+    {
+      "kind": "rect",
+      "x": 28,
+      "y": 26,
+      "width": 364,
+      "height": 168,
+      "rx": 0,
+      "fill": "bg",
+      "opacity": 0.22
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          34,
+          69
+        ],
+        [
+          "L",
+          34,
+          45
+        ],
+        [
+          "L",
+          58,
+          33
+        ],
+        [
+          "L",
+          48,
+          49
+        ],
+        [
+          "L",
+          58,
+          49
+        ],
+        [
+          "L",
+          58,
+          69
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "accentColor"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          64,
+          69
+        ],
+        [
+          "L",
+          64,
+          45
+        ],
+        [
+          "L",
+          88,
+          33
+        ],
+        [
+          "L",
+          78,
+          49
+        ],
+        [
+          "L",
+          88,
+          49
+        ],
+        [
+          "L",
+          88,
+          69
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "accentColor"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          137,
+          169
+        ],
+        [
+          "L",
+          185,
+          169
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "stroke": "accentColor",
+      "strokeWidth": 9
+    },
+    {
+      "kind": "text",
+      "region": "quote",
+      "fontSize": 33,
+      "content": [
+        "quote"
+      ],
+      "fill": "textColor"
+    },
+    {
+      "kind": "text",
+      "region": "attribution",
+      "fontSize": 19,
+      "content": [
+        "attribution"
+      ],
+      "fill": "textColor"
+    }
+  ]
+}

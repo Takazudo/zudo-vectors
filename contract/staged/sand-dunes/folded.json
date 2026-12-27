@@ -1,0 +1,230 @@
+{
+  "id": "sand-dunes",
+  "family": "folded",
+  "author": "OpenAI Codex (Moya V026)",
+  "origin": "Original folded landscape drawn for Wind-carved dunes from the batch 13 written brief.",
+  "license": "MIT",
+  "palette": {
+    "gold": "#946207",
+    "rose": "#ab3b6c",
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "crest": [
+      224.2,
+      65.25
+    ],
+    "basin": [
+      424.8,
+      162.0
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "fill": "gold",
+      "opacity": 0.45,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          17.7,
+          155.25
+        ],
+        [
+          "L",
+          224.2,
+          65.25
+        ],
+        [
+          "L",
+          548.7,
+          164.25
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "gold",
+      "opacity": 1.0,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          224.2,
+          65.25
+        ],
+        [
+          "L",
+          348.1,
+          105.75
+        ],
+        [
+          "L",
+          212.4,
+          117.0
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "rose",
+      "opacity": 0.55,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          29.5,
+          175.5
+        ],
+        [
+          "L",
+          454.3,
+          81.0
+        ],
+        [
+          "L",
+          572.3,
+          155.25
+        ],
+        [
+          "L",
+          218.3,
+          211.5
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "opacity": 1.0,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          454.3,
+          81.0
+        ],
+        [
+          "L",
+          383.5,
+          171.0
+        ],
+        [
+          "L",
+          572.3,
+          155.25
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "gold",
+      "opacity": 0.65,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          11.8,
+          207.0
+        ],
+        [
+          "L",
+          177.0,
+          110.25
+        ],
+        [
+          "L",
+          519.2,
+          213.75
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "opacity": 1.0,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          177.0,
+          110.25
+        ],
+        [
+          "L",
+          318.6,
+          175.5
+        ],
+        [
+          "L",
+          519.2,
+          213.75
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "gold",
+      "opacity": 1.0,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          76.7,
+          198.0
+        ],
+        [
+          "L",
+          141.6,
+          155.25
+        ],
+        [
+          "L",
+          112.1,
+          193.5
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          147.5,
+          200.25
+        ],
+        [
+          "L",
+          177.0,
+          153.0
+        ],
+        [
+          "L",
+          188.8,
+          195.75
+        ],
+        [
+          "Z"
+        ]
+      ]
+    }
+  ]
+}

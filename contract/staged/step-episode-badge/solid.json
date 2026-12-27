@@ -1,0 +1,221 @@
+{
+  "id": "step-episode-badge",
+  "family": "solid",
+  "author": "Moya · Codex V005",
+  "origin": "Original solid geometry drawn from the Episode marker composition brief for zudo-vectors #10.",
+  "license": "MIT",
+  "palette": {
+    "paper": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      48.0,
+      20.0
+    ]
+  },
+  "regions": {
+    "prefix": {
+      "kind": "text",
+      "box": [
+        9,
+        10,
+        36,
+        19
+      ]
+    },
+    "number": {
+      "kind": "text",
+      "box": [
+        56,
+        7,
+        28,
+        25
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          1,
+          1
+        ],
+        [
+          "L",
+          95,
+          1
+        ],
+        [
+          "L",
+          95,
+          15
+        ],
+        [
+          "L",
+          90,
+          20
+        ],
+        [
+          "L",
+          95,
+          25
+        ],
+        [
+          "L",
+          95,
+          39
+        ],
+        [
+          "L",
+          1,
+          39
+        ],
+        [
+          "L",
+          1,
+          25
+        ],
+        [
+          "L",
+          6,
+          20
+        ],
+        [
+          "L",
+          1,
+          15
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          8,
+          9
+        ],
+        [
+          "L",
+          48,
+          9
+        ],
+        [
+          "L",
+          48,
+          31
+        ],
+        [
+          "L",
+          8,
+          31
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          55,
+          6
+        ],
+        [
+          "L",
+          87,
+          6
+        ],
+        [
+          "L",
+          87,
+          34
+        ],
+        [
+          "L",
+          55,
+          34
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          8,
+          9
+        ],
+        [
+          "L",
+          48,
+          9
+        ],
+        [
+          "L",
+          48,
+          31
+        ],
+        [
+          "L",
+          8,
+          31
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          55,
+          6
+        ],
+        [
+          "L",
+          87,
+          6
+        ],
+        [
+          "L",
+          87,
+          34
+        ],
+        [
+          "L",
+          55,
+          34
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.64,
+      "fill": "paper"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "prefix"
+      ],
+      "region": "prefix",
+      "fontSize": 12,
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "number"
+      ],
+      "region": "number",
+      "fontSize": 24,
+      "fill": "ink"
+    }
+  ]
+}

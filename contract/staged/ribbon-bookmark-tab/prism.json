@@ -1,0 +1,173 @@
+{
+  "id": "ribbon-bookmark-tab",
+  "family": "prism",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V012 prism geometry drawn from the bilingual composition brief for Bookmark pennant.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28",
+    "type": {
+      "input": "textColor"
+    },
+    "bg": {
+      "input": "bg"
+    },
+    "sea": "#196fa1",
+    "iris": "#6649ac",
+    "mint": "#167462"
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        18,
+        25,
+        44,
+        62
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 0.4,
+      "d": [
+        [
+          "M",
+          6,
+          4
+        ],
+        [
+          "L",
+          74,
+          4
+        ],
+        [
+          "L",
+          74,
+          156
+        ],
+        [
+          "L",
+          40,
+          {
+            "input": "pointDepth",
+            "scale": -1,
+            "offset": 156
+          }
+        ],
+        [
+          "L",
+          6,
+          156
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "fill": "bg"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.73,
+      "d": [
+        [
+          "M",
+          1,
+          4
+        ],
+        [
+          "L",
+          76,
+          0
+        ],
+        [
+          "L",
+          12,
+          24
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "sea"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.64,
+      "d": [
+        [
+          "M",
+          4,
+          8
+        ],
+        [
+          "L",
+          18,
+          16
+        ],
+        [
+          "L",
+          6,
+          131
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "iris"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.65,
+      "d": [
+        [
+          "M",
+          78,
+          12
+        ],
+        [
+          "L",
+          62,
+          22
+        ],
+        [
+          "L",
+          74,
+          155
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "mint"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "type"
+    }
+  ],
+  "anchors": {
+    "left": [
+      6,
+      24
+    ],
+    "right": [
+      74,
+      24
+    ]
+  }
+}

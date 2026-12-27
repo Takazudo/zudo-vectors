@@ -1,0 +1,306 @@
+{
+  "id": "note-sticky",
+  "family": "pixel",
+  "author": "Moya (OpenAI Codex)",
+  "license": "MIT",
+  "origin": "Original V014 Sticky note construction with orthogonal steps, drawn from the batch 07 brief.",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "top-center": [
+      120,
+      12
+    ]
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        29,
+        64,
+        182,
+        88
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          10,
+          12
+        ],
+        [
+          "L",
+          230,
+          12
+        ],
+        [
+          "L",
+          230,
+          214
+        ],
+        [
+          "L",
+          222,
+          214
+        ],
+        [
+          "L",
+          222,
+          222
+        ],
+        [
+          "L",
+          214,
+          222
+        ],
+        [
+          "L",
+          214,
+          230
+        ],
+        [
+          "L",
+          10,
+          230
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.21,
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          10,
+          12
+        ],
+        [
+          "L",
+          230,
+          12
+        ],
+        [
+          "L",
+          230,
+          214
+        ],
+        [
+          "L",
+          222,
+          214
+        ],
+        [
+          "L",
+          222,
+          222
+        ],
+        [
+          "L",
+          214,
+          222
+        ],
+        [
+          "L",
+          214,
+          230
+        ],
+        [
+          "L",
+          10,
+          230
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.18,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "rect",
+      "x": 20,
+      "y": 219,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 36,
+      "y": 219,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 52,
+      "y": 219,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 68,
+      "y": 219,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 84,
+      "y": 219,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 100,
+      "y": 219,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 116,
+      "y": 219,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 132,
+      "y": 219,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 148,
+      "y": 219,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 164,
+      "y": 219,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 180,
+      "y": 219,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 196,
+      "y": 219,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 212,
+      "y": 219,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 30,
+      "y": 166,
+      "width": 180,
+      "height": 3,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.48
+    },
+    {
+      "kind": "rect",
+      "x": 30,
+      "y": 181,
+      "width": 123,
+      "height": 3,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.48
+    },
+    {
+      "kind": "rect",
+      "x": 74,
+      "y": 7,
+      "width": 92,
+      "height": 24,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.77
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "fontSize": 32,
+      "content": [
+        "text"
+      ],
+      "fill": "ink",
+      "fontFamily": "fontFamily"
+    }
+  ]
+}

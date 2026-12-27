@@ -1,0 +1,320 @@
+{
+  "id": "label-rounded-pill",
+  "family": "rounded",
+  "author": "OpenAI Codex",
+  "origin": "Original vector drawing for zudo-vectors V001, Dotted label — soft continuous joins. Drawn from the assigned composition without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "stock": {
+      "input": "bg"
+    },
+    "dot": {
+      "input": "dotColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      60.0,
+      18.0
+    ]
+  },
+  "regions": {
+    "type": {
+      "kind": "text",
+      "box": [
+        {
+          "input": "showDot",
+          "cases": [
+            17,
+            29
+          ]
+        },
+        6,
+        {
+          "input": "showDot",
+          "cases": [
+            86,
+            74
+          ]
+        },
+        24
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          18,
+          1
+        ],
+        [
+          "L",
+          102,
+          1
+        ],
+        [
+          "A",
+          17,
+          17,
+          0,
+          0,
+          1,
+          119,
+          18
+        ],
+        [
+          "L",
+          119,
+          18
+        ],
+        [
+          "A",
+          17,
+          17,
+          0,
+          0,
+          1,
+          102,
+          35
+        ],
+        [
+          "L",
+          18,
+          35
+        ],
+        [
+          "A",
+          17,
+          17,
+          0,
+          0,
+          1,
+          1,
+          18
+        ],
+        [
+          "L",
+          1,
+          18
+        ],
+        [
+          "A",
+          17,
+          17,
+          0,
+          0,
+          1,
+          18,
+          1
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "stock",
+      "opacity": 0.26,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          18,
+          1
+        ],
+        [
+          "L",
+          102,
+          1
+        ],
+        [
+          "A",
+          17,
+          17,
+          0,
+          0,
+          1,
+          119,
+          18
+        ],
+        [
+          "L",
+          119,
+          18
+        ],
+        [
+          "A",
+          17,
+          17,
+          0,
+          0,
+          1,
+          102,
+          35
+        ],
+        [
+          "L",
+          18,
+          35
+        ],
+        [
+          "A",
+          17,
+          17,
+          0,
+          0,
+          1,
+          1,
+          18
+        ],
+        [
+          "L",
+          1,
+          18
+        ],
+        [
+          "A",
+          17,
+          17,
+          0,
+          0,
+          1,
+          18,
+          1
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          18.0,
+          2.95
+        ],
+        [
+          "L",
+          102.0,
+          2.95
+        ],
+        [
+          "A",
+          15.05,
+          15.05,
+          0,
+          0,
+          1,
+          117.05,
+          18.0
+        ],
+        [
+          "L",
+          117.05,
+          17.999999999999996
+        ],
+        [
+          "A",
+          15.05,
+          15.05,
+          0,
+          0,
+          1,
+          102.0,
+          33.05
+        ],
+        [
+          "L",
+          18.0,
+          33.05
+        ],
+        [
+          "A",
+          15.05,
+          15.05,
+          0,
+          0,
+          1,
+          2.95,
+          17.999999999999996
+        ],
+        [
+          "L",
+          2.95,
+          18.0
+        ],
+        [
+          "A",
+          15.05,
+          15.05,
+          0,
+          0,
+          1,
+          18.0,
+          2.95
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          14,
+          18.0
+        ],
+        [
+          "A",
+          4,
+          4,
+          0,
+          1,
+          1,
+          22,
+          18.0
+        ],
+        [
+          "A",
+          4,
+          4,
+          0,
+          1,
+          1,
+          14,
+          18.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "dot",
+      "opacity": 1,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "showDot",
+        "equals": true
+      }
+    },
+    {
+      "kind": "text",
+      "fill": "ink",
+      "region": "type",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      }
+    }
+  ]
+}

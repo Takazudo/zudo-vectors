@@ -1,0 +1,84 @@
+{
+  "id": "bubble-rounded-comic",
+  "family": "reverse",
+  "author": "Moya (Codex)",
+  "origin": "Original V006 Comic balloon construction with punched negative space drawn for zudo-vectors.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "edge": {
+      "input": "border"
+    },
+    "paper": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "tail": [
+      {
+        "input": "tailPosition",
+        "cases": [
+          80,
+          200,
+          80,
+          200
+        ]
+      },
+      {
+        "input": "tailPosition",
+        "cases": [
+          126,
+          126,
+          4,
+          4
+        ]
+      }
+    ]
+  },
+  "regions": {
+    "opening": {
+      "kind": "negative",
+      "box": [
+        130,
+        {
+          "input": "tailPosition",
+          "cases": [
+            21,
+            21,
+            106,
+            106
+          ]
+        },
+        20,
+        3
+      ]
+    },
+    "text": {
+      "kind": "text",
+      "box": [
+        53,
+        {
+          "input": "tailPosition",
+          "cases": [
+            27,
+            27,
+            61,
+            61
+          ]
+        },
+        174,
+        42
+      ]
+    }
+  },
+  "nodes": [
+    {"kind":"rect","x":53,"y":{"input":"tailPosition","cases":[27,27,61,61]},"width":174,"height":42,"rx":0,"fill":"paper","opacity":0.15},
+    {"kind":"path","d":[["M",140,1],["C",230,1,279,15,279,53],["Q",279,101,170,101],["L",124,101],["L",80,126],["L",92,101],["Q",6,101,6,52],["Q",6,5,140,5],["Z"],["M",40,47],["Q",40,18,74,18],["L",206,18],["Q",240,18,240,47],["Q",240,77,206,77],["L",74,77],["Q",40,77,40,47],["Z"]],"fill":"edge","opacity":1,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-left"}},
+    {"kind":"path","d":[["M",140,1],["C",50,1,1,15,1,53],["Q",1,101,110,101],["L",156,101],["L",200,126],["L",188,101],["Q",274,101,274,52],["Q",274,5,140,5],["Z"],["M",240,47],["Q",240,18,206,18],["L",74,18],["Q",40,18,40,47],["Q",40,77,74,77],["L",206,77],["Q",240,77,240,47],["Z"]],"fill":"edge","opacity":1,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"bottom-right"}},
+    {"kind":"path","d":[["M",140,129],["C",230,129,279,115,279,77],["Q",279,29,170,29],["L",124,29],["L",80,4],["L",92,29],["Q",6,29,6,78],["Q",6,125,140,125],["Z"],["M",40,83],["Q",40,112,74,112],["L",206,112],["Q",240,112,240,83],["Q",240,53,206,53],["L",74,53],["Q",40,53,40,83],["Z"]],"fill":"edge","opacity":1,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-left"}},
+    {"kind":"path","d":[["M",140,129],["C",50,129,1,115,1,77],["Q",1,29,110,29],["L",156,29],["L",200,4],["L",188,29],["Q",274,29,274,78],["Q",274,125,140,125],["Z"],["M",240,83],["Q",240,112,206,112],["L",74,112],["Q",40,112,40,83],["Q",40,53,74,53],["L",206,53],["Q",240,53,240,83],["Z"]],"fill":"edge","opacity":1,"fillRule":"evenodd","when":{"input":"tailPosition","equals":"top-right"}},
+    {"kind":"text","content":["text"],"region":"text","fontSize":34,"fill":"ink"}
+  ]
+}

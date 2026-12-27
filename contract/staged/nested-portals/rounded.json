@@ -1,0 +1,263 @@
+{
+  "id": "nested-portals",
+  "family": "rounded",
+  "author": "Moya (Codex)",
+  "origin": "Original V035 geometry for Receding archways from batch 18 composition. Radiused construction.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "threshold": [
+      170.0,
+      361.0
+    ],
+    "focus": [
+      200.6,
+      235.6
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          12,
+          361
+        ],
+        [
+          "Q",
+          24,
+          361,
+          24,
+          343
+        ],
+        [
+          "L",
+          24,
+          165
+        ],
+        [
+          "A",
+          146,
+          146,
+          0,
+          0,
+          1,
+          316,
+          165
+        ],
+        [
+          "L",
+          316,
+          343
+        ],
+        [
+          "Q",
+          316,
+          361,
+          328,
+          361
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 18,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          41,
+          336
+        ],
+        [
+          "Q",
+          52,
+          336,
+          52,
+          318
+        ],
+        [
+          "L",
+          52,
+          177
+        ],
+        [
+          "A",
+          118,
+          118,
+          0,
+          0,
+          1,
+          288,
+          177
+        ],
+        [
+          "L",
+          288,
+          318
+        ],
+        [
+          "Q",
+          288,
+          336,
+          299,
+          336
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 16,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          69,
+          310
+        ],
+        [
+          "Q",
+          79,
+          310,
+          79,
+          292
+        ],
+        [
+          "L",
+          79,
+          191
+        ],
+        [
+          "A",
+          91,
+          91,
+          0,
+          0,
+          1,
+          261,
+          191
+        ],
+        [
+          "L",
+          261,
+          292
+        ],
+        [
+          "Q",
+          261,
+          310,
+          271,
+          310
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 14,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          96,
+          285
+        ],
+        [
+          "Q",
+          105,
+          285,
+          105,
+          267
+        ],
+        [
+          "L",
+          105,
+          209
+        ],
+        [
+          "A",
+          65,
+          65,
+          0,
+          0,
+          1,
+          235,
+          209
+        ],
+        [
+          "L",
+          235,
+          267
+        ],
+        [
+          "Q",
+          235,
+          285,
+          244,
+          285
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 12,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          177.6,
+          262
+        ],
+        [
+          "Q",
+          184.6,
+          262,
+          184.6,
+          244
+        ],
+        [
+          "L",
+          184.6,
+          226
+        ],
+        [
+          "A",
+          16,
+          16,
+          0,
+          0,
+          1,
+          216.6,
+          226
+        ],
+        [
+          "L",
+          216.6,
+          244
+        ],
+        [
+          "Q",
+          216.6,
+          262,
+          223.6,
+          262
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 10,
+      "linejoin": "round",
+      "linecap": "round"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "id": "sand-dunes",
+  "family": "rounded",
+  "author": "OpenAI Codex (V025)",
+  "origin": "Original rounded landscape composed in vector coordinates for batch 13. Opposed dune crests with lee ripples.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "crest": [
+      224.2,
+      65.25
+    ],
+    "basin": [
+      424.8,
+      162.0
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          18,
+          138
+        ],
+        [
+          "Q",
+          152,
+          17,
+          325,
+          91
+        ],
+        [
+          "M",
+          339,
+          78
+        ],
+        [
+          "Q",
+          471,
+          18,
+          574,
+          99
+        ],
+        [
+          "M",
+          14,
+          183
+        ],
+        [
+          "C",
+          186,
+          171,
+          160,
+          70,
+          350,
+          112
+        ],
+        [
+          "Q",
+          507,
+          147,
+          574,
+          122
+        ],
+        [
+          "M",
+          152,
+          208
+        ],
+        [
+          "C",
+          297,
+          151,
+          417,
+          192,
+          575,
+          148
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 14,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          295,
+          198
+        ],
+        [
+          "Q",
+          362,
+          186,
+          437,
+          197
+        ],
+        [
+          "M",
+          444,
+          181
+        ],
+        [
+          "L",
+          510,
+          171
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 14,
+      "linecap": "round",
+      "linejoin": "round"
+    }
+  ]
+}

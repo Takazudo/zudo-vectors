@@ -1,0 +1,249 @@
+{
+  "id": "arrow-curved",
+  "family": "prism",
+  "author": "Moya / Codex V010",
+  "origin": "Original arrow-curved geometry for zudo-vectors #12, constructed from the written brief with overlapping spectral facets.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    },
+    "side": "#196fa1",
+    "gem": "#6649ac"
+  },
+  "anchors": {
+    "start": [
+      -91,
+      0
+    ],
+    "tip": [
+      91,
+      0
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -91,
+          0
+        ],
+        [
+          "Q",
+          -12.32,
+          {
+            "input": "curvature",
+            "scale": -73,
+            "offset": 0
+          },
+          66.36,
+          {
+            "input": "curvature",
+            "scale": -23.1616,
+            "offset": 0
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.85,
+        "offset": 1
+      },
+      "linejoin": "round",
+      "linecap": "round",
+      "opacity": 0.82
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          -91,
+          0
+        ],
+        [
+          "Q",
+          -12.32,
+          {
+            "input": "curvature",
+            "scale": -73,
+            "offset": 0
+          },
+          66.36,
+          {
+            "input": "curvature",
+            "scale": -23.1616,
+            "offset": 0
+          }
+        ]
+      ],
+      "stroke": "gem",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.45,
+        "offset": 1
+      },
+      "linejoin": "round",
+      "linecap": "round",
+      "opacity": 0.62
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          57.4,
+          {
+            "input": "curvature",
+            "scale": -31.584,
+            "offset": -16
+          }
+        ],
+        [
+          "L",
+          91,
+          {
+            "input": "curvature",
+            "scale": -0.0,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          68.6,
+          {
+            "input": "curvature",
+            "scale": -21.056,
+            "offset": 5.76
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "side",
+      "opacity": 0.8,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          65.8,
+          {
+            "input": "curvature",
+            "scale": -23.688,
+            "offset": -7.68
+          }
+        ],
+        [
+          "L",
+          91,
+          {
+            "input": "curvature",
+            "scale": -0.0,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          63,
+          {
+            "input": "curvature",
+            "scale": -26.32,
+            "offset": 16
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "gem",
+      "opacity": 0.75,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          69.72,
+          {
+            "input": "curvature",
+            "scale": -20.0032,
+            "offset": -5.44
+          }
+        ],
+        [
+          "L",
+          91,
+          {
+            "input": "curvature",
+            "scale": -0.0,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          71.68,
+          {
+            "input": "curvature",
+            "scale": -18.1608,
+            "offset": 5.92
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.62,
+      "fillRule": "evenodd"
+    }
+  ],
+  "transform": [
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        0.8,
+        0,
+        -0.8
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        -1,
+        0,
+        1
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    100,
+    80
+  ]
+}

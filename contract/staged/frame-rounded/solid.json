@@ -1,0 +1,348 @@
+{
+  "id": "frame-rounded",
+  "family": "solid",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V013 frame-rounded drawing from the batch 07 brief, weighted block construction.",
+  "license": "MIT",
+  "palette": {
+    "color": {
+      "input": "color"
+    }
+  },
+  "anchors": {
+    "inner-corners": [
+      49,
+      49
+    ]
+  },
+  "regions": {
+    "window": {
+      "kind": "inner",
+      "box": [
+        49,
+        49,
+        302,
+        202
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          176,
+          7
+        ],
+        [
+          "L",
+          224,
+          7
+        ],
+        [
+          "L",
+          224,
+          39
+        ],
+        [
+          "L",
+          176,
+          39
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          184,
+          15
+        ],
+        [
+          "L",
+          216,
+          15
+        ],
+        [
+          "L",
+          216,
+          31
+        ],
+        [
+          "L",
+          184,
+          31
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "color",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          176,
+          261
+        ],
+        [
+          "L",
+          224,
+          261
+        ],
+        [
+          "L",
+          224,
+          293
+        ],
+        [
+          "L",
+          176,
+          293
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          184,
+          269
+        ],
+        [
+          "L",
+          216,
+          269
+        ],
+        [
+          "L",
+          216,
+          285
+        ],
+        [
+          "L",
+          184,
+          285
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "color",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          7,
+          126
+        ],
+        [
+          "L",
+          39,
+          126
+        ],
+        [
+          "L",
+          39,
+          174
+        ],
+        [
+          "L",
+          7,
+          174
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          15,
+          134
+        ],
+        [
+          "L",
+          31,
+          134
+        ],
+        [
+          "L",
+          31,
+          166
+        ],
+        [
+          "L",
+          15,
+          166
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "color",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          361,
+          126
+        ],
+        [
+          "L",
+          393,
+          126
+        ],
+        [
+          "L",
+          393,
+          174
+        ],
+        [
+          "L",
+          361,
+          174
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          369,
+          134
+        ],
+        [
+          "L",
+          385,
+          134
+        ],
+        [
+          "L",
+          385,
+          166
+        ],
+        [
+          "L",
+          369,
+          166
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "color",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 23
+          },
+          23
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 377
+          }
+        ],
+        [
+          "Q",
+          377,
+          23,
+          377,
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 23
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 277
+          }
+        ],
+        [
+          "Q",
+          377,
+          277,
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 377
+          },
+          277
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 23
+          }
+        ],
+        [
+          "Q",
+          23,
+          277,
+          23,
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 277
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 23
+          }
+        ],
+        [
+          "Q",
+          23,
+          23,
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 23
+          },
+          23
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "color",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 13
+      },
+      "linejoin": "bevel"
+    }
+  ]
+}

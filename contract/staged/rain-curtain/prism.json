@@ -1,0 +1,230 @@
+{
+  "id": "rain-curtain",
+  "family": "prism",
+  "author": "Moya (Codex, V022)",
+  "origin": "Original prism drawing of Passing rain shower from the batch 11 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "violet": "#6649ac",
+    "blue": "#196fa1",
+    "teal": "#167462",
+    "rose": "#ab3b6c"
+  },
+  "anchors": {
+    "cloud": [
+      175.5,
+      72.6
+    ],
+    "fall": [
+      265.2,
+      310.2
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "fill": "violet",
+      "opacity": 0.72,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          12,
+          142
+        ],
+        [
+          "L",
+          84,
+          48
+        ],
+        [
+          "L",
+          161,
+          69
+        ],
+        [
+          "L",
+          219,
+          153
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "blue",
+      "opacity": 0.83,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          60,
+          120
+        ],
+        [
+          "L",
+          185,
+          8
+        ],
+        [
+          "L",
+          267,
+          58
+        ],
+        [
+          "L",
+          317,
+          159
+        ],
+        [
+          "L",
+          157,
+          178
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "teal",
+      "opacity": 0.66,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          181,
+          154
+        ],
+        [
+          "L",
+          281,
+          57
+        ],
+        [
+          "L",
+          358,
+          91
+        ],
+        [
+          "L",
+          377,
+          140
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "blue",
+      "opacity": 0.83,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          112,
+          140
+        ],
+        [
+          "L",
+          160,
+          125
+        ],
+        [
+          "L",
+          50,
+          289
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          221,
+          128
+        ],
+        [
+          "L",
+          262,
+          150
+        ],
+        [
+          "L",
+          144,
+          300
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          317,
+          130
+        ],
+        [
+          "L",
+          359,
+          134
+        ],
+        [
+          "L",
+          259,
+          319
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "rose",
+      "opacity": 0.62,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          171,
+          143
+        ],
+        [
+          "L",
+          215,
+          151
+        ],
+        [
+          "L",
+          92,
+          312
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          278,
+          139
+        ],
+        [
+          "L",
+          321,
+          141
+        ],
+        [
+          "L",
+          198,
+          262
+        ],
+        [
+          "Z"
+        ]
+      ]
+    }
+  ]
+}

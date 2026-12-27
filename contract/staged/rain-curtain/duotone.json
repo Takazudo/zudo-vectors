@@ -1,0 +1,69 @@
+{
+  "id": "rain-curtain",
+  "family": "duotone",
+  "author": "Moya V021 (OpenAI Codex)",
+  "origin": "Original duotone vector drawn from the batch 11 composition brief for Passing rain shower.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#196fa1",
+    "back": "#6649ac"
+  },
+  "anchors": {
+    "cloud": [
+      175.5,
+      72.6
+    ],
+    "fall": [
+      265.2,
+      310.2
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        ["M", 24, 128],
+        ["Q", 5, 61, 94, 77],
+        ["Q", 167, -39, 260, 65],
+        ["Q", 347, 38, 361, 133],
+        ["Z"],
+        ["M", 86, 162],
+        ["H", 111],
+        ["L", 60, 248],
+        ["Z"],
+        ["M", 201, 160],
+        ["H", 234],
+        ["L", 166, 279],
+        ["Z"],
+        ["M", 305, 183],
+        ["H", 340],
+        ["L", 264, 319],
+        ["Z"]
+      ],
+      "fill": "back",
+      "fillRule": "evenodd",
+      "opacity": 0.62
+    },
+    {
+      "kind": "path",
+      "d": [
+        ["M", 45, 147],
+        ["Q", 89, 77, 156, 107],
+        ["Q", 228, 32, 296, 104],
+        ["Q", 375, 86, 380, 147],
+        ["Z"],
+        ["M", 148, 162],
+        ["H", 182],
+        ["L", 81, 305],
+        ["Z"],
+        ["M", 264, 161],
+        ["H", 299],
+        ["L", 184, 313],
+        ["Z"]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    }
+  ]
+}

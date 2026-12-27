@@ -1,0 +1,400 @@
+{
+  "id": "label-folder-tab",
+  "family": "prism",
+  "author": "Moya (Codex)",
+  "origin": "Original V002 drawing from the catalog brief. An articulated violet shoulder overlaps a lake blue pleat. The top and halfway joints follow the tab angle.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "stock": {
+      "input": "bg"
+    },
+    "lake": "#196fa1",
+    "iris": "#6649ac"
+  },
+  "anchors": {
+    "center": [
+      70,
+      22
+    ]
+  },
+  "regions": {
+    "copy": {
+      "kind": "text",
+      "box": [
+        37,
+        6,
+        66,
+        26
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "fill": "stock",
+      "d": [
+        [
+          "M",
+          0.5,
+          43.5
+        ],
+        [
+          "L",
+          0.5,
+          36
+        ],
+        [
+          "L",
+          6.5,
+          36
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": 0.75,
+            "offset": 6.5
+          },
+          0.5
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": -0.75,
+            "offset": 133.5
+          },
+          0.5
+        ],
+        [
+          "L",
+          133.5,
+          36
+        ],
+        [
+          "L",
+          139.5,
+          36
+        ],
+        [
+          "L",
+          139.5,
+          43.5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.27
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "d": [
+        [
+          "M",
+          0.5,
+          43.5
+        ],
+        [
+          "L",
+          0.5,
+          36
+        ],
+        [
+          "L",
+          6.5,
+          36
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": 0.75,
+            "offset": 6.5
+          },
+          0.5
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": -0.75,
+            "offset": 133.5
+          },
+          0.5
+        ],
+        [
+          "L",
+          133.5,
+          36
+        ],
+        [
+          "L",
+          139.5,
+          36
+        ],
+        [
+          "L",
+          139.5,
+          43.5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.13
+    },
+    {
+      "kind": "path",
+      "fill": "lake",
+      "d": [
+        [
+          "M",
+          0.5,
+          43.5
+        ],
+        [
+          "L",
+          0.5,
+          36
+        ],
+        [
+          "L",
+          6.5,
+          36
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": 0.75,
+            "offset": 6.5
+          },
+          0.5
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": -0.75,
+            "offset": 133.5
+          },
+          0.5
+        ],
+        [
+          "L",
+          133.5,
+          36
+        ],
+        [
+          "L",
+          139.5,
+          36
+        ],
+        [
+          "L",
+          139.5,
+          43.5
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          2.5,
+          41.5
+        ],
+        [
+          "L",
+          2.5,
+          36
+        ],
+        [
+          "L",
+          8.5,
+          36
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": 0.75,
+            "offset": 8.5
+          },
+          2.5
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": -0.75,
+            "offset": 131.5
+          },
+          2.5
+        ],
+        [
+          "L",
+          131.5,
+          36
+        ],
+        [
+          "L",
+          137.5,
+          36
+        ],
+        [
+          "L",
+          137.5,
+          41.5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.83
+    },
+    {
+      "kind": "path",
+      "fill": "lake",
+      "d": [
+        [
+          "M",
+          {
+            "input": "angle",
+            "scale": -0.27,
+            "offset": 114
+          },
+          1
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": -0.75,
+            "offset": 133.5
+          },
+          0.5
+        ],
+        [
+          "L",
+          133.5,
+          36
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": -0.375,
+            "offset": 120
+          },
+          18.25
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.62
+    },
+    {
+      "kind": "path",
+      "fill": "iris",
+      "d": [
+        [
+          "M",
+          {
+            "input": "angle",
+            "scale": -0.75,
+            "offset": 133.5
+          },
+          0.5
+        ],
+        [
+          "L",
+          133.5,
+          36
+        ],
+        [
+          "L",
+          109,
+          43
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": -0.375,
+            "offset": 120
+          },
+          18.25
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.64
+    },
+    {
+      "kind": "path",
+      "fill": "lake",
+      "d": [
+        [
+          "M",
+          {
+            "input": "angle",
+            "scale": -0.75,
+            "offset": 133.5
+          },
+          0.5
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": -0.375,
+            "offset": 125
+          },
+          18.25
+        ],
+        [
+          "L",
+          133.5,
+          36
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": -0.375,
+            "offset": 120
+          },
+          18.25
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.55
+    },
+    {
+      "kind": "text",
+      "region": "copy",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      },
+      "fill": "ink"
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "id": "step-fraction-badge",
+  "family": "chisel",
+  "author": "Moya · Codex V005",
+  "origin": "Original chisel geometry drawn from the Fraction counter composition brief for zudo-vectors #10.",
+  "license": "MIT",
+  "palette": {
+    "paper": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      48.0,
+      20.0
+    ]
+  },
+  "regions": {
+    "current": {
+      "kind": "text",
+      "box": [
+        12,
+        8,
+        27,
+        23
+      ]
+    },
+    "total": {
+      "kind": "text",
+      "box": [
+        56,
+        9,
+        27,
+        21
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          15,
+          2
+        ],
+        [
+          "L",
+          95,
+          2
+        ],
+        [
+          "L",
+          95,
+          24
+        ],
+        [
+          "L",
+          81,
+          38
+        ],
+        [
+          "L",
+          1,
+          38
+        ],
+        [
+          "L",
+          1,
+          16
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          15,
+          6
+        ],
+        [
+          "L",
+          91,
+          6
+        ],
+        [
+          "L",
+          91,
+          24
+        ],
+        [
+          "L",
+          81,
+          34
+        ],
+        [
+          "L",
+          5,
+          34
+        ],
+        [
+          "L",
+          5,
+          16
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          15,
+          6
+        ],
+        [
+          "L",
+          91,
+          6
+        ],
+        [
+          "L",
+          91,
+          24
+        ],
+        [
+          "L",
+          81,
+          34
+        ],
+        [
+          "L",
+          5,
+          34
+        ],
+        [
+          "L",
+          5,
+          16
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.22,
+      "fill": "paper"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          51,
+          4
+        ],
+        [
+          "L",
+          58,
+          4
+        ],
+        [
+          "L",
+          44,
+          36
+        ],
+        [
+          "L",
+          37,
+          36
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "current"
+      ],
+      "region": "current",
+      "fontSize": 22,
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "total"
+      ],
+      "region": "total",
+      "fontSize": 18,
+      "fill": "ink"
+    }
+  ]
+}

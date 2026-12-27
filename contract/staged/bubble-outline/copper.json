@@ -1,0 +1,425 @@
+{
+  "id": "bubble-outline",
+  "family": "copper",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original MIT drawing for zudo-vectors V008, bubble-outline — metal inlay. Constructed from the batch 04 brief without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    },
+    "spot": "#9a4919",
+    "type": {
+      "input": "color"
+    }
+  },
+  "anchors": {
+    "tail": [
+      {
+        "input": "tailPosition",
+        "cases": [
+          39,
+          241,
+          39,
+          241
+        ]
+      },
+      {
+        "input": "tailPosition",
+        "cases": [
+          123,
+          123,
+          7,
+          7
+        ]
+      }
+    ]
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        38,
+        49,
+        204,
+        32
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          29,
+          29
+        ],
+        [
+          "L",
+          251,
+          29
+        ],
+        [
+          "Q",
+          270,
+          29,
+          270,
+          48
+        ],
+        [
+          "L",
+          270,
+          82
+        ],
+        [
+          "Q",
+          270,
+          101,
+          251,
+          101
+        ],
+        [
+          "L",
+          88,
+          101
+        ],
+        [
+          "L",
+          39,
+          123
+        ],
+        [
+          "L",
+          54,
+          101
+        ],
+        [
+          "L",
+          29,
+          101
+        ],
+        [
+          "Q",
+          10,
+          101,
+          10,
+          82
+        ],
+        [
+          "L",
+          10,
+          48
+        ],
+        [
+          "Q",
+          10,
+          29,
+          29,
+          29
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "linejoin": "round",
+      "when": {
+        "input": "tailPosition",
+        "equals": "bottom-left"
+      }
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          251,
+          29
+        ],
+        [
+          "L",
+          29,
+          29
+        ],
+        [
+          "Q",
+          10,
+          29,
+          10,
+          48
+        ],
+        [
+          "L",
+          10,
+          82
+        ],
+        [
+          "Q",
+          10,
+          101,
+          29,
+          101
+        ],
+        [
+          "L",
+          192,
+          101
+        ],
+        [
+          "L",
+          241,
+          123
+        ],
+        [
+          "L",
+          226,
+          101
+        ],
+        [
+          "L",
+          251,
+          101
+        ],
+        [
+          "Q",
+          270,
+          101,
+          270,
+          82
+        ],
+        [
+          "L",
+          270,
+          48
+        ],
+        [
+          "Q",
+          270,
+          29,
+          251,
+          29
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "linejoin": "round",
+      "when": {
+        "input": "tailPosition",
+        "equals": "bottom-right"
+      }
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          29,
+          101
+        ],
+        [
+          "L",
+          251,
+          101
+        ],
+        [
+          "Q",
+          270,
+          101,
+          270,
+          82
+        ],
+        [
+          "L",
+          270,
+          48
+        ],
+        [
+          "Q",
+          270,
+          29,
+          251,
+          29
+        ],
+        [
+          "L",
+          88,
+          29
+        ],
+        [
+          "L",
+          39,
+          7
+        ],
+        [
+          "L",
+          54,
+          29
+        ],
+        [
+          "L",
+          29,
+          29
+        ],
+        [
+          "Q",
+          10,
+          29,
+          10,
+          48
+        ],
+        [
+          "L",
+          10,
+          82
+        ],
+        [
+          "Q",
+          10,
+          101,
+          29,
+          101
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "linejoin": "round",
+      "when": {
+        "input": "tailPosition",
+        "equals": "top-left"
+      }
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          251,
+          101
+        ],
+        [
+          "L",
+          29,
+          101
+        ],
+        [
+          "Q",
+          10,
+          101,
+          10,
+          82
+        ],
+        [
+          "L",
+          10,
+          48
+        ],
+        [
+          "Q",
+          10,
+          29,
+          29,
+          29
+        ],
+        [
+          "L",
+          192,
+          29
+        ],
+        [
+          "L",
+          241,
+          7
+        ],
+        [
+          "L",
+          226,
+          29
+        ],
+        [
+          "L",
+          251,
+          29
+        ],
+        [
+          "Q",
+          270,
+          29,
+          270,
+          48
+        ],
+        [
+          "L",
+          270,
+          82
+        ],
+        [
+          "Q",
+          270,
+          101,
+          251,
+          101
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "linejoin": "round",
+      "when": {
+        "input": "tailPosition",
+        "equals": "top-right"
+      }
+    },
+    {
+      "kind": "circle",
+      "opacity": 1,
+      "cx": 270,
+      "cy": 65,
+      "r": 6,
+      "fill": "spot"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "text",
+      "fontSize": 25,
+      "content": [
+        "text"
+      ],
+      "fill": "type"
+    }
+  ]
+}

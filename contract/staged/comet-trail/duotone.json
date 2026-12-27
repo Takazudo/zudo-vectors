@@ -1,0 +1,69 @@
+{
+  "id": "comet-trail",
+  "family": "duotone",
+  "author": "Moya V021 (OpenAI Codex)",
+  "origin": "Original duotone vector drawn from the batch 11 composition brief for Twin-tailed comet.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#196fa1",
+    "back": "#ab3b6c"
+  },
+  "anchors": {
+    "nucleus": [
+      416.5,
+      185
+    ],
+    "dust": [
+      14.7,
+      45
+    ],
+    "ion": [
+      73.5,
+      12.5
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        ["M", 10, 41],
+        ["Q", 182, 136, 392, 151],
+        ["L", 422, 227],
+        ["Q", 149, 214, 10, 41],
+        ["Z"],
+        ["M", 42, 101],
+        ["Q", 137, 191, 278, 220],
+        ["Q", 117, 207, 42, 101],
+        ["Z"]
+      ],
+      "fill": "back",
+      "fillRule": "evenodd",
+      "opacity": 0.62
+    },
+    {
+      "kind": "path",
+      "d": [
+        ["M", 71, 10],
+        ["L", 135, 20],
+        ["L", 407, 131],
+        ["A", 56, 56, 0, 1, 1, 364, 164],
+        ["Z"],
+        ["M", 385, 185],
+        ["A", 32, 32, 0, 1, 1, 449, 185],
+        ["A", 32, 32, 0, 1, 1, 385, 185],
+        ["Z"],
+        ["M", 404, 185],
+        ["A", 13, 13, 0, 1, 1, 430, 185],
+        ["A", 13, 13, 0, 1, 1, 404, 185],
+        ["Z"],
+        ["M", 173, 114],
+        ["Q", 250, 153, 333, 167],
+        ["Q", 240, 164, 173, 114],
+        ["Z"]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    }
+  ]
+}

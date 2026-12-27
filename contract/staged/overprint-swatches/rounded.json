@@ -1,0 +1,149 @@
+{
+  "id": "overprint-swatches",
+  "family": "rounded",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V039 rounded drawing of Overprint test swatches from the batch 20 written brief, constructed with vector primitives.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "first": [
+      37.1,
+      93.6
+    ],
+    "last": [
+      492.9,
+      93.6
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "rect",
+      "x": 27,
+      "y": 24,
+      "width": 108,
+      "height": 118,
+      "rx": 24,
+      "stroke": "ink",
+      "strokeWidth": 10
+    },
+    {
+      "kind": "rect",
+      "x": 119,
+      "y": 37,
+      "width": 108,
+      "height": 118,
+      "rx": 24,
+      "stroke": "ink",
+      "strokeWidth": 10
+    },
+    {
+      "kind": "rect",
+      "x": 211,
+      "y": 24,
+      "width": 108,
+      "height": 118,
+      "rx": 24,
+      "stroke": "ink",
+      "strokeWidth": 10
+    },
+    {
+      "kind": "rect",
+      "x": 303,
+      "y": 37,
+      "width": 108,
+      "height": 118,
+      "rx": 24,
+      "stroke": "ink",
+      "strokeWidth": 10
+    },
+    {
+      "kind": "rect",
+      "x": 395,
+      "y": 24,
+      "width": 108,
+      "height": 118,
+      "rx": 24,
+      "stroke": "ink",
+      "strokeWidth": 10
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          16,
+          69
+        ],
+        [
+          "L",
+          16,
+          117
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 5,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          5,
+          93.6
+        ],
+        [
+          "L",
+          38,
+          93.6
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 5,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          514,
+          69
+        ],
+        [
+          "L",
+          514,
+          117
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 5,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          492,
+          93.6
+        ],
+        [
+          "L",
+          525,
+          93.6
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 5,
+      "linejoin": "round",
+      "linecap": "round"
+    }
+  ]
+}

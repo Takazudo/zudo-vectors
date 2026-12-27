@@ -1,0 +1,271 @@
+{
+  "id": "note-memo-card",
+  "family": "solid",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V013 note-memo-card drawing from the batch 07 brief, weighted block construction.",
+  "license": "MIT",
+  "palette": {
+    "headerBg": {
+      "input": "headerBg"
+    },
+    "bg": {
+      "input": "bg"
+    },
+    "textColor": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "top-center": [
+      140.0,
+      8
+    ]
+  },
+  "regions": {
+    "header": {
+      "kind": "text",
+      "box": [
+        35,
+        25,
+        210,
+        36
+      ]
+    },
+    "body": {
+      "kind": "text",
+      "box": [
+        26,
+        83,
+        228,
+        85
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          8,
+          8
+        ],
+        [
+          "L",
+          272,
+          8
+        ],
+        [
+          "L",
+          272,
+          192
+        ],
+        [
+          "L",
+          8,
+          192
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.24,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          8,
+          8
+        ],
+        [
+          "L",
+          272,
+          8
+        ],
+        [
+          "L",
+          272,
+          192
+        ],
+        [
+          "L",
+          8,
+          192
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          23,
+          23
+        ],
+        [
+          "L",
+          257,
+          23
+        ],
+        [
+          "L",
+          257,
+          177
+        ],
+        [
+          "L",
+          23,
+          177
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "textColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          24,
+          23
+        ],
+        [
+          "L",
+          256,
+          23
+        ],
+        [
+          "L",
+          256,
+          64
+        ],
+        [
+          "L",
+          24,
+          64
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.27,
+      "fill": "headerBg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          26,
+          65
+        ],
+        [
+          "H",
+          254
+        ],
+        [
+          "Q",
+          258,
+          65,
+          258,
+          69
+        ],
+        [
+          "V",
+          75
+        ],
+        [
+          "Q",
+          258,
+          79,
+          254,
+          79
+        ],
+        [
+          "H",
+          26
+        ],
+        [
+          "Q",
+          22,
+          79,
+          22,
+          75
+        ],
+        [
+          "V",
+          69
+        ],
+        [
+          "Q",
+          22,
+          65,
+          26,
+          65
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "textColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          30,
+          24
+        ],
+        [
+          "L",
+          250,
+          24
+        ],
+        [
+          "L",
+          250,
+          62
+        ],
+        [
+          "L",
+          30,
+          62
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.12,
+      "fill": "textColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "region": "header",
+      "content": [
+        "header"
+      ],
+      "fill": "textColor",
+      "fontSize": 24
+    },
+    {
+      "kind": "text",
+      "region": "body",
+      "content": [
+        "body"
+      ],
+      "fill": "textColor",
+      "fontSize": 21
+    }
+  ]
+}

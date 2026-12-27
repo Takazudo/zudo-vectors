@@ -1,0 +1,246 @@
+{
+  "id": "ribbon-folded",
+  "family": "pixel",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V012 pixel geometry drawn from the bilingual composition brief for Turned ribbon.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28",
+    "type": {
+      "input": "textColor"
+    },
+    "bg": {
+      "input": "bg"
+    },
+    "shadowColor": {
+      "input": "shadowColor"
+    }
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        92,
+        10,
+        216,
+        44
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "opacity": 0.7,
+      "x": 4,
+      "y": 28,
+      "width": 78,
+      "height": 8,
+      "rx": 0,
+      "fill": "shadowColor"
+    },
+    {
+      "kind": "rect",
+      "opacity": 0.7,
+      "x": 10,
+      "y": 36,
+      "width": 72,
+      "height": 8,
+      "rx": 0,
+      "fill": "shadowColor"
+    },
+    {
+      "kind": "rect",
+      "opacity": 0.7,
+      "x": 16,
+      "y": 44,
+      "width": 66,
+      "height": 8,
+      "rx": 0,
+      "fill": "shadowColor"
+    },
+    {
+      "kind": "rect",
+      "opacity": 0.7,
+      "x": 16,
+      "y": 52,
+      "width": 66,
+      "height": 8,
+      "rx": 0,
+      "fill": "shadowColor"
+    },
+    {
+      "kind": "rect",
+      "opacity": 0.7,
+      "x": 10,
+      "y": 60,
+      "width": 72,
+      "height": 8,
+      "rx": 0,
+      "fill": "shadowColor"
+    },
+    {
+      "kind": "rect",
+      "opacity": 0.7,
+      "x": 4,
+      "y": 68,
+      "width": 78,
+      "height": 8,
+      "rx": 0,
+      "fill": "shadowColor"
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": 50,
+      "y": 62,
+      "width": 32,
+      "height": 7,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 0.7,
+      "x": 318,
+      "y": 28,
+      "width": 78,
+      "height": 8,
+      "rx": 0,
+      "fill": "shadowColor"
+    },
+    {
+      "kind": "rect",
+      "opacity": 0.7,
+      "x": 318,
+      "y": 36,
+      "width": 72,
+      "height": 8,
+      "rx": 0,
+      "fill": "shadowColor"
+    },
+    {
+      "kind": "rect",
+      "opacity": 0.7,
+      "x": 318,
+      "y": 44,
+      "width": 66,
+      "height": 8,
+      "rx": 0,
+      "fill": "shadowColor"
+    },
+    {
+      "kind": "rect",
+      "opacity": 0.7,
+      "x": 318,
+      "y": 52,
+      "width": 66,
+      "height": 8,
+      "rx": 0,
+      "fill": "shadowColor"
+    },
+    {
+      "kind": "rect",
+      "opacity": 0.7,
+      "x": 318,
+      "y": 60,
+      "width": 72,
+      "height": 8,
+      "rx": 0,
+      "fill": "shadowColor"
+    },
+    {
+      "kind": "rect",
+      "opacity": 0.7,
+      "x": 318,
+      "y": 68,
+      "width": 78,
+      "height": 8,
+      "rx": 0,
+      "fill": "shadowColor"
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": 318,
+      "y": 62,
+      "width": 32,
+      "height": 7,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 0.23,
+      "x": 48,
+      "y": 4,
+      "width": 304,
+      "height": 58,
+      "rx": 0,
+      "fill": "bg"
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": 48,
+      "y": 4,
+      "width": 6,
+      "height": 58,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": 346,
+      "y": 4,
+      "width": 6,
+      "height": 58,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": 48,
+      "y": 4,
+      "width": 304,
+      "height": 6,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": 48,
+      "y": 56,
+      "width": 304,
+      "height": 6,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "type"
+    }
+  ],
+  "anchors": {
+    "left": [
+      16,
+      48
+    ],
+    "right": [
+      384,
+      48
+    ]
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "id": "ribbon-folded",
+  "family": "folded",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V012 folded geometry drawn from the bilingual composition brief for Turned ribbon.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28",
+    "type": {
+      "input": "textColor"
+    },
+    "bg": {
+      "input": "bg"
+    },
+    "shadowColor": {
+      "input": "shadowColor"
+    }
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        92,
+        10,
+        216,
+        44
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 0.62,
+      "d": [
+        [
+          "M",
+          2,
+          24
+        ],
+        [
+          "L",
+          86,
+          24
+        ],
+        [
+          "L",
+          86,
+          78
+        ],
+        [
+          "L",
+          2,
+          78
+        ],
+        [
+          "L",
+          24,
+          48
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "shadowColor"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          50,
+          60
+        ],
+        [
+          "L",
+          86,
+          78
+        ],
+        [
+          "L",
+          86,
+          60
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.62,
+      "d": [
+        [
+          "M",
+          398,
+          24
+        ],
+        [
+          "L",
+          314,
+          24
+        ],
+        [
+          "L",
+          314,
+          78
+        ],
+        [
+          "L",
+          398,
+          78
+        ],
+        [
+          "L",
+          376,
+          48
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "shadowColor"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          350,
+          60
+        ],
+        [
+          "L",
+          314,
+          78
+        ],
+        [
+          "L",
+          314,
+          60
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 0.52,
+      "x": 50,
+      "y": 4,
+      "width": 300,
+      "height": 56,
+      "rx": 0,
+      "fill": "bg"
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": 50,
+      "y": 4,
+      "width": 300,
+      "height": 56,
+      "rx": 0,
+      "stroke": "ink",
+      "strokeWidth": 3
+    },
+    {
+      "kind": "path",
+      "opacity": 0.48,
+      "d": [
+        [
+          "M",
+          50,
+          4
+        ],
+        [
+          "L",
+          86,
+          4
+        ],
+        [
+          "L",
+          50,
+          60
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.97,
+      "d": [
+        [
+          "M",
+          50,
+          60
+        ],
+        [
+          "L",
+          86,
+          60
+        ],
+        [
+          "L",
+          86,
+          78
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.74,
+      "d": [
+        [
+          "M",
+          350,
+          4
+        ],
+        [
+          "L",
+          316,
+          4
+        ],
+        [
+          "L",
+          350,
+          60
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "type"
+    }
+  ],
+  "anchors": {
+    "left": [
+      24,
+      48
+    ],
+    "right": [
+      376,
+      48
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "source": "https://github.com/notofonts/noto-cjk/blob/523d033d6cb47f4a80c58a35753646f5c3608a78/Sans/OTF/Japanese/NotoSansCJKjp-Regular.otf",
+  "face": "NotoSansCJKjp-Regular",
+  "version": "2.004",
+  "format": "CFF OTF wrapped as base64 in lettering-worker.js, unchanged",
+  "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+  "trademark": "Noto is a trademark of Google Inc.",
+  "license": "SIL OFL 1.1",
+  "bytes": 16467736,
+  "sha256": "68a3fc98800b2a27b371f2fb79991daf3633bd89309d4ffaa6946fd587f375b5"
+}

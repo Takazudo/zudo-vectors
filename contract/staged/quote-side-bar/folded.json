@@ -1,0 +1,308 @@
+{
+  "id": "quote-side-bar",
+  "family": "folded",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original MIT drawing for zudo-vectors V008, quote-side-bar — creased paper returns. Constructed from the batch 04 brief without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28",
+    "face": "#167462",
+    "back": "#946207",
+    "accent": {
+      "input": "accentColor"
+    },
+    "type": {
+      "input": "textColor"
+    },
+    "bg": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      200,
+      80
+    ]
+  },
+  "regions": {
+    "quote": {
+      "kind": "text",
+      "box": [
+        55,
+        31,
+        303,
+        53
+      ]
+    },
+    "attribution": {
+      "kind": "text",
+      "box": [
+        57,
+        98,
+        245,
+        32
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 0.26,
+      "d": [
+        [
+          "M",
+          18,
+          9
+        ],
+        [
+          "L",
+          364,
+          9
+        ],
+        [
+          "L",
+          391,
+          31
+        ],
+        [
+          "L",
+          391,
+          151
+        ],
+        [
+          "L",
+          38,
+          151
+        ],
+        [
+          "L",
+          18,
+          135
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "bg"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.88,
+      "d": [
+        [
+          "M",
+          18,
+          9
+        ],
+        [
+          "L",
+          364,
+          9
+        ],
+        [
+          "L",
+          391,
+          31
+        ],
+        [
+          "L",
+          391,
+          151
+        ],
+        [
+          "L",
+          38,
+          151
+        ],
+        [
+          "L",
+          18,
+          135
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          41,
+          16
+        ],
+        [
+          "L",
+          368,
+          16
+        ],
+        [
+          "L",
+          384,
+          32
+        ],
+        [
+          "L",
+          384,
+          128
+        ],
+        [
+          "L",
+          368,
+          144
+        ],
+        [
+          "L",
+          41,
+          144
+        ],
+        [
+          "L",
+          25,
+          128
+        ],
+        [
+          "L",
+          25,
+          32
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "accent"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          6,
+          15
+        ],
+        [
+          "L",
+          14,
+          15
+        ],
+        [
+          "L",
+          14,
+          126
+        ],
+        [
+          "L",
+          6,
+          126
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "accent"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.83,
+      "d": [
+        [
+          "M",
+          35,
+          101
+        ],
+        [
+          "L",
+          16,
+          120
+        ],
+        [
+          "L",
+          35,
+          132.35
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "back"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.53,
+      "d": [
+        [
+          "M",
+          16,
+          120
+        ],
+        [
+          "L",
+          35,
+          132.35
+        ],
+        [
+          "L",
+          8.780000000000001,
+          129.12
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.94,
+      "d": [
+        [
+          "M",
+          35,
+          101
+        ],
+        [
+          "L",
+          16,
+          120
+        ],
+        [
+          "L",
+          8.780000000000001,
+          129.12
+        ],
+        [
+          "L",
+          4.599999999999998,
+          110.5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "face"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "quote",
+      "fontSize": 28,
+      "content": [
+        "quote"
+      ],
+      "fill": "type"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "attribution",
+      "fontSize": 18,
+      "content": [
+        "attribution"
+      ],
+      "fill": "type"
+    }
+  ]
+}

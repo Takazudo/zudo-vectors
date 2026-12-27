@@ -1,0 +1,294 @@
+{
+  "id": "overprint-swatches",
+  "family": "fine-line",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V039 fine-line drawing of Overprint test swatches from the batch 20 written brief, constructed with vector primitives.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "first": [
+      37.1,
+      93.6
+    ],
+    "last": [
+      492.9,
+      93.6
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          27,
+          54
+        ],
+        [
+          "L",
+          27,
+          24
+        ],
+        [
+          "L",
+          136,
+          24
+        ],
+        [
+          "L",
+          136,
+          142
+        ],
+        [
+          "L",
+          27,
+          142
+        ],
+        [
+          "L",
+          27,
+          73
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          119,
+          67
+        ],
+        [
+          "L",
+          119,
+          37
+        ],
+        [
+          "L",
+          228,
+          37
+        ],
+        [
+          "L",
+          228,
+          155
+        ],
+        [
+          "L",
+          119,
+          155
+        ],
+        [
+          "L",
+          119,
+          86
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          211,
+          54
+        ],
+        [
+          "L",
+          211,
+          24
+        ],
+        [
+          "L",
+          320,
+          24
+        ],
+        [
+          "L",
+          320,
+          142
+        ],
+        [
+          "L",
+          211,
+          142
+        ],
+        [
+          "L",
+          211,
+          73
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          303,
+          67
+        ],
+        [
+          "L",
+          303,
+          37
+        ],
+        [
+          "L",
+          412,
+          37
+        ],
+        [
+          "L",
+          412,
+          155
+        ],
+        [
+          "L",
+          303,
+          155
+        ],
+        [
+          "L",
+          303,
+          86
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          395,
+          54
+        ],
+        [
+          "L",
+          395,
+          24
+        ],
+        [
+          "L",
+          504,
+          24
+        ],
+        [
+          "L",
+          504,
+          142
+        ],
+        [
+          "L",
+          395,
+          142
+        ],
+        [
+          "L",
+          395,
+          73
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          16,
+          69
+        ],
+        [
+          "L",
+          16,
+          117
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          5,
+          93.6
+        ],
+        [
+          "L",
+          38,
+          93.6
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          514,
+          69
+        ],
+        [
+          "L",
+          514,
+          117
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          492,
+          93.6
+        ],
+        [
+          "L",
+          525,
+          93.6
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    }
+  ]
+}

@@ -1,0 +1,393 @@
+{
+  "id": "lotus-pond",
+  "family": "fine-line",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original fine-line vector construction for lotus-pond from batch 08 composition brief, V015.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#167462",
+    "fruit": "#ab3b6c"
+  },
+  "anchors": {
+    "waterline": [
+      220.0,
+      221.4
+    ],
+    "bloom": [
+      176.0,
+      78.3
+    ],
+    "pad": [
+      356.4,
+      202.5
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          193.0,
+          221.0
+        ],
+        [
+          "L",
+          398.0,
+          221.0
+        ],
+        [
+          "M",
+          124.0,
+          247.0
+        ],
+        [
+          "L",
+          245.0,
+          247.0
+        ],
+        [
+          "M",
+          176.0,
+          198.0
+        ],
+        [
+          "Q",
+          193.0,
+          154.0,
+          176.0,
+          141.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3.4,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          18,
+          180
+        ],
+        [
+          "L",
+          105,
+          190
+        ],
+        [
+          "L",
+          18,
+          200
+        ],
+        [
+          "C",
+          34,
+          244.0,
+          196,
+          229.6,
+          196,
+          190
+        ],
+        [
+          "C",
+          196,
+          146.8,
+          34,
+          136.0,
+          18,
+          180
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3.4,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          214,
+          188
+        ],
+        [
+          "L",
+          315,
+          198
+        ],
+        [
+          "L",
+          214,
+          208
+        ],
+        [
+          "C",
+          230,
+          255.0,
+          420,
+          239.8,
+          420,
+          198
+        ],
+        [
+          "C",
+          420,
+          152.4,
+          230,
+          141.0,
+          214,
+          188
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3.4,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          136,
+          214
+        ],
+        [
+          "L",
+          208,
+          224
+        ],
+        [
+          "L",
+          136,
+          234
+        ],
+        [
+          "C",
+          152,
+          269.0,
+          284,
+          257.0,
+          284,
+          224
+        ],
+        [
+          "C",
+          284,
+          188.0,
+          152,
+          179.0,
+          136,
+          214
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3.4,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          176.0,
+          146.0
+        ],
+        [
+          "Q",
+          118.24,
+          104.77,
+          176.0,
+          13.0
+        ],
+        [
+          "Q",
+          217.8,
+          83.49,
+          183.6,
+          130.04
+        ]
+      ],
+      "stroke": "fruit",
+      "strokeWidth": 3.4,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          176.0,
+          146.0
+        ],
+        [
+          "Q",
+          104.98,
+          138.75,
+          108.0,
+          29.0
+        ],
+        [
+          "Q",
+          180.18,
+          70.01,
+          174.41,
+          128.14
+        ]
+      ],
+      "stroke": "fruit",
+      "strokeWidth": 3.4,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          176.0,
+          146.0
+        ],
+        [
+          "Q",
+          147.14,
+          80.71,
+          244.0,
+          29.0
+        ],
+        [
+          "Q",
+          244.1,
+          112.01,
+          190.73,
+          135.78
+        ]
+      ],
+      "stroke": "fruit",
+      "strokeWidth": 3.4,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          176.0,
+          146.0
+        ],
+        [
+          "Q",
+          114.0,
+          177.49,
+          67.0,
+          85.0
+        ],
+        [
+          "Q",
+          145.18,
+          80.85,
+          166.63,
+          132.05
+        ]
+      ],
+      "stroke": "fruit",
+      "strokeWidth": 3.4,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          176.0,
+          146.0
+        ],
+        [
+          "Q",
+          181.58,
+          76.69,
+          285.0,
+          85.0
+        ],
+        [
+          "Q",
+          247.64,
+          153.81,
+          192.79,
+          145.31
+        ]
+      ],
+      "stroke": "fruit",
+      "strokeWidth": 3.4,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          176.0,
+          146.0
+        ],
+        [
+          "Q",
+          118.24,
+          119.65,
+          176.0,
+          61.0
+        ],
+        [
+          "Q",
+          217.8,
+          106.05,
+          183.6,
+          135.8
+        ]
+      ],
+      "stroke": "fruit",
+      "strokeWidth": 3.4,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          176.0,
+          146.0
+        ],
+        [
+          "Q",
+          171.44,
+          120.5,
+          176.76,
+          97.55
+        ]
+      ],
+      "stroke": "fruit",
+      "strokeWidth": 2.3120000000000003,
+      "linecap": "round",
+      "linejoin": "round"
+    }
+  ]
+}

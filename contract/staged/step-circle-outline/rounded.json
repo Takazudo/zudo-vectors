@@ -1,0 +1,79 @@
+{
+  "id": "step-circle-outline",
+  "family": "rounded",
+  "author": "OpenAI Codex",
+  "origin": "Original geometric drawing for zudo-vectors V003, rounded step-circle-outline from the written brief. No traced or imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "borderColor": {
+      "input": "borderColor"
+    },
+    "textColor": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      32,
+      32
+    ]
+  },
+  "regions": {
+    "number": {
+      "kind": "text",
+      "box": [
+        20,
+        23,
+        24,
+        18
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "circle",
+      "cx": 13,
+      "cy": 32,
+      "r": 3,
+      "fill": "borderColor",
+      "opacity": 1
+    },
+    {
+      "kind": "circle",
+      "cx": 51,
+      "cy": 32,
+      "r": 3,
+      "fill": "borderColor",
+      "opacity": 1
+    },
+    {
+      "kind": "circle",
+      "cx": 32,
+      "cy": 32,
+      "r": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": 28
+      },
+      "stroke": "borderColor",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      }
+    },
+    {
+      "kind": "text",
+      "region": "number",
+      "content": [
+        "number"
+      ],
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "fill": "textColor"
+    }
+  ]
+}

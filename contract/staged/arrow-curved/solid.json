@@ -1,0 +1,202 @@
+{
+  "id": "arrow-curved",
+  "family": "solid",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V009 construction for Bent arrow with bold block forms.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          10,
+          80
+        ],
+        [
+          "C",
+          62,
+          {
+            "input": "curvature",
+            "scale": -74,
+            "offset": 80
+          },
+          131.76,
+          {
+            "input": "curvature",
+            "scale": -79.20640000000002,
+            "offset": 80
+          },
+          171.76,
+          {
+            "input": "curvature",
+            "scale": -24.806400000000014,
+            "offset": 80
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.65,
+        "offset": 6
+      },
+      "linecap": "butt",
+      "linejoin": "round",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          6,
+          72
+        ],
+        [
+          "L",
+          14,
+          72
+        ],
+        [
+          "L",
+          14,
+          88
+        ],
+        [
+          "L",
+          6,
+          88
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          190,
+          80
+        ],
+        [
+          "L",
+          166,
+          {
+            "input": "curvature",
+            "scale": -32.64,
+            "offset": 66
+          }
+        ],
+        [
+          "L",
+          168.4,
+          {
+            "input": "curvature",
+            "scale": -29.376000000000005,
+            "offset": 74.12
+          }
+        ],
+        [
+          "L",
+          168.4,
+          {
+            "input": "curvature",
+            "scale": -29.376000000000005,
+            "offset": 85.88
+          }
+        ],
+        [
+          "L",
+          166,
+          {
+            "input": "curvature",
+            "scale": -32.64,
+            "offset": 94
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1
+    }
+  ],
+  "transform": [
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        0.8,
+        0,
+        -0.8
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        -0.8,
+        0,
+        0.8
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        164.0,
+        200,
+        36.0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        0,
+        160,
+        160
+      ]
+    }
+  ],
+  "anchors": {
+    "start": [
+      10,
+      80
+    ],
+    "tip": [
+      190,
+      80
+    ]
+  }
+}

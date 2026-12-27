@@ -1,0 +1,401 @@
+{
+  "id": "tornado-funnel",
+  "family": "fine-line",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original fine-line vector construction for Tornado funnel from the V023 composition brief, batch 12.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "cloud": [
+      153.6,
+      54.6
+    ],
+    "foot": [
+      201.6,
+      366.6
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          9,
+          54
+        ],
+        [
+          "C",
+          9,
+          -5.5,
+          299,
+          13,
+          299,
+          41
+        ],
+        [
+          "Q",
+          299,
+          87,
+          69.9,
+          75.9
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 5,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          29,
+          116
+        ],
+        [
+          "C",
+          29,
+          62.5,
+          259,
+          79,
+          259,
+          103
+        ],
+        [
+          "Q",
+          259,
+          145,
+          77.30000000000001,
+          135.1
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 5,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          49,
+          173
+        ],
+        [
+          "C",
+          49,
+          125.5,
+          215,
+          140,
+          215,
+          160
+        ],
+        [
+          "Q",
+          215,
+          198,
+          83.86000000000001,
+          189.3
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 5,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          85,
+          223
+        ],
+        [
+          "C",
+          85,
+          183.0,
+          203,
+          195,
+          203,
+          210
+        ],
+        [
+          "Q",
+          203,
+          243,
+          109.78,
+          235.8
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 5,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          126,
+          265
+        ],
+        [
+          "C",
+          126,
+          229.5,
+          210,
+          240,
+          210,
+          252
+        ],
+        [
+          "Q",
+          210,
+          282,
+          143.64,
+          275.7
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 5,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          158,
+          303
+        ],
+        [
+          "C",
+          158,
+          272.0,
+          216,
+          281,
+          216,
+          290
+        ],
+        [
+          "Q",
+          216,
+          317,
+          170.18,
+          311.6
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 5,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          182,
+          339
+        ],
+        [
+          "C",
+          182,
+          311.0,
+          216,
+          319,
+          216,
+          326
+        ],
+        [
+          "Q",
+          216,
+          351,
+          189.14,
+          346.2
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 5,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          124.0,
+          373.0
+        ],
+        [
+          "Q",
+          168.0,
+          343.0,
+          258.0,
+          356.0
+        ],
+        [
+          "Q",
+          285.0,
+          364.0,
+          244.0,
+          378.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 5,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          99.0,
+          347.0
+        ],
+        [
+          "A",
+          6,
+          6,
+          0,
+          1,
+          1,
+          111.0,
+          347.0
+        ],
+        [
+          "A",
+          6,
+          6,
+          0,
+          1,
+          1,
+          99.0,
+          347.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          142.0,
+          329.0
+        ],
+        [
+          "A",
+          6,
+          6,
+          0,
+          1,
+          1,
+          154.0,
+          329.0
+        ],
+        [
+          "A",
+          6,
+          6,
+          0,
+          1,
+          1,
+          142.0,
+          329.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          260.0,
+          332.0
+        ],
+        [
+          "A",
+          6,
+          6,
+          0,
+          1,
+          1,
+          272.0,
+          332.0
+        ],
+        [
+          "A",
+          6,
+          6,
+          0,
+          1,
+          1,
+          260.0,
+          332.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          292.0,
+          365.0
+        ],
+        [
+          "A",
+          6,
+          6,
+          0,
+          1,
+          1,
+          304.0,
+          365.0
+        ],
+        [
+          "A",
+          6,
+          6,
+          0,
+          1,
+          1,
+          292.0,
+          365.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "id": "frame-dashed",
+  "family": "rounded",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V013 frame-dashed drawing from the batch 07 brief, soft radiused turns.",
+  "license": "MIT",
+  "palette": {
+    "color": {
+      "input": "color"
+    }
+  },
+  "anchors": {
+    "inner-corners": [
+      49,
+      49
+    ]
+  },
+  "regions": {
+    "window": {
+      "kind": "inner",
+      "box": [
+        49,
+        49,
+        302,
+        202
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 37
+          },
+          19
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 363
+          }
+        ],
+        [
+          "Q",
+          381,
+          19,
+          381,
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 37
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 263
+          }
+        ],
+        [
+          "Q",
+          381,
+          281,
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 363
+          },
+          281
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 37
+          }
+        ],
+        [
+          "Q",
+          19,
+          281,
+          19,
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 263
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 37
+          }
+        ],
+        [
+          "Q",
+          19,
+          19,
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 37
+          },
+          19
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "dash": [
+        {
+          "input": "dashLength",
+          "scale": 1,
+          "offset": 0
+        },
+        {
+          "input": "gapLength",
+          "scale": 1,
+          "offset": 0
+        }
+      ],
+      "stroke": "color",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 5
+      },
+      "linejoin": "round"
+    }
+  ]
+}

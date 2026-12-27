@@ -1,0 +1,269 @@
+{
+  "id": "quote-mark-giant",
+  "family": "fine-line",
+  "author": "Zudo Vectors contributors (Codex)",
+  "origin": "Original fine-line drawing of Oversized quotation marks for #11, V007. Constructed from the composition brief.",
+  "license": "MIT",
+  "palette": {
+    "color": {
+      "input": "color"
+    }
+  },
+  "anchors": {
+    "center": [
+      100.0,
+      90.0
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          83,
+          119
+        ],
+        [
+          "C",
+          83,
+          168,
+          17,
+          171,
+          17,
+          119
+        ],
+        [
+          "Q",
+          17,
+          47,
+          81,
+          14
+        ],
+        [
+          "L",
+          87,
+          24
+        ],
+        [
+          "Q",
+          44,
+          59,
+          37,
+          90
+        ],
+        [
+          "Q",
+          70,
+          77,
+          83,
+          105
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "stroke": "color",
+      "strokeWidth": 3,
+      "when": {
+        "input": "weight",
+        "equals": "regular"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          90,
+          119
+        ],
+        [
+          "C",
+          90,
+          168,
+          10,
+          171,
+          10,
+          119
+        ],
+        [
+          "Q",
+          10,
+          47,
+          81,
+          14
+        ],
+        [
+          "L",
+          87,
+          24
+        ],
+        [
+          "Q",
+          44,
+          59,
+          37,
+          90
+        ],
+        [
+          "Q",
+          70,
+          77,
+          90,
+          105
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "stroke": "color",
+      "strokeWidth": 7,
+      "when": {
+        "input": "weight",
+        "equals": "bold"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          181,
+          119
+        ],
+        [
+          "C",
+          181,
+          168,
+          115,
+          171,
+          115,
+          119
+        ],
+        [
+          "Q",
+          115,
+          47,
+          179,
+          14
+        ],
+        [
+          "L",
+          185,
+          24
+        ],
+        [
+          "Q",
+          142,
+          59,
+          135,
+          90
+        ],
+        [
+          "Q",
+          168,
+          77,
+          181,
+          105
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "stroke": "color",
+      "strokeWidth": 3,
+      "when": {
+        "input": "weight",
+        "equals": "regular"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          188,
+          119
+        ],
+        [
+          "C",
+          188,
+          168,
+          108,
+          171,
+          108,
+          119
+        ],
+        [
+          "Q",
+          108,
+          47,
+          179,
+          14
+        ],
+        [
+          "L",
+          185,
+          24
+        ],
+        [
+          "Q",
+          142,
+          59,
+          135,
+          90
+        ],
+        [
+          "Q",
+          168,
+          77,
+          188,
+          105
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "stroke": "color",
+      "strokeWidth": 7,
+      "when": {
+        "input": "weight",
+        "equals": "bold"
+      }
+    }
+  ],
+  "transform": [
+    {
+      "input": "variant",
+      "cases": [
+        1,
+        -1
+      ]
+    },
+    0,
+    0,
+    {
+      "input": "variant",
+      "cases": [
+        1,
+        -1
+      ]
+    },
+    {
+      "input": "variant",
+      "cases": [
+        0,
+        200
+      ]
+    },
+    {
+      "input": "variant",
+      "cases": [
+        0,
+        180
+      ]
+    }
+  ]
+}

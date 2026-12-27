@@ -1,0 +1,597 @@
+{
+  "id": "arrow-elbow",
+  "family": "reverse",
+  "author": "Moya / Codex V010",
+  "origin": "Original arrow-elbow geometry for zudo-vectors #12, constructed from the written brief with pierced silhouettes.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "anchors": {
+    "start": [
+      {
+        "input": "startDir",
+        "cases": [
+          12,
+          56,
+          88,
+          50
+        ]
+      },
+      {
+        "input": "startDir",
+        "cases": [
+          44,
+          12,
+          38,
+          143
+        ]
+      }
+    ],
+    "tip": [
+      {
+        "input": "endDir",
+        "cases": [
+          188,
+          144,
+          112,
+          150
+        ]
+      },
+      {
+        "input": "endDir",
+        "cases": [
+          116,
+          148,
+          122,
+          17
+        ]
+      }
+    ]
+  },
+  "regions": {
+    "aperture": {
+      "kind": "negative",
+      "box": [
+        98,
+        78,
+        4,
+        4
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          12,
+          44
+        ],
+        [
+          "L",
+          68,
+          44
+        ],
+        [
+          "L",
+          68,
+          80
+        ],
+        [
+          "L",
+          89,
+          80
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.85,
+        "offset": 7
+      },
+      "linejoin": "round",
+      "linecap": "round",
+      "opacity": 1,
+      "when": {
+        "input": "startDir",
+        "equals": "right"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          56,
+          12
+        ],
+        [
+          "L",
+          56,
+          80
+        ],
+        [
+          "L",
+          89,
+          80
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.85,
+        "offset": 7
+      },
+      "linejoin": "round",
+      "linecap": "round",
+      "opacity": 1,
+      "when": {
+        "input": "startDir",
+        "equals": "down"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          88,
+          38
+        ],
+        [
+          "L",
+          42,
+          38
+        ],
+        [
+          "L",
+          42,
+          80
+        ],
+        [
+          "L",
+          89,
+          80
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.85,
+        "offset": 7
+      },
+      "linejoin": "round",
+      "linecap": "round",
+      "opacity": 1,
+      "when": {
+        "input": "startDir",
+        "equals": "left"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          50,
+          143
+        ],
+        [
+          "L",
+          50,
+          80
+        ],
+        [
+          "L",
+          89,
+          80
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.85,
+        "offset": 7
+      },
+      "linejoin": "round",
+      "linecap": "round",
+      "opacity": 1,
+      "when": {
+        "input": "startDir",
+        "equals": "up"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          170,
+          116
+        ],
+        [
+          "L",
+          132,
+          116
+        ],
+        [
+          "L",
+          132,
+          80
+        ],
+        [
+          "L",
+          111,
+          80
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.85,
+        "offset": 7
+      },
+      "linejoin": "round",
+      "linecap": "round",
+      "opacity": 1,
+      "when": {
+        "input": "endDir",
+        "equals": "right"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          167,
+          103
+        ],
+        [
+          "L",
+          188,
+          116
+        ],
+        [
+          "L",
+          167,
+          129
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          174.35,
+          111.97
+        ],
+        [
+          "L",
+          183.59,
+          116.0
+        ],
+        [
+          "L",
+          174.35,
+          120.03
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "endDir",
+        "equals": "right"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          144,
+          130
+        ],
+        [
+          "L",
+          144,
+          80
+        ],
+        [
+          "L",
+          111,
+          80
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.85,
+        "offset": 7
+      },
+      "linejoin": "round",
+      "linecap": "round",
+      "opacity": 1,
+      "when": {
+        "input": "endDir",
+        "equals": "down"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          157,
+          127
+        ],
+        [
+          "L",
+          144,
+          148
+        ],
+        [
+          "L",
+          131,
+          127
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          148.03,
+          134.35
+        ],
+        [
+          "L",
+          144.0,
+          143.59
+        ],
+        [
+          "L",
+          139.97,
+          134.35
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "endDir",
+        "equals": "down"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          130,
+          122
+        ],
+        [
+          "L",
+          158,
+          122
+        ],
+        [
+          "L",
+          158,
+          80
+        ],
+        [
+          "L",
+          111,
+          80
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.85,
+        "offset": 7
+      },
+      "linejoin": "round",
+      "linecap": "round",
+      "opacity": 1,
+      "when": {
+        "input": "endDir",
+        "equals": "left"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          133,
+          135
+        ],
+        [
+          "L",
+          112,
+          122
+        ],
+        [
+          "L",
+          133,
+          109
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          125.65,
+          126.03
+        ],
+        [
+          "L",
+          116.41,
+          122.0
+        ],
+        [
+          "L",
+          125.65,
+          117.97
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "endDir",
+        "equals": "left"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          150,
+          35
+        ],
+        [
+          "L",
+          150,
+          80
+        ],
+        [
+          "L",
+          111,
+          80
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.85,
+        "offset": 7
+      },
+      "linejoin": "round",
+      "linecap": "round",
+      "opacity": 1,
+      "when": {
+        "input": "endDir",
+        "equals": "up"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          137,
+          38
+        ],
+        [
+          "L",
+          150,
+          17
+        ],
+        [
+          "L",
+          163,
+          38
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          145.97,
+          30.65
+        ],
+        [
+          "L",
+          150.0,
+          21.41
+        ],
+        [
+          "L",
+          154.03,
+          30.65
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd",
+      "when": {
+        "input": "endDir",
+        "equals": "up"
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          83,
+          80
+        ],
+        [
+          "L",
+          100,
+          66
+        ],
+        [
+          "L",
+          117,
+          80
+        ],
+        [
+          "L",
+          100,
+          94
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          93,
+          80
+        ],
+        [
+          "L",
+          100,
+          74
+        ],
+        [
+          "L",
+          107,
+          80
+        ],
+        [
+          "L",
+          100,
+          86
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "id": "quote-side-bar",
+  "family": "rounded",
+  "author": "Zudo Vectors contributors (Codex)",
+  "origin": "Original rounded drawing of Quotation with side rule for #11, V007. Constructed from the composition brief.",
+  "license": "MIT",
+  "palette": {
+    "accentColor": {
+      "input": "accentColor"
+    },
+    "textColor": {
+      "input": "textColor"
+    },
+    "bg": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      200.0,
+      80.0
+    ]
+  },
+  "regions": {
+    "quote": {
+      "kind": "text",
+      "box": [
+        56,
+        29,
+        306,
+        58
+      ]
+    },
+    "attribution": {
+      "kind": "text",
+      "box": [
+        62,
+        100,
+        209,
+        28
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "x": 6,
+      "y": 6,
+      "width": 388,
+      "height": 148,
+      "rx": 29,
+      "fill": "bg",
+      "opacity": 0.3
+    },
+    {
+      "kind": "rect",
+      "x": 6,
+      "y": 6,
+      "width": 388,
+      "height": 148,
+      "rx": 29,
+      "stroke": "accentColor",
+      "strokeWidth": 4
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          29,
+          24
+        ],
+        [
+          "L",
+          29,
+          119
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "stroke": "accentColor",
+      "strokeWidth": 10
+    },
+    {
+      "kind": "text",
+      "region": "quote",
+      "fontSize": 27,
+      "content": [
+        "quote"
+      ],
+      "fill": "textColor"
+    },
+    {
+      "kind": "text",
+      "region": "attribution",
+      "fontSize": 18,
+      "content": [
+        "attribution"
+      ],
+      "fill": "textColor"
+    }
+  ]
+}

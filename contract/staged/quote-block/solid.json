@@ -1,0 +1,270 @@
+{
+  "id": "quote-block",
+  "family": "solid",
+  "author": "Moya · Codex V005",
+  "origin": "Original solid geometry drawn from the Quotation block composition brief for zudo-vectors #10.",
+  "license": "MIT",
+  "palette": {
+    "accent": {
+      "input": "accentColor"
+    },
+    "ink": {
+      "input": "textColor"
+    },
+    "paper": {
+      "input": "bgColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      200.0,
+      90.0
+    ]
+  },
+  "regions": {
+    "quote": {
+      "kind": "text",
+      "box": [
+        49,
+        24,
+        315,
+        83
+      ]
+    },
+    "attribution": {
+      "kind": "text",
+      "box": [
+        123,
+        132,
+        235,
+        26
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          1,
+          1
+        ],
+        [
+          "L",
+          399,
+          1
+        ],
+        [
+          "L",
+          399,
+          179
+        ],
+        [
+          "L",
+          1,
+          179
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          45,
+          16
+        ],
+        [
+          "L",
+          384,
+          16
+        ],
+        [
+          "L",
+          384,
+          114
+        ],
+        [
+          "L",
+          45,
+          114
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          117,
+          130
+        ],
+        [
+          "L",
+          384,
+          130
+        ],
+        [
+          "L",
+          384,
+          165
+        ],
+        [
+          "L",
+          117,
+          165
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          19,
+          36
+        ],
+        [
+          "L",
+          25,
+          26
+        ],
+        [
+          "L",
+          29,
+          26
+        ],
+        [
+          "L",
+          25,
+          37
+        ],
+        [
+          "L",
+          28,
+          37
+        ],
+        [
+          "L",
+          28,
+          47
+        ],
+        [
+          "L",
+          19,
+          47
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          32,
+          36
+        ],
+        [
+          "L",
+          38,
+          26
+        ],
+        [
+          "L",
+          42,
+          26
+        ],
+        [
+          "L",
+          38,
+          37
+        ],
+        [
+          "L",
+          41,
+          37
+        ],
+        [
+          "L",
+          41,
+          47
+        ],
+        [
+          "L",
+          32,
+          47
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "accent",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          45,
+          16
+        ],
+        [
+          "L",
+          384,
+          16
+        ],
+        [
+          "L",
+          384,
+          114
+        ],
+        [
+          "L",
+          45,
+          114
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          117,
+          130
+        ],
+        [
+          "L",
+          384,
+          130
+        ],
+        [
+          "L",
+          384,
+          165
+        ],
+        [
+          "L",
+          117,
+          165
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.67,
+      "fill": "paper"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "quote"
+      ],
+      "region": "quote",
+      "fontSize": 27,
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "attribution"
+      ],
+      "region": "attribution",
+      "fontSize": 16,
+      "fill": "ink"
+    }
+  ]
+}

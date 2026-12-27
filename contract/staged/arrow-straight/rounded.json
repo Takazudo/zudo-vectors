@@ -1,0 +1,152 @@
+{
+  "id": "arrow-straight",
+  "family": "rounded",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V009 construction for Straight arrow with radiused transitions.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          10,
+          40
+        ],
+        [
+          "L",
+          171.64,
+          40
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.72,
+        "offset": 3
+      },
+      "linecap": "round",
+      "linejoin": "round",
+      "opacity": 1
+    },
+    {
+      "kind": "circle",
+      "cx": 10,
+      "cy": 40,
+      "r": {
+        "input": "thickness",
+        "scale": 0.36,
+        "offset": 4
+      },
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          190,
+          40
+        ],
+        [
+          "Q",
+          151.66,
+          23.8,
+          165.16,
+          35.32
+        ],
+        [
+          "Q",
+          170.56,
+          40,
+          165.16,
+          44.68
+        ],
+        [
+          "Q",
+          151.66,
+          56.2,
+          190,
+          40
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    }
+  ],
+  "transform": [
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        0.4,
+        0,
+        -0.4
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        -0.4,
+        0,
+        0.4
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        116.0,
+        200,
+        84.0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        0,
+        80,
+        80
+      ]
+    }
+  ],
+  "anchors": {
+    "start": [
+      10,
+      40
+    ],
+    "tip": [
+      190,
+      40
+    ]
+  }
+}

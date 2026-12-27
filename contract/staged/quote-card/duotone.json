@@ -1,0 +1,199 @@
+{
+  "id": "quote-card",
+  "family": "duotone",
+  "author": "Zudo Vectors contributors (Codex)",
+  "origin": "Original duotone drawing of Quotation card for #11, V007. Constructed from the composition brief.",
+  "license": "MIT",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "textColor": {
+      "input": "textColor"
+    },
+    "accentColor": {
+      "input": "accentColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      210.0,
+      110.0
+    ]
+  },
+  "regions": {
+    "quote": {
+      "kind": "text",
+      "box": [
+        39,
+        77,
+        342,
+        65
+      ]
+    },
+    "attribution": {
+      "kind": "text",
+      "box": [
+        196,
+        155,
+        177,
+        28
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "x": 16,
+      "y": 12,
+      "width": 401,
+      "height": 205,
+      "rx": 13,
+      "fill": "accentColor",
+      "opacity": 0.19
+    },
+    {
+      "kind": "rect",
+      "x": 4,
+      "y": 4,
+      "width": 396,
+      "height": 200,
+      "rx": 13,
+      "fill": "bg",
+      "opacity": 0.16
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          6,
+          193
+        ],
+        [
+          "L",
+          6,
+          15
+        ],
+        [
+          "L",
+          386,
+          6
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "stroke": "accentColor",
+      "strokeWidth": 2
+    },
+    {
+      "kind": "circle",
+      "cx": 44,
+      "cy": 51,
+      "r": 12,
+      "fill": "accentColor"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          32,
+          51
+        ],
+        [
+          "L",
+          53,
+          19
+        ],
+        [
+          "L",
+          48,
+          51
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "accentColor",
+      "opacity": 0.46
+    },
+    {
+      "kind": "circle",
+      "cx": 74,
+      "cy": 51,
+      "r": 12,
+      "fill": "accentColor"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          62,
+          51
+        ],
+        [
+          "L",
+          83,
+          19
+        ],
+        [
+          "L",
+          78,
+          51
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "accentColor",
+      "opacity": 0.46
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          137,
+          169
+        ],
+        [
+          "L",
+          185,
+          169
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "stroke": "accentColor",
+      "strokeWidth": 3
+    },
+    {
+      "kind": "text",
+      "region": "quote",
+      "fontSize": 33,
+      "content": [
+        "quote"
+      ],
+      "fill": "textColor"
+    },
+    {
+      "kind": "text",
+      "region": "attribution",
+      "fontSize": 19,
+      "content": [
+        "attribution"
+      ],
+      "fill": "textColor"
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "id": "ribbon-flat",
+  "family": "folded",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V012 folded geometry drawn from the bilingual composition brief for Flat banner.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28",
+    "type": {
+      "input": "textColor"
+    },
+    "bg": {
+      "input": "bg"
+    }
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        42,
+        8,
+        316,
+        {
+          "input": "height",
+          "scale": 1,
+          "offset": -16
+        }
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "opacity": 0.38,
+      "x": 4,
+      "y": 4,
+      "width": 392,
+      "height": {
+        "input": "height",
+        "scale": 1,
+        "offset": -8
+      },
+      "rx": 0,
+      "fill": "bg"
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": 4,
+      "y": 4,
+      "width": 392,
+      "height": {
+        "input": "height",
+        "scale": 1,
+        "offset": -8
+      },
+      "rx": 0,
+      "stroke": "ink",
+      "strokeWidth": 3
+    },
+    {
+      "kind": "path",
+      "opacity": 0.48,
+      "d": [
+        [
+          "M",
+          0,
+          12
+        ],
+        [
+          "L",
+          23,
+          4
+        ],
+        [
+          "L",
+          23,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": -4
+          }
+        ],
+        [
+          "L",
+          0,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": -12
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.97,
+      "d": [
+        [
+          "M",
+          4,
+          4
+        ],
+        [
+          "L",
+          23,
+          4
+        ],
+        [
+          "L",
+          4,
+          24
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.74,
+      "d": [
+        [
+          "M",
+          4,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": -4
+          }
+        ],
+        [
+          "L",
+          23,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": -4
+          }
+        ],
+        [
+          "L",
+          4,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": -23
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "type"
+    }
+  ],
+  "anchors": {
+    "left": [
+      4,
+      {
+        "input": "height",
+        "scale": 0.5,
+        "offset": 0
+      }
+    ],
+    "right": [
+      396,
+      {
+        "input": "height",
+        "scale": 0.5,
+        "offset": 0
+      }
+    ]
+  }
+}

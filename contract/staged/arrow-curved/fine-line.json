@@ -1,0 +1,153 @@
+{
+  "id": "arrow-curved",
+  "family": "fine-line",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V009 construction for Bent arrow with open pen contours.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          10,
+          80
+        ],
+        [
+          "C",
+          62,
+          {
+            "input": "curvature",
+            "scale": -74,
+            "offset": 80
+          },
+          135.588235,
+          {
+            "input": "curvature",
+            "scale": -74,
+            "offset": 80
+          },
+          190,
+          80
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.38,
+        "offset": 1.2
+      },
+      "linecap": "round",
+      "linejoin": "round",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          166,
+          {
+            "input": "curvature",
+            "scale": -32.64,
+            "offset": 66
+          }
+        ],
+        [
+          "L",
+          190,
+          80
+        ],
+        [
+          "L",
+          168.88,
+          {
+            "input": "curvature",
+            "scale": -28.723200000000002,
+            "offset": 94
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.38,
+        "offset": 1.2
+      },
+      "linecap": "round",
+      "linejoin": "round"
+    }
+  ],
+  "transform": [
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        0.8,
+        0,
+        -0.8
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        -0.8,
+        0,
+        0.8
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        164.0,
+        200,
+        36.0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        0,
+        160,
+        160
+      ]
+    }
+  ],
+  "anchors": {
+    "start": [
+      10,
+      80
+    ],
+    "tip": [
+      190,
+      80
+    ]
+  }
+}

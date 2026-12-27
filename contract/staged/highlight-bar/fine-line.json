@@ -1,0 +1,174 @@
+{
+  "id": "highlight-bar",
+  "family": "fine-line",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V009 construction for Highlight strip with open pen contours.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "fg"
+    },
+    "paper": {
+      "input": "bg"
+    }
+  },
+  "regions": {
+    "label": {
+      "kind": "text",
+      "box": [
+        21,
+        {
+          "input": "height",
+          "scale": 0.125,
+          "offset": 0
+        },
+        258,
+        {
+          "input": "height",
+          "scale": 0.75,
+          "offset": 0
+        }
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 0,
+      "width": 300,
+      "height": {
+        "input": "height",
+        "scale": 1,
+        "offset": 0
+      },
+      "rx": {
+        "input": "borderRadius",
+        "scale": 1.0,
+        "offset": 0
+      },
+      "fill": "paper",
+      "opacity": 0.38
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 0,
+      "width": 300,
+      "height": {
+        "input": "height",
+        "scale": 1,
+        "offset": 0
+      },
+      "rx": {
+        "input": "borderRadius",
+        "scale": 1.0,
+        "offset": 0
+      },
+      "fill": "ink",
+      "opacity": 0.12
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          1,
+          {
+            "input": "height",
+            "scale": 0.5,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          1,
+          9
+        ],
+        [
+          "Q",
+          1,
+          1,
+          9,
+          1
+        ],
+        [
+          "H",
+          275
+        ],
+        [
+          "M",
+          299,
+          {
+            "input": "height",
+            "scale": 0.5,
+            "offset": 0
+          }
+        ],
+        [
+          "L",
+          299,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": -9
+          }
+        ],
+        [
+          "Q",
+          299,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": -1
+          },
+          291,
+          {
+            "input": "height",
+            "scale": 1,
+            "offset": -1
+          }
+        ],
+        [
+          "H",
+          25
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 1.65,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "text",
+      "region": "label",
+      "fontSize": {
+        "input": "height",
+        "scale": 0.56,
+        "offset": 2.56
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "ink"
+    }
+  ],
+  "anchors": {
+    "start": [
+      2,
+      {
+        "input": "height",
+        "scale": 0.5,
+        "offset": 0
+      }
+    ],
+    "end": [
+      298,
+      {
+        "input": "height",
+        "scale": 0.5,
+        "offset": 0
+      }
+    ]
+  }
+}

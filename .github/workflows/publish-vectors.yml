@@ -1,0 +1,54 @@
+name: Publish vectors (HOLD)
+on:
+  workflow_run:
+    workflows: [Vector contracts]
+    branches: [main]
+    types: [completed]
+
+permissions: {}
+concurrency:
+  group: vectors-release
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    if: >-
+      github.repository == 'Takazudo/zudo-vectors' &&
+      github.event.repository.id == 1512335506 &&
+      github.event.workflow_run.repository.id == 1512335506 &&
+      github.event.workflow_run.head_repository.id == 1512335506 &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_sha == github.sha &&
+      github.event.workflow_run.workflow_id == 469846376 &&
+      github.event.workflow_run.path == '.github/workflows/contract.yml' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.run_attempt == 1 && github.run_attempt == '1'
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      decision: ${{ steps.check.outputs.decision }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - id: check
+        run: python3 -B tools/rehearse_release.py --gate
+
+  # Reserved trust boundary. No first publish, tag, draft or token request.
+  submit:
+    needs: gate
+    if: >-
+      false && github.run_attempt == '1' &&
+      needs.gate.result == 'success' && needs.gate.outputs.decision == 'READY'
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: exit 1

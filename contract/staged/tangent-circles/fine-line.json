@@ -1,0 +1,261 @@
+{
+  "id": "tangent-circles",
+  "family": "fine-line",
+  "author": "OpenAI Codex (V037)",
+  "origin": "Original fine-line geometry for Chain of tangent circles from the batch 19 composition brief, drawn with custom coordinates and procedural constructions.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "start": [
+      20.8,
+      180.0
+    ],
+    "end": [
+      504.4,
+      49.5
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          36.602,
+          180
+        ],
+        [
+          "A",
+          15.802,
+          15.802,
+          0,
+          1,
+          1,
+          4.998,
+          180
+        ],
+        [
+          "A",
+          15.802,
+          15.802,
+          0,
+          1,
+          1,
+          36.602,
+          180
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          67.488,
+          157.102
+        ],
+        [
+          "A",
+          24.691,
+          24.691,
+          0,
+          1,
+          1,
+          52.447,
+          157.943
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          124.944,
+          213.438
+        ],
+        [
+          "A",
+          41.481,
+          41.481,
+          0,
+          1,
+          1,
+          149.373,
+          206.825
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          203.127,
+          81.278
+        ],
+        [
+          "A",
+          55.308,
+          55.308,
+          0,
+          1,
+          1,
+          174.359,
+          98.916
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          293.568,
+          112.047
+        ],
+        [
+          "A",
+          38.518,
+          38.518,
+          0,
+          1,
+          1,
+          314.557,
+          101.477
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          360.603,
+          31.379
+        ],
+        [
+          "A",
+          28.641,
+          28.641,
+          0,
+          1,
+          1,
+          343.144,
+          32.118
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          404.845,
+          101.559
+        ],
+        [
+          "A",
+          35.555,
+          35.555,
+          0,
+          1,
+          1,
+          426.53,
+          102.137
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          474.944,
+          41.31
+        ],
+        [
+          "A",
+          21.728,
+          21.728,
+          0,
+          1,
+          1,
+          462.102,
+          44.597
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          516.252,
+          49.5
+        ],
+        [
+          "A",
+          11.852,
+          11.852,
+          0,
+          1,
+          1,
+          492.548,
+          49.5
+        ],
+        [
+          "A",
+          11.852,
+          11.852,
+          0,
+          1,
+          1,
+          516.252,
+          49.5
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    }
+  ]
+}

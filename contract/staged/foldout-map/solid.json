@@ -1,0 +1,439 @@
+{
+  "id": "foldout-map",
+  "family": "solid",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V031 vector drawing of Foldout trail map in solid from the written batch 16 brief.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "start": [
+      63.0,
+      197.1
+    ],
+    "summit": [
+      373.5,
+      62.1
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          9,
+          9
+        ],
+        [
+          "L",
+          156,
+          45
+        ],
+        [
+          "L",
+          292,
+          8
+        ],
+        [
+          "L",
+          375,
+          22
+        ],
+        [
+          "L",
+          441,
+          45
+        ],
+        [
+          "V",
+          261
+        ],
+        [
+          "L",
+          292,
+          225
+        ],
+        [
+          "L",
+          156,
+          262
+        ],
+        [
+          "L",
+          9,
+          225
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          28,
+          33
+        ],
+        [
+          "L",
+          156,
+          65
+        ],
+        [
+          "L",
+          292,
+          28
+        ],
+        [
+          "L",
+          375,
+          41
+        ],
+        [
+          "L",
+          422,
+          60
+        ],
+        [
+          "V",
+          237
+        ],
+        [
+          "L",
+          292,
+          205
+        ],
+        [
+          "L",
+          156,
+          242
+        ],
+        [
+          "L",
+          28,
+          210
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          156,
+          57
+        ],
+        [
+          "V",
+          113
+        ],
+        [
+          "M",
+          156,
+          184
+        ],
+        [
+          "V",
+          251
+        ],
+        [
+          "M",
+          292,
+          18
+        ],
+        [
+          "V",
+          73
+        ],
+        [
+          "M",
+          292,
+          149
+        ],
+        [
+          "V",
+          218
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 13,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          21,
+          79
+        ],
+        [
+          "Q",
+          66,
+          43,
+          101,
+          77
+        ],
+        [
+          "Q",
+          131,
+          104,
+          156,
+          95
+        ],
+        [
+          "L",
+          193,
+          71
+        ],
+        [
+          "Q",
+          223,
+          50,
+          253,
+          61
+        ],
+        [
+          "L",
+          292,
+          48
+        ],
+        [
+          "Q",
+          310,
+          42,
+          323,
+          55
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 10,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          92,
+          221
+        ],
+        [
+          "Q",
+          115,
+          190,
+          139,
+          205
+        ],
+        [
+          "L",
+          156,
+          216
+        ],
+        [
+          "L",
+          200,
+          188
+        ],
+        [
+          "Q",
+          227,
+          164,
+          260,
+          180
+        ],
+        [
+          "L",
+          292,
+          166
+        ],
+        [
+          "Q",
+          337,
+          182,
+          365,
+          154
+        ],
+        [
+          "Q",
+          403,
+          120,
+          433,
+          148
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          21,
+          123
+        ],
+        [
+          "Q",
+          53,
+          98,
+          78,
+          117
+        ],
+        [
+          "M",
+          319,
+          203
+        ],
+        [
+          "Q",
+          350,
+          205,
+          385,
+          183
+        ],
+        [
+          "L",
+          431,
+          174
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 9,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "circle",
+      "fill": "ink",
+      "cx": 63,
+      "cy": 197,
+      "r": 15
+    },
+    {
+      "kind": "circle",
+      "fill": "ink",
+      "cx": 79,
+      "cy": 171,
+      "r": 8
+    },
+    {
+      "kind": "circle",
+      "fill": "ink",
+      "cx": 97,
+      "cy": 148,
+      "r": 8
+    },
+    {
+      "kind": "circle",
+      "fill": "ink",
+      "cx": 120,
+      "cy": 138,
+      "r": 8
+    },
+    {
+      "kind": "circle",
+      "fill": "ink",
+      "cx": 145,
+      "cy": 148,
+      "r": 8
+    },
+    {
+      "kind": "circle",
+      "fill": "ink",
+      "cx": 170,
+      "cy": 157,
+      "r": 8
+    },
+    {
+      "kind": "circle",
+      "fill": "ink",
+      "cx": 194,
+      "cy": 146,
+      "r": 8
+    },
+    {
+      "kind": "circle",
+      "fill": "ink",
+      "cx": 211,
+      "cy": 124,
+      "r": 8
+    },
+    {
+      "kind": "circle",
+      "fill": "ink",
+      "cx": 230,
+      "cy": 104,
+      "r": 8
+    },
+    {
+      "kind": "circle",
+      "fill": "ink",
+      "cx": 253,
+      "cy": 99,
+      "r": 8
+    },
+    {
+      "kind": "circle",
+      "fill": "ink",
+      "cx": 277,
+      "cy": 110,
+      "r": 8
+    },
+    {
+      "kind": "circle",
+      "fill": "ink",
+      "cx": 300,
+      "cy": 117,
+      "r": 8
+    },
+    {
+      "kind": "circle",
+      "fill": "ink",
+      "cx": 322,
+      "cy": 109,
+      "r": 8
+    },
+    {
+      "kind": "circle",
+      "fill": "ink",
+      "cx": 344,
+      "cy": 91,
+      "r": 8
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          351,
+          78
+        ],
+        [
+          "L",
+          373,
+          53
+        ],
+        [
+          "L",
+          398,
+          82
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    }
+  ]
+}

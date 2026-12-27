@@ -1,0 +1,91 @@
+{
+  "id": "highlight-swipe",
+  "family": "chisel",
+  "author": "Moya V011 (OpenAI Codex)",
+  "origin": "Original chisel drawing of Marker swipe constructed from the batch 06 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "mark": {
+      "input": "color"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        36,
+        14,
+        166,
+        26
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          4,
+          41
+        ],
+        [
+          "L",
+          20,
+          8
+        ],
+        [
+          "L",
+          222,
+          4
+        ],
+        [
+          "L",
+          237,
+          15
+        ],
+        [
+          "L",
+          219,
+          52
+        ],
+        [
+          "L",
+          18,
+          56
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "mark",
+      "opacity": 0.34
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "ink"
+    }
+  ],
+  "anchors": {
+    "start": [
+      16,
+      30
+    ],
+    "end": [
+      223,
+      30
+    ]
+  }
+}

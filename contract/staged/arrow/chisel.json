@@ -1,0 +1,175 @@
+{
+  "id": "arrow",
+  "family": "chisel",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V009 construction for Directional pointer with cut facets.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          10,
+          20
+        ],
+        [
+          "L",
+          93.68,
+          20
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.6,
+        "offset": 3
+      },
+      "linecap": "butt",
+      "linejoin": "bevel",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          5,
+          25
+        ],
+        [
+          "L",
+          8,
+          15
+        ],
+        [
+          "L",
+          19,
+          15
+        ],
+        [
+          "L",
+          15,
+          25
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          110,
+          20
+        ],
+        [
+          "L",
+          80.42,
+          5
+        ],
+        [
+          "L",
+          76,
+          8.6
+        ],
+        [
+          "L",
+          87.22,
+          20
+        ],
+        [
+          "L",
+          76,
+          31.4
+        ],
+        [
+          "L",
+          80.42,
+          35
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1
+    }
+  ],
+  "transform": [
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        0.3333333333333333,
+        0,
+        -0.3333333333333333
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        -0.3333333333333333,
+        0,
+        0.3333333333333333
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        66.66666666666667,
+        120,
+        53.333333333333336
+      ]
+    },
+    {
+      "input": "direction",
+      "cases": [
+        0,
+        0,
+        40,
+        40
+      ]
+    }
+  ],
+  "anchors": {
+    "start": [
+      10,
+      20
+    ],
+    "tip": [
+      110,
+      20
+    ]
+  }
+}

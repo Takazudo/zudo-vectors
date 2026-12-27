@@ -1,0 +1,161 @@
+{
+  "id": "ribbon-bookmark-tab",
+  "family": "duotone",
+  "author": "Moya V011 (OpenAI Codex)",
+  "origin": "Original duotone drawing of Bookmark pennant constructed from the batch 06 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "face": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        13,
+        23,
+        54,
+        74
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          68,
+          11
+        ],
+        [
+          "L",
+          78,
+          11
+        ],
+        [
+          "L",
+          78,
+          143
+        ],
+        [
+          "L",
+          68,
+          143
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 0.46
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          4,
+          3
+        ],
+        [
+          "L",
+          68,
+          3
+        ],
+        [
+          "L",
+          68,
+          158
+        ],
+        [
+          "L",
+          36,
+          {
+            "input": "pointDepth",
+            "scale": -1,
+            "offset": 158
+          }
+        ],
+        [
+          "L",
+          4,
+          158
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "face",
+      "opacity": 0.38,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          4,
+          3
+        ],
+        [
+          "L",
+          68,
+          3
+        ],
+        [
+          "L",
+          68,
+          158
+        ],
+        [
+          "L",
+          36,
+          {
+            "input": "pointDepth",
+            "scale": -1,
+            "offset": 158
+          }
+        ],
+        [
+          "L",
+          4,
+          158
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "ink"
+    }
+  ],
+  "anchors": {
+    "left": [
+      4,
+      60
+    ],
+    "right": [
+      68,
+      60
+    ]
+  }
+}

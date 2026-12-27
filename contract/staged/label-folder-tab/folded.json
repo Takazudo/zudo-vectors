@@ -1,0 +1,352 @@
+{
+  "id": "label-folder-tab",
+  "family": "folded",
+  "author": "Moya (Codex)",
+  "origin": "Original V002 drawing for Folder tab with a turned paper corner. Drawn from the catalog brief without source artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "stock": {
+      "input": "bg"
+    },
+    "back": "#167462"
+  },
+  "anchors": {
+    "center": [
+      70,
+      22
+    ]
+  },
+  "regions": {
+    "copy": {
+      "kind": "text",
+      "box": [
+        37,
+        6,
+        66,
+        26
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "fill": "stock",
+      "d": [
+        [
+          "M",
+          1,
+          43
+        ],
+        [
+          "L",
+          1,
+          36
+        ],
+        [
+          "L",
+          7,
+          36
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": 0.75,
+            "offset": 7
+          },
+          1
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": -0.75,
+            "offset": 133
+          },
+          1
+        ],
+        [
+          "L",
+          133,
+          36
+        ],
+        [
+          "L",
+          139,
+          36
+        ],
+        [
+          "L",
+          139,
+          43
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.27
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "d": [
+        [
+          "M",
+          1,
+          43
+        ],
+        [
+          "L",
+          1,
+          36
+        ],
+        [
+          "L",
+          7,
+          36
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": 0.75,
+            "offset": 7
+          },
+          1
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": -0.75,
+            "offset": 133
+          },
+          1
+        ],
+        [
+          "L",
+          133,
+          36
+        ],
+        [
+          "L",
+          139,
+          36
+        ],
+        [
+          "L",
+          139,
+          43
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.13
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "d": [
+        [
+          "M",
+          1,
+          43
+        ],
+        [
+          "L",
+          1,
+          36
+        ],
+        [
+          "L",
+          7,
+          36
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": 0.75,
+            "offset": 7
+          },
+          1
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": -0.75,
+            "offset": 133
+          },
+          1
+        ],
+        [
+          "L",
+          133,
+          36
+        ],
+        [
+          "L",
+          139,
+          36
+        ],
+        [
+          "L",
+          139,
+          43
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          4,
+          40
+        ],
+        [
+          "L",
+          4,
+          36
+        ],
+        [
+          "L",
+          10,
+          36
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": 0.75,
+            "offset": 10
+          },
+          4
+        ],
+        [
+          "L",
+          {
+            "input": "angle",
+            "scale": -0.75,
+            "offset": 130
+          },
+          4
+        ],
+        [
+          "L",
+          130,
+          36
+        ],
+        [
+          "L",
+          136,
+          36
+        ],
+        [
+          "L",
+          136,
+          40
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.83
+    },
+    {
+      "kind": "path",
+      "fill": "back",
+      "d": [
+        [
+          "M",
+          49,
+          1
+        ],
+        [
+          "L",
+          91,
+          1
+        ],
+        [
+          "L",
+          91,
+          6
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.64
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "d": [
+        [
+          "M",
+          49,
+          1
+        ],
+        [
+          "L",
+          91,
+          6
+        ],
+        [
+          "L",
+          52,
+          8
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.36
+    },
+    {
+      "kind": "path",
+      "fill": "back",
+      "d": [
+        [
+          "M",
+          49,
+          1
+        ],
+        [
+          "L",
+          91,
+          6
+        ],
+        [
+          "L",
+          49,
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.96
+    },
+    {
+      "kind": "text",
+      "region": "copy",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      },
+      "fill": "ink"
+    }
+  ]
+}

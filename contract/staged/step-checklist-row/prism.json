@@ -1,0 +1,44 @@
+{
+  "id": "step-checklist-row",
+  "family": "prism",
+  "author": "Moya (Codex)",
+  "origin": "Original V006 Checklist strip construction with overlapping spectral facets drawn for zudo-vectors.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "check": {
+      "input": "checkColor"
+    },
+    "sea": "#196fa1",
+    "rose": "#ab3b6c",
+    "iris": "#6649ac"
+  },
+  "anchors": {
+    "center": [
+      120,
+      20
+    ]
+  },
+  "regions": {
+    "label": {
+      "kind": "text",
+      "box": [
+        46,
+        7,
+        183,
+        26
+      ]
+    }
+  },
+  "nodes": [
+    {"kind":"path","d":[["M",1,13],["L",25,2],["L",35,26],["L",11,37],["Z"]],"fill":"sea","opacity":0.315,"fillRule":"evenodd"},
+    {"kind":"path","d":[["M",7,7],["H",32],["V",33],["H",7],["Z"]],"fill":"iris","opacity":0.285,"fillRule":"evenodd"},
+    {"kind":"path","d":[["M",7,10],["L",25,2],["L",32,19],["V",27],["L",14,34],["Z"]],"fill":"rose","opacity":0.325,"fillRule":"evenodd"},
+    {"kind":"path","d":[["M",7,20],["L",17,22],["L",39,1],["L",31,15],["L",16,30],["Z"]],"fill":"check","opacity":1,"fillRule":"evenodd","when":{"input":"state","equals":"checked"}},
+    {"kind":"rect","x":11,"y":18,"width":14,"height":5,"rx":0,"fill":"check","opacity":1,"when":{"input":"state","equals":"pending"}},
+    {"kind":"text","content":["label"],"region":"label","fontSize":{"input":"fontSize"},"fill":"ink"},
+    {"kind":"path","d":[["M",4,7],["H",31],["V",34],["H",4],["Z"],["M",7,10],["H",28],["V",31],["H",7],["Z"]],"fill":"ink","opacity":0.7,"fillRule":"evenodd"}
+  ]
+}

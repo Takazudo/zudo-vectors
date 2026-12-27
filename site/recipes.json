@@ -1,0 +1,208 @@
+{
+  "en": {
+    "intro": "Choose one family and name the feature that must survive at 64 px. Give an agent the subject, where it will appear and what users might confuse it with. Copy a brief into your own tool and replace the bracketed fields.",
+    "local": [
+      "Open two drawings in the chosen family. Compare their painted edges and empty spaces in Browse. Ask for fresh geometry and record the author, origin, tools and permission to use it. Avoid tracing paths, vendor marks and third-party artwork.",
+      "Request one standalone SVG or an equivalent local vector. Inspect it as data before rendering. Allow only svg, g, path, rect and circle with finite geometry and explicit paint. Reject scripts, events, CSS, IDs, resource URLs, references, external resources, filters, animation, text and foreign content. Check every attribute and path command with a strict allowlist.",
+      "Compare the validated vector beside its references. Keep it in your project assets and import it through your own component. Inline ink can inherit currentColor. An external image needs a resolved foreground. Name the control once and hide decorative artwork from assistive technology. Give informative images a localized accessible name.",
+      "Leave the installed package and its registry intact. A local asset has no official ID."
+    ],
+    "official": [
+      "Official work uses the registered dimensions, parameters, anchors and regions. Submit original cells for independent visual review and admission."
+    ],
+    "checks": [
+      "Inspect at natural size and widths 64, 160, 480 and 960 on both themes, in color and mono. Check clipping, transparent openings, text space and transformed anchors. Report untested cases.",
+      "Test light, dark, monochrome, selected and forced colors. Let the background show through cutouts. Map spot and hue to foreground in mono and retain opacity. Aim for at least 3:1 contrast for essential marks against adjacent colors. If a pale layer disappears, preserve the meaning in the opaque shape or visible text."
+    ],
+    "example": "Imagine a mechanical metronome with a tapered case, a level foot and a tilted pendulum carrying a sliding weight. Compare it with timer and music. This is a drawing exercise only, outside the catalog.",
+    "brief": "Design one original project-local [family] vector for [subject] in [context]. Emphasize [feature]. Distinguish it from [neighbor]. Do not trace the references or register an ID.",
+    "lookup": "Read the [family] recipe. Inspect its two reference drawings under contract/staged/<id>/[family].json in the same repository. Follow the construction, paint and inspection notes for that family.",
+    "output": "Return one standalone SVG with natural width, height and matching viewBox. Use finite g, path, rect and circle geometry and explicit paint. Cut holes with evenodd. Preserve safe areas and report connection coordinates. Exclude scripts, CSS, external references and embedded content.",
+    "review": "Inspect at natural size and widths 64, 160, 480 and 960 on both themes, in color and mono. Check clipping, transparent openings, text space and transformed anchors. Report untested cases.",
+    "compare": "Inspect these drawings for weight and spacing before drawing."
+  },
+  "ja": {
+    "intro": "まずファミリーをひとつ選び、64pxでも残したい特徴を決めます。何を描くか、どこで使うか、何と見分けたいかをエージェントに伝えましょう。依頼文をお使いのツールに貼り付け、角括弧の中を置き換えてください。",
+    "local": [
+      "選んだファミリーの作例を2点開き、一覧で輪郭と余白を比べます。形は一から描くように依頼し、作者、出典、使用ツール、利用許諾を記録します。既存のパスや他社のロゴ、第三者の作品をなぞらないでください。",
+      "単体のSVGまたは同等のローカル用ベクターデータを1点依頼し、描画前にデータとして検証します。要素は svg、g、path、rect、circle に限り、座標には有限の値を使い、塗りや線を明示します。スクリプト、イベント、CSS、ID、リソースURL、参照、外部リソース、フィルター、アニメーション、文字、外部形式の埋め込みは禁止です。属性とパス命令も許可リストで検査します。",
+      "検証したベクターを作例と並べて比べ、プロジェクト内に保存して自前のコンポーネントから読み込みます。インラインでは ink に currentColor を使えます。外部画像には前景色を指定します。操作部に名前を一度だけ付け、装飾用の図は読み上げ対象から外します。情報を伝える画像にはその言語で代替テキストを付けます。",
+      "インストール済みのパッケージや登録一覧は変更しません。手元で作ったベクターに公式IDは付きません。"
+    ],
+    "official": [
+      "公式素材では登録済みの寸法、パラメーター、接続点、領域を使い、独自に描いたセルを提出して第三者の目視検査と採用判定を受けます。"
+    ],
+    "checks": [
+      "基準寸法および幅64、160、480、960で、明暗両テーマとカラー・単色を比較します。見切れ、透明な穴、文字領域、変形後の接続点を確認し、未検証の項目も記載してください。",
+      "ライト、ダーク、単色、選択状態、強制カラーで確認します。穴は背景が透けるように抜きます。単色では spot と hue を前景色に合わせ、不透明度を保ちます。重要な図形と隣接色のコントラストは3:1以上を確保します。淡い面が消えても不透明な形や表示テキストで意味を伝えられるようにします。"
+    ],
+    "example": "上が細い本体、水平な台座、傾いた振り子と移動式のおもりがある機械式メトロノームを想像してください。timer や music と見分けられる形を考えます。これは練習用の題材で、カタログには含まれません。",
+    "brief": "[context]で使う[subject]を [family] の作風で1点、プロジェクト専用に描き起こしてください。[feature]を強調し、[neighbor]と区別できるようにします。作例のトレースや公式IDの登録はしないでください。",
+    "lookup": "[family] のレシピを読み、同じリポジトリの contract/staged/<id>/[family].json にある作例2点を調べます。そのファミリーの形、配色、検査の指針に従ってください。",
+    "output": "基準幅、高さと同じ比率の viewBox を持つ単体 SVG を返してください。有限座標の g、path、rect、circle だけで描き、塗りと線を明示します。穴は evenodd で抜き、安全領域を保ち、接続点の座標を報告してください。スクリプト、CSS、外部参照、埋め込みは禁止です。",
+    "review": "基準寸法および幅64、160、480、960で、明暗両テーマとカラー・単色を比較します。見切れ、透明な穴、文字領域、変形後の接続点を確認し、未検証の項目も記載してください。",
+    "compare": "描き始める前に以下の作例で太さと余白を確認してください。"
+  },
+  "families": [
+    {
+      "id": "fine-line",
+      "references": ["banking-swallow", "hanging-wisteria"],
+      "en": {
+        "construction": "Use open contours and intentional air inside the form. Simplify crowded details.",
+        "avoid": "Avoid closing thin gaps with extended square ends or sharp projecting corners.",
+        "inspect": "Check the silhouette at 64 px and every join and opening at 960 px.",
+        "metronome": "Use one thin diagonal arm. Remove tick marks before reducing the gap beside the arm."
+      },
+      "ja": {
+        "construction": "細い輪郭の内側に余白を作ります。細部を整理し、穴の周りに十分な隙間を取ります。",
+        "avoid": "角形の線端や鋭く突き出す角で隙間を塞がないようにします。",
+        "inspect": "幅64pxでシルエット、960pxで接合部と穴を確認します。",
+        "metronome": "振り子は細い斜線1本。隙間を狭める前に目盛りを省く。"
+      }
+    },
+    {
+      "id": "rounded",
+      "references": ["label-price-tag", "comet-trail"],
+      "en": {
+        "construction": "Carry the outer radius through joins and interior type space.",
+        "avoid": "Avoid crowding the ends. Each cap extends half a stroke beyond its endpoint.",
+        "inspect": "Check the silhouette at 64 px and every join and opening at 960 px.",
+        "metronome": "Soften the two shoulders of the case. End the tilted arm in a short rounded weight, clear of the case."
+      },
+      "ja": {
+        "construction": "線の端と角から内側の余白まで滑らかに丸めます。矢先の位置は保ちます。",
+        "avoid": "線端は線幅の半分だけ先まで伸びるので、端同士を近づけすぎないようにします。",
+        "inspect": "幅64pxでシルエット、960pxで接合部と穴を確認します。",
+        "metronome": "本体の肩を丸める。傾けた棒の先に丸みのある短いおもりを置き、本体から離す。"
+      }
+    },
+    {
+      "id": "chisel",
+      "references": ["ringed-planet", "paper-kite"],
+      "en": {
+        "construction": "Cut straight diagonal bites into both the silhouette and its counterforms.",
+        "avoid": "Avoid softened tips or a bevel so narrow that it reads as a rounded corner.",
+        "inspect": "Check the silhouette at 64 px and every join and opening at 960 px.",
+        "metronome": "Bevel the foot and shoulders. Cut a clear wedge alongside the arm so the silhouette survives at 64 px."
+      },
+      "ja": {
+        "construction": "輪郭と内側の抜きに斜めの切れ目を入れます。陰影を使わずに角を見せます。",
+        "avoid": "先端を丸めたり、丸い角に見えるほど面取りを細かくしたりしないようにします。",
+        "inspect": "幅64pxでシルエット、960pxで接合部と穴を確認します。",
+        "metronome": "台座と肩の角を落とす。棒の横をくさび形に抜き、64pxでも輪郭が読めるようにする。"
+      }
+    },
+    {
+      "id": "solid",
+      "references": ["air-balloon", "citrus-cross-section"],
+      "en": {
+        "construction": "Balance a heavy primary silhouette with large through cuts.",
+        "avoid": "Avoid outlining every part or filling holes with a background color.",
+        "inspect": "Check the silhouette at 64 px and every join and opening at 960 px.",
+        "metronome": "Make the case a single heavy shape. Carve a diagonal opening for the pendulum and preserve its weight."
+      },
+      "ja": {
+        "construction": "大きなシルエットを塗り、穴や段差を広く抜きます。",
+        "avoid": "すべての部品を線で囲んだり、穴を背景色で塗ったりしないようにします。",
+        "inspect": "幅64pxでシルエット、960pxで接合部と穴を確認します。",
+        "metronome": "本体を大きなひとつの面にし、振り子の形を斜めに抜く。おもりが潰れないようにする。"
+      }
+    },
+    {
+      "id": "duotone",
+      "references": ["lotus-pond", "sea-arch"],
+      "en": {
+        "construction": "Separate two value planes by depth. Give the rear plane a distinct role or opacity.",
+        "avoid": "Avoid relying on a pale plane for the only clue to the subject. Keep the center open.",
+        "inspect": "Check the silhouette at 64 px and every join and opening at 960 px.",
+        "metronome": "Keep the case contour and arm readable without the pale dial plane."
+      },
+      "ja": {
+        "construction": "手前と奥の面で色や不透明度を変え、重なりを表します。",
+        "avoid": "淡い面だけに意味を持たせず、中央に余白を残します。",
+        "inspect": "幅64pxでシルエット、960pxで接合部と穴を確認します。",
+        "metronome": "文字盤の淡い面を消しても、本体の輪郭と振り子が読めるようにする。"
+      }
+    },
+    {
+      "id": "folded",
+      "references": ["railway-platform", "banking-swallow"],
+      "en": {
+        "construction": "Draw a return, its shadow and a visible front as separate faces.",
+        "avoid": "Avoid a crease parallel to a nearby edge if the two will merge. Leave a channel between folds.",
+        "inspect": "Check the silhouette at 64 px and every join and opening at 960 px.",
+        "metronome": "Use one angled crease along the case. Leave space between the crease and the swinging arm."
+      },
+      "ja": {
+        "construction": "折り返し、影、手前の面を描き分け、折り目の端を揃えます。",
+        "avoid": "輪郭と重なりそうな平行の折り目は避け、折り目の間に隙間を残します。",
+        "inspect": "幅64pxでシルエット、960pxで接合部と穴を確認します。",
+        "metronome": "本体に斜めの折り目をひとつ入れ、振り子との間に余白を残す。"
+      }
+    },
+    {
+      "id": "pixel",
+      "references": ["ribbon-folded", "label-price-tag"],
+      "en": {
+        "construction": "Build filled integer rectangles and orthogonal stair paths. Keep both caps fixed and repeat whole center tiles for length changes.",
+        "avoid": "Avoid diagonal strokes, fractions of a cell, filters and automatic pixelation.",
+        "inspect": "Check the silhouette at 64 px and every join and opening at 960 px.",
+        "metronome": "Step the sloping sides and arm on the cell grid. Leave at least one empty cell between them at 64 px."
+      },
+      "ja": {
+        "construction": "整数座標で長方形や直角の段差を塗ります。伸縮時は両端を保ち中央のタイルを繰り返します。",
+        "avoid": "斜線、端数のマス、フィルター、自動のピクセル化は避けます。",
+        "inspect": "幅64pxでシルエット、960pxで接合部と穴を確認します。",
+        "metronome": "本体の傾斜と振り子を階段状にし、64pxで間に最低1マスの空きを残す。"
+      }
+    },
+    {
+      "id": "reverse",
+      "references": ["curled-fox", "ringed-planet"],
+      "en": {
+        "construction": "Cut a legible light figure out of a large ground. Declare transparent sample regions.",
+        "avoid": "Avoid white patches and overlapping holes that accidentally restore ink.",
+        "inspect": "Check the silhouette at 64 px and every join and opening at 960 px.",
+        "metronome": "Cut out the case outline and pendulum separately. Keep the ink bridge between them intact on both themes."
+      },
+      "ja": {
+        "construction": "大きな地から形を透明に切り抜きます。背景を変えて抜きの輪郭を確認します。",
+        "avoid": "穴を白で塗ったり、抜きを重ねて意図せず塗りが戻ったりしないようにします。",
+        "inspect": "幅64pxでシルエット、960pxで接合部と穴を確認します。",
+        "metronome": "本体の輪郭と振り子を別々に抜く。間の細い地が明暗どちらでも残るようにする。"
+      }
+    },
+    {
+      "id": "copper",
+      "references": ["pine-islet", "air-balloon"],
+      "en": {
+        "construction": "Redraw a clasp, tip or edge as one small metallic highlight using role spot.",
+        "avoid": "Avoid relying on color to separate the accent. Use a distinct shape or a gap.",
+        "inspect": "Check the silhouette at 64 px and every join and opening at 960 px.",
+        "metronome": "Give only the sliding weight the spot role. Distinguish it by shape in monochrome."
+      },
+      "ja": {
+        "construction": "留め具、先端、縁など一か所を銅色の spot で描き、形の特徴を引き出します。",
+        "avoid": "色だけに頼らず、形の違いや隙間で差し色の部分を区別します。",
+        "inspect": "幅64pxでシルエット、960pxで接合部と穴を確認します。",
+        "metronome": "移動するおもりだけに spot を使い、単色でも形で区別できるようにする。"
+      }
+    },
+    {
+      "id": "prism",
+      "references": ["foldout-map", "lotus-pond"],
+      "en": {
+        "construction": "Overlap transparent planes and draw an intermediate face. Keep clear space behind type.",
+        "avoid": "Avoid multiple hues, gradients and translucent layers that obscure the central opening.",
+        "inspect": "Check the silhouette at 64 px and every join and opening at 960 px.",
+        "metronome": "Keep the arm and base opaque and place a translucent sweep behind the arm. Test the same shapes in mono."
+      },
+      "ja": {
+        "construction": "透明な面を重ねて中間の面を描きます。文字の後ろには余白を保ちます。",
+        "avoid": "複数の色相やグラデーションは使わず、半透明の面で中央の抜きを塞がないようにします。",
+        "inspect": "幅64pxでシルエット、960pxで接合部と穴を確認します。",
+        "metronome": "棒と台座を不透明にし、棒の背後に半透明の振れ幅を描く。単色でも同じ形を確認する。"
+      }
+    }
+  ]
+}

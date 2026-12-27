@@ -1,0 +1,243 @@
+{
+  "id": "quote-ribbon",
+  "family": "copper",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original MIT drawing for zudo-vectors V008, quote-ribbon — metal inlay. Constructed from the batch 04 brief without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "spot": "#9a4919",
+    "bg": {
+      "input": "bg"
+    },
+    "edge": {
+      "input": "borderColor"
+    },
+    "type": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      250,
+      70
+    ]
+  },
+  "regions": {
+    "quote": {
+      "kind": "text",
+      "box": [
+        60,
+        46,
+        380,
+        48
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 0.26,
+      "d": [
+        [
+          "M",
+          34,
+          22
+        ],
+        [
+          "L",
+          466,
+          22
+        ],
+        [
+          "Q",
+          476,
+          22,
+          476,
+          32
+        ],
+        [
+          "L",
+          476,
+          108
+        ],
+        [
+          "Q",
+          476,
+          118,
+          466,
+          118
+        ],
+        [
+          "L",
+          34,
+          118
+        ],
+        [
+          "Q",
+          24,
+          118,
+          24,
+          108
+        ],
+        [
+          "L",
+          24,
+          32
+        ],
+        [
+          "Q",
+          24,
+          22,
+          34,
+          22
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "bg"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          34,
+          22
+        ],
+        [
+          "L",
+          466,
+          22
+        ],
+        [
+          "Q",
+          476,
+          22,
+          476,
+          32
+        ],
+        [
+          "L",
+          476,
+          108
+        ],
+        [
+          "Q",
+          476,
+          118,
+          466,
+          118
+        ],
+        [
+          "L",
+          34,
+          118
+        ],
+        [
+          "Q",
+          24,
+          118,
+          24,
+          108
+        ],
+        [
+          "L",
+          24,
+          32
+        ],
+        [
+          "Q",
+          24,
+          22,
+          34,
+          22
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "stroke": "edge",
+      "strokeWidth": 3
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          236,
+          15
+        ],
+        [
+          "L",
+          264,
+          15
+        ],
+        [
+          "Q",
+          270,
+          15,
+          270,
+          21
+        ],
+        [
+          "L",
+          270,
+          21
+        ],
+        [
+          "Q",
+          270,
+          27,
+          264,
+          27
+        ],
+        [
+          "L",
+          236,
+          27
+        ],
+        [
+          "Q",
+          230,
+          27,
+          230,
+          21
+        ],
+        [
+          "L",
+          230,
+          21
+        ],
+        [
+          "Q",
+          230,
+          15,
+          236,
+          15
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "spot"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "quote",
+      "fontSize": 32,
+      "content": [
+        "quote"
+      ],
+      "fill": "type",
+      "stroke": "type",
+      "strokeWidth": 1.45
+    }
+  ]
+}

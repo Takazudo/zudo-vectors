@@ -1,0 +1,338 @@
+{
+  "id": "note-tape",
+  "family": "pixel",
+  "author": "Moya (OpenAI Codex)",
+  "license": "MIT",
+  "origin": "Original V014 Taped memo construction with orthogonal steps, drawn from the batch 07 brief.",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "tapeColor": {
+      "input": "tapeColor"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "top-center": [
+      120,
+      11
+    ]
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        29,
+        64,
+        182,
+        88
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          10,
+          26
+        ],
+        [
+          "L",
+          230,
+          26
+        ],
+        [
+          "L",
+          230,
+          174
+        ],
+        [
+          "L",
+          222,
+          174
+        ],
+        [
+          "L",
+          222,
+          182
+        ],
+        [
+          "L",
+          214,
+          182
+        ],
+        [
+          "L",
+          214,
+          190
+        ],
+        [
+          "L",
+          10,
+          190
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.21,
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          10,
+          26
+        ],
+        [
+          "L",
+          230,
+          26
+        ],
+        [
+          "L",
+          230,
+          174
+        ],
+        [
+          "L",
+          222,
+          174
+        ],
+        [
+          "L",
+          222,
+          182
+        ],
+        [
+          "L",
+          214,
+          182
+        ],
+        [
+          "L",
+          214,
+          190
+        ],
+        [
+          "L",
+          10,
+          190
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.18,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "rect",
+      "x": 20,
+      "y": 179,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 36,
+      "y": 179,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 52,
+      "y": 179,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 68,
+      "y": 179,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 84,
+      "y": 179,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 100,
+      "y": 179,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 116,
+      "y": 179,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 132,
+      "y": 179,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 148,
+      "y": 179,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 164,
+      "y": 179,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 180,
+      "y": 179,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 196,
+      "y": 179,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 212,
+      "y": 179,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 66,
+      "y": 20,
+      "width": 18,
+      "height": 29,
+      "rx": 0,
+      "fill": "tapeColor",
+      "opacity": 0.68
+    },
+    {
+      "kind": "rect",
+      "x": 84,
+      "y": 17,
+      "width": 18,
+      "height": 29,
+      "rx": 0,
+      "fill": "tapeColor",
+      "opacity": 0.68
+    },
+    {
+      "kind": "rect",
+      "x": 102,
+      "y": 14,
+      "width": 18,
+      "height": 29,
+      "rx": 0,
+      "fill": "tapeColor",
+      "opacity": 0.68
+    },
+    {
+      "kind": "rect",
+      "x": 120,
+      "y": 11,
+      "width": 18,
+      "height": 29,
+      "rx": 0,
+      "fill": "tapeColor",
+      "opacity": 0.68
+    },
+    {
+      "kind": "rect",
+      "x": 138,
+      "y": 8,
+      "width": 18,
+      "height": 29,
+      "rx": 0,
+      "fill": "tapeColor",
+      "opacity": 0.68
+    },
+    {
+      "kind": "rect",
+      "x": 156,
+      "y": 5,
+      "width": 18,
+      "height": 29,
+      "rx": 0,
+      "fill": "tapeColor",
+      "opacity": 0.68
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "fontSize": 32,
+      "content": [
+        "text"
+      ],
+      "fill": "ink"
+    }
+  ]
+}

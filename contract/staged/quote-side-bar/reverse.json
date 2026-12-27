@@ -1,0 +1,257 @@
+{
+  "id": "quote-side-bar",
+  "family": "reverse",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original MIT drawing for zudo-vectors V008, quote-side-bar — pierced ink field. Constructed from the batch 04 brief without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "accent": {
+      "input": "accentColor"
+    },
+    "type": {
+      "input": "textColor"
+    },
+    "bg": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      200,
+      80
+    ]
+  },
+  "regions": {
+    "opening": {
+      "kind": "negative",
+      "box": [
+        62,
+        26,
+        24,
+        3
+      ]
+    },
+    "quote": {
+      "kind": "text",
+      "box": [
+        55,
+        31,
+        303,
+        53
+      ]
+    },
+    "attribution": {
+      "kind": "text",
+      "box": [
+        57,
+        98,
+        245,
+        32
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          40,
+          9
+        ],
+        [
+          "L",
+          369,
+          9
+        ],
+        [
+          "Q",
+          391,
+          9,
+          391,
+          31
+        ],
+        [
+          "L",
+          391,
+          129
+        ],
+        [
+          "Q",
+          391,
+          151,
+          369,
+          151
+        ],
+        [
+          "L",
+          40,
+          151
+        ],
+        [
+          "Q",
+          18,
+          151,
+          18,
+          129
+        ],
+        [
+          "L",
+          18,
+          31
+        ],
+        [
+          "Q",
+          18,
+          9,
+          40,
+          9
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          58,
+          23
+        ],
+        [
+          "L",
+          361,
+          23
+        ],
+        [
+          "Q",
+          371,
+          23,
+          371,
+          33
+        ],
+        [
+          "L",
+          371,
+          127
+        ],
+        [
+          "Q",
+          371,
+          137,
+          361,
+          137
+        ],
+        [
+          "L",
+          58,
+          137
+        ],
+        [
+          "Q",
+          48,
+          137,
+          48,
+          127
+        ],
+        [
+          "L",
+          48,
+          33
+        ],
+        [
+          "Q",
+          48,
+          23,
+          58,
+          23
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "accent"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.76,
+      "d": [
+        [
+          "M",
+          65,
+          16
+        ],
+        [
+          "L",
+          354,
+          16
+        ],
+        [
+          "L",
+          354,
+          20
+        ],
+        [
+          "L",
+          65,
+          20
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "bg"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          6,
+          15
+        ],
+        [
+          "L",
+          14,
+          15
+        ],
+        [
+          "L",
+          14,
+          126
+        ],
+        [
+          "L",
+          6,
+          126
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "accent"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "quote",
+      "fontSize": 28,
+      "content": [
+        "quote"
+      ],
+      "fill": "type"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "attribution",
+      "fontSize": 18,
+      "content": [
+        "attribution"
+      ],
+      "fill": "type"
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "id": "frame-corner-brackets",
+  "family": "fine-line",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V013 frame-corner-brackets drawing from the batch 07 brief, open pen contours.",
+  "license": "MIT",
+  "palette": {
+    "color": {
+      "input": "color"
+    }
+  },
+  "anchors": {
+    "inner-corners": [
+      40,
+      40
+    ]
+  },
+  "regions": {
+    "window": {
+      "kind": "inner",
+      "box": [
+        40,
+        40,
+        320,
+        220
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "bracketLength",
+            "scale": 0.875,
+            "offset": 26
+          },
+          10
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 0.23,
+            "offset": 11
+          }
+        ],
+        [
+          "Q",
+          10,
+          10,
+          10,
+          {
+            "input": "radius",
+            "scale": 0.23,
+            "offset": 11
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "bracketLength",
+            "scale": 0.875,
+            "offset": 26
+          }
+        ]
+      ],
+      "opacity": 1,
+      "linecap": "butt",
+      "stroke": "color",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "bracketLength",
+            "scale": 0.875,
+            "offset": 26
+          },
+          290
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 0.23,
+            "offset": 11
+          }
+        ],
+        [
+          "Q",
+          10,
+          290,
+          10,
+          {
+            "input": "radius",
+            "scale": -0.23,
+            "offset": 289
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "bracketLength",
+            "scale": -0.875,
+            "offset": 274
+          }
+        ]
+      ],
+      "opacity": 1,
+      "linecap": "butt",
+      "stroke": "color",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "bracketLength",
+            "scale": -0.875,
+            "offset": 374
+          },
+          10
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -0.23,
+            "offset": 389
+          }
+        ],
+        [
+          "Q",
+          390,
+          10,
+          390,
+          {
+            "input": "radius",
+            "scale": 0.23,
+            "offset": 11
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "bracketLength",
+            "scale": 0.875,
+            "offset": 26
+          }
+        ]
+      ],
+      "opacity": 1,
+      "linecap": "butt",
+      "stroke": "color",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "bracketLength",
+            "scale": -0.875,
+            "offset": 374
+          },
+          290
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -0.23,
+            "offset": 389
+          }
+        ],
+        [
+          "Q",
+          390,
+          290,
+          390,
+          {
+            "input": "radius",
+            "scale": -0.23,
+            "offset": 289
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "bracketLength",
+            "scale": -0.875,
+            "offset": 274
+          }
+        ]
+      ],
+      "opacity": 1,
+      "linecap": "butt",
+      "stroke": "color",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "linejoin": "bevel"
+    }
+  ]
+}

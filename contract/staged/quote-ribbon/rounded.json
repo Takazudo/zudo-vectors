@@ -1,0 +1,84 @@
+{
+  "id": "quote-ribbon",
+  "family": "rounded",
+  "author": "Zudo Vectors contributors (Codex)",
+  "origin": "Original rounded drawing of Quotation band for #11, V007. Constructed from the composition brief.",
+  "license": "MIT",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "borderColor": {
+      "input": "borderColor"
+    },
+    "textColor": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      250.0,
+      70.0
+    ]
+  },
+  "regions": {
+    "quote": {
+      "kind": "text",
+      "box": [
+        57,
+        36,
+        386,
+        70
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "x": 6,
+      "y": 6,
+      "width": 488,
+      "height": 128,
+      "rx": 57,
+      "fill": "bg",
+      "opacity": 0.3
+    },
+    {
+      "kind": "rect",
+      "x": 6,
+      "y": 6,
+      "width": 488,
+      "height": 128,
+      "rx": 57,
+      "stroke": "borderColor",
+      "strokeWidth": 4
+    },
+    {
+      "kind": "circle",
+      "cx": 33,
+      "cy": 70,
+      "r": 8,
+      "stroke": "borderColor",
+      "strokeWidth": 4
+    },
+    {
+      "kind": "circle",
+      "cx": 467,
+      "cy": 70,
+      "r": 8,
+      "stroke": "borderColor",
+      "strokeWidth": 4
+    },
+    {
+      "kind": "text",
+      "region": "quote",
+      "fontSize": 31,
+      "content": [
+        "quote"
+      ],
+      "fill": "textColor",
+      "stroke": "textColor",
+      "strokeWidth": 1.5
+    }
+  ]
+}

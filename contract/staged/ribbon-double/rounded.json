@@ -1,0 +1,324 @@
+{
+  "id": "ribbon-double",
+  "family": "rounded",
+  "author": "Moya V011 (OpenAI Codex)",
+  "origin": "Original rounded drawing of Two-tier ribbon constructed from the batch 06 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "top": {
+      "input": "primaryBg"
+    },
+    "base": {
+      "input": "secondaryBg"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "regions": {
+    "primary": {
+      "kind": "text",
+      "box": [
+        39,
+        16,
+        322,
+        40
+      ]
+    },
+    "secondary": {
+      "kind": "text",
+      "box": [
+        87,
+        73,
+        226,
+        32
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          32,
+          4
+        ],
+        [
+          "L",
+          368,
+          4
+        ],
+        [
+          "Q",
+          391,
+          4,
+          391,
+          27
+        ],
+        [
+          "L",
+          391,
+          44
+        ],
+        [
+          "Q",
+          391,
+          67,
+          368,
+          67
+        ],
+        [
+          "L",
+          32,
+          67
+        ],
+        [
+          "Q",
+          9,
+          67,
+          9,
+          44
+        ],
+        [
+          "L",
+          9,
+          27
+        ],
+        [
+          "Q",
+          9,
+          4,
+          32,
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "top",
+      "opacity": 0.5,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          32,
+          4
+        ],
+        [
+          "L",
+          368,
+          4
+        ],
+        [
+          "Q",
+          391,
+          4,
+          391,
+          27
+        ],
+        [
+          "L",
+          391,
+          44
+        ],
+        [
+          "Q",
+          391,
+          67,
+          368,
+          67
+        ],
+        [
+          "L",
+          32,
+          67
+        ],
+        [
+          "Q",
+          9,
+          67,
+          9,
+          44
+        ],
+        [
+          "L",
+          9,
+          27
+        ],
+        [
+          "Q",
+          9,
+          4,
+          32,
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round"
+    },
+    {
+      "kind": "text",
+      "region": "primary",
+      "fontSize": 26,
+      "content": [
+        "primary"
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          80,
+          61
+        ],
+        [
+          "L",
+          320,
+          61
+        ],
+        [
+          "Q",
+          343,
+          61,
+          343,
+          84
+        ],
+        [
+          "L",
+          343,
+          93
+        ],
+        [
+          "Q",
+          343,
+          116,
+          320,
+          116
+        ],
+        [
+          "L",
+          80,
+          116
+        ],
+        [
+          "Q",
+          57,
+          116,
+          57,
+          93
+        ],
+        [
+          "L",
+          57,
+          84
+        ],
+        [
+          "Q",
+          57,
+          61,
+          80,
+          61
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "base",
+      "opacity": 0.5,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          80,
+          61
+        ],
+        [
+          "L",
+          320,
+          61
+        ],
+        [
+          "Q",
+          343,
+          61,
+          343,
+          84
+        ],
+        [
+          "L",
+          343,
+          93
+        ],
+        [
+          "Q",
+          343,
+          116,
+          320,
+          116
+        ],
+        [
+          "L",
+          80,
+          116
+        ],
+        [
+          "Q",
+          57,
+          116,
+          57,
+          93
+        ],
+        [
+          "L",
+          57,
+          84
+        ],
+        [
+          "Q",
+          57,
+          61,
+          80,
+          61
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round"
+    },
+    {
+      "kind": "text",
+      "region": "secondary",
+      "fontSize": 19,
+      "content": [
+        "secondary"
+      ],
+      "fill": "ink"
+    }
+  ],
+  "anchors": {
+    "left": [
+      9,
+      35
+    ],
+    "right": [
+      391,
+      35
+    ]
+  }
+}

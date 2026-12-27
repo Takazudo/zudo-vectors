@@ -1,0 +1,145 @@
+{
+  "id": "highlight-bar",
+  "family": "rounded",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V009 construction for Highlight strip with radiused transitions.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "fg"
+    },
+    "paper": {
+      "input": "bg"
+    }
+  },
+  "regions": {
+    "label": {
+      "kind": "text",
+      "box": [
+        21,
+        {
+          "input": "height",
+          "scale": 0.21875,
+          "offset": -3
+        },
+        258,
+        {
+          "input": "height",
+          "scale": 0.5625,
+          "offset": 6
+        }
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 1,
+      "width": 300,
+      "height": {
+        "input": "height",
+        "scale": 1,
+        "offset": -2
+      },
+      "rx": {
+        "input": "borderRadius",
+        "scale": 0.875,
+        "offset": 0
+      },
+      "fill": "paper",
+      "opacity": 0.38
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 1,
+      "width": 300,
+      "height": {
+        "input": "height",
+        "scale": 1,
+        "offset": -2
+      },
+      "rx": {
+        "input": "borderRadius",
+        "scale": 0.875,
+        "offset": 0
+      },
+      "fill": "ink",
+      "opacity": 0.12
+    },
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 1,
+      "width": 300,
+      "height": {
+        "input": "height",
+        "scale": 1,
+        "offset": -2
+      },
+      "rx": {
+        "input": "borderRadius",
+        "scale": 0.36,
+        "offset": 4
+      },
+      "fill": "ink",
+      "opacity": 0.12
+    },
+    {
+      "kind": "circle",
+      "cx": 7,
+      "cy": {
+        "input": "height",
+        "scale": 0.5,
+        "offset": 0
+      },
+      "r": 4,
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "circle",
+      "cx": 293,
+      "cy": {
+        "input": "height",
+        "scale": 0.5,
+        "offset": 0
+      },
+      "r": 4,
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "text",
+      "region": "label",
+      "fontSize": {
+        "input": "height",
+        "scale": 0.24,
+        "offset": 12.8
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "ink"
+    }
+  ],
+  "anchors": {
+    "start": [
+      2,
+      {
+        "input": "height",
+        "scale": 0.5,
+        "offset": 0
+      }
+    ],
+    "end": [
+      298,
+      {
+        "input": "height",
+        "scale": 0.5,
+        "offset": 0
+      }
+    ]
+  }
+}

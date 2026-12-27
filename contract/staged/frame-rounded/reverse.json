@@ -1,0 +1,258 @@
+{
+  "id": "frame-rounded",
+  "family": "reverse",
+  "author": "Moya (OpenAI Codex)",
+  "license": "MIT",
+  "origin": "Original V014 Rounded frame construction with punched negative space, drawn from the batch 07 brief.",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "anchors": {
+    "inner-corners": [
+      52,
+      52
+    ]
+  },
+  "regions": {
+    "window": {
+      "kind": "inner",
+      "box": [
+        52,
+        52,
+        296,
+        196
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 10
+          },
+          10
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 390
+          }
+        ],
+        [
+          "Q",
+          390,
+          10,
+          390,
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 10
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 290
+          }
+        ],
+        [
+          "Q",
+          390,
+          290,
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 390
+          },
+          290
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 10
+          }
+        ],
+        [
+          "Q",
+          10,
+          290,
+          10,
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 290
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 10
+          }
+        ],
+        [
+          "Q",
+          10,
+          10,
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 10
+          },
+          10
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.5,
+        "offset": 9
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 31
+          },
+          31
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 369
+          }
+        ],
+        [
+          "Q",
+          369,
+          31,
+          369,
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 31
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 269
+          }
+        ],
+        [
+          "Q",
+          369,
+          269,
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 369
+          },
+          269
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 31
+          }
+        ],
+        [
+          "Q",
+          31,
+          269,
+          31,
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 269
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 31
+          }
+        ],
+        [
+          "Q",
+          31,
+          31,
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 31
+          },
+          31
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          176,
+          21
+        ],
+        [
+          "H",
+          224
+        ],
+        [
+          "V",
+          26
+        ],
+        [
+          "H",
+          176
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "ink"
+    }
+  ]
+}

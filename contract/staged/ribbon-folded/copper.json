@@ -1,0 +1,208 @@
+{
+  "id": "ribbon-folded",
+  "family": "copper",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V012 copper geometry drawn from the bilingual composition brief for Turned ribbon.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28",
+    "type": {
+      "input": "textColor"
+    },
+    "bg": {
+      "input": "bg"
+    },
+    "shadowColor": {
+      "input": "shadowColor"
+    },
+    "spot": "#9a4919"
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        92,
+        10,
+        216,
+        44
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 0.62,
+      "d": [
+        [
+          "M",
+          2,
+          24
+        ],
+        [
+          "L",
+          86,
+          24
+        ],
+        [
+          "L",
+          86,
+          78
+        ],
+        [
+          "L",
+          2,
+          78
+        ],
+        [
+          "L",
+          32,
+          48
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "shadowColor"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          50,
+          60
+        ],
+        [
+          "L",
+          86,
+          78
+        ],
+        [
+          "L",
+          86,
+          60
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.62,
+      "d": [
+        [
+          "M",
+          398,
+          24
+        ],
+        [
+          "L",
+          314,
+          24
+        ],
+        [
+          "L",
+          314,
+          78
+        ],
+        [
+          "L",
+          398,
+          78
+        ],
+        [
+          "L",
+          368,
+          48
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "shadowColor"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          350,
+          60
+        ],
+        [
+          "L",
+          314,
+          78
+        ],
+        [
+          "L",
+          314,
+          60
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 0.52,
+      "x": 50,
+      "y": 4,
+      "width": 300,
+      "height": 56,
+      "rx": 0,
+      "fill": "bg"
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": 50,
+      "y": 4,
+      "width": 300,
+      "height": 56,
+      "rx": 9,
+      "stroke": "ink",
+      "strokeWidth": 3
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": 58,
+      "y": 14,
+      "width": 10,
+      "height": 34,
+      "rx": 5,
+      "fill": "spot"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "type"
+    }
+  ],
+  "anchors": {
+    "left": [
+      32,
+      48
+    ],
+    "right": [
+      368,
+      48
+    ]
+  }
+}

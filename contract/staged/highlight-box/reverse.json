@@ -1,0 +1,279 @@
+{
+  "id": "highlight-box",
+  "family": "reverse",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V012 reverse geometry drawn from the bilingual composition brief for Highlight rectangle.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "regions": {
+    "opening": {
+      "kind": "negative",
+      "box": [
+        34,
+        31,
+        92,
+        38
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          80,
+          12
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -0.9,
+            "offset": 148
+          }
+        ],
+        [
+          "Q",
+          148,
+          12,
+          148,
+          {
+            "input": "radius",
+            "scale": 0.9,
+            "offset": 12
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": -0.9,
+            "offset": 88
+          }
+        ],
+        [
+          "Q",
+          148,
+          88,
+          {
+            "input": "radius",
+            "scale": -0.9,
+            "offset": 148
+          },
+          88
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 0.9,
+            "offset": 12
+          }
+        ],
+        [
+          "Q",
+          12,
+          88,
+          12,
+          {
+            "input": "radius",
+            "scale": -0.9,
+            "offset": 88
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": 0.9,
+            "offset": 12
+          }
+        ],
+        [
+          "Q",
+          12,
+          12,
+          {
+            "input": "radius",
+            "scale": 0.9,
+            "offset": 12
+          },
+          12
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 5
+      },
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "dash": [
+        14,
+        3
+      ]
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          80,
+          12
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -0.9,
+            "offset": 148
+          }
+        ],
+        [
+          "Q",
+          148,
+          12,
+          148,
+          {
+            "input": "radius",
+            "scale": 0.9,
+            "offset": 12
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": -0.9,
+            "offset": 88
+          }
+        ],
+        [
+          "Q",
+          148,
+          88,
+          {
+            "input": "radius",
+            "scale": -0.9,
+            "offset": 148
+          },
+          88
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 0.9,
+            "offset": 12
+          }
+        ],
+        [
+          "Q",
+          12,
+          88,
+          12,
+          {
+            "input": "radius",
+            "scale": -0.9,
+            "offset": 88
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": 0.9,
+            "offset": 12
+          }
+        ],
+        [
+          "Q",
+          12,
+          12,
+          {
+            "input": "radius",
+            "scale": 0.9,
+            "offset": 12
+          },
+          12
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 5
+      },
+      "when": {
+        "input": "dashed",
+        "equals": false
+      }
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": 24,
+      "y": 24,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": 24,
+      "y": 71,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": 128,
+      "y": 24,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": 128,
+      "y": 71,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink"
+    }
+  ],
+  "anchors": {
+    "start": [
+      80,
+      12
+    ],
+    "end": [
+      80,
+      88
+    ]
+  }
+}

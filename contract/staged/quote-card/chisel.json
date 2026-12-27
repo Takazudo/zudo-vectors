@@ -1,0 +1,296 @@
+{
+  "id": "quote-card",
+  "family": "chisel",
+  "author": "Zudo Vectors contributors (Codex)",
+  "origin": "Original chisel drawing of Quotation card for #11, V007. Constructed from the composition brief.",
+  "license": "MIT",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "textColor": {
+      "input": "textColor"
+    },
+    "accentColor": {
+      "input": "accentColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      210.0,
+      110.0
+    ]
+  },
+  "regions": {
+    "quote": {
+      "kind": "text",
+      "box": [
+        39,
+        77,
+        342,
+        65
+      ]
+    },
+    "attribution": {
+      "kind": "text",
+      "box": [
+        196,
+        155,
+        177,
+        28
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          37,
+          6
+        ],
+        [
+          "L",
+          414,
+          6
+        ],
+        [
+          "L",
+          414,
+          183
+        ],
+        [
+          "L",
+          383,
+          214
+        ],
+        [
+          "L",
+          6,
+          214
+        ],
+        [
+          "L",
+          6,
+          37
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "bg",
+      "opacity": 0.3
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          37,
+          6
+        ],
+        [
+          "L",
+          414,
+          6
+        ],
+        [
+          "L",
+          414,
+          183
+        ],
+        [
+          "L",
+          383,
+          214
+        ],
+        [
+          "L",
+          6,
+          214
+        ],
+        [
+          "L",
+          6,
+          37
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          39,
+          11
+        ],
+        [
+          "L",
+          409,
+          11
+        ],
+        [
+          "L",
+          409,
+          181
+        ],
+        [
+          "L",
+          381,
+          209
+        ],
+        [
+          "L",
+          11,
+          209
+        ],
+        [
+          "L",
+          11,
+          39
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "accentColor"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          44,
+          66
+        ],
+        [
+          "L",
+          44,
+          45
+        ],
+        [
+          "L",
+          64,
+          25
+        ],
+        [
+          "L",
+          57,
+          45
+        ],
+        [
+          "L",
+          67,
+          45
+        ],
+        [
+          "L",
+          67,
+          57
+        ],
+        [
+          "L",
+          59,
+          66
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "accentColor"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          74,
+          66
+        ],
+        [
+          "L",
+          74,
+          45
+        ],
+        [
+          "L",
+          94,
+          25
+        ],
+        [
+          "L",
+          87,
+          45
+        ],
+        [
+          "L",
+          97,
+          45
+        ],
+        [
+          "L",
+          97,
+          57
+        ],
+        [
+          "L",
+          89,
+          66
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "accentColor"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          137,
+          169
+        ],
+        [
+          "L",
+          185,
+          169
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "stroke": "accentColor",
+      "strokeWidth": 3
+    },
+    {
+      "kind": "text",
+      "region": "quote",
+      "fontSize": 33,
+      "content": [
+        "quote"
+      ],
+      "fill": "textColor"
+    },
+    {
+      "kind": "text",
+      "region": "attribution",
+      "fontSize": 19,
+      "content": [
+        "attribution"
+      ],
+      "fill": "textColor"
+    }
+  ]
+}

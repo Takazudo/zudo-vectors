@@ -1,0 +1,519 @@
+{
+  "id": "frame-browser-window",
+  "family": "duotone",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V013 frame-browser-window drawing from the batch 07 brief, offset translucent planes.",
+  "license": "MIT",
+  "palette": {
+    "chromeColor": {
+      "input": "chromeColor"
+    },
+    "bg": {
+      "input": "bg"
+    },
+    "red": "#ad4924",
+    "gold": "#946207",
+    "green": "#167462"
+  },
+  "anchors": {
+    "inner-corners": [
+      48,
+      90
+    ]
+  },
+  "regions": {
+    "window": {
+      "kind": "inner",
+      "box": [
+        48,
+        90,
+        384,
+        182
+      ]
+    },
+    "url": {
+      "kind": "text",
+      "box": [
+        117,
+        37,
+        310,
+        24
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          34,
+          25
+        ],
+        [
+          "H",
+          467
+        ],
+        [
+          "Q",
+          477,
+          25,
+          477,
+          35
+        ],
+        [
+          "V",
+          307
+        ],
+        [
+          "Q",
+          477,
+          317,
+          467,
+          317
+        ],
+        [
+          "H",
+          34
+        ],
+        [
+          "Q",
+          24,
+          317,
+          24,
+          307
+        ],
+        [
+          "V",
+          35
+        ],
+        [
+          "Q",
+          24,
+          25,
+          34,
+          25
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          42,
+          78
+        ],
+        [
+          "H",
+          438
+        ],
+        [
+          "Q",
+          444,
+          78,
+          444,
+          84
+        ],
+        [
+          "V",
+          278
+        ],
+        [
+          "Q",
+          444,
+          284,
+          438,
+          284
+        ],
+        [
+          "H",
+          42
+        ],
+        [
+          "Q",
+          36,
+          284,
+          36,
+          278
+        ],
+        [
+          "V",
+          84
+        ],
+        [
+          "Q",
+          36,
+          78,
+          42,
+          78
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.33,
+      "fill": "chromeColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          29,
+          20
+        ],
+        [
+          "H",
+          451
+        ],
+        [
+          "Q",
+          460,
+          20,
+          460,
+          29
+        ],
+        [
+          "V",
+          291
+        ],
+        [
+          "Q",
+          460,
+          300,
+          451,
+          300
+        ],
+        [
+          "H",
+          29
+        ],
+        [
+          "Q",
+          20,
+          300,
+          20,
+          291
+        ],
+        [
+          "V",
+          29
+        ],
+        [
+          "Q",
+          20,
+          20,
+          29,
+          20
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          41,
+          78
+        ],
+        [
+          "H",
+          439
+        ],
+        [
+          "Q",
+          444,
+          78,
+          444,
+          83
+        ],
+        [
+          "V",
+          279
+        ],
+        [
+          "Q",
+          444,
+          284,
+          439,
+          284
+        ],
+        [
+          "H",
+          41
+        ],
+        [
+          "Q",
+          36,
+          284,
+          36,
+          279
+        ],
+        [
+          "V",
+          83
+        ],
+        [
+          "Q",
+          36,
+          78,
+          41,
+          78
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.24,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          29,
+          20
+        ],
+        [
+          "H",
+          451
+        ],
+        [
+          "Q",
+          460,
+          20,
+          460,
+          29
+        ],
+        [
+          "V",
+          291
+        ],
+        [
+          "Q",
+          460,
+          300,
+          451,
+          300
+        ],
+        [
+          "H",
+          29
+        ],
+        [
+          "Q",
+          20,
+          300,
+          20,
+          291
+        ],
+        [
+          "V",
+          29
+        ],
+        [
+          "Q",
+          20,
+          20,
+          29,
+          20
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          41,
+          78
+        ],
+        [
+          "H",
+          439
+        ],
+        [
+          "Q",
+          444,
+          78,
+          444,
+          83
+        ],
+        [
+          "V",
+          279
+        ],
+        [
+          "Q",
+          444,
+          284,
+          439,
+          284
+        ],
+        [
+          "H",
+          41
+        ],
+        [
+          "Q",
+          36,
+          284,
+          36,
+          279
+        ],
+        [
+          "V",
+          83
+        ],
+        [
+          "Q",
+          36,
+          78,
+          41,
+          78
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "chromeColor",
+      "strokeWidth": 5,
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          111,
+          34
+        ],
+        [
+          "H",
+          433
+        ],
+        [
+          "Q",
+          439,
+          34,
+          439,
+          40
+        ],
+        [
+          "V",
+          58
+        ],
+        [
+          "Q",
+          439,
+          64,
+          433,
+          64
+        ],
+        [
+          "H",
+          111
+        ],
+        [
+          "Q",
+          105,
+          64,
+          105,
+          58
+        ],
+        [
+          "V",
+          40
+        ],
+        [
+          "Q",
+          105,
+          34,
+          111,
+          34
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "chromeColor",
+      "strokeWidth": 3,
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "text",
+      "region": "url",
+      "content": [
+        "url"
+      ],
+      "fill": "chromeColor",
+      "fontSize": 17
+    },
+    {
+      "kind": "circle",
+      "cx": 43,
+      "cy": 49,
+      "r": 7,
+      "fill": "chromeColor",
+      "when": {
+        "input": "dotsStyle",
+        "equals": "mono"
+      }
+    },
+    {
+      "kind": "circle",
+      "cx": 43,
+      "cy": 49,
+      "r": 7,
+      "fill": "red",
+      "when": {
+        "input": "dotsStyle",
+        "equals": "color"
+      }
+    },
+    {
+      "kind": "circle",
+      "cx": 64,
+      "cy": 49,
+      "r": 7,
+      "fill": "chromeColor",
+      "when": {
+        "input": "dotsStyle",
+        "equals": "mono"
+      }
+    },
+    {
+      "kind": "circle",
+      "cx": 64,
+      "cy": 49,
+      "r": 7,
+      "fill": "gold",
+      "when": {
+        "input": "dotsStyle",
+        "equals": "color"
+      }
+    },
+    {
+      "kind": "circle",
+      "cx": 85,
+      "cy": 49,
+      "r": 7,
+      "fill": "chromeColor",
+      "when": {
+        "input": "dotsStyle",
+        "equals": "mono"
+      }
+    },
+    {
+      "kind": "circle",
+      "cx": 85,
+      "cy": 49,
+      "r": 7,
+      "fill": "green",
+      "when": {
+        "input": "dotsStyle",
+        "equals": "color"
+      }
+    }
+  ]
+}

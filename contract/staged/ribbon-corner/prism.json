@@ -1,0 +1,209 @@
+{
+  "id": "ribbon-corner",
+  "family": "prism",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V012 prism geometry drawn from the bilingual composition brief for Diagonal corner ribbon.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28",
+    "type": {
+      "input": "textColor"
+    },
+    "bg": {
+      "input": "bg"
+    },
+    "sea": "#196fa1",
+    "iris": "#6649ac",
+    "mint": "#167462"
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        -56,
+        -15,
+        112,
+        30
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 0.48,
+      "d": [
+        [
+          "M",
+          -96,
+          0
+        ],
+        [
+          "L",
+          -64,
+          -33
+        ],
+        [
+          "L",
+          58,
+          -26
+        ],
+        [
+          "L",
+          96,
+          0
+        ],
+        [
+          "L",
+          64,
+          33
+        ],
+        [
+          "L",
+          -58,
+          26
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 2,
+      "fill": "bg"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.73,
+      "d": [
+        [
+          "M",
+          -96,
+          0
+        ],
+        [
+          "L",
+          -66,
+          -30
+        ],
+        [
+          "L",
+          -56,
+          24
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "sea"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.64,
+      "d": [
+        [
+          "M",
+          -92,
+          0
+        ],
+        [
+          "L",
+          -58,
+          -10
+        ],
+        [
+          "L",
+          -66,
+          30
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "iris"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.65,
+      "d": [
+        [
+          "M",
+          96,
+          0
+        ],
+        [
+          "L",
+          66,
+          -30
+        ],
+        [
+          "L",
+          58,
+          26
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "mint"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "text",
+      "fontSize": 20,
+      "content": [
+        "text"
+      ],
+      "fill": "type"
+    }
+  ],
+  "transform": [
+    0.70710678,
+    {
+      "input": "position",
+      "cases": [
+        0.70710678,
+        -0.70710678,
+        -0.70710678,
+        0.70710678
+      ]
+    },
+    {
+      "input": "position",
+      "cases": [
+        -0.70710678,
+        0.70710678,
+        0.70710678,
+        -0.70710678
+      ]
+    },
+    0.70710678,
+    {
+      "input": "position",
+      "cases": [
+        70,
+        130,
+        70,
+        130
+      ]
+    },
+    {
+      "input": "position",
+      "cases": [
+        130,
+        130,
+        70,
+        70
+      ]
+    }
+  ],
+  "anchors": {
+    "left": [
+      -96,
+      0
+    ],
+    "right": [
+      96,
+      0
+    ]
+  }
+}

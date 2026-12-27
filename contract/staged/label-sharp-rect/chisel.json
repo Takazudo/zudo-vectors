@@ -1,0 +1,191 @@
+{
+  "id": "label-sharp-rect",
+  "family": "chisel",
+  "author": "OpenAI Codex",
+  "origin": "Original vector drawing for zudo-vectors V001, Square label — faceted aperture. Drawn from the assigned composition without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "stock": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      65.0,
+      18.0
+    ]
+  },
+  "regions": {
+    "type": {
+      "kind": "text",
+      "box": [
+        12,
+        6,
+        106,
+        24
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          10,
+          1
+        ],
+        [
+          "L",
+          120,
+          1
+        ],
+        [
+          "L",
+          129,
+          10
+        ],
+        [
+          "L",
+          129,
+          26
+        ],
+        [
+          "L",
+          120,
+          35
+        ],
+        [
+          "L",
+          10,
+          35
+        ],
+        [
+          "L",
+          1,
+          26
+        ],
+        [
+          "L",
+          1,
+          10
+        ],
+        [
+          "L",
+          10,
+          1
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "stock",
+      "opacity": 0.26,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          10,
+          1
+        ],
+        [
+          "L",
+          120,
+          1
+        ],
+        [
+          "L",
+          129,
+          10
+        ],
+        [
+          "L",
+          129,
+          26
+        ],
+        [
+          "L",
+          120,
+          35
+        ],
+        [
+          "L",
+          10,
+          35
+        ],
+        [
+          "L",
+          1,
+          26
+        ],
+        [
+          "L",
+          1,
+          10
+        ],
+        [
+          "L",
+          10,
+          1
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          11,
+          5
+        ],
+        [
+          "L",
+          119,
+          5
+        ],
+        [
+          "L",
+          124.0,
+          18.0
+        ],
+        [
+          "L",
+          119,
+          31
+        ],
+        [
+          "L",
+          11,
+          31
+        ],
+        [
+          "L",
+          6.0,
+          18.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "fill": "ink",
+      "region": "type",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      },
+      "uppercase": "uppercase"
+    }
+  ]
+}

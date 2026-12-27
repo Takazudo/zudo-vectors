@@ -1,0 +1,595 @@
+{
+  "id": "dry-brush-bank",
+  "family": "fine-line",
+  "author": "OpenAI Codex (V037)",
+  "origin": "Original fine-line geometry for Dry brush bristles from the batch 19 composition brief, drawn with custom coordinates and procedural constructions.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "heel": [
+      16.2,
+      91.0
+    ],
+    "tip": [
+      523.8,
+      73.5
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          27.021,
+          22.0
+        ],
+        [
+          "Q",
+          175,
+          27.577,
+          279.415,
+          20.185
+        ],
+        [
+          "L",
+          324.415,
+          20.185
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3.875251242028294,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          25.387,
+          28.0
+        ],
+        [
+          "Q",
+          175,
+          25.208,
+          262.978,
+          31.169
+        ],
+        [
+          "L",
+          307.978,
+          31.169
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3.1196433889187007,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          30.573,
+          34.0
+        ],
+        [
+          "Q",
+          175,
+          18.107,
+          307.23,
+          22.975
+        ],
+        [
+          "L",
+          352.23,
+          22.975
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 2.397406267043431,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          30.604,
+          40.0
+        ],
+        [
+          "Q",
+          175,
+          26.106,
+          365.184,
+          34.221
+        ],
+        [
+          "L",
+          410.184,
+          34.221
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 1.8642430011478213,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          29.549,
+          46.0
+        ],
+        [
+          "Q",
+          175,
+          50.943,
+          356.021,
+          37.975
+        ],
+        [
+          "L",
+          401.021,
+          37.975
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3.6225464051319487,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          29.497,
+          52.0
+        ],
+        [
+          "Q",
+          175,
+          39.35,
+          403.594,
+          47.561
+        ],
+        [
+          "L",
+          448.594,
+          47.561
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3.1073199608753503,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          36.614,
+          58.0
+        ],
+        [
+          "Q",
+          175,
+          55.025,
+          435.823,
+          64.217
+        ],
+        [
+          "L",
+          480.823,
+          64.217
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 1.796792493106049,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          36.49,
+          64.0
+        ],
+        [
+          "Q",
+          175,
+          55.942,
+          431.493,
+          56.854
+        ],
+        [
+          "L",
+          476.493,
+          56.854
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 2.9150193687755337,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          29.967,
+          70.0
+        ],
+        [
+          "Q",
+          175,
+          59.159,
+          275.515,
+          61.645
+        ],
+        [
+          "L",
+          320.515,
+          61.645
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3.657376392015597,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          38.166,
+          76.0
+        ],
+        [
+          "Q",
+          175,
+          67.295,
+          483,
+          73.5
+        ],
+        [
+          "L",
+          528,
+          73.5
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 2.6271947684393226,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          26.5,
+          82.0
+        ],
+        [
+          "Q",
+          175,
+          67.904,
+          341.097,
+          77.745
+        ],
+        [
+          "L",
+          386.097,
+          77.745
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3.5239873291496213,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          10,
+          88.0
+        ],
+        [
+          "Q",
+          175,
+          80.554,
+          468.016,
+          91
+        ],
+        [
+          "L",
+          513.016,
+          91
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 2.1125529708094843,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          33.065,
+          94.0
+        ],
+        [
+          "Q",
+          175,
+          80.524,
+          342.707,
+          96.376
+        ],
+        [
+          "L",
+          387.707,
+          96.376
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3.5387319625869607,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          29.31,
+          100.0
+        ],
+        [
+          "Q",
+          175,
+          101.681,
+          348.793,
+          96.88
+        ],
+        [
+          "L",
+          393.793,
+          96.88
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3.724847821858611,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          26.997,
+          106.0
+        ],
+        [
+          "Q",
+          175,
+          108.957,
+          326.498,
+          106.032
+        ],
+        [
+          "L",
+          371.498,
+          106.032
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3.764969869152771,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          30.903,
+          112.0
+        ],
+        [
+          "Q",
+          175,
+          99.74,
+          458.256,
+          106.697
+        ],
+        [
+          "L",
+          503.256,
+          106.697
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 1.8667615273604599,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          26.19,
+          118.0
+        ],
+        [
+          "Q",
+          175,
+          111.623,
+          322.193,
+          113.485
+        ],
+        [
+          "L",
+          367.193,
+          113.485
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 2.6476165549579,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          13.61,
+          124.0
+        ],
+        [
+          "Q",
+          175,
+          110.465,
+          360.573,
+          112.237
+        ],
+        [
+          "L",
+          405.573,
+          112.237
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 1.9142605949621654,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          12.509,
+          130.0
+        ],
+        [
+          "Q",
+          175,
+          120.349,
+          293.131,
+          122.042
+        ],
+        [
+          "L",
+          338.131,
+          122.042
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 1.8171628124462922,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          19.121,
+          136.0
+        ],
+        [
+          "Q",
+          175,
+          134.489,
+          343.371,
+          132.863
+        ],
+        [
+          "L",
+          388.371,
+          132.863
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 2.5526708680592827,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          12.14,
+          142.0
+        ],
+        [
+          "Q",
+          175,
+          127.673,
+          273.789,
+          148.012
+        ],
+        [
+          "L",
+          318.789,
+          148.012
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 2.360906425388232,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          34.276,
+          148.0
+        ],
+        [
+          "Q",
+          175,
+          141.0,
+          371.094,
+          155.316
+        ],
+        [
+          "L",
+          416.094,
+          155.316
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3.283348723949391,
+      "linejoin": "round",
+      "linecap": "round"
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "id": "ribbon-double",
+  "family": "solid",
+  "author": "Moya V011 (OpenAI Codex)",
+  "origin": "Original solid drawing of Two-tier ribbon constructed from the batch 06 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "top": {
+      "input": "primaryBg"
+    },
+    "base": {
+      "input": "secondaryBg"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "regions": {
+    "primary": {
+      "kind": "text",
+      "box": [
+        30,
+        16,
+        340,
+        40
+      ]
+    },
+    "secondary": {
+      "kind": "text",
+      "box": [
+        82,
+        73,
+        236,
+        32
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          0,
+          4
+        ],
+        [
+          "L",
+          400,
+          4
+        ],
+        [
+          "L",
+          400,
+          67
+        ],
+        [
+          "L",
+          0,
+          67
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          26,
+          14
+        ],
+        [
+          "L",
+          374,
+          14
+        ],
+        [
+          "L",
+          374,
+          58
+        ],
+        [
+          "L",
+          26,
+          58
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          0,
+          4
+        ],
+        [
+          "L",
+          400,
+          4
+        ],
+        [
+          "L",
+          400,
+          67
+        ],
+        [
+          "L",
+          0,
+          67
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          26,
+          14
+        ],
+        [
+          "L",
+          374,
+          14
+        ],
+        [
+          "L",
+          374,
+          58
+        ],
+        [
+          "L",
+          26,
+          58
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "top",
+      "opacity": 0.27,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "region": "primary",
+      "fontSize": 26,
+      "content": [
+        "primary"
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          52,
+          61
+        ],
+        [
+          "L",
+          348,
+          61
+        ],
+        [
+          "L",
+          348,
+          116
+        ],
+        [
+          "L",
+          52,
+          116
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          78,
+          71
+        ],
+        [
+          "L",
+          322,
+          71
+        ],
+        [
+          "L",
+          322,
+          107
+        ],
+        [
+          "L",
+          78,
+          107
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          52,
+          61
+        ],
+        [
+          "L",
+          348,
+          61
+        ],
+        [
+          "L",
+          348,
+          116
+        ],
+        [
+          "L",
+          52,
+          116
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          78,
+          71
+        ],
+        [
+          "L",
+          322,
+          71
+        ],
+        [
+          "L",
+          322,
+          107
+        ],
+        [
+          "L",
+          78,
+          107
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "base",
+      "opacity": 0.27,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "region": "secondary",
+      "fontSize": 19,
+      "content": [
+        "secondary"
+      ],
+      "fill": "ink"
+    }
+  ],
+  "anchors": {
+    "left": [
+      0,
+      35
+    ],
+    "right": [
+      400,
+      35
+    ]
+  }
+}

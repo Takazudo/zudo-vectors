@@ -1,0 +1,235 @@
+{
+  "id": "quote-side-bar",
+  "family": "copper",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original MIT drawing for zudo-vectors V008, quote-side-bar — metal inlay. Constructed from the batch 04 brief without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "spot": "#9a4919",
+    "accent": {
+      "input": "accentColor"
+    },
+    "type": {
+      "input": "textColor"
+    },
+    "bg": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      200,
+      80
+    ]
+  },
+  "regions": {
+    "quote": {
+      "kind": "text",
+      "box": [
+        55,
+        31,
+        303,
+        53
+      ]
+    },
+    "attribution": {
+      "kind": "text",
+      "box": [
+        57,
+        98,
+        245,
+        32
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 0.26,
+      "d": [
+        [
+          "M",
+          32,
+          12
+        ],
+        [
+          "L",
+          377,
+          12
+        ],
+        [
+          "Q",
+          387,
+          12,
+          387,
+          22
+        ],
+        [
+          "L",
+          387,
+          138
+        ],
+        [
+          "Q",
+          387,
+          148,
+          377,
+          148
+        ],
+        [
+          "L",
+          32,
+          148
+        ],
+        [
+          "Q",
+          22,
+          148,
+          22,
+          138
+        ],
+        [
+          "L",
+          22,
+          22
+        ],
+        [
+          "Q",
+          22,
+          12,
+          32,
+          12
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "bg"
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          32,
+          12
+        ],
+        [
+          "L",
+          377,
+          12
+        ],
+        [
+          "Q",
+          387,
+          12,
+          387,
+          22
+        ],
+        [
+          "L",
+          387,
+          138
+        ],
+        [
+          "Q",
+          387,
+          148,
+          377,
+          148
+        ],
+        [
+          "L",
+          32,
+          148
+        ],
+        [
+          "Q",
+          22,
+          148,
+          22,
+          138
+        ],
+        [
+          "L",
+          22,
+          22
+        ],
+        [
+          "Q",
+          22,
+          12,
+          32,
+          12
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "stroke": "accent",
+      "strokeWidth": 3
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          6,
+          15
+        ],
+        [
+          "L",
+          14,
+          15
+        ],
+        [
+          "L",
+          14,
+          126
+        ],
+        [
+          "L",
+          6,
+          126
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "accent"
+    },
+    {
+      "kind": "circle",
+      "opacity": 1,
+      "cx": 10,
+      "cy": 126,
+      "r": 7,
+      "fill": "spot"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "quote",
+      "fontSize": 28,
+      "content": [
+        "quote"
+      ],
+      "fill": "type"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "attribution",
+      "fontSize": 18,
+      "content": [
+        "attribution"
+      ],
+      "fill": "type"
+    }
+  ]
+}

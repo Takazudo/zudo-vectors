@@ -1,0 +1,230 @@
+{
+  "id": "quote-ribbon",
+  "family": "chisel",
+  "author": "Zudo Vectors contributors (Codex)",
+  "origin": "Original chisel drawing of Quotation band for #11, V007. Constructed from the composition brief.",
+  "license": "MIT",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "borderColor": {
+      "input": "borderColor"
+    },
+    "textColor": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      250.0,
+      70.0
+    ]
+  },
+  "regions": {
+    "quote": {
+      "kind": "text",
+      "box": [
+        57,
+        36,
+        386,
+        70
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          37,
+          6
+        ],
+        [
+          "L",
+          494,
+          6
+        ],
+        [
+          "L",
+          494,
+          103
+        ],
+        [
+          "L",
+          463,
+          134
+        ],
+        [
+          "L",
+          6,
+          134
+        ],
+        [
+          "L",
+          6,
+          37
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "bg",
+      "opacity": 0.3
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          37,
+          6
+        ],
+        [
+          "L",
+          494,
+          6
+        ],
+        [
+          "L",
+          494,
+          103
+        ],
+        [
+          "L",
+          463,
+          134
+        ],
+        [
+          "L",
+          6,
+          134
+        ],
+        [
+          "L",
+          6,
+          37
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          39,
+          11
+        ],
+        [
+          "L",
+          489,
+          11
+        ],
+        [
+          "L",
+          489,
+          101
+        ],
+        [
+          "L",
+          461,
+          129
+        ],
+        [
+          "L",
+          11,
+          129
+        ],
+        [
+          "L",
+          11,
+          39
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "borderColor"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          27,
+          92
+        ],
+        [
+          "L",
+          42,
+          48
+        ],
+        [
+          "L",
+          51,
+          48
+        ],
+        [
+          "L",
+          36,
+          92
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "borderColor"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          450,
+          92
+        ],
+        [
+          "L",
+          465,
+          48
+        ],
+        [
+          "L",
+          474,
+          48
+        ],
+        [
+          "L",
+          459,
+          92
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "borderColor"
+    },
+    {
+      "kind": "text",
+      "region": "quote",
+      "fontSize": 31,
+      "content": [
+        "quote"
+      ],
+      "fill": "textColor",
+      "stroke": "textColor",
+      "strokeWidth": 1.5
+    }
+  ]
+}

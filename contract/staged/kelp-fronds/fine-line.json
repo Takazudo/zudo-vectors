@@ -1,0 +1,330 @@
+{
+  "id": "kelp-fronds",
+  "family": "fine-line",
+  "author": "OpenAI Codex (V017)",
+  "origin": "Original fine-line vector drawing of kelp-fronds from the batch 09 composition brief, constructed with custom geometry for zudo-vectors.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "rock": [
+      157.5,
+      288.0
+    ],
+    "tip": [
+      276.5,
+      18.0
+    ],
+    "frond": [
+      105.0,
+      132.0
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          57,
+          249
+        ],
+        [
+          "C",
+          122,
+          183,
+          -32,
+          155,
+          74,
+          89
+        ],
+        [
+          "C",
+          11,
+          164,
+          151,
+          171,
+          81,
+          238
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          103,
+          249
+        ],
+        [
+          "C",
+          182,
+          165,
+          35,
+          128,
+          155,
+          44
+        ],
+        [
+          "C",
+          75,
+          140,
+          215,
+          149,
+          130,
+          235
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          147,
+          249
+        ],
+        [
+          "C",
+          225,
+          178,
+          77,
+          148,
+          196,
+          77
+        ],
+        [
+          "C",
+          118,
+          158,
+          257,
+          165,
+          174,
+          237
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          187,
+          249
+        ],
+        [
+          "C",
+          282,
+          154,
+          141,
+          113,
+          277,
+          18
+        ],
+        [
+          "C",
+          179,
+          127,
+          317,
+          136,
+          216,
+          233
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          226,
+          249
+        ],
+        [
+          "C",
+          325,
+          181,
+          187,
+          150,
+          327,
+          82
+        ],
+        [
+          "C",
+          224,
+          160,
+          362,
+          167,
+          256,
+          237
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          266,
+          249
+        ],
+        [
+          "C",
+          351,
+          211,
+          205,
+          195,
+          331,
+          157
+        ],
+        [
+          "C",
+          245,
+          200,
+          384,
+          204,
+          294,
+          243
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          30,
+          267
+        ],
+        [
+          "A",
+          42,
+          18,
+          0,
+          1,
+          1,
+          114,
+          267
+        ],
+        [
+          "A",
+          42,
+          18,
+          0,
+          1,
+          1,
+          30,
+          267
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          104,
+          264
+        ],
+        [
+          "A",
+          53,
+          24,
+          0,
+          1,
+          1,
+          210,
+          264
+        ],
+        [
+          "A",
+          53,
+          24,
+          0,
+          1,
+          1,
+          104,
+          264
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          218,
+          268
+        ],
+        [
+          "A",
+          42,
+          18,
+          0,
+          1,
+          1,
+          302,
+          268
+        ],
+        [
+          "A",
+          42,
+          18,
+          0,
+          1,
+          1,
+          218,
+          268
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    }
+  ]
+}

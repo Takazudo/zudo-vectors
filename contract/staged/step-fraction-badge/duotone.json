@@ -1,0 +1,141 @@
+{
+  "id": "step-fraction-badge",
+  "family": "duotone",
+  "author": "Moya · Codex V005",
+  "origin": "Original duotone geometry drawn from the Fraction counter composition brief for zudo-vectors #10.",
+  "license": "MIT",
+  "palette": {
+    "paper": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      48.0,
+      20.0
+    ]
+  },
+  "regions": {
+    "current": {
+      "kind": "text",
+      "box": [
+        12,
+        8,
+        27,
+        23
+      ]
+    },
+    "total": {
+      "kind": "text",
+      "box": [
+        56,
+        9,
+        27,
+        21
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "x": 8,
+      "y": 7,
+      "width": 87,
+      "height": 32,
+      "rx": 7,
+      "fill": "ink",
+      "opacity": 0.32
+    },
+    {
+      "kind": "rect",
+      "x": 2,
+      "y": 2,
+      "width": 87,
+      "height": 31,
+      "rx": 6,
+      "fill": "paper",
+      "opacity": 0.32
+    },
+    {
+      "kind": "rect",
+      "x": 2,
+      "y": 2,
+      "width": 87,
+      "height": 31,
+      "rx": 6,
+      "stroke": "ink",
+      "strokeWidth": 2
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          3,
+          3
+        ],
+        [
+          "L",
+          52,
+          3
+        ],
+        [
+          "L",
+          40,
+          32
+        ],
+        [
+          "L",
+          3,
+          32
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.17,
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          53,
+          7
+        ],
+        [
+          "L",
+          41,
+          32
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "current"
+      ],
+      "region": "current",
+      "fontSize": 22,
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "total"
+      ],
+      "region": "total",
+      "fontSize": 18,
+      "fill": "ink"
+    }
+  ]
+}

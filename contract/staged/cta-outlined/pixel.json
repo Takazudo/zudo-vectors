@@ -1,0 +1,653 @@
+{
+  "id": "cta-outlined",
+  "family": "pixel",
+  "author": "Moya (Codex)",
+  "origin": "Original V002 drawing for Outlined action button with stepped grid edges. Drawn from the catalog brief without source artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "edge": {
+      "input": "borderColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      110,
+      28
+    ]
+  },
+  "regions": {
+    "copy": {
+      "kind": "text",
+      "box": [
+        26,
+        12,
+        168,
+        32
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "fill": "edge",
+      "d": [
+        [
+          "M",
+          14,
+          2
+        ],
+        [
+          "L",
+          206,
+          2
+        ],
+        [
+          "L",
+          206,
+          2
+        ],
+        [
+          "L",
+          206,
+          5
+        ],
+        [
+          "L",
+          212,
+          5
+        ],
+        [
+          "L",
+          212,
+          8
+        ],
+        [
+          "L",
+          215,
+          8
+        ],
+        [
+          "L",
+          215,
+          14
+        ],
+        [
+          "L",
+          218,
+          14
+        ],
+        [
+          "L",
+          218,
+          42
+        ],
+        [
+          "L",
+          215,
+          42
+        ],
+        [
+          "L",
+          215,
+          48
+        ],
+        [
+          "L",
+          212,
+          48
+        ],
+        [
+          "L",
+          212,
+          51
+        ],
+        [
+          "L",
+          206,
+          51
+        ],
+        [
+          "L",
+          206,
+          54
+        ],
+        [
+          "L",
+          14,
+          54
+        ],
+        [
+          "L",
+          14,
+          51
+        ],
+        [
+          "L",
+          8,
+          51
+        ],
+        [
+          "L",
+          8,
+          48
+        ],
+        [
+          "L",
+          5,
+          48
+        ],
+        [
+          "L",
+          5,
+          42
+        ],
+        [
+          "L",
+          2,
+          42
+        ],
+        [
+          "L",
+          2,
+          14
+        ],
+        [
+          "L",
+          5,
+          14
+        ],
+        [
+          "L",
+          5,
+          8
+        ],
+        [
+          "L",
+          8,
+          8
+        ],
+        [
+          "L",
+          8,
+          5
+        ],
+        [
+          "L",
+          14,
+          5
+        ],
+        [
+          "L",
+          14,
+          2
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          {
+            "input": "borderWidth",
+            "offset": 14,
+            "scale": 1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 2,
+            "scale": 1
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "offset": 206,
+            "scale": -1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 2,
+            "scale": 1
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "offset": 206,
+            "scale": -1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 2,
+            "scale": 1
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "offset": 206,
+            "scale": -1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 5,
+            "scale": 1
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "offset": 212,
+            "scale": -1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 5,
+            "scale": 1
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "offset": 212,
+            "scale": -1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 8,
+            "scale": 1
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "offset": 215,
+            "scale": -1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 8,
+            "scale": 1
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "offset": 215,
+            "scale": -1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 14,
+            "scale": 1
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "offset": 218,
+            "scale": -1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 14,
+            "scale": 1
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "offset": 218,
+            "scale": -1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 42,
+            "scale": -1
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "offset": 215,
+            "scale": -1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 42,
+            "scale": -1
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "offset": 215,
+            "scale": -1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 48,
+            "scale": -1
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "offset": 212,
+            "scale": -1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 48,
+            "scale": -1
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "offset": 212,
+            "scale": -1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 51,
+            "scale": -1
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "offset": 206,
+            "scale": -1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 51,
+            "scale": -1
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "offset": 206,
+            "scale": -1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 54,
+            "scale": -1
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "offset": 14,
+            "scale": 1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 54,
+            "scale": -1
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "offset": 14,
+            "scale": 1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 51,
+            "scale": -1
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "offset": 8,
+            "scale": 1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 51,
+            "scale": -1
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "offset": 8,
+            "scale": 1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 48,
+            "scale": -1
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "offset": 5,
+            "scale": 1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 48,
+            "scale": -1
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "offset": 5,
+            "scale": 1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 42,
+            "scale": -1
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "offset": 2,
+            "scale": 1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 42,
+            "scale": -1
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "offset": 2,
+            "scale": 1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 14,
+            "scale": 1
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "offset": 5,
+            "scale": 1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 14,
+            "scale": 1
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "offset": 5,
+            "scale": 1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 8,
+            "scale": 1
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "offset": 8,
+            "scale": 1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 8,
+            "scale": 1
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "offset": 8,
+            "scale": 1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 5,
+            "scale": 1
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "offset": 14,
+            "scale": 1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 5,
+            "scale": 1
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "borderWidth",
+            "offset": 14,
+            "scale": 1
+          },
+          {
+            "input": "borderWidth",
+            "offset": 2,
+            "scale": 1
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "fill": "edge",
+      "d": [
+        [
+          "M",
+          1,
+          21
+        ],
+        [
+          "L",
+          5,
+          21
+        ],
+        [
+          "L",
+          5,
+          35
+        ],
+        [
+          "L",
+          1,
+          35
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          215,
+          21
+        ],
+        [
+          "L",
+          219,
+          21
+        ],
+        [
+          "L",
+          219,
+          35
+        ],
+        [
+          "L",
+          215,
+          35
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 1
+    },
+    {
+      "kind": "text",
+      "region": "copy",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      },
+      "fill": "ink"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "id": "cta-outlined",
+  "family": "copper",
+  "author": "Moya (Codex)",
+  "origin": "Original V002 drawing for Outlined action button with a burnished fitting. Drawn from the catalog brief without source artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "edge": {
+      "input": "borderColor"
+    },
+    "spot": "#9a4919"
+  },
+  "anchors": {
+    "center": [
+      110,
+      28
+    ]
+  },
+  "regions": {
+    "copy": {
+      "kind": "text",
+      "box": [
+        26,
+        12,
+        168,
+        32
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "x": 5,
+      "y": 5,
+      "width": 210,
+      "height": 46,
+      "rx": 13,
+      "stroke": "edge",
+      "strokeWidth": {
+        "input": "borderWidth"
+      }
+    },
+    {
+      "kind": "path",
+      "fill": "spot",
+      "d": [
+        [
+          "M",
+          98,
+          1
+        ],
+        [
+          "H",
+          122
+        ],
+        [
+          "A",
+          4,
+          4,
+          0,
+          0,
+          1,
+          126,
+          5
+        ],
+        [
+          "V",
+          5
+        ],
+        [
+          "A",
+          4,
+          4,
+          0,
+          0,
+          1,
+          122,
+          9
+        ],
+        [
+          "H",
+          98
+        ],
+        [
+          "A",
+          4,
+          4,
+          0,
+          0,
+          1,
+          94,
+          5
+        ],
+        [
+          "V",
+          5
+        ],
+        [
+          "A",
+          4,
+          4,
+          0,
+          0,
+          1,
+          98,
+          1
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 1
+    },
+    {
+      "kind": "text",
+      "region": "copy",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      },
+      "fill": "ink"
+    }
+  ]
+}

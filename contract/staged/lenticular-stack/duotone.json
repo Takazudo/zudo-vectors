@@ -1,0 +1,207 @@
+{
+  "id": "lenticular-stack",
+  "family": "duotone",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original duotone vector construction for Stacked lenticular clouds from the V023 composition brief, batch 12.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#6649ac",
+    "sky": "#196fa1"
+  },
+  "anchors": {
+    "base": [
+      211.6,
+      202.1
+    ],
+    "crown": [
+      285.2,
+      21.15
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          142,
+          46
+        ],
+        [
+          "C",
+          212.2,
+          4.399999999999999,
+          326.6,
+          5.68,
+          402,
+          46
+        ],
+        [
+          "Q",
+          290.2,
+          91.44,
+          142,
+          46
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "sky",
+      "fillRule": "evenodd",
+      "opacity": 0.62
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          142,
+          46
+        ],
+        [
+          "Q",
+          290.2,
+          91.44,
+          402,
+          46
+        ],
+        [
+          "Q",
+          272.0,
+          59.44,
+          142,
+          46
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          84,
+          111
+        ],
+        [
+          "C",
+          178.5,
+          64.19999999999999,
+          332.5,
+          65.64,
+          434,
+          111
+        ],
+        [
+          "Q",
+          283.5,
+          162.12,
+          84,
+          111
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "sky",
+      "fillRule": "evenodd",
+      "opacity": 0.62
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          84,
+          111
+        ],
+        [
+          "Q",
+          283.5,
+          162.12,
+          434,
+          111
+        ],
+        [
+          "Q",
+          259.0,
+          126.12,
+          84,
+          111
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          18,
+          177
+        ],
+        [
+          "C",
+          131.94,
+          122.4,
+          317.62,
+          124.08,
+          440,
+          177
+        ],
+        [
+          "Q",
+          258.53999999999996,
+          236.64,
+          18,
+          177
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "sky",
+      "fillRule": "evenodd",
+      "opacity": 0.62
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          18,
+          177
+        ],
+        [
+          "Q",
+          258.53999999999996,
+          236.64,
+          440,
+          177
+        ],
+        [
+          "Q",
+          229.0,
+          194.64,
+          18,
+          177
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "id": "highlight-swipe",
+  "family": "reverse",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V012 reverse geometry drawn from the bilingual composition brief for Marker swipe.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    },
+    "type": {
+      "input": "textColor"
+    }
+  },
+  "regions": {
+    "opening": {
+      "kind": "negative",
+      "box": [
+        44,
+        12,
+        134,
+        3
+      ]
+    },
+    "text": {
+      "kind": "text",
+      "box": [
+        36,
+        16,
+        164,
+        28
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          20,
+          3
+        ],
+        [
+          "L",
+          240,
+          3
+        ],
+        [
+          "L",
+          220,
+          57
+        ],
+        [
+          "L",
+          0,
+          57
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          32,
+          10
+        ],
+        [
+          "H",
+          210
+        ],
+        [
+          "L",
+          202,
+          50
+        ],
+        [
+          "H",
+          24
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "type"
+    }
+  ],
+  "anchors": {
+    "start": [
+      16,
+      30
+    ],
+    "end": [
+      224,
+      30
+    ]
+  }
+}

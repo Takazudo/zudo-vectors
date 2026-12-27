@@ -1,0 +1,162 @@
+{
+  "id": "note-tape",
+  "family": "solid",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V013 note-tape drawing from the batch 07 brief, weighted block construction.",
+  "license": "MIT",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "tapeColor": {
+      "input": "tapeColor"
+    },
+    "textColor": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "top-center": [
+      120.0,
+      32
+    ]
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        30,
+        67,
+        180,
+        89
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          8,
+          32
+        ],
+        [
+          "L",
+          232,
+          32
+        ],
+        [
+          "L",
+          232,
+          192
+        ],
+        [
+          "L",
+          8,
+          192
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.24,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          8,
+          32
+        ],
+        [
+          "L",
+          232,
+          32
+        ],
+        [
+          "L",
+          232,
+          192
+        ],
+        [
+          "L",
+          8,
+          192
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          23,
+          47
+        ],
+        [
+          "L",
+          217,
+          47
+        ],
+        [
+          "L",
+          217,
+          177
+        ],
+        [
+          "L",
+          23,
+          177
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "textColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          62,
+          21
+        ],
+        [
+          "L",
+          173,
+          5
+        ],
+        [
+          "L",
+          178,
+          44
+        ],
+        [
+          "L",
+          67,
+          60
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.62,
+      "fill": "tapeColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "content": [
+        "text"
+      ],
+      "fill": "textColor",
+      "fontSize": 32
+    }
+  ]
+}

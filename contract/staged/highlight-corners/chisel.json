@@ -1,0 +1,185 @@
+{
+  "id": "highlight-corners",
+  "family": "chisel",
+  "author": "Moya V011 (OpenAI Codex)",
+  "origin": "Original chisel drawing of Corner ticks constructed from the batch 06 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "cornerLength",
+            "scale": 0.75,
+            "offset": 14
+          },
+          8
+        ],
+        [
+          "L",
+          15,
+          8
+        ],
+        [
+          "L",
+          8,
+          15
+        ],
+        [
+          "L",
+          8,
+          {
+            "input": "cornerLength",
+            "scale": 0.75,
+            "offset": 14
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "cornerLength",
+            "scale": 0.75,
+            "offset": 14
+          },
+          112
+        ],
+        [
+          "L",
+          15,
+          112
+        ],
+        [
+          "L",
+          8,
+          105
+        ],
+        [
+          "L",
+          8,
+          {
+            "input": "cornerLength",
+            "scale": -0.75,
+            "offset": 106
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "cornerLength",
+            "scale": -0.75,
+            "offset": 146
+          },
+          8
+        ],
+        [
+          "L",
+          145,
+          8
+        ],
+        [
+          "L",
+          152,
+          15
+        ],
+        [
+          "L",
+          152,
+          {
+            "input": "cornerLength",
+            "scale": 0.75,
+            "offset": 14
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "cornerLength",
+            "scale": -0.75,
+            "offset": 146
+          },
+          112
+        ],
+        [
+          "L",
+          145,
+          112
+        ],
+        [
+          "L",
+          152,
+          105
+        ],
+        [
+          "L",
+          152,
+          {
+            "input": "cornerLength",
+            "scale": -0.75,
+            "offset": 106
+          }
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      },
+      "linejoin": "bevel"
+    }
+  ],
+  "anchors": {
+    "start": [
+      15,
+      8
+    ],
+    "end": [
+      145,
+      112
+    ]
+  }
+}

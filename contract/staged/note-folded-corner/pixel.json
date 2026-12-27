@@ -1,0 +1,462 @@
+{
+  "id": "note-folded-corner",
+  "family": "pixel",
+  "author": "Moya (OpenAI Codex)",
+  "license": "MIT",
+  "origin": "Original V014 Folded paper note construction with orthogonal steps, drawn from the batch 07 brief.",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "top-center": [
+      120,
+      12
+    ]
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        29,
+        64,
+        182,
+        68
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          10,
+          12
+        ],
+        [
+          "H",
+          230
+        ],
+        [
+          "V",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 230
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "foldSize",
+            "scale": -0.25,
+            "offset": 230
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "foldSize",
+            "scale": -0.75,
+            "offset": 230
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "foldSize",
+            "scale": -0.5,
+            "offset": 230
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "foldSize",
+            "scale": -0.5,
+            "offset": 230
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "foldSize",
+            "scale": -0.75,
+            "offset": 230
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "foldSize",
+            "scale": -0.25,
+            "offset": 230
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "foldSize",
+            "scale": -1.0,
+            "offset": 230
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "foldSize",
+            "scale": 0.0,
+            "offset": 230
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 230
+          },
+          230
+        ],
+        [
+          "H",
+          10
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.21,
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          10,
+          12
+        ],
+        [
+          "H",
+          230
+        ],
+        [
+          "V",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 230
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "foldSize",
+            "scale": -0.25,
+            "offset": 230
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "foldSize",
+            "scale": -0.75,
+            "offset": 230
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "foldSize",
+            "scale": -0.5,
+            "offset": 230
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "foldSize",
+            "scale": -0.5,
+            "offset": 230
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "foldSize",
+            "scale": -0.75,
+            "offset": 230
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "foldSize",
+            "scale": -0.25,
+            "offset": 230
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "foldSize",
+            "scale": -1.0,
+            "offset": 230
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "foldSize",
+            "scale": 0.0,
+            "offset": 230
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 230
+          },
+          230
+        ],
+        [
+          "H",
+          10
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.18,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "rect",
+      "x": 20,
+      "y": 22,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 36,
+      "y": 22,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 52,
+      "y": 22,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 68,
+      "y": 22,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 84,
+      "y": 22,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 100,
+      "y": 22,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 116,
+      "y": 22,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 132,
+      "y": 22,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 148,
+      "y": 22,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 164,
+      "y": 22,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 180,
+      "y": 22,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 196,
+      "y": 22,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "rect",
+      "x": 212,
+      "y": 22,
+      "width": 8,
+      "height": 5,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.7
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 230
+          },
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 230
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "foldSize",
+            "scale": -0.25,
+            "offset": 230
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "foldSize",
+            "scale": -0.75,
+            "offset": 230
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "foldSize",
+            "scale": -0.5,
+            "offset": 230
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "foldSize",
+            "scale": -0.5,
+            "offset": 230
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "foldSize",
+            "scale": -0.75,
+            "offset": 230
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "foldSize",
+            "scale": -0.25,
+            "offset": 230
+          }
+        ],
+        [
+          "H",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 230
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "fontSize": 32,
+      "content": [
+        "text"
+      ],
+      "fill": "ink"
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "id": "ribbon-bookmark-tab",
+  "family": "folded",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V012 folded geometry drawn from the bilingual composition brief for Bookmark pennant.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28",
+    "type": {
+      "input": "textColor"
+    },
+    "bg": {
+      "input": "bg"
+    }
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        18,
+        25,
+        44,
+        62
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 0.4,
+      "d": [
+        [
+          "M",
+          6,
+          4
+        ],
+        [
+          "L",
+          74,
+          4
+        ],
+        [
+          "L",
+          74,
+          156
+        ],
+        [
+          "L",
+          40,
+          {
+            "input": "pointDepth",
+            "scale": -1,
+            "offset": 156
+          }
+        ],
+        [
+          "L",
+          6,
+          156
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 3,
+      "linejoin": "round",
+      "fill": "bg"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.48,
+      "d": [
+        [
+          "M",
+          0,
+          14
+        ],
+        [
+          "L",
+          18,
+          2
+        ],
+        [
+          "L",
+          18,
+          120
+        ],
+        [
+          "L",
+          6,
+          156
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.97,
+      "d": [
+        [
+          "M",
+          0,
+          14
+        ],
+        [
+          "L",
+          18,
+          2
+        ],
+        [
+          "L",
+          6,
+          32
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.74,
+      "d": [
+        [
+          "M",
+          6,
+          4
+        ],
+        [
+          "L",
+          74,
+          4
+        ],
+        [
+          "L",
+          64,
+          22
+        ],
+        [
+          "L",
+          6,
+          16
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "type"
+    }
+  ],
+  "anchors": {
+    "left": [
+      6,
+      24
+    ],
+    "right": [
+      74,
+      24
+    ]
+  }
+}

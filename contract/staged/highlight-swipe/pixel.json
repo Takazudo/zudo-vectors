@@ -1,0 +1,132 @@
+{
+  "id": "highlight-swipe",
+  "family": "pixel",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V012 pixel geometry drawn from the bilingual composition brief for Marker swipe.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    },
+    "type": {
+      "input": "textColor"
+    }
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        36,
+        16,
+        164,
+        28
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "opacity": 0.35,
+      "x": 22,
+      "y": 6,
+      "width": 216,
+      "height": 8,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 0.35,
+      "x": 18,
+      "y": 14,
+      "width": 216,
+      "height": 8,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 0.35,
+      "x": 14,
+      "y": 22,
+      "width": 216,
+      "height": 8,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 0.35,
+      "x": 10,
+      "y": 30,
+      "width": 216,
+      "height": 8,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 0.35,
+      "x": 6,
+      "y": 38,
+      "width": 216,
+      "height": 8,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 0.35,
+      "x": 2,
+      "y": 46,
+      "width": 216,
+      "height": 8,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": 28,
+      "y": 6,
+      "width": 196,
+      "height": 4,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": 10,
+      "y": 50,
+      "width": 196,
+      "height": 4,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "type"
+    }
+  ],
+  "anchors": {
+    "start": [
+      16,
+      30
+    ],
+    "end": [
+      224,
+      30
+    ]
+  }
+}

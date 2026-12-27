@@ -1,0 +1,419 @@
+{
+  "id": "eclipse-corona",
+  "family": "fine-line",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original fine-line vector construction for Solar eclipse corona from the V023 composition brief, batch 12.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "center": [
+      182.5,
+      182.5
+    ],
+    "flare": [
+      281.05,
+      69.35
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "circle",
+      "cx": 179,
+      "cy": 186,
+      "r": 84,
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          242.0,
+          105.0
+        ],
+        [
+          "A",
+          98.0,
+          98.0,
+          0.0,
+          1.0,
+          0.0,
+          268.0,
+          135.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 5,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          226.0,
+          98.0
+        ],
+        [
+          "Q",
+          257.0,
+          103.0,
+          281.05,
+          69.35
+        ],
+        [
+          "Q",
+          265.0,
+          104.0,
+          295.0,
+          115.0
+        ],
+        [
+          "Q",
+          260.0,
+          107.0,
+          248.0,
+          134.0
+        ],
+        [
+          "Q",
+          255.0,
+          110.0,
+          226.0,
+          98.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          265.0,
+          91.0
+        ],
+        [
+          "L",
+          294.0,
+          52.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 5,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          291.48,
+          184.4
+        ],
+        [
+          "L",
+          340.48,
+          185.26
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          289.84,
+          201.43
+        ],
+        [
+          "L",
+          310.53,
+          205.07
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          274.94,
+          240.26
+        ],
+        [
+          "L",
+          303.77,
+          258.28
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          241.87,
+          273.92
+        ],
+        [
+          "L",
+          248.4,
+          283.98
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          199.55,
+          290.16
+        ],
+        [
+          "L",
+          208.16,
+          344.48
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          169.22,
+          290.69
+        ],
+        [
+          "L",
+          165.32,
+          322.45
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          129.66,
+          277.83
+        ],
+        [
+          "L",
+          120.93,
+          293.58
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          87.17,
+          235.34
+        ],
+        [
+          "L",
+          44.31,
+          259.1
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          81.44,
+          223.33
+        ],
+        [
+          "L",
+          60.11,
+          231.95
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          73.77,
+          174.9
+        ],
+        [
+          "L",
+          36.86,
+          172.32
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          91.08,
+          123.13
+        ],
+        [
+          "L",
+          77.67,
+          114.42
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          118.43,
+          94.32
+        ],
+        [
+          "L",
+          86.69,
+          50.63
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          131.33,
+          86.26
+        ],
+        [
+          "L",
+          116.3,
+          58.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          180.6,
+          73.52
+        ],
+        [
+          "L",
+          180.2,
+          50.52
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          217.99,
+          79.44
+        ],
+        [
+          "L",
+          233.94,
+          33.11
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          283.56,
+          141.67
+        ],
+        [
+          "L",
+          303.03,
+          133.8
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 4,
+      "linejoin": "round",
+      "linecap": "round"
+    }
+  ]
+}

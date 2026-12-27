@@ -1,0 +1,450 @@
+{
+  "id": "bubble-outline",
+  "family": "prism",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original MIT drawing for zudo-vectors V008, bubble-outline — overlapping chromatic facets. Constructed from the batch 04 brief without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    },
+    "sea": "#196fa1",
+    "rose": "#ab3b6c",
+    "iris": "#6649ac",
+    "type": {
+      "input": "color"
+    }
+  },
+  "anchors": {
+    "tail": [
+      {
+        "input": "tailPosition",
+        "cases": [
+          39,
+          241,
+          39,
+          241
+        ]
+      },
+      {
+        "input": "tailPosition",
+        "cases": [
+          123,
+          123,
+          7,
+          7
+        ]
+      }
+    ]
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        38,
+        49,
+        204,
+        32
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          36,
+          29
+        ],
+        [
+          "L",
+          244,
+          29
+        ],
+        [
+          "L",
+          270,
+          55
+        ],
+        [
+          "L",
+          270,
+          75
+        ],
+        [
+          "L",
+          244,
+          101
+        ],
+        [
+          "L",
+          88,
+          101
+        ],
+        [
+          "L",
+          39,
+          123
+        ],
+        [
+          "L",
+          54,
+          101
+        ],
+        [
+          "L",
+          36,
+          101
+        ],
+        [
+          "L",
+          10,
+          75
+        ],
+        [
+          "L",
+          10,
+          55
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "linejoin": "round",
+      "when": {
+        "input": "tailPosition",
+        "equals": "bottom-left"
+      }
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          244,
+          29
+        ],
+        [
+          "L",
+          36,
+          29
+        ],
+        [
+          "L",
+          10,
+          55
+        ],
+        [
+          "L",
+          10,
+          75
+        ],
+        [
+          "L",
+          36,
+          101
+        ],
+        [
+          "L",
+          192,
+          101
+        ],
+        [
+          "L",
+          241,
+          123
+        ],
+        [
+          "L",
+          226,
+          101
+        ],
+        [
+          "L",
+          244,
+          101
+        ],
+        [
+          "L",
+          270,
+          75
+        ],
+        [
+          "L",
+          270,
+          55
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "linejoin": "round",
+      "when": {
+        "input": "tailPosition",
+        "equals": "bottom-right"
+      }
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          36,
+          101
+        ],
+        [
+          "L",
+          244,
+          101
+        ],
+        [
+          "L",
+          270,
+          75
+        ],
+        [
+          "L",
+          270,
+          55
+        ],
+        [
+          "L",
+          244,
+          29
+        ],
+        [
+          "L",
+          88,
+          29
+        ],
+        [
+          "L",
+          39,
+          7
+        ],
+        [
+          "L",
+          54,
+          29
+        ],
+        [
+          "L",
+          36,
+          29
+        ],
+        [
+          "L",
+          10,
+          55
+        ],
+        [
+          "L",
+          10,
+          75
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "linejoin": "round",
+      "when": {
+        "input": "tailPosition",
+        "equals": "top-left"
+      }
+    },
+    {
+      "kind": "path",
+      "opacity": 1,
+      "d": [
+        [
+          "M",
+          244,
+          101
+        ],
+        [
+          "L",
+          36,
+          101
+        ],
+        [
+          "L",
+          10,
+          75
+        ],
+        [
+          "L",
+          10,
+          55
+        ],
+        [
+          "L",
+          36,
+          29
+        ],
+        [
+          "L",
+          192,
+          29
+        ],
+        [
+          "L",
+          241,
+          7
+        ],
+        [
+          "L",
+          226,
+          29
+        ],
+        [
+          "L",
+          244,
+          29
+        ],
+        [
+          "L",
+          270,
+          55
+        ],
+        [
+          "L",
+          270,
+          75
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "linejoin": "round",
+      "when": {
+        "input": "tailPosition",
+        "equals": "top-right"
+      }
+    },
+    {
+      "kind": "path",
+      "opacity": 0.68,
+      "d": [
+        [
+          "M",
+          225,
+          31
+        ],
+        [
+          "L",
+          244,
+          12
+        ],
+        [
+          "L",
+          263,
+          31
+        ],
+        [
+          "L",
+          244,
+          50
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "sea"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.62,
+      "d": [
+        [
+          "M",
+          215.5,
+          44.3
+        ],
+        [
+          "L",
+          255.4,
+          12
+        ],
+        [
+          "L",
+          247.8,
+          50
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "rose"
+    },
+    {
+      "kind": "path",
+      "opacity": 0.76,
+      "d": [
+        [
+          "M",
+          225,
+          31
+        ],
+        [
+          "L",
+          255.4,
+          12
+        ],
+        [
+          "L",
+          244,
+          50
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "fill": "iris"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "text",
+      "fontSize": 25,
+      "content": [
+        "text"
+      ],
+      "fill": "type"
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "id": "ribbon-double",
+  "family": "reverse",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V012 reverse geometry drawn from the bilingual composition brief for Two-tier ribbon.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28",
+    "type": {
+      "input": "textColor"
+    },
+    "primaryBg": {
+      "input": "primaryBg"
+    },
+    "secondaryBg": {
+      "input": "secondaryBg"
+    }
+  },
+  "regions": {
+    "opening": {
+      "kind": "negative",
+      "box": [
+        96,
+        76,
+        6,
+        20
+      ]
+    },
+    "primary": {
+      "kind": "text",
+      "box": [
+        49,
+        18,
+        248,
+        30
+      ]
+    },
+    "secondary": {
+      "kind": "text",
+      "box": [
+        107,
+        72,
+        244,
+        30
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": 6,
+      "y": 4,
+      "width": 334,
+      "height": 12,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": 6,
+      "y": 50,
+      "width": 334,
+      "height": 12,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": 6,
+      "y": 4,
+      "width": 30,
+      "height": 58,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": 310,
+      "y": 4,
+      "width": 30,
+      "height": 58,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 0.4,
+      "x": 46,
+      "y": 18,
+      "width": 254,
+      "height": 30,
+      "rx": 0,
+      "fill": "primaryBg"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "primary",
+      "fontSize": 22,
+      "content": [
+        "primary"
+      ],
+      "fill": "type"
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": 64,
+      "y": 58,
+      "width": 330,
+      "height": 12,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": 64,
+      "y": 104,
+      "width": 330,
+      "height": 12,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": 64,
+      "y": 58,
+      "width": 30,
+      "height": 58,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": 364,
+      "y": 58,
+      "width": 30,
+      "height": 58,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 0.4,
+      "x": 104,
+      "y": 72,
+      "width": 250,
+      "height": 30,
+      "rx": 0,
+      "fill": "secondaryBg"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "secondary",
+      "fontSize": 16,
+      "content": [
+        "secondary"
+      ],
+      "fill": "type"
+    }
+  ],
+  "anchors": {
+    "left": [
+      6,
+      34
+    ],
+    "right": [
+      394,
+      86
+    ]
+  }
+}

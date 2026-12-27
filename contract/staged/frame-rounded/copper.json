@@ -1,0 +1,152 @@
+{
+  "id": "frame-rounded",
+  "family": "copper",
+  "author": "Moya (OpenAI Codex)",
+  "license": "MIT",
+  "origin": "Original V014 Rounded frame construction with a metal binding, drawn from the batch 07 brief.",
+  "palette": {
+    "ink": {
+      "input": "color"
+    },
+    "spot": "#9a4919"
+  },
+  "anchors": {
+    "inner-corners": [
+      52,
+      52
+    ]
+  },
+  "regions": {
+    "window": {
+      "kind": "inner",
+      "box": [
+        52,
+        52,
+        296,
+        196
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 12
+          },
+          12
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 388
+          }
+        ],
+        [
+          "Q",
+          388,
+          12,
+          388,
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 12
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 288
+          }
+        ],
+        [
+          "Q",
+          388,
+          288,
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 388
+          },
+          288
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 12
+          }
+        ],
+        [
+          "Q",
+          12,
+          288,
+          12,
+          {
+            "input": "radius",
+            "scale": -1,
+            "offset": 288
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 12
+          }
+        ],
+        [
+          "Q",
+          12,
+          12,
+          {
+            "input": "radius",
+            "scale": 1,
+            "offset": 12
+          },
+          12
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      }
+    },
+    {
+      "kind": "rect",
+      "x": 173,
+      "y": 4,
+      "width": 54,
+      "height": 16,
+      "rx": 8.0,
+      "fill": "ink",
+      "opacity": 1
+    },
+    {
+      "kind": "rect",
+      "x": 184.88,
+      "y": 6.5600000000000005,
+      "width": 30.240000000000002,
+      "height": 10.88,
+      "rx": 5.28,
+      "fill": "spot",
+      "opacity": 1
+    }
+  ]
+}

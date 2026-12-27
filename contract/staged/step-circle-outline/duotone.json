@@ -1,0 +1,96 @@
+{
+  "id": "step-circle-outline",
+  "family": "duotone",
+  "author": "OpenAI Codex",
+  "origin": "Original geometric drawing for zudo-vectors V003, duotone step-circle-outline from the written brief. No traced or imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "borderColor": {
+      "input": "borderColor"
+    },
+    "textColor": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      32,
+      32
+    ]
+  },
+  "regions": {
+    "number": {
+      "kind": "text",
+      "box": [
+        20,
+        23,
+        24,
+        18
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "circle",
+      "cx": 32,
+      "cy": 6,
+      "r": 5,
+      "fill": "borderColor",
+      "opacity": 0.45
+    },
+    {
+      "kind": "circle",
+      "cx": 32,
+      "cy": 10,
+      "r": 2,
+      "fill": "borderColor",
+      "opacity": 1
+    },
+    {
+      "kind": "circle",
+      "cx": 32,
+      "cy": 58,
+      "r": 5,
+      "fill": "borderColor",
+      "opacity": 0.45
+    },
+    {
+      "kind": "circle",
+      "cx": 32,
+      "cy": 54,
+      "r": 2,
+      "fill": "borderColor",
+      "opacity": 1
+    },
+    {
+      "kind": "circle",
+      "cx": 32,
+      "cy": 32,
+      "r": {
+        "input": "thickness",
+        "scale": -0.5,
+        "offset": 27
+      },
+      "stroke": "borderColor",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 0
+      },
+      "opacity": 0.67
+    },
+    {
+      "kind": "text",
+      "region": "number",
+      "content": [
+        "number"
+      ],
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "fill": "textColor"
+    }
+  ]
+}

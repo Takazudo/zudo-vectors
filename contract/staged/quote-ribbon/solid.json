@@ -1,0 +1,177 @@
+{
+  "id": "quote-ribbon",
+  "family": "solid",
+  "author": "Zudo Vectors contributors (Codex)",
+  "origin": "Original solid drawing of Quotation band for #11, V007. Constructed from the composition brief.",
+  "license": "MIT",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "borderColor": {
+      "input": "borderColor"
+    },
+    "textColor": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      250.0,
+      70.0
+    ]
+  },
+  "regions": {
+    "quote": {
+      "kind": "text",
+      "box": [
+        57,
+        36,
+        386,
+        70
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          6,
+          6
+        ],
+        [
+          "L",
+          494,
+          6
+        ],
+        [
+          "L",
+          494,
+          126
+        ],
+        [
+          "L",
+          485,
+          126
+        ],
+        [
+          "L",
+          485,
+          134
+        ],
+        [
+          "L",
+          6,
+          134
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          21,
+          21
+        ],
+        [
+          "L",
+          479,
+          21
+        ],
+        [
+          "L",
+          479,
+          119
+        ],
+        [
+          "L",
+          21,
+          119
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "borderColor"
+    },
+    {
+      "kind": "rect",
+      "x": 21,
+      "y": 21,
+      "width": 458,
+      "height": 98,
+      "rx": 0,
+      "fill": "bg",
+      "opacity": 0.22
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          27,
+          30
+        ],
+        [
+          "L",
+          52,
+          70
+        ],
+        [
+          "L",
+          27,
+          110
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "borderColor"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          448,
+          30
+        ],
+        [
+          "L",
+          473,
+          70
+        ],
+        [
+          "L",
+          448,
+          110
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "borderColor"
+    },
+    {
+      "kind": "text",
+      "region": "quote",
+      "fontSize": 31,
+      "content": [
+        "quote"
+      ],
+      "fill": "textColor",
+      "stroke": "textColor",
+      "strokeWidth": 1.5
+    }
+  ]
+}

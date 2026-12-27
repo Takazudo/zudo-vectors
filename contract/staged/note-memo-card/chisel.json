@@ -1,0 +1,325 @@
+{
+  "id": "note-memo-card",
+  "family": "chisel",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V013 note-memo-card drawing from the batch 07 brief, faceted cut edges.",
+  "license": "MIT",
+  "palette": {
+    "headerBg": {
+      "input": "headerBg"
+    },
+    "bg": {
+      "input": "bg"
+    },
+    "textColor": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "top-center": [
+      140.0,
+      9
+    ]
+  },
+  "regions": {
+    "header": {
+      "kind": "text",
+      "box": [
+        35,
+        25,
+        210,
+        36
+      ]
+    },
+    "body": {
+      "kind": "text",
+      "box": [
+        26,
+        83,
+        228,
+        85
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          26,
+          9
+        ],
+        [
+          "H",
+          254
+        ],
+        [
+          "L",
+          271,
+          26
+        ],
+        [
+          "V",
+          174
+        ],
+        [
+          "L",
+          254,
+          191
+        ],
+        [
+          "H",
+          26
+        ],
+        [
+          "L",
+          9,
+          174
+        ],
+        [
+          "V",
+          26
+        ],
+        [
+          "L",
+          26,
+          9
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.24,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          26,
+          9
+        ],
+        [
+          "H",
+          254
+        ],
+        [
+          "L",
+          271,
+          26
+        ],
+        [
+          "V",
+          174
+        ],
+        [
+          "L",
+          254,
+          191
+        ],
+        [
+          "H",
+          26
+        ],
+        [
+          "L",
+          9,
+          174
+        ],
+        [
+          "V",
+          26
+        ],
+        [
+          "L",
+          26,
+          9
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "textColor",
+      "strokeWidth": 6,
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          35,
+          23
+        ],
+        [
+          "H",
+          245
+        ],
+        [
+          "L",
+          256,
+          34
+        ],
+        [
+          "V",
+          53
+        ],
+        [
+          "L",
+          245,
+          64
+        ],
+        [
+          "H",
+          35
+        ],
+        [
+          "L",
+          24,
+          53
+        ],
+        [
+          "V",
+          34
+        ],
+        [
+          "L",
+          35,
+          23
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.27,
+      "fill": "headerBg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          25.0,
+          65
+        ],
+        [
+          "H",
+          255.0
+        ],
+        [
+          "L",
+          258,
+          68.0
+        ],
+        [
+          "V",
+          68.0
+        ],
+        [
+          "L",
+          255.0,
+          71
+        ],
+        [
+          "H",
+          25.0
+        ],
+        [
+          "L",
+          22,
+          68.0
+        ],
+        [
+          "V",
+          68.0
+        ],
+        [
+          "L",
+          25.0,
+          65
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "textColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          39,
+          24
+        ],
+        [
+          "H",
+          241
+        ],
+        [
+          "L",
+          250,
+          33
+        ],
+        [
+          "V",
+          53
+        ],
+        [
+          "L",
+          241,
+          62
+        ],
+        [
+          "H",
+          39
+        ],
+        [
+          "L",
+          30,
+          53
+        ],
+        [
+          "V",
+          33
+        ],
+        [
+          "L",
+          39,
+          24
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.12,
+      "fill": "textColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "region": "header",
+      "content": [
+        "header"
+      ],
+      "fill": "textColor",
+      "fontSize": 24
+    },
+    {
+      "kind": "text",
+      "region": "body",
+      "content": [
+        "body"
+      ],
+      "fill": "textColor",
+      "fontSize": 21
+    }
+  ]
+}

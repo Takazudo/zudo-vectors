@@ -1,0 +1,284 @@
+{
+  "id": "note-folded-corner",
+  "family": "duotone",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V013 note-folded-corner drawing from the batch 07 brief, offset translucent planes.",
+  "license": "MIT",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "textColor": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "top-center": [
+      120.0,
+      18
+    ]
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        29,
+        37,
+        182,
+        89
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          26,
+          27
+        ],
+        [
+          "L",
+          237,
+          27
+        ],
+        [
+          "L",
+          237,
+          141
+        ],
+        [
+          "L",
+          141,
+          237
+        ],
+        [
+          "L",
+          26,
+          237
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.29,
+      "fill": "textColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          27,
+          18
+        ],
+        [
+          "H",
+          213
+        ],
+        [
+          "Q",
+          222,
+          18,
+          222,
+          27
+        ],
+        [
+          "V",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 222
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 222
+          },
+          222
+        ],
+        [
+          "H",
+          27
+        ],
+        [
+          "Q",
+          18,
+          222,
+          18,
+          213
+        ],
+        [
+          "V",
+          27
+        ],
+        [
+          "Q",
+          18,
+          18,
+          27,
+          18
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.24,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          27,
+          18
+        ],
+        [
+          "H",
+          213
+        ],
+        [
+          "Q",
+          222,
+          18,
+          222,
+          27
+        ],
+        [
+          "V",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 222
+          }
+        ],
+        [
+          "L",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 222
+          },
+          222
+        ],
+        [
+          "H",
+          27
+        ],
+        [
+          "Q",
+          18,
+          222,
+          18,
+          213
+        ],
+        [
+          "V",
+          27
+        ],
+        [
+          "Q",
+          18,
+          18,
+          27,
+          18
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "textColor",
+      "strokeWidth": 5,
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 222
+          },
+          222
+        ],
+        [
+          "L",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 222
+          },
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 222
+          }
+        ],
+        [
+          "L",
+          222,
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 222
+          }
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.42,
+      "fill": "textColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 222
+          },
+          222
+        ],
+        [
+          "V",
+          {
+            "input": "foldSize",
+            "scale": -1,
+            "offset": 222
+          }
+        ],
+        [
+          "H",
+          222
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "textColor",
+      "strokeWidth": 3,
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "content": [
+        "text"
+      ],
+      "fill": "textColor",
+      "fontSize": 35
+    }
+  ]
+}

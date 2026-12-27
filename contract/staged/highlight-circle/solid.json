@@ -1,0 +1,743 @@
+{
+  "id": "highlight-circle",
+  "family": "solid",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V009 construction for Circular emphasis ring with bold block forms.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "color"
+    }
+  },
+  "regions": {
+    "window": {
+      "kind": "negative",
+      "box": [
+        36,
+        43,
+        48,
+        34
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          116,
+          60
+        ],
+        [
+          "A",
+          56,
+          56,
+          0,
+          1,
+          1,
+          4,
+          60
+        ],
+        [
+          "A",
+          56,
+          56,
+          0,
+          1,
+          1,
+          116,
+          60
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          {
+            "input": "thickness",
+            "scale": -0.66,
+            "offset": 105
+          },
+          60
+        ],
+        [
+          "A",
+          {
+            "input": "thickness",
+            "scale": -0.66,
+            "offset": 45
+          },
+          {
+            "input": "thickness",
+            "scale": -0.66,
+            "offset": 45
+          },
+          0,
+          1,
+          1,
+          {
+            "input": "thickness",
+            "scale": 0.66,
+            "offset": 15
+          },
+          60
+        ],
+        [
+          "A",
+          {
+            "input": "thickness",
+            "scale": -0.66,
+            "offset": 45
+          },
+          {
+            "input": "thickness",
+            "scale": -0.66,
+            "offset": 45
+          },
+          0,
+          1,
+          1,
+          {
+            "input": "thickness",
+            "scale": -0.66,
+            "offset": 105
+          },
+          60
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "when": {
+        "input": "dashed",
+        "equals": false
+      },
+      "fill": "ink",
+      "fillRule": "evenodd",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          113.0686,
+          50.0138
+        ],
+        [
+          "A",
+          54,
+          54,
+          0,
+          0,
+          1,
+          113.0686,
+          69.9862
+        ],
+        [
+          "L",
+          100.2928,
+          67.5821
+        ],
+        [
+          "A",
+          41,
+          41,
+          0,
+          0,
+          0,
+          100.2928,
+          52.4179
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "fill": "ink",
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.27,
+        "offset": 0.1
+      },
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          110.9518,
+          77.886
+        ],
+        [
+          "A",
+          54,
+          54,
+          0,
+          0,
+          1,
+          100.9657,
+          95.1826
+        ],
+        [
+          "L",
+          91.1036,
+          86.7127
+        ],
+        [
+          "A",
+          41,
+          41,
+          0,
+          0,
+          0,
+          98.6857,
+          73.5801
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "fill": "ink",
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.27,
+        "offset": 0.1
+      },
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          95.1826,
+          100.9657
+        ],
+        [
+          "A",
+          54,
+          54,
+          0,
+          0,
+          1,
+          77.886,
+          110.9518
+        ],
+        [
+          "L",
+          73.5801,
+          98.6857
+        ],
+        [
+          "A",
+          41,
+          41,
+          0,
+          0,
+          0,
+          86.7127,
+          91.1036
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "fill": "ink",
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.27,
+        "offset": 0.1
+      },
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          69.9862,
+          113.0686
+        ],
+        [
+          "A",
+          54,
+          54,
+          0,
+          0,
+          1,
+          50.0138,
+          113.0686
+        ],
+        [
+          "L",
+          52.4179,
+          100.2928
+        ],
+        [
+          "A",
+          41,
+          41,
+          0,
+          0,
+          0,
+          67.5821,
+          100.2928
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "fill": "ink",
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.27,
+        "offset": 0.1
+      },
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          42.114,
+          110.9518
+        ],
+        [
+          "A",
+          54,
+          54,
+          0,
+          0,
+          1,
+          24.8174,
+          100.9657
+        ],
+        [
+          "L",
+          33.2873,
+          91.1036
+        ],
+        [
+          "A",
+          41,
+          41,
+          0,
+          0,
+          0,
+          46.4199,
+          98.6857
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "fill": "ink",
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.27,
+        "offset": 0.1
+      },
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          19.0343,
+          95.1826
+        ],
+        [
+          "A",
+          54,
+          54,
+          0,
+          0,
+          1,
+          9.0482,
+          77.886
+        ],
+        [
+          "L",
+          21.3143,
+          73.5801
+        ],
+        [
+          "A",
+          41,
+          41,
+          0,
+          0,
+          0,
+          28.8964,
+          86.7127
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "fill": "ink",
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.27,
+        "offset": 0.1
+      },
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          6.9314,
+          69.9862
+        ],
+        [
+          "A",
+          54,
+          54,
+          0,
+          0,
+          1,
+          6.9314,
+          50.0138
+        ],
+        [
+          "L",
+          19.7072,
+          52.4179
+        ],
+        [
+          "A",
+          41,
+          41,
+          0,
+          0,
+          0,
+          19.7072,
+          67.5821
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "fill": "ink",
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.27,
+        "offset": 0.1
+      },
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          9.0482,
+          42.114
+        ],
+        [
+          "A",
+          54,
+          54,
+          0,
+          0,
+          1,
+          19.0343,
+          24.8174
+        ],
+        [
+          "L",
+          28.8964,
+          33.2873
+        ],
+        [
+          "A",
+          41,
+          41,
+          0,
+          0,
+          0,
+          21.3143,
+          46.4199
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "fill": "ink",
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.27,
+        "offset": 0.1
+      },
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          24.8174,
+          19.0343
+        ],
+        [
+          "A",
+          54,
+          54,
+          0,
+          0,
+          1,
+          42.114,
+          9.0482
+        ],
+        [
+          "L",
+          46.4199,
+          21.3143
+        ],
+        [
+          "A",
+          41,
+          41,
+          0,
+          0,
+          0,
+          33.2873,
+          28.8964
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "fill": "ink",
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.27,
+        "offset": 0.1
+      },
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          50.0138,
+          6.9314
+        ],
+        [
+          "A",
+          54,
+          54,
+          0,
+          0,
+          1,
+          69.9862,
+          6.9314
+        ],
+        [
+          "L",
+          67.5821,
+          19.7072
+        ],
+        [
+          "A",
+          41,
+          41,
+          0,
+          0,
+          0,
+          52.4179,
+          19.7072
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "fill": "ink",
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.27,
+        "offset": 0.1
+      },
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          77.886,
+          9.0482
+        ],
+        [
+          "A",
+          54,
+          54,
+          0,
+          0,
+          1,
+          95.1826,
+          19.0343
+        ],
+        [
+          "L",
+          86.7127,
+          28.8964
+        ],
+        [
+          "A",
+          41,
+          41,
+          0,
+          0,
+          0,
+          73.5801,
+          21.3143
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "fill": "ink",
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.27,
+        "offset": 0.1
+      },
+      "linejoin": "bevel"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          100.9657,
+          24.8174
+        ],
+        [
+          "A",
+          54,
+          54,
+          0,
+          0,
+          1,
+          110.9518,
+          42.114
+        ],
+        [
+          "L",
+          98.6857,
+          46.4199
+        ],
+        [
+          "A",
+          41,
+          41,
+          0,
+          0,
+          0,
+          91.1036,
+          33.2873
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "when": {
+        "input": "dashed",
+        "equals": true
+      },
+      "fill": "ink",
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 0.27,
+        "offset": 0.1
+      },
+      "linejoin": "bevel"
+    }
+  ],
+  "anchors": {
+    "start": [
+      11,
+      60
+    ],
+    "end": [
+      109,
+      60
+    ]
+  }
+}

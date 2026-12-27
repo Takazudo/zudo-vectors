@@ -1,0 +1,162 @@
+{
+  "id": "ribbon-corner",
+  "family": "copper",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V012 copper geometry drawn from the bilingual composition brief for Diagonal corner ribbon.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28",
+    "type": {
+      "input": "textColor"
+    },
+    "bg": {
+      "input": "bg"
+    },
+    "spot": "#9a4919"
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        -56,
+        -15,
+        112,
+        30
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "opacity": 0.48,
+      "d": [
+        [
+          "M",
+          -96,
+          0
+        ],
+        [
+          "L",
+          -70,
+          -24
+        ],
+        [
+          "L",
+          70,
+          -24
+        ],
+        [
+          "L",
+          96,
+          0
+        ],
+        [
+          "L",
+          70,
+          24
+        ],
+        [
+          "L",
+          -70,
+          24
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 2,
+      "fill": "bg"
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": -76,
+      "y": -10,
+      "width": 8,
+      "height": 20,
+      "rx": 4,
+      "fill": "spot"
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": 68,
+      "y": -10,
+      "width": 8,
+      "height": 20,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "opacity": 1,
+      "x": -50,
+      "y": 16,
+      "width": 100,
+      "height": 2,
+      "rx": 0,
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "opacity": 1,
+      "region": "text",
+      "fontSize": 20,
+      "content": [
+        "text"
+      ],
+      "fill": "type"
+    }
+  ],
+  "transform": [
+    0.70710678,
+    {
+      "input": "position",
+      "cases": [
+        0.70710678,
+        -0.70710678,
+        -0.70710678,
+        0.70710678
+      ]
+    },
+    {
+      "input": "position",
+      "cases": [
+        -0.70710678,
+        0.70710678,
+        0.70710678,
+        -0.70710678
+      ]
+    },
+    0.70710678,
+    {
+      "input": "position",
+      "cases": [
+        70,
+        130,
+        70,
+        130
+      ]
+    },
+    {
+      "input": "position",
+      "cases": [
+        130,
+        130,
+        70,
+        70
+      ]
+    }
+  ],
+  "anchors": {
+    "left": [
+      -96,
+      0
+    ],
+    "right": [
+      96,
+      0
+    ]
+  }
+}

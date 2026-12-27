@@ -1,0 +1,220 @@
+{
+  "id": "river-delta",
+  "family": "folded",
+  "author": "OpenAI Codex (Moya V026)",
+  "origin": "Original folded landscape drawn for Braided river delta from the batch 13 written brief.",
+  "license": "MIT",
+  "palette": {
+    "blue": "#196fa1",
+    "ink": "#332e28"
+  },
+  "anchors": {
+    "inlet": [
+      225.4,
+      14.0
+    ],
+    "outlet": [
+      352.8,
+      339.5
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "fill": "blue",
+      "opacity": 0.5,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          191.1,
+          10.5
+        ],
+        [
+          "L",
+          254.8,
+          10.5
+        ],
+        [
+          "L",
+          279.3,
+          115.5
+        ],
+        [
+          "L",
+          475.3,
+          318.5
+        ],
+        [
+          "L",
+          352.8,
+          343.0
+        ],
+        [
+          "L",
+          205.8,
+          147.0
+        ],
+        [
+          "L",
+          117.6,
+          325.5
+        ],
+        [
+          "L",
+          14.7,
+          339.5
+        ],
+        [
+          "L",
+          196.0,
+          119.0
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "blue",
+      "opacity": 1.0,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          191.1,
+          10.5
+        ],
+        [
+          "L",
+          225.4,
+          126.0
+        ],
+        [
+          "L",
+          14.7,
+          339.5
+        ],
+        [
+          "L",
+          196.0,
+          119.0
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "opacity": 1.0,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          225.4,
+          126.0
+        ],
+        [
+          "L",
+          205.8,
+          329.0
+        ],
+        [
+          "L",
+          161.7,
+          343.0
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "blue",
+      "opacity": 0.7,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          225.4,
+          126.0
+        ],
+        [
+          "L",
+          269.5,
+          336.0
+        ],
+        [
+          "L",
+          205.8,
+          329.0
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "blue",
+      "opacity": 1.0,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          225.4,
+          126.0
+        ],
+        [
+          "L",
+          279.3,
+          115.5
+        ],
+        [
+          "L",
+          352.8,
+          343.0
+        ],
+        [
+          "Z"
+        ]
+      ]
+    },
+    {
+      "kind": "path",
+      "fill": "ink",
+      "opacity": 1.0,
+      "fillRule": "evenodd",
+      "d": [
+        [
+          "M",
+          279.3,
+          115.5
+        ],
+        [
+          "L",
+          475.3,
+          318.5
+        ],
+        [
+          "L",
+          352.8,
+          343.0
+        ],
+        [
+          "L",
+          372.4,
+          238.0
+        ],
+        [
+          "Z"
+        ]
+      ]
+    }
+  ]
+}

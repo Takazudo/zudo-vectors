@@ -1,0 +1,277 @@
+{
+  "id": "label-price-tag",
+  "family": "chisel",
+  "author": "OpenAI Codex",
+  "origin": "Original vector drawing for zudo-vectors V001, Punched price tag — faceted aperture. Drawn from the assigned composition without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "stock": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "hole": [
+      9,
+      28
+    ]
+  },
+  "regions": {
+    "punch": {
+      "kind": "negative",
+      "box": [
+        7,
+        26.0,
+        4,
+        4
+      ]
+    },
+    "type": {
+      "kind": "text",
+      "box": [
+        29,
+        8,
+        121,
+        40
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          0,
+          20.0
+        ],
+        [
+          "L",
+          21,
+          0
+        ],
+        [
+          "L",
+          160,
+          0
+        ],
+        [
+          "L",
+          160,
+          46
+        ],
+        [
+          "L",
+          150,
+          56
+        ],
+        [
+          "L",
+          14,
+          56
+        ],
+        [
+          "L",
+          0,
+          41
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          7,
+          23.0
+        ],
+        [
+          "L",
+          11,
+          23.0
+        ],
+        [
+          "L",
+          14,
+          26.0
+        ],
+        [
+          "L",
+          14,
+          30.0
+        ],
+        [
+          "L",
+          11,
+          33.0
+        ],
+        [
+          "L",
+          7,
+          33.0
+        ],
+        [
+          "L",
+          4,
+          30.0
+        ],
+        [
+          "L",
+          4,
+          26.0
+        ],
+        [
+          "L",
+          7,
+          23.0
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          31,
+          4
+        ],
+        [
+          "L",
+          148,
+          4
+        ],
+        [
+          "L",
+          155,
+          11
+        ],
+        [
+          "L",
+          155,
+          44
+        ],
+        [
+          "L",
+          148,
+          51
+        ],
+        [
+          "L",
+          31,
+          51
+        ],
+        [
+          "L",
+          24,
+          44
+        ],
+        [
+          "L",
+          24,
+          11
+        ],
+        [
+          "L",
+          31,
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          31,
+          4
+        ],
+        [
+          "L",
+          148,
+          4
+        ],
+        [
+          "L",
+          155,
+          11
+        ],
+        [
+          "L",
+          155,
+          44
+        ],
+        [
+          "L",
+          148,
+          51
+        ],
+        [
+          "L",
+          31,
+          51
+        ],
+        [
+          "L",
+          24,
+          44
+        ],
+        [
+          "L",
+          24,
+          11
+        ],
+        [
+          "L",
+          31,
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "stock",
+      "opacity": 0.26,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          32,
+          33.0
+        ],
+        [
+          "L",
+          146,
+          23.0
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 1.5,
+      "linecap": "round",
+      "linejoin": "round",
+      "opacity": 0.6,
+      "when": {
+        "input": "strikethrough",
+        "equals": true
+      }
+    },
+    {
+      "kind": "text",
+      "fill": "ink",
+      "region": "type",
+      "content": [
+        "currency",
+        "price"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      }
+    }
+  ]
+}

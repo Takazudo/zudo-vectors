@@ -1,0 +1,251 @@
+{
+  "id": "info-box",
+  "family": "chisel",
+  "author": "Moya · Codex V005",
+  "origin": "Original chisel geometry drawn from the Information panel composition brief for zudo-vectors #10.",
+  "license": "MIT",
+  "palette": {
+    "accent": {
+      "input": "accentColor"
+    },
+    "paper": {
+      "input": "bgColor"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      200.0,
+      80.0
+    ]
+  },
+  "regions": {
+    "title": {
+      "kind": "text",
+      "box": [
+        39,
+        19,
+        319,
+        34
+      ]
+    },
+    "body": {
+      "kind": "text",
+      "box": [
+        39,
+        77,
+        319,
+        55
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          25,
+          2
+        ],
+        [
+          "L",
+          398,
+          2
+        ],
+        [
+          "L",
+          398,
+          135
+        ],
+        [
+          "L",
+          375,
+          158
+        ],
+        [
+          "L",
+          2,
+          158
+        ],
+        [
+          "L",
+          2,
+          25
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          27,
+          10
+        ],
+        [
+          "L",
+          390,
+          10
+        ],
+        [
+          "L",
+          390,
+          133
+        ],
+        [
+          "L",
+          373,
+          150
+        ],
+        [
+          "L",
+          10,
+          150
+        ],
+        [
+          "L",
+          10,
+          27
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "accent",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          27,
+          10
+        ],
+        [
+          "L",
+          390,
+          10
+        ],
+        [
+          "L",
+          390,
+          133
+        ],
+        [
+          "L",
+          373,
+          150
+        ],
+        [
+          "L",
+          10,
+          150
+        ],
+        [
+          "L",
+          10,
+          27
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.22,
+      "fill": "paper"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          26,
+          26
+        ],
+        [
+          "L",
+          29,
+          26
+        ],
+        [
+          "L",
+          29,
+          123
+        ],
+        [
+          "L",
+          22,
+          130
+        ],
+        [
+          "L",
+          19,
+          130
+        ],
+        [
+          "L",
+          19,
+          33
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          32,
+          60
+        ],
+        [
+          "L",
+          149,
+          60
+        ],
+        [
+          "L",
+          149,
+          61
+        ],
+        [
+          "L",
+          144,
+          66
+        ],
+        [
+          "L",
+          27,
+          66
+        ],
+        [
+          "L",
+          27,
+          65
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "accent"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "title"
+      ],
+      "region": "title",
+      "fontSize": 26,
+      "fill": "ink"
+    },
+    {
+      "kind": "text",
+      "content": [
+        "body"
+      ],
+      "region": "body",
+      "fontSize": 19,
+      "fill": "ink"
+    }
+  ]
+}

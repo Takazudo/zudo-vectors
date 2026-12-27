@@ -1,0 +1,281 @@
+{
+  "id": "frame-browser-window",
+  "family": "solid",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V013 frame-browser-window drawing from the batch 07 brief, weighted block construction.",
+  "license": "MIT",
+  "palette": {
+    "chromeColor": {
+      "input": "chromeColor"
+    },
+    "bg": {
+      "input": "bg"
+    },
+    "red": "#ad4924",
+    "gold": "#946207",
+    "green": "#167462"
+  },
+  "anchors": {
+    "inner-corners": [
+      50,
+      100
+    ]
+  },
+  "regions": {
+    "window": {
+      "kind": "inner",
+      "box": [
+        50,
+        100,
+        380,
+        170
+      ]
+    },
+    "url": {
+      "kind": "text",
+      "box": [
+        117,
+        34,
+        310,
+        24
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          7,
+          7
+        ],
+        [
+          "L",
+          473,
+          7
+        ],
+        [
+          "L",
+          473,
+          313
+        ],
+        [
+          "L",
+          7,
+          313
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          38,
+          88
+        ],
+        [
+          "L",
+          442,
+          88
+        ],
+        [
+          "L",
+          442,
+          282
+        ],
+        [
+          "L",
+          38,
+          282
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.24,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          7,
+          7
+        ],
+        [
+          "L",
+          473,
+          7
+        ],
+        [
+          "L",
+          473,
+          313
+        ],
+        [
+          "L",
+          7,
+          313
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          38,
+          88
+        ],
+        [
+          "L",
+          442,
+          88
+        ],
+        [
+          "L",
+          442,
+          282
+        ],
+        [
+          "L",
+          38,
+          282
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          100,
+          25
+        ],
+        [
+          "L",
+          445,
+          25
+        ],
+        [
+          "L",
+          445,
+          68
+        ],
+        [
+          "L",
+          100,
+          68
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          23,
+          28
+        ],
+        [
+          "L",
+          99,
+          28
+        ],
+        [
+          "L",
+          99,
+          64
+        ],
+        [
+          "L",
+          23,
+          64
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "chromeColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "region": "url",
+      "content": [
+        "url"
+      ],
+      "fill": "chromeColor",
+      "fontSize": 17
+    },
+    {
+      "kind": "circle",
+      "cx": 43,
+      "cy": 46,
+      "r": 7,
+      "fill": "chromeColor",
+      "when": {
+        "input": "dotsStyle",
+        "equals": "mono"
+      },
+      "opacity": 0.85
+    },
+    {
+      "kind": "circle",
+      "cx": 43,
+      "cy": 46,
+      "r": 7,
+      "fill": "red",
+      "when": {
+        "input": "dotsStyle",
+        "equals": "color"
+      },
+      "opacity": 0.85
+    },
+    {
+      "kind": "circle",
+      "cx": 64,
+      "cy": 46,
+      "r": 7,
+      "fill": "chromeColor",
+      "when": {
+        "input": "dotsStyle",
+        "equals": "mono"
+      },
+      "opacity": 0.85
+    },
+    {
+      "kind": "circle",
+      "cx": 64,
+      "cy": 46,
+      "r": 7,
+      "fill": "gold",
+      "when": {
+        "input": "dotsStyle",
+        "equals": "color"
+      },
+      "opacity": 0.85
+    },
+    {
+      "kind": "circle",
+      "cx": 85,
+      "cy": 46,
+      "r": 7,
+      "fill": "chromeColor",
+      "when": {
+        "input": "dotsStyle",
+        "equals": "mono"
+      },
+      "opacity": 0.85
+    },
+    {
+      "kind": "circle",
+      "cx": 85,
+      "cy": 46,
+      "r": 7,
+      "fill": "green",
+      "when": {
+        "input": "dotsStyle",
+        "equals": "color"
+      },
+      "opacity": 0.85
+    }
+  ]
+}

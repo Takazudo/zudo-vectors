@@ -1,0 +1,144 @@
+{
+  "id": "highlight-swipe",
+  "family": "solid",
+  "author": "Moya V011 (OpenAI Codex)",
+  "origin": "Original solid drawing of Marker swipe constructed from the batch 06 composition brief.",
+  "license": "MIT",
+  "palette": {
+    "mark": {
+      "input": "color"
+    },
+    "ink": {
+      "input": "textColor"
+    }
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        36,
+        14,
+        166,
+        26
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          1,
+          49
+        ],
+        [
+          "L",
+          16,
+          4
+        ],
+        [
+          "L",
+          239,
+          4
+        ],
+        [
+          "L",
+          224,
+          56
+        ],
+        [
+          "L",
+          10,
+          56
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "mark",
+      "opacity": 0.48
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          1,
+          49
+        ],
+        [
+          "L",
+          16,
+          4
+        ],
+        [
+          "L",
+          35,
+          4
+        ],
+        [
+          "L",
+          18,
+          56
+        ],
+        [
+          "L",
+          10,
+          56
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          239,
+          4
+        ],
+        [
+          "L",
+          224,
+          56
+        ],
+        [
+          "L",
+          205,
+          56
+        ],
+        [
+          "L",
+          220,
+          4
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "mark",
+      "opacity": 1
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "fontSize": {
+        "input": "fontSize",
+        "scale": 1,
+        "offset": 0
+      },
+      "content": [
+        "text"
+      ],
+      "fill": "ink"
+    }
+  ],
+  "anchors": {
+    "start": [
+      16,
+      30
+    ],
+    "end": [
+      223,
+      30
+    ]
+  }
+}

@@ -1,0 +1,564 @@
+{
+  "id": "frame-corner-brackets",
+  "family": "folded",
+  "author": "Moya (OpenAI Codex)",
+  "license": "MIT",
+  "origin": "Original V014 Viewfinder brackets construction with creased paper returns, drawn from the batch 07 brief.",
+  "palette": {
+    "ink": {
+      "input": "color"
+    },
+    "warm": "#ad4924"
+  },
+  "anchors": {
+    "inner-corners": [
+      49,
+      49
+    ]
+  },
+  "regions": {
+    "window": {
+      "kind": "inner",
+      "box": [
+        49,
+        49,
+        302,
+        202
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "bracketLength",
+            "scale": 0.875,
+            "offset": 37
+          },
+          17
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 0.2,
+            "offset": 17
+          }
+        ],
+        [
+          "Q",
+          17,
+          17,
+          17,
+          {
+            "input": "radius",
+            "scale": 0.2,
+            "offset": 17
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "bracketLength",
+            "scale": 0.875,
+            "offset": 37
+          }
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          29,
+          7
+        ],
+        [
+          "L",
+          43,
+          7
+        ],
+        [
+          "L",
+          40,
+          27
+        ],
+        [
+          "L",
+          33,
+          27
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.4,
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          29,
+          7
+        ],
+        [
+          "L",
+          39,
+          7
+        ],
+        [
+          "L",
+          43,
+          22
+        ],
+        [
+          "L",
+          33,
+          22
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          33,
+          22
+        ],
+        [
+          "L",
+          43,
+          22
+        ],
+        [
+          "L",
+          40,
+          27
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.88,
+      "fill": "warm"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "bracketLength",
+            "scale": -0.875,
+            "offset": 363
+          },
+          17
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -0.2,
+            "offset": 383
+          }
+        ],
+        [
+          "Q",
+          383,
+          17,
+          383,
+          {
+            "input": "radius",
+            "scale": 0.2,
+            "offset": 17
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "bracketLength",
+            "scale": 0.875,
+            "offset": 37
+          }
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          371,
+          7
+        ],
+        [
+          "L",
+          357,
+          7
+        ],
+        [
+          "L",
+          360,
+          27
+        ],
+        [
+          "L",
+          367,
+          27
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.4,
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          371,
+          7
+        ],
+        [
+          "L",
+          361,
+          7
+        ],
+        [
+          "L",
+          357,
+          22
+        ],
+        [
+          "L",
+          367,
+          22
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          367,
+          22
+        ],
+        [
+          "L",
+          357,
+          22
+        ],
+        [
+          "L",
+          360,
+          27
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.88,
+      "fill": "warm"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "bracketLength",
+            "scale": 0.875,
+            "offset": 37
+          },
+          283
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": 0.2,
+            "offset": 17
+          }
+        ],
+        [
+          "Q",
+          17,
+          283,
+          17,
+          {
+            "input": "radius",
+            "scale": -0.2,
+            "offset": 283
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "bracketLength",
+            "scale": -0.875,
+            "offset": 263
+          }
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          29,
+          293
+        ],
+        [
+          "L",
+          43,
+          293
+        ],
+        [
+          "L",
+          40,
+          273
+        ],
+        [
+          "L",
+          33,
+          273
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.4,
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          29,
+          293
+        ],
+        [
+          "L",
+          39,
+          293
+        ],
+        [
+          "L",
+          43,
+          278
+        ],
+        [
+          "L",
+          33,
+          278
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          33,
+          278
+        ],
+        [
+          "L",
+          43,
+          278
+        ],
+        [
+          "L",
+          40,
+          273
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.88,
+      "fill": "warm"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          {
+            "input": "bracketLength",
+            "scale": -0.875,
+            "offset": 363
+          },
+          283
+        ],
+        [
+          "H",
+          {
+            "input": "radius",
+            "scale": -0.2,
+            "offset": 383
+          }
+        ],
+        [
+          "Q",
+          383,
+          283,
+          383,
+          {
+            "input": "radius",
+            "scale": -0.2,
+            "offset": 283
+          }
+        ],
+        [
+          "V",
+          {
+            "input": "bracketLength",
+            "scale": -0.875,
+            "offset": 263
+          }
+        ]
+      ],
+      "opacity": 1,
+      "stroke": "ink",
+      "strokeWidth": {
+        "input": "thickness",
+        "scale": 1,
+        "offset": 2
+      }
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          371,
+          293
+        ],
+        [
+          "L",
+          357,
+          293
+        ],
+        [
+          "L",
+          360,
+          273
+        ],
+        [
+          "L",
+          367,
+          273
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.4,
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          371,
+          293
+        ],
+        [
+          "L",
+          361,
+          293
+        ],
+        [
+          "L",
+          357,
+          278
+        ],
+        [
+          "L",
+          367,
+          278
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "ink"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          367,
+          278
+        ],
+        [
+          "L",
+          357,
+          278
+        ],
+        [
+          "L",
+          360,
+          273
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.88,
+      "fill": "warm"
+    }
+  ]
+}

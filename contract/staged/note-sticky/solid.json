@@ -1,0 +1,191 @@
+{
+  "id": "note-sticky",
+  "family": "solid",
+  "author": "Moya (OpenAI Codex)",
+  "origin": "Original V013 note-sticky drawing from the batch 07 brief, weighted block construction.",
+  "license": "MIT",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "textColor": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "top-center": [
+      120.0,
+      8
+    ]
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        29,
+        59,
+        182,
+        135
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          8,
+          8
+        ],
+        [
+          "L",
+          232,
+          8
+        ],
+        [
+          "L",
+          232,
+          232
+        ],
+        [
+          "L",
+          8,
+          232
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.24,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          8,
+          8
+        ],
+        [
+          "L",
+          232,
+          8
+        ],
+        [
+          "L",
+          232,
+          232
+        ],
+        [
+          "L",
+          8,
+          232
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          23,
+          23
+        ],
+        [
+          "L",
+          217,
+          23
+        ],
+        [
+          "L",
+          217,
+          217
+        ],
+        [
+          "L",
+          23,
+          217
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "textColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          42,
+          11
+        ],
+        [
+          "L",
+          198,
+          11
+        ],
+        [
+          "L",
+          198,
+          39
+        ],
+        [
+          "L",
+          42,
+          39
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.35,
+      "fill": "textColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          94,
+          8
+        ],
+        [
+          "L",
+          146,
+          8
+        ],
+        [
+          "L",
+          146,
+          18
+        ],
+        [
+          "L",
+          94,
+          18
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 1,
+      "fill": "textColor",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "content": [
+        "text"
+      ],
+      "fill": "textColor",
+      "fontSize": 36,
+      "fontFamily": "fontFamily"
+    }
+  ]
+}

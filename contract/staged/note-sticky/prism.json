@@ -1,0 +1,283 @@
+{
+  "id": "note-sticky",
+  "family": "prism",
+  "author": "Moya (OpenAI Codex)",
+  "license": "MIT",
+  "origin": "Original V014 Sticky note construction with overlapping translucent facets, drawn from the batch 07 brief.",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "ink": {
+      "input": "textColor"
+    },
+    "sea": "#196fa1",
+    "iris": "#6649ac"
+  },
+  "anchors": {
+    "top-center": [
+      120,
+      12
+    ]
+  },
+  "regions": {
+    "text": {
+      "kind": "text",
+      "box": [
+        29,
+        64,
+        182,
+        88
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          31,
+          12
+        ],
+        [
+          "L",
+          232,
+          12
+        ],
+        [
+          "L",
+          232,
+          200
+        ],
+        [
+          "L",
+          205,
+          232
+        ],
+        [
+          "L",
+          8,
+          232
+        ],
+        [
+          "L",
+          8,
+          44
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.21,
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          31,
+          12
+        ],
+        [
+          "L",
+          232,
+          12
+        ],
+        [
+          "L",
+          232,
+          200
+        ],
+        [
+          "L",
+          205,
+          232
+        ],
+        [
+          "L",
+          8,
+          232
+        ],
+        [
+          "L",
+          8,
+          44
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.18,
+      "fill": "bg",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          8,
+          44
+        ],
+        [
+          "L",
+          31,
+          12
+        ],
+        [
+          "L",
+          61,
+          12
+        ],
+        [
+          "L",
+          8,
+          222
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.42,
+      "fill": "sea"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          8,
+          44
+        ],
+        [
+          "L",
+          61,
+          12
+        ],
+        [
+          "L",
+          23,
+          81
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.58,
+      "fill": "iris"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          82,
+          19.88
+        ],
+        [
+          "L",
+          135.2,
+          5
+        ],
+        [
+          "L",
+          158,
+          28.25
+        ],
+        [
+          "L",
+          104.8,
+          36
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.74,
+      "fill": "sea"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          89.6,
+          5
+        ],
+        [
+          "L",
+          148.88,
+          12.75
+        ],
+        [
+          "L",
+          132.92000000000002,
+          36
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.68,
+      "fill": "iris"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          104.8,
+          21.740000000000002
+        ],
+        [
+          "L",
+          148.88,
+          12.75
+        ],
+        [
+          "L",
+          132.92000000000002,
+          36
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "opacity": 0.58,
+      "fill": "ink"
+    },
+    {
+      "kind": "rect",
+      "x": 30,
+      "y": 166,
+      "width": 180,
+      "height": 3,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.48
+    },
+    {
+      "kind": "rect",
+      "x": 30,
+      "y": 181,
+      "width": 123,
+      "height": 3,
+      "rx": 0,
+      "fill": "ink",
+      "opacity": 0.48
+    },
+    {
+      "kind": "text",
+      "region": "text",
+      "fontSize": 32,
+      "content": [
+        "text"
+      ],
+      "fill": "ink",
+      "fontFamily": "fontFamily"
+    }
+  ]
+}

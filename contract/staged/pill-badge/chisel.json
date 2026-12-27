@@ -1,0 +1,190 @@
+{
+  "id": "pill-badge",
+  "family": "chisel",
+  "author": "OpenAI Codex",
+  "origin": "Original vector drawing for zudo-vectors V001, Capsule badge — faceted aperture. Drawn from the assigned composition without imported artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "fg"
+    },
+    "stock": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      36.0,
+      12.0
+    ]
+  },
+  "regions": {
+    "type": {
+      "kind": "text",
+      "box": [
+        11,
+        4,
+        50,
+        16
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          8,
+          1
+        ],
+        [
+          "L",
+          64,
+          1
+        ],
+        [
+          "L",
+          71,
+          8
+        ],
+        [
+          "L",
+          71,
+          16
+        ],
+        [
+          "L",
+          64,
+          23
+        ],
+        [
+          "L",
+          8,
+          23
+        ],
+        [
+          "L",
+          1,
+          16
+        ],
+        [
+          "L",
+          1,
+          8
+        ],
+        [
+          "L",
+          8,
+          1
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "stock",
+      "opacity": 0.26,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          8,
+          1
+        ],
+        [
+          "L",
+          64,
+          1
+        ],
+        [
+          "L",
+          71,
+          8
+        ],
+        [
+          "L",
+          71,
+          16
+        ],
+        [
+          "L",
+          64,
+          23
+        ],
+        [
+          "L",
+          8,
+          23
+        ],
+        [
+          "L",
+          1,
+          16
+        ],
+        [
+          "L",
+          1,
+          8
+        ],
+        [
+          "L",
+          8,
+          1
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          10,
+          3
+        ],
+        [
+          "L",
+          62,
+          3
+        ],
+        [
+          "L",
+          66.5,
+          12.0
+        ],
+        [
+          "L",
+          62,
+          21
+        ],
+        [
+          "L",
+          10,
+          21
+        ],
+        [
+          "L",
+          5.5,
+          12.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "opacity": 1,
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "text",
+      "fill": "ink",
+      "region": "type",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      }
+    }
+  ]
+}

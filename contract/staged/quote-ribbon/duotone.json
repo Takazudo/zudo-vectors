@@ -1,0 +1,126 @@
+{
+  "id": "quote-ribbon",
+  "family": "duotone",
+  "author": "Zudo Vectors contributors (Codex)",
+  "origin": "Original duotone drawing of Quotation band for #11, V007. Constructed from the composition brief.",
+  "license": "MIT",
+  "palette": {
+    "bg": {
+      "input": "bg"
+    },
+    "borderColor": {
+      "input": "borderColor"
+    },
+    "textColor": {
+      "input": "textColor"
+    }
+  },
+  "anchors": {
+    "center": [
+      250.0,
+      70.0
+    ]
+  },
+  "regions": {
+    "quote": {
+      "kind": "text",
+      "box": [
+        57,
+        36,
+        386,
+        70
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "rect",
+      "x": 16,
+      "y": 12,
+      "width": 481,
+      "height": 125,
+      "rx": 13,
+      "fill": "borderColor",
+      "opacity": 0.19
+    },
+    {
+      "kind": "rect",
+      "x": 4,
+      "y": 4,
+      "width": 476,
+      "height": 120,
+      "rx": 13,
+      "fill": "bg",
+      "opacity": 0.16
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          6,
+          113
+        ],
+        [
+          "L",
+          6,
+          15
+        ],
+        [
+          "L",
+          466,
+          6
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "stroke": "borderColor",
+      "strokeWidth": 2
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          5,
+          5
+        ],
+        [
+          "L",
+          489,
+          5
+        ],
+        [
+          "L",
+          467,
+          23
+        ],
+        [
+          "L",
+          5,
+          23
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "linejoin": "round",
+      "linecap": "round",
+      "fillRule": "evenodd",
+      "fill": "borderColor",
+      "opacity": 0.65
+    },
+    {
+      "kind": "text",
+      "region": "quote",
+      "fontSize": 31,
+      "content": [
+        "quote"
+      ],
+      "fill": "textColor",
+      "stroke": "textColor",
+      "strokeWidth": 1.5
+    }
+  ]
+}

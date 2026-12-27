@@ -1,0 +1,291 @@
+{
+  "id": "label-sharp-rect",
+  "family": "reverse",
+  "author": "Moya (Codex)",
+  "origin": "Original V002 drawing for Square label with a recessed counterform. Drawn from the catalog brief without source artwork.",
+  "license": "MIT",
+  "palette": {
+    "ink": {
+      "input": "textColor"
+    },
+    "stock": {
+      "input": "bg"
+    }
+  },
+  "anchors": {
+    "center": [
+      65,
+      18
+    ]
+  },
+  "regions": {
+    "copy": {
+      "kind": "text",
+      "box": [
+        13,
+        6,
+        104,
+        24
+      ]
+    },
+    "pierce": {
+      "kind": "negative",
+      "box": [
+        5,
+        17,
+        2,
+        2
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "kind": "path",
+      "fill": "ink",
+      "d": [
+        [
+          "M",
+          0,
+          0
+        ],
+        [
+          "L",
+          130,
+          0
+        ],
+        [
+          "L",
+          130,
+          36
+        ],
+        [
+          "L",
+          0,
+          36
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          17,
+          5
+        ],
+        [
+          "H",
+          113
+        ],
+        [
+          "A",
+          6,
+          6,
+          0,
+          0,
+          1,
+          119,
+          11
+        ],
+        [
+          "V",
+          25
+        ],
+        [
+          "A",
+          6,
+          6,
+          0,
+          0,
+          1,
+          113,
+          31
+        ],
+        [
+          "H",
+          17
+        ],
+        [
+          "A",
+          6,
+          6,
+          0,
+          0,
+          1,
+          11,
+          25
+        ],
+        [
+          "V",
+          11
+        ],
+        [
+          "A",
+          6,
+          6,
+          0,
+          0,
+          1,
+          17,
+          5
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          3,
+          18
+        ],
+        [
+          "L",
+          6,
+          14
+        ],
+        [
+          "L",
+          9,
+          18
+        ],
+        [
+          "L",
+          6,
+          22
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 1
+    },
+    {
+      "kind": "path",
+      "fill": "stock",
+      "d": [
+        [
+          "M",
+          0,
+          0
+        ],
+        [
+          "L",
+          130,
+          0
+        ],
+        [
+          "L",
+          130,
+          36
+        ],
+        [
+          "L",
+          0,
+          36
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          17,
+          5
+        ],
+        [
+          "H",
+          113
+        ],
+        [
+          "A",
+          6,
+          6,
+          0,
+          0,
+          1,
+          119,
+          11
+        ],
+        [
+          "V",
+          25
+        ],
+        [
+          "A",
+          6,
+          6,
+          0,
+          0,
+          1,
+          113,
+          31
+        ],
+        [
+          "H",
+          17
+        ],
+        [
+          "A",
+          6,
+          6,
+          0,
+          0,
+          1,
+          11,
+          25
+        ],
+        [
+          "V",
+          11
+        ],
+        [
+          "A",
+          6,
+          6,
+          0,
+          0,
+          1,
+          17,
+          5
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          3,
+          18
+        ],
+        [
+          "L",
+          6,
+          14
+        ],
+        [
+          "L",
+          9,
+          18
+        ],
+        [
+          "L",
+          6,
+          22
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fillRule": "evenodd",
+      "opacity": 0.17
+    },
+    {
+      "kind": "text",
+      "region": "copy",
+      "content": [
+        "label"
+      ],
+      "fontSize": {
+        "input": "fontSize"
+      },
+      "fill": "ink",
+      "uppercase": "uppercase"
+    }
+  ]
+}
