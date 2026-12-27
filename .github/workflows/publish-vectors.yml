@@ -20,8 +20,7 @@ jobs:
       github.event.workflow_run.event == 'push' &&
       github.event.workflow_run.head_branch == 'main' &&
       github.event.workflow_run.head_sha == github.sha &&
-      vars.VECTORS_CONTRACT_WORKFLOW_ID != '' &&
-      format('{0}', github.event.workflow_run.workflow_id) == vars.VECTORS_CONTRACT_WORKFLOW_ID &&
+      github.event.workflow_run.workflow_id == 469846376 &&
       github.event.workflow_run.path == '.github/workflows/contract.yml' &&
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.run_attempt == 1 && github.run_attempt == '1'
