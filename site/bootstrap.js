@@ -32,7 +32,9 @@ const name = "zudo-vectors",
   zone = "zudolab.dev";
 const scripts = "/workers/scripts/" + name,
   workers = "/workers/workers";
-const domains = "/workers/domains?",
+const domains = "/workers/domains",
+  byName = domains + "?service=" + name,
+  byHost = domains + "?hostname=" + host,
   latest = scripts + "/deployments?page=1&per_page=1";
 const flags = { enabled: false, previews_enabled: false };
 const assetConfig = {
@@ -386,8 +388,6 @@ export async function bootstrap({
     enabled: true,
     previews_enabled: false,
   };
-  const byName = domains + "service=" + name,
-    byHost = domains + "hostname=" + host;
   async function verifyZone() {
     const info = await get(zonePath);
     assert(
@@ -587,11 +587,23 @@ function checkPage(path, envelope) {
         ? envelope.result?.schedules
         : envelope.result;
   const page = envelope.result_info;
+  // List Domains has no pagination inputs. Require the entire observed
+  // count record, including per_page = 0 for an empty filtered result.
+  if (url.pathname === domains) {
+    assert(path === byName || path === byHost, "unexpected domain filter");
+    assert(Array.isArray(rows) && rows.length <= 1, "ambiguous domain list");
+    const count = rows.length;
+    assert.deepEqual(
+      page,
+      { page: 1, per_page: count, count, total_count: count },
+      "incomplete or unexpected domain metadata",
+    );
+    return;
+  }
   if (limit === null && !Object.hasOwn(envelope, "result_info")) {
     if (Array.isArray(rows))
       assert(
-        path.startsWith(domains) ||
-          path.endsWith("/workers/routes") ||
+        path.endsWith("/workers/routes") ||
           path.endsWith("/routes?show_zonename=true") ||
           path.endsWith("/bindings") ||
           path === scripts + "/schedules",

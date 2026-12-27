@@ -146,7 +146,7 @@ Worker IDs and names. For example, 165 Workers require pages of 100 and 65
 in each pass. Pages applications do not count toward the Worker inventory.
 
 The bootstrap accepts at most three pages per pass (300 Workers). Require
-`page`, `per_page`, `count` and `total_count` on every page. Only List Workers
+`page`, `per_page`, `count` and `total_count` on every Worker page. List Workers
 may omit `total_pages` from pagination metadata. Compute the page count as
 `ceil(total_count / per_page)` after verifying an integer total from 0 to 300
 and a page size of 100. Any reported `total_pages` must agree. For an empty
@@ -157,10 +157,19 @@ inconsistent pagination, cursor, inventory change or exceeded limit. Never
 infer absence from a partial list. Two reads cannot lock the account. Keep
 exclusive access and the create-only request in place.
 
+[List Domains](https://developers.cloudflare.com/api/resources/workers/subresources/domains/methods/list/)
+has no page controls. Query `service=zudo-vectors` and
+`hostname=zudo-vectors.zudolab.dev` separately. For these exact queries,
+require an array and a `result_info` object with exactly four fields. Require
+`page` to equal 1 and `per_page`, `count` and `total_count` each to equal the
+array length. Require zero rows before attachment and one matching domain
+afterwards. Missing metadata, extra keys (including `total_pages` or a
+cursor), contradictory counts and multiple rows stop the bootstrap.
+
 Version, deployment and DNS lists must provide complete first-page
 metadata. The requested page size, returned count, total count and total pages
 must agree with the actual rows. An empty list can report zero or one page.
-Single-page domain, route, binding and schedule reads may omit pagination.
+Single-page route, binding and schedule reads may omit pagination.
 Reject partial metadata, cursor signals and additional pages. Before and after
 HTTPS checks, verify the approved account and active zone again. Both Worker
 and hostname lookups must identify that exact zone and domain.
