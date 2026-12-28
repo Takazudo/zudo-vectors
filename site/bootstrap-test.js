@@ -581,7 +581,8 @@ async function simulate(
   const pages = Math.ceil(size / 100);
   const reads = [];
   const writes = [];
-  let fresh = 0,
+  let workerReads = 0,
+    fresh = 0,
     readback = false;
   async function send(url, options) {
     const prefix = "https://api.cloudflare.com/client/v4";
@@ -620,6 +621,10 @@ async function simulate(
             tail_consumers: [],
           });
           if (fault === "409") status = 409;
+          if (fault === "lost create") throw Error("lost response");
+          if (fault === "pending create") status = 202;
+          if (fault === "foreign Worker")
+            return { ...worker, account_id: zone };
           return fault === "preview"
             ? { ...worker, subdomain: { ...flags, previews_enabled: true } }
             : worker;
@@ -639,6 +644,8 @@ async function simulate(
           };
         }
         if (path === activate) {
+          if (fault === "pending version") status = 202;
+          if (fault === "lost version") throw Error("lost response");
           assert.deepEqual(body.assets, {
             jwt: "done",
             config: version.assets.config,
@@ -678,6 +685,8 @@ async function simulate(
           override_existing_dns_record: false,
           origins: [route],
         });
+        if (fault === "pending attach") status = 202;
+        if (fault === "attach conflict") status = 409;
         if (fault === "lost PUT") throw Error("lost response");
         return null;
       }
@@ -689,9 +698,15 @@ async function simulate(
           account: { id: fault === "account" ? "other" : account },
         };
       if (path.endsWith("/workers/routes"))
-        return fault === "route" ? [{ pattern: "*.zudolab.dev/*" }] : [];
+        return fault === "route" ||
+          (fault === "route after create" && writes.includes(create))
+          ? [{ pattern: "*.zudolab.dev/*" }]
+          : [];
       if (path.includes("/dns_records?"))
         return fault === "DNS" ||
+          (fault === "wildcard after inventory" &&
+            reads.length > 0 &&
+            path.includes("name=*.")) ||
           (fault === "late DNS" && writes.includes(plan))
           ? [{}]
           : [];
@@ -748,10 +763,15 @@ async function simulate(
         if (reads.length === fault?.readNumber) fault.change(info, rows);
         return rows;
       }
-      if (path === workers + "/" + name)
-        return fault === "wrong ID"
+      if (path === workers + "/" + name) {
+        workerReads++;
+        if (workerReads === fault?.workerRead)
+          return { ...worker, ...fault.change };
+        return fault === "wrong ID" ||
+          (fault === "replaced before attach" && writes.includes(plan))
           ? { ...worker, id: "6".repeat(32) }
           : worker;
+      }
       if (path === versionList) {
         const versions =
           writes.includes(activate) || fault === "version" ? [version] : [];
@@ -891,7 +911,12 @@ async function simulate(
       if (fault === "TLS") throw Error("TLS");
     },
   });
-  if (fault?.readNumber) {
+  if (fault?.workerRead) {
+    await assert.rejects(run, assert.AssertionError);
+    assert.equal(workerReads, fault.workerRead);
+    assert.equal(readback, fault.workerRead === 8);
+    assert.equal(fresh, expected.length);
+  } else if (fault?.readNumber) {
     await assert.rejects(run, fault.reason);
     assert.equal(reads.length, fault.readNumber);
     assert.equal(fresh, 0);
@@ -916,6 +941,15 @@ async function simulate(
   }
   return writes;
 }
+// Each inspect() detail read follows a clean privateWorker() response.
+// Only that one response changes, immediately before or after HTTPS.
+for (const workerRead of [6, 8])
+  for (const change of [
+    { account_id: zone },
+    { tail_consumers: [{ service: "other" }] },
+  ])
+    assert.deepEqual(await simulate({ workerRead, change }), expected);
+
 const pageTotals = [() => false, () => true];
 for (const size of [0, 1, 100, 101, 165, 200, 201, 300])
   for (const omit of pageTotals)
@@ -1035,12 +1069,17 @@ for (const [count, faults] of [
       "domains count",
       "domain metadata missing",
       "host collision",
+      "wildcard after inventory",
     ],
   ],
   [
     1,
     [
       "409",
+      "lost create",
+      "pending create",
+      "foreign Worker",
+      "route after create",
       "preview",
       "wrong ID",
       "version",
@@ -1056,6 +1095,8 @@ for (const [count, faults] of [
     5,
     [
       "url",
+      "pending version",
+      "lost version",
       "binding",
       "workers.dev",
       "schedule",
@@ -1089,6 +1130,7 @@ for (const [count, faults] of [
       "unknown empty",
       "missing category",
       "late DNS",
+      "replaced before attach",
       "late domain metadata",
       "late versions",
       "DNS late metadata",
@@ -1100,6 +1142,8 @@ for (const [count, faults] of [
     7,
     [
       "lost PUT",
+      "pending attach",
+      "attach conflict",
       "attachment error",
       "switched",
       "TLS",
