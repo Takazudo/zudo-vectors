@@ -689,8 +689,78 @@ function checkEnvelope(envelope, method, path) {
   );
 }
 
+// Never use a URL, response field, exception or other request data as a label.
+function providerStep(path) {
+  if (path === workers) return "create-worker";
+  if (path.startsWith(workers + "?")) return "worker-inventory";
+  if (path === workers + "/" + name) return "worker-identity";
+  if (path === byName) return "service-domains";
+  if (path === byHost) return "hostname-domains";
+  if (path.endsWith("/workers/routes")) return "zone-routes";
+  if (path.includes("/dns_records?"))
+    return path.includes("name=*.") ? "wildcard-dns" : "hostname-dns";
+  if (path.startsWith("/zones/")) return "zone-ownership";
+  if (path.endsWith("/assets-upload-session")) return "asset-session";
+  if (path.startsWith("/workers/assets/upload?")) return "asset-upload";
+  if (path.endsWith("/versions?deploy=true")) return "first-version";
+  if (path.endsWith(versionQuery)) return "version-inventory";
+  if (path === latest) return "active-deployment";
+  if (path.startsWith(scripts + "/domains/changeset?")) return "domain-plan";
+  if (path === scripts + "/domains/records") return "attach-domain";
+  return "service-state";
+}
+
+// Per invocation. Set the write flag before sending, never infer acceptance.
+export function diagnostics() {
+  let stage = "startup",
+    check = "validation",
+    attempted = false;
+  return {
+    at(label) {
+      stage = [
+        "dispatch",
+        "artifact",
+        "admission",
+        "authorization",
+        "github-preflight",
+        "github-before-write",
+        "dns-tls",
+        "served-content",
+        "github-final",
+        "summary",
+      ].includes(label)
+        ? label
+        : "unknown";
+      check = "validation";
+    },
+    request(method, path) {
+      stage = providerStep(path);
+      check = "transport";
+      if (method !== "GET") attempted = true;
+    },
+    checking(step) {
+      check = [
+        "transport",
+        "access",
+        "conflict",
+        "rate-limit",
+        "http",
+        "json",
+        "envelope",
+        "metadata",
+        "validation",
+      ].includes(step)
+        ? step
+        : "unknown";
+    },
+    failure() {
+      return `Bootstrap stopped. Stage=${stage} check=${check} provider-write-attempted=${attempted ? "yes" : "no"}. Inspect privately. Do not retry.`;
+    },
+  };
+}
+
 // No automatic retry, redirect, provider output or token forwarding.
-export function transport(env, fresh, send = fetch) {
+export function transport(env, fresh, send = fetch, progress = diagnostics()) {
   async function request(method, path, body, uploadToken, status) {
     const files = path === "/workers/assets/upload?base64=true";
     assert(
@@ -705,6 +775,7 @@ export function transport(env, fresh, send = fetch) {
     const prefix = path.startsWith("/zones/")
       ? ""
       : "/accounts/" + env.CLOUDFLARE_ACCOUNT_ID;
+    progress.request(method, path);
     const response = await send(
       "https://api.cloudflare.com/client/v4" + prefix + path,
       {
@@ -718,6 +789,15 @@ export function transport(env, fresh, send = fetch) {
         body: files ? body : JSON.stringify(body),
       },
     );
+    progress.checking(
+      response.status === 401 || response.status === 403
+        ? "access"
+        : response.status === 409
+          ? "conflict"
+          : response.status === 429
+            ? "rate-limit"
+            : "http",
+    );
     // Only intermediate Direct Upload buckets explicitly expect HTTP 202.
     // A pending creation or attachment is not a completed write.
     assert(
@@ -726,14 +806,21 @@ export function transport(env, fresh, send = fetch) {
           ? response.status === status
           : response.status === 200 || response.status === 201),
     );
+    progress.checking("json");
     const envelope = await response.json();
+    progress.checking("envelope");
     checkEnvelope(envelope, method, path);
+    progress.checking("validation");
     return envelope;
   }
   async function api(method, path, ...args) {
     const envelope = await request(method, path, ...args);
     if (method === "PUT" && path === scripts + "/domains/records") return;
-    if (method === "GET") checkPage(path, envelope);
+    if (method === "GET") {
+      progress.checking("metadata");
+      checkPage(path, envelope);
+      progress.checking("validation");
+    }
     return result(envelope, path);
   }
   return {
@@ -744,6 +831,7 @@ export function transport(env, fresh, send = fetch) {
       ),
     get: (path) => api("GET", path),
     write: async (...args) => {
+      progress.at("github-before-write");
       await fresh();
       return api(...args);
     },
@@ -769,7 +857,7 @@ function checkedAssets(digest) {
     pkg: assets(receipt, (path) => readFileSync(folder + "/assets/" + path)),
   };
 }
-async function main() {
+async function main(progress) {
   const env = process.env;
   assert(process.argv.length === 3);
   const digest = env.VECTORS_RECEIPT_SHA256;
@@ -780,10 +868,13 @@ async function main() {
   }
   const admitting = process.argv[2] === "--admit";
   if (!admitting) assert.equal(process.argv[2], "--create-once");
+  progress.at("dispatch");
   const event = JSON.parse(readFileSync(env.GITHUB_EVENT_PATH));
   const head = git("rev-parse", "HEAD");
+  progress.at("artifact");
   const { receipt, pkg } = checkedAssets(digest);
   const github = async (path) => {
+    progress.checking("transport");
     const response = await fetch(
       "https://api.github.com/repos/" + repo + path,
       {
@@ -792,10 +883,15 @@ async function main() {
         headers: { Authorization: "Bearer " + env.GH_TOKEN },
       },
     );
+    progress.checking("http");
     assert(response.ok);
-    return response.json();
+    progress.checking("json");
+    const data = await response.json();
+    progress.checking("validation");
+    return data;
   };
   if (admitting) {
+    progress.at("admission");
     const id = await admit(env, event, head, receipt.tree, github);
     appendFileSync(env.GITHUB_OUTPUT, "run_id=" + id + "\n");
     console.log(
@@ -807,14 +903,17 @@ async function main() {
     );
     return;
   }
+  progress.at("authorization");
   authorize(env, event, head);
+  progress.at("github-preflight");
   const fresh = () => checkRuns(env, github, receipt.tree);
   await fresh();
   const proof = await bootstrap({
     env,
-    ...transport(env, fresh),
+    ...transport(env, fresh, fetch, progress),
     verify: () => pkg,
     proofReadback: async () => {
+      progress.at("dns-tls");
       // Wait only for initial public DNS and certificate propagation. Never repeat a write.
       for (let i = 0; ; i++) {
         try {
@@ -839,24 +938,26 @@ async function main() {
           await delay(10000);
         }
       }
+      progress.at("served-content");
       await waitForReadback(origin, receipt);
       await assertCompressed(origin);
     },
   });
+  progress.at("github-final");
   await fresh();
+  progress.at("summary");
   appendFileSync(
     env.GITHUB_STEP_SUMMARY,
     "Canonical HTTPS readback passed. Activation SHA-256 " + proof + "\n",
   );
 }
 if (import.meta.main) {
+  const progress = diagnostics();
   try {
-    await main();
+    await main(progress);
   } catch (error) {
     if (process.argv[2] === "--verify") throw error;
-    console.error(
-      "Bootstrap stopped. Inspect Worker, versions, deployments, domain, DNS and TLS privately. Do not retry.",
-    );
+    console.error(progress.failure());
     process.exitCode = 1;
   }
 }
