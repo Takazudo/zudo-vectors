@@ -544,6 +544,8 @@ export async function bootstrap({
   // the Worker and hostname lookup have been checked against the approved zone.
   async function pinnedGet(path) {
     const data = await get(path);
+    if (path === workers + "/" + name)
+      isolated(data, worker.id, env.CLOUDFLARE_ACCOUNT_ID);
     if (path === byName || path === byHost) {
       assert(Array.isArray(data) && data.length === 1);
       assert(

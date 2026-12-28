@@ -581,7 +581,8 @@ async function simulate(
   const pages = Math.ceil(size / 100);
   const reads = [];
   const writes = [];
-  let fresh = 0,
+  let workerReads = 0,
+    fresh = 0,
     readback = false;
   async function send(url, options) {
     const prefix = "https://api.cloudflare.com/client/v4";
@@ -762,11 +763,15 @@ async function simulate(
         if (reads.length === fault?.readNumber) fault.change(info, rows);
         return rows;
       }
-      if (path === workers + "/" + name)
+      if (path === workers + "/" + name) {
+        workerReads++;
+        if (workerReads === fault?.workerRead)
+          return { ...worker, ...fault.change };
         return fault === "wrong ID" ||
           (fault === "replaced before attach" && writes.includes(plan))
           ? { ...worker, id: "6".repeat(32) }
           : worker;
+      }
       if (path === versionList) {
         const versions =
           writes.includes(activate) || fault === "version" ? [version] : [];
@@ -906,7 +911,12 @@ async function simulate(
       if (fault === "TLS") throw Error("TLS");
     },
   });
-  if (fault?.readNumber) {
+  if (fault?.workerRead) {
+    await assert.rejects(run, assert.AssertionError);
+    assert.equal(workerReads, fault.workerRead);
+    assert.equal(readback, fault.workerRead === 8);
+    assert.equal(fresh, expected.length);
+  } else if (fault?.readNumber) {
     await assert.rejects(run, fault.reason);
     assert.equal(reads.length, fault.readNumber);
     assert.equal(fresh, 0);
@@ -931,6 +941,15 @@ async function simulate(
   }
   return writes;
 }
+// Each inspect() detail read follows a clean privateWorker() response.
+// Only that one response changes, immediately before or after HTTPS.
+for (const workerRead of [6, 8])
+  for (const change of [
+    { account_id: zone },
+    { tail_consumers: [{ service: "other" }] },
+  ])
+    assert.deepEqual(await simulate({ workerRead, change }), expected);
+
 const pageTotals = [() => false, () => true];
 for (const size of [0, 1, 100, 101, 165, 200, 201, 300])
   for (const omit of pageTotals)
