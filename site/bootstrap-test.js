@@ -7,6 +7,7 @@ import {
   authorize,
   bootstrap,
   checkRuns,
+  diagnostics,
   transport,
 } from "./bootstrap.js";
 import { activationDigest, assertPrior } from "./deploy.js";
@@ -879,6 +880,7 @@ async function simulate(
       envelope.errors = { code: 1000 };
     return Response.json(envelope, { status });
   }
+  const progress = diagnostics();
   const run = bootstrap({
     env,
     ...transport(
@@ -904,6 +906,7 @@ async function simulate(
         if (fault === "stale" && fresh === 7) throw Error("head moved");
       },
       send,
+      progress,
     ),
     verify: () => pkg,
     proofReadback: async () => {
@@ -939,8 +942,75 @@ async function simulate(
       () => assert.fail(),
     );
   }
+  if (fault) {
+    const message = progress.failure();
+    assert(
+      message.endsWith(
+        "provider-write-attempted=" +
+          (writes.length ? "yes" : "no") +
+          ". Inspect privately. Do not retry.",
+      ),
+    );
+    const expectedStage = stopLabels.get(fault);
+    if (expectedStage) assert(message.includes("Stage=" + expectedStage + " "));
+  }
   return writes;
 }
+
+const stopLabels = new Map([
+  ["account", "zone-ownership check=validation"],
+  ["preflight error", "zone-ownership check=envelope"],
+  ["route", "zone-routes check=validation"],
+  ["DNS count", "hostname-dns check=metadata"],
+  ["wildcard after inventory", "wildcard-dns check=validation"],
+  ["domains count", "service-domains check=metadata"],
+  ["host collision", "hostname-domains check=validation"],
+  ["exists", "worker-inventory check=validation"],
+  ["withdrawn", "github-before-write check=validation"],
+  ["409", "create-worker check=conflict"],
+  ["lost create", "create-worker check=transport"],
+  ["late competition", "github-before-write check=validation"],
+  ["lost PUT", "attach-domain check=transport"],
+]);
+
+// Errors, response messages, URLs and unrecognized labels must stay private.
+for (const [check, reply] of [
+  [
+    "transport",
+    () => {
+      throw Error("private provider failure");
+    },
+  ],
+  ["access", () => new Response("private", { status: 403 })],
+  ["rate-limit", () => new Response("private", { status: 429 })],
+  ["http", () => new Response("private", { status: 500 })],
+  ["json", () => new Response("private")],
+  ["envelope", () => Response.json({ success: false, errors: ["private"] })],
+]) {
+  const progress = diagnostics();
+  let requests = 0;
+  const client = transport(
+    env,
+    () => assert.fail(),
+    () => {
+      requests++;
+      return reply();
+    },
+    progress,
+  );
+  await assert.rejects(client.get("/zones/" + zone));
+  assert.equal(requests, 1);
+  assert.equal(
+    progress.failure(),
+    "Bootstrap stopped. Stage=zone-ownership check=" +
+      check +
+      " provider-write-attempted=no. Inspect privately. Do not retry.",
+  );
+  progress.at("private");
+  progress.checking("private");
+  assert(progress.failure().includes("Stage=unknown check=unknown "));
+}
+
 // Each inspect() detail read follows a clean privateWorker() response.
 // Only that one response changes, immediately before or after HTTPS.
 for (const workerRead of [6, 8])

@@ -50,6 +50,45 @@ On failure, disable opt-in and inspect the active version before any new push. A
 
 ## First site only
 
+**HOLD.** [Run 52255195071](https://github.com/Takazudo/zudo-vectors/actions/runs/52255195071)
+consumed run 1, attempt 1. Verification passed and provisioning stopped.
+The generic failure cannot establish whether a creation request was sent.
+The original procedure below is retained for audit. Do not rerun or dispatch
+it again. Installing diagnostics does not authorize a new run.
+
+### Diagnosing a stop
+
+A controlled failure reports a fixed stage and check, without exception
+text, URLs, credentials, identifiers or response bodies. The stage indicates
+the last operation being checked. For example, `hostname-dns` with `metadata`
+means the DNS list failed its completeness checks. `access` means an HTTP
+401 or 403. Check the intended permissions privately without widening scope.
+
+`provider-write-attempted=no` means this invocation had not reached its first
+provider write. The flag changes to `yes` immediately before sending and
+stays set, including after a conflict or a lost reply. It cannot prove that
+a request reached the provider or succeeded. Treat missing diagnostics,
+cancellation or any uncertainty as an unknown outcome.
+
+### Recovery proposal only
+
+1. Keep temporary access retired. Reconcile the failed run with private
+   provider audit history and fresh account, Worker, domain, DNS and route
+   reads. If a write is pending, state is partial or the result remains
+   ambiguous, freeze and review that state separately.
+2. Only after confirming a clean target and resolving the blocker, obtain
+   explicit authorization for a new one-shot attempt. A separate reviewed
+   change would pin this exact completed failed predecessor in workflow
+   history and preselect run 2, attempt 1 on the same workflow. Require
+   exactly those two records, matching direct run reads, no reruns, and
+   reject any missing, competing or later run. Never reset the counter.
+3. Bind that single slot to a fresh reviewed main commit, tree, successful
+   push checks, receipt and new approval. Preserve the owner, environment,
+   exclusive control, time limit and existing least privileges. Repeat all
+   checks before writes and retire temporary access after any outcome.
+
+### Original first-run contract
+
 The normal workflow cannot provision a missing Worker. The separate
 `bootstrap-site.yml` workflow accepts only a manual dispatch on reviewed main.
 Keep `VECTORS_SITE_AUTODEPLOY` unset throughout this procedure. A merge or PR
