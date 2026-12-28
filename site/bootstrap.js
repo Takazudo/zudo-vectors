@@ -301,7 +301,9 @@ async function upload({ manifest, files }, write) {
   return completion;
 }
 
-function isolated(worker, id) {
+function isolated(worker, id, account) {
+  if (Object.hasOwn(worker, "account_id"))
+    assert.equal(worker.account_id, account);
   assert(id32.test(id) && worker.id === id && worker.name === name);
   assert.equal(worker.subdomain.enabled, false);
   assert.equal(worker.subdomain.previews_enabled, false);
@@ -429,18 +431,26 @@ export async function bootstrap({
       ),
     "Worker inventory changed between reads",
   );
+  // Inventory pagination can take time. Recheck the independent hostname
+  // before creating anything. Only Create Worker arbitrates a name conflict.
+  await clear();
   const worker = await write("POST", workers, {
     name,
     subdomain: flags,
     tags: [],
     tail_consumers: [],
   });
-  isolated(worker, worker.id);
+  isolated(worker, worker.id, env.CLOUDFLARE_ACCOUNT_ID);
   const resource = workers + "/" + worker.id;
   async function empty() {
-    isolated(await get(workers + "/" + name), worker.id);
+    isolated(
+      await get(workers + "/" + name),
+      worker.id,
+      env.CLOUDFLARE_ACCOUNT_ID,
+    );
     assert.deepEqual(await get(resource + versionQuery), []);
   }
+  await clear();
   await empty();
   const jwt = await upload(pkg, write);
   await clear();
@@ -473,7 +483,11 @@ export async function bootstrap({
   assert(activeVersion(active) === version.id && active.id !== version.id);
   const service = "/workers/services/" + name + "/environments/production";
   async function privateWorker() {
-    isolated(await get(workers + "/" + name), worker.id);
+    isolated(
+      await get(workers + "/" + name),
+      worker.id,
+      env.CLOUDFLARE_ACCOUNT_ID,
+    );
     const versions = await get(resource + versionQuery);
     assert(versions.length === 1 && versions[0].id === version.id);
     const environment = (await get("/workers/services/" + name))
@@ -516,8 +530,10 @@ export async function bootstrap({
       add.enabled === true &&
       add.previews_enabled === false,
   );
-  await clear();
+  // The plan is not a reservation. Recheck identity and then the live
+  // hostname immediately before requesting the single no-override attachment.
   await privateWorker();
+  await clear();
   await write("PUT", scripts + "/domains/records", {
     override_scope: false,
     override_existing_origin: false,
@@ -700,7 +716,14 @@ export function transport(env, fresh, send = fetch) {
         body: files ? body : JSON.stringify(body),
       },
     );
-    assert(response.ok && (!status || response.status === status));
+    // Only intermediate Direct Upload buckets explicitly expect HTTP 202.
+    // A pending creation or attachment is not a completed write.
+    assert(
+      response.ok &&
+        (status
+          ? response.status === status
+          : response.status === 200 || response.status === 201),
+    );
     const envelope = await response.json();
     checkEnvelope(envelope, method, path);
     return envelope;

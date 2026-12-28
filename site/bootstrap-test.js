@@ -620,6 +620,10 @@ async function simulate(
             tail_consumers: [],
           });
           if (fault === "409") status = 409;
+          if (fault === "lost create") throw Error("lost response");
+          if (fault === "pending create") status = 202;
+          if (fault === "foreign Worker")
+            return { ...worker, account_id: zone };
           return fault === "preview"
             ? { ...worker, subdomain: { ...flags, previews_enabled: true } }
             : worker;
@@ -639,6 +643,8 @@ async function simulate(
           };
         }
         if (path === activate) {
+          if (fault === "pending version") status = 202;
+          if (fault === "lost version") throw Error("lost response");
           assert.deepEqual(body.assets, {
             jwt: "done",
             config: version.assets.config,
@@ -678,6 +684,8 @@ async function simulate(
           override_existing_dns_record: false,
           origins: [route],
         });
+        if (fault === "pending attach") status = 202;
+        if (fault === "attach conflict") status = 409;
         if (fault === "lost PUT") throw Error("lost response");
         return null;
       }
@@ -689,9 +697,15 @@ async function simulate(
           account: { id: fault === "account" ? "other" : account },
         };
       if (path.endsWith("/workers/routes"))
-        return fault === "route" ? [{ pattern: "*.zudolab.dev/*" }] : [];
+        return fault === "route" ||
+          (fault === "route after create" && writes.includes(create))
+          ? [{ pattern: "*.zudolab.dev/*" }]
+          : [];
       if (path.includes("/dns_records?"))
         return fault === "DNS" ||
+          (fault === "wildcard after inventory" &&
+            reads.length > 0 &&
+            path.includes("name=*.")) ||
           (fault === "late DNS" && writes.includes(plan))
           ? [{}]
           : [];
@@ -749,7 +763,8 @@ async function simulate(
         return rows;
       }
       if (path === workers + "/" + name)
-        return fault === "wrong ID"
+        return fault === "wrong ID" ||
+          (fault === "replaced before attach" && writes.includes(plan))
           ? { ...worker, id: "6".repeat(32) }
           : worker;
       if (path === versionList) {
@@ -1035,12 +1050,17 @@ for (const [count, faults] of [
       "domains count",
       "domain metadata missing",
       "host collision",
+      "wildcard after inventory",
     ],
   ],
   [
     1,
     [
       "409",
+      "lost create",
+      "pending create",
+      "foreign Worker",
+      "route after create",
       "preview",
       "wrong ID",
       "version",
@@ -1056,6 +1076,8 @@ for (const [count, faults] of [
     5,
     [
       "url",
+      "pending version",
+      "lost version",
       "binding",
       "workers.dev",
       "schedule",
@@ -1089,6 +1111,7 @@ for (const [count, faults] of [
       "unknown empty",
       "missing category",
       "late DNS",
+      "replaced before attach",
       "late domain metadata",
       "late versions",
       "DNS late metadata",
@@ -1100,6 +1123,8 @@ for (const [count, faults] of [
     7,
     [
       "lost PUT",
+      "pending attach",
+      "attach conflict",
       "attachment error",
       "switched",
       "TLS",

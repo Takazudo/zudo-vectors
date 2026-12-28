@@ -55,12 +55,37 @@ The normal workflow cannot provision a missing Worker. The separate
 Keep `VECTORS_SITE_AUTODEPLOY` unset throughout this procedure. A merge or PR
 cannot start the bootstrap. Never use this procedure to repair or replace a site.
 
-1. Obtain separate operator approval for first production and exclusive control
+Use the existing **First canonical site** workflow once. It publishes in two
+stages under one operator. No cross-resource transaction is available or
+required. Keep other dashboard, CLI and automation writers off these targets
+until verification finishes.
+
+- **Create the private site.** After checking the approved build and Worker
+  inventory, repeat the account, zone, exact and wildcard DNS, route and
+  custom domain checks. Use Cloudflare’s [Create Worker](https://developers.cloudflare.com/api/resources/workers/subresources/beta/subresources/workers/methods/create/)
+  operation for `zudo-vectors`. A name conflict ends the run. Never adopt an
+  existing Worker. Verify its returned ID and empty version list before
+  uploading the approved assets. Confirm the first version is active at
+  100% with no public subdomain, previews, bindings or routes.
+- **Connect the hostname.** Check the proposed addition, Worker ID and active
+  version again. Recheck ownership and absence immediately before requesting
+  only `zudo-vectors.zudolab.dev` with all overrides off. Check both domain
+  lookups and the active deployment before and after public HTTPS verification.
+  Confirm DNS, TLS, served bytes and the identity digest before handoff.
+
+A concurrent change can still occur between a read and a write. On conflict,
+a lost response or an uncertain outcome, stop at that stage. An HTTP 202 only
+acknowledges an intermediate upload bucket. Never retry a write, switch to
+another provisioning method or delete a partial site. Record the last
+confirmed state privately and follow the recovery guidance below.
+
+### Operator steps
+
+1. Confirm first publication is authorized and maintain exclusive control
    of the account target, zone, repository settings and main during the run.
    Independently verify account ownership, the active zudolab.dev zone, absence
    of the Worker, exact hostname, wildcard DNS and conflicting Worker routes.
-   Stop on any ambiguity. Confirm certificate issuance is available. The provider
-   offers no atomic lock across the final reads, creation and domain assignment.
+   Stop on any ambiguity. Confirm certificate issuance is available.
 2. Verify **First canonical site** has workflow ID `470303294`, the expected
    path and **zero previous runs** across all branches. GitHub assigns each
    [workflow run number](https://docs.github.com/en/actions/reference/workflows-and-actions/variables)
