@@ -2,14 +2,15 @@ import { reviewedOutlines } from "../tools/package/glyphs.js";
 import { readFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
-import subjects from "../contract/subjects.json" with { type: "json" };
+import { datedSubjects } from "../tools/package/dates.js";
+import registered from "../contract/subjects.json" with { type: "json" };
 import { families, resolve } from "../tools/contract/geometry.js";
 import { arcLeaf } from "../tools/contract/arc-fixture.js";
 import { projectLabel } from "../tools/review/lettering/replay.js";
 import { scene, textLines, checkText } from "../tools/review/render.js";
 import design from "./design.json" with { type: "json" };
 
-export { subjects };
+export const subjects = datedSubjects(registered);
 export const names = design.families;
 assert.deepEqual(Object.keys(names), families);
 export const fixtureRoot = "evidence/site-fixture/";

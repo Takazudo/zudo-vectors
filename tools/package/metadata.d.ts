@@ -22,6 +22,8 @@ export type Parameter =
   | { readonly type: "boolean"; readonly default: boolean };
 export type Subject = {
   readonly id: Id;
+  readonly createdDate: string | null;
+  readonly updatedDate: string | null;
   readonly name: Languages<string>;
   readonly description: Languages<string>;
   readonly category: string;

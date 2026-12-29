@@ -26,6 +26,8 @@ import registry from "@takazudo/zudo-vectors/styles/folded/registry";
 const a: Leaf<"rounded", "SAMPLE_ID"> = sample;
 const b: Leaf<"folded", "SAMPLE_ID"> = registry["SAMPLE_ID"];
 const id: Id = sample.id;
+const created: string | null = sample.subject.createdDate;
+const updated: string | null = subjects[0].updatedDate;
 for (const row of subjects)
   if (isDrawable(row.id))
     resolve({ enabled: true, family: "rounded", ids: [row.id] });

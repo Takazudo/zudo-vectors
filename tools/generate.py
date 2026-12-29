@@ -48,13 +48,13 @@ def scenes():
 
 def compile_package(probe=None):
     data = admission() if probe is None else probe
-    subjects = data['subjects']
     command = ['node', TEMPLATES / 'project.js']
     if probe is not None:
         command.append('fixture')
     lines = subprocess.check_output(command, cwd=ROOT, input=compact(data).encode()).splitlines()
+    subjects = json.loads(lines[0])
     cells = {}
-    for line in lines:
+    for line in lines[1:]:
         record = json.loads(line)
         leaf = record['leaf']
         cells[leaf['family'], leaf['id']] = (leaf, record['svg'])

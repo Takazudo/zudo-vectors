@@ -5,6 +5,7 @@ import { resolve, families } from "../contract/geometry.js";
 import { validate } from "../contract/validate.js";
 import { checkText, scene } from "../review/render.js";
 import { reviewedOutlines } from "./glyphs.js";
+import { datedSubjects } from "./dates.js";
 
 const data = JSON.parse(readFileSync(0, "utf8"));
 if (process.argv[2] === "fixture") {
@@ -19,8 +20,12 @@ if (process.argv[2] === "fixture") {
     release: "HOLD",
   });
 }
+const subjects = process.argv[2] === "fixture"
+  ? data.subjects
+  : datedSubjects(data.subjects);
+process.stdout.write(JSON.stringify(subjects) + "\n");
 const entries = new Map(data.entries);
-for (const subject of data.subjects) {
+for (const subject of subjects) {
   for (const family of families) {
     const id = subject.id,
       cell = entries.get(id + "/" + family + ".json");
