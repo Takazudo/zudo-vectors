@@ -1,3 +1,4 @@
+import { orderSubjects } from "./order.js";
 import { index, match } from "./search.js";
 
 // Selected while the reader has chosen no vector.
@@ -23,6 +24,7 @@ function initGallery({
   const find = (s) => root.querySelector(s);
   const search = find("#search"),
     category = find("#category"),
+    sort = find("#sort"),
     styles = find("#family-filter");
   const rail = find("#details"),
     dialog = find("#gallery-detail");
@@ -42,6 +44,21 @@ function initGallery({
       ...index([id, ...labels, ...aliases, key, ja]),
     };
   });
+  const byId = new Map(items.map((entry) => [entry.id, entry]));
+  let currentOrder;
+  let ordered;
+  function applyOrder() {
+    if (currentOrder === sort.value) return;
+    currentOrder = sort.value;
+    ordered = orderSubjects(window.r04.subjects, currentOrder).map(
+      ({ id }) => byId.get(id),
+    );
+    // Move the actual links for keyboard and screen reader order. Avoid
+    // detaching the selected link on searches or ordinary family changes.
+    const list = find(".results");
+    if (ordered.some(({ item }, i) => list.children[i] !== item))
+      list.replaceChildren(...ordered.map(({ item }) => item));
+  }
   let selected;
   const prefix = html.lang === "ja" ? "ja/" : "";
   // Family documents are verified whole pages, but on the Gallery a family
@@ -209,6 +226,7 @@ function initGallery({
     for (const [key, value] of Object.entries({
       q: search.value,
       category: category.value,
+      sort: sort.value,
       mono: mono() ? "1" : "",
       vector: selected?.id,
     })) {
@@ -411,15 +429,16 @@ function initGallery({
     { filter = false, open = false, focus = false, push = false } = {},
   ) {
     cancelSwitch();
-    const listed = items.filter(
+    applyOrder();
+    const listed = ordered.filter(
       (e) => !category.value || e.key === category.value,
     );
     let results = match(listed, search.value);
-    const wanted = items.find((e) => e.id === id);
+    const wanted = byId.get(id);
     const reset = !filter && wanted && !results.includes(wanted);
     if (reset) {
       search.value = category.value = "";
-      results = items;
+      results = ordered;
     }
     const next = results.includes(wanted) ? wanted : results[0];
     if (selected !== next && selected) {
@@ -461,6 +480,8 @@ function initGallery({
     search.value = params.get("q") || "";
     category.value = params.get("category") || "";
     if (category.selectedIndex < 0) category.value = "";
+    sort.value = params.get("sort") || "";
+    if (sort.selectedIndex < 0) sort.value = "";
     styles.value = family;
     if (event || traverse || params.has("mono"))
       html.classList.toggle("mono", params.get("mono") === "1");
@@ -571,6 +592,7 @@ function initGallery({
     { signal },
   );
   category.addEventListener("change", filter, { signal });
+  sort.addEventListener("change", filter, { signal });
   find("#clear").onclick = () => {
     search.value = category.value = "";
     render(initial);

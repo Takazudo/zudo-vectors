@@ -10,12 +10,18 @@ function calendarDay(value) {
   if (typeof value !== "string" || !/^(?!0000)\d{4}-\d{2}-\d{2}$/.test(value))
     return false;
   const instant = Date.parse(value);
-  return Number.isFinite(instant) &&
-    new Date(instant).toISOString().slice(0, 10) === value;
+  return (
+    Number.isFinite(instant) &&
+    new Date(instant).toISOString().slice(0, 10) === value
+  );
 }
 
 // Join only after validating the original, digest-bound subjects and cells.
-export function datedSubjects(subjects, records = dates, gaps = historicalGaps) {
+export function datedSubjects(
+  subjects,
+  records = dates,
+  gaps = historicalGaps,
+) {
   const remaining = new Map();
   for (const row of records) {
     assert(Array.isArray(row) && row.length === 3, "Invalid date record");

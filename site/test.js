@@ -1,3 +1,4 @@
+import { checkOrder } from "./order-test.js";
 import { imagePath } from "./social.js";
 import { checkPaint } from "./paint-test.js";
 import { checkLoading } from "./loading-test.js";
@@ -143,6 +144,7 @@ const browser = await chromium.launch({
 });
 const failures = [];
 try {
+  await checkOrder(browser, url);
   function results(page, locale) {
     return page.getByRole("list", {
       name: locale ? "ベクターの検索結果" : "Vector search results",
@@ -947,6 +949,8 @@ try {
           await page.keyboard.press("Tab");
           assert(await page.locator("#category:focus").count());
           await page.keyboard.press("Tab");
+          assert(await page.locator("#sort:focus").count());
+          await page.keyboard.press("Tab");
           assert(await page.locator("#color:focus").count());
           await page.keyboard.press("Tab");
           assert(await page.locator("#mono:focus").count());
@@ -1121,6 +1125,8 @@ try {
           await family.focus();
           await p.keyboard.press("Tab");
           assert(await p.locator("#category:focus").count());
+          await p.keyboard.press("Tab");
+          assert(await p.locator("#sort:focus").count());
           await p.keyboard.press("Tab");
           assert(await p.locator("#color:focus").count());
           await family.focus();

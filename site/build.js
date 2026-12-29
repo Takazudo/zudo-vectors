@@ -365,10 +365,12 @@ import family from "@takazudo/zudo-vectors/styles/rounded/registry"`),
         comparisons: JSON.stringify(comparisons),
         hashes: JSON.stringify(hashes),
         subjectMetadata: JSON.stringify(
-          rows.map(({ id, label, category }) => ({
+          rows.map(({ id, label, category, createdDate, updatedDate }) => ({
             id,
             label,
             category,
+            createdDate,
+            updatedDate,
           })),
         ),
         familyMetadata: JSON.stringify(families),

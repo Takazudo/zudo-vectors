@@ -20,9 +20,8 @@ if (process.argv[2] === "fixture") {
     release: "HOLD",
   });
 }
-const subjects = process.argv[2] === "fixture"
-  ? data.subjects
-  : datedSubjects(data.subjects);
+const subjects =
+  process.argv[2] === "fixture" ? data.subjects : datedSubjects(data.subjects);
 process.stdout.write(JSON.stringify(subjects) + "\n");
 const entries = new Map(data.entries);
 for (const subject of subjects) {
