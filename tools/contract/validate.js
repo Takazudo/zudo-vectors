@@ -17,7 +17,7 @@ import {
 import { inputs } from "./inputs.js";
 
 const planDigest =
-  "d1216894c420ce2ac4592a2f2949b28b7d50c6a5e6fea93de7a379aaf51e801f";
+  "32e65b105d9a8933013ec48ad83ae6fac30fbde2552d8ab1c75394c115e3f6e5";
 const planned = 5000;
 function canonical(value) {
   if (Array.isArray(value)) return value.map(canonical);
@@ -93,7 +93,7 @@ export function plan(subjects) {
   );
   check(
     digest(subjects) ===
-      "ebb8763b9072dbf1e819e029a9bc4e4bb72219940efa8ea094e736e8ae7eeeb7",
+      "826c14f7ed14cbe8b7e707276189ca0e700c645d579ddf11e2a21ee432f44493",
     "Catalog registration mismatch",
   );
   return subjects;

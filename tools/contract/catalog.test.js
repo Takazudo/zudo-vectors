@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { readFileSync } from "node:fs";
 import subjects from "../../contract/subjects.json" with { type: "json" };
 import { assignments } from "./catalog.js";
+import { resolve } from "./geometry.js";
 import { functionalIds } from "./inputs.js";
 import { plan, validate, status } from "./validate.js";
 
@@ -76,6 +77,28 @@ test("the extensions have static inputs and distinct fixed contacts", () => {
       locations.add([x, y].join(","));
     }
     assert.equal(locations.size, s.connections.length, s.id);
+  }
+});
+
+test("every extension subject accepts a cell at its registered contacts", () => {
+  for (const s of subjects.slice(200)) {
+    const cell = {
+      id: s.id,
+      family: "solid",
+      author: "Test",
+      origin: "Synthetic contact probe",
+      license: "MIT",
+      palette: { ink: "#000000" },
+      regions: {},
+      anchors: Object.fromEntries(
+        s.connections.map(([name, x, y]) => [
+          name,
+          [(s.width * x) / 100, (s.height * y) / 100],
+        ]),
+      ),
+      nodes: [{ kind: "circle", cx: 30, cy: 30, r: 8, fill: "ink" }],
+    };
+    assert.doesNotThrow(() => resolve(s, cell), s.id);
   }
 });
 
