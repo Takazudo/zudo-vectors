@@ -106,9 +106,20 @@ def history(base, prior):
 
 
 def disclosure(raw):
-    headings = re.split(r'^## (.+)$', raw.decode(), flags=re.M)
+    # Accept the plain release-note format, not arbitrary Markdown. Mask inline
+    # code and simple links without creating new word boundaries. Refuse HTML,
+    # fences and ambiguous multiline constructs rather than counting hidden text.
+    text = raw.decode()
+    require(not re.search(r'<|~~~|``|\\', text), 'unsupported disclosure markup')
+    prose = re.sub(r'`[^`\n]+`|!?\[[^\[\]\n]*\]\([^()\n]*\)', '\ufffc', text)
+    require(not re.search(r'[`\[\]~]', prose), 'ambiguous disclosure markup')
+    headings = re.split(r'^## (.+)$', prose, flags=re.M)
+    token = re.compile(r'(?:^|[ \u3000(:（：「])(\*{1,2}|_{1,2}|)FAIL 8/18\1'
+                       r'(?=$|[ \u3000)）」。、]|[.,;:!?](?:$| ))')
     require(headings[1::2] == ['English', '日本語']
-            and all('FAIL 8/18' in section for section in headings[2::2]), 'bilingual disclosure')
+            and all(any(line and not line[0].isspace() and token.search(line)
+                        for line in section.split('\n')) for section in headings[2::2]),
+            'bilingual disclosure')
 
 
 def check_source():
@@ -356,6 +367,22 @@ class GuardTests(unittest.TestCase):
                     notes.replace('日本語', 'English'), notes + '## English\n'):
             with self.assertRaises(ValueError):
                 disclosure(bad.encode())
+
+    def test_visible_disclosure_boundaries(self):
+        disclosure(Path('notes/0.1.0.md').read_bytes())
+        for sample in ('FAIL 8/18', 'Result: **FAIL 8/18**.', '結果（*FAIL 8/18*）。',
+                       '判定は __FAIL 8/18__ です。', 'Still _FAIL 8/18_, unchanged.'):
+            disclosure(f'## English\n{sample}\n## 日本語\n{sample}\n'.encode())
+        for bad in ('FAIL 8/180', 'FAIL 8/18.0', 'FAIL 8/18/19', 'FAIL 08/18', 'FAIL 8/18x',
+                    'NOFAIL 8/18', 'NO**FAIL 8/18**', '**FAIL 8/18**0', 'FAIL 8/18０',
+                    'FAIL 8/18_foo', 'FAIL 8/18**', '**FAIL 8/18*', 'FAIL 8/18\u200b0',
+                    '<!-- FAIL 8/18 -->', '<!--\n**FAIL 8/18**\n-->', '<span hidden>FAIL 8/18</span>',
+                    '`FAIL 8/18`', '```\nFAIL 8/18\n```', '~~~\nFAIL 8/18\n~~~',
+                    '    FAIL 8/18', '~~FAIL 8/18~~', '![result FAIL 8/18](img)',
+                    '[link](url "result FAIL 8/18 here")', '[ref]: url\n  "FAIL 8/18"'):
+            for en, ja in ((bad, 'FAIL 8/18'), ('FAIL 8/18', bad)):
+                with self.subTest(en=en, ja=ja), self.assertRaises(ValueError):
+                    disclosure(f'## English\n{en}\n## 日本語\n{ja}\n'.encode())
 
     def test_source_identity_and_topic(self):
         base, notes, head, tree = (c*40 for c in 'abcd')
