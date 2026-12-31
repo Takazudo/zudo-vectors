@@ -24,7 +24,7 @@ Review a separate contract/release-tag-policy.json before creating the release b
 
 ## Dedicated release PR
 
-Invoke l-make-release on clean current main with complete history and tags. Ordinary qualified releases have standing authorization. No individual version approval, per-release variable or manual workflow dispatch is required. Verify origin/main, run `python3 -B tools/vectors_release.py status` and inspect the previous publication and any consumed attempts. The original 0.1.0 attempt is frozen. Follow the recovery requirements below before preparing its successor.
+Invoke l-make-release on clean current main with complete history and tags. Ordinary qualified releases have standing authorization. No individual version approval, per-release variable or manual workflow dispatch is required. Verify origin/main, run `python3 -B tools/vectors_release.py status` and inspect the previous publication and any consumed attempts. The original 0.1.0 attempt is frozen. For 0.1.1 use the specific preparation command below. Follow the recovery requirements below before preparing its successor.
 
 1. Create a dedicated topic branch from origin/main. Commit only notes/X.Y.Z.md with headings `## English` and `## 日本語`, the changes and supplemental raster FAIL 8/18 disclosure.
 2. Run the pinned prerequisites and tests above, then `python3 -B tools/rehearse_release.py --prepare X.Y.Z`. It checks the notes-only commit, generates CHANGELOG.md as a newest-first index and writes contract/releases/X.Y.Z.json exclusively. Commit these two generated files together. A measurement-only run with `--measure X.Y.Z` creates no review files.
@@ -80,25 +80,28 @@ For this run alone the owner-merged outcome must also include `pendingSubmission
 
 The site has independent deployment controls. This package workflow grants no deployment authority.
 
-## Optional first-release verification
+## Optional 0.1.1 verification
 
-Historical procedure only. The first attempt has been consumed. Do not use this workflow for the successor.
+The [verification workflow](.github/workflows/release-rehearsal.yml) reproduces only the immediate successor to the frozen 0.1.0 attempt. It cannot approve recovery, write release files to the repository, publish a package or start deployment. Ordinary releases still require no manual dispatch. Use this check only with coordinator authorization after the verifier change has been independently reviewed and merged.
 
-The separate [verification workflow](.github/workflows/release-rehearsal.yml) can check the first 0.1.0 preparation and independently reproduce a submitted candidate. It cannot grant release authority. Ordinary releases still require no manual dispatch. Use this optional check only with coordinator authorization after the infrastructure has been independently reviewed and merged. Preserve the owner's site-first order and the separate one-shot site controls.
+### Before preparing the successor
 
-Start with the provider, tag policy and predecessor checks above on the new current main. Stop if any tag, previous release, claim, consumed attempt, changed pin or unresolved objection exists. Review the bilingual notes and supplemental strict Chromium raster **FAIL 8/18** disclosure. Use a fresh topic named `release/0.1.0-<notes>`, where `<notes>` is the full notes-only commit SHA. Its sole parent must be main. The assigned preparer pushes the reviewed notes commit to that topic. Keep prior drafts and their evidence separate.
+1. Complete the [frozen predecessor checks](#frozen-010-predecessor), including the owner's private queue inspection. A public registry response cannot establish that the queue is empty. Preserve the prior draft and both protected annotated tags. Missing evidence or an unresolved objection keeps the release on HOLD.
+2. Use a separate reviewed recovery PR with one commit directly on current main adding only the canonical ten-field outcome above. Require a normal owner merge with an unchanged topic tree. The verifier checks the first-parent history, the outcome bytes, both local and remote tag sets, the annotated objects and claim, the original manifest and the pinned policy. It cannot verify a private queue, owner merge authority or live provider state. The coordinator must verify those separately. The publisher retains its own checks.
+3. On the resulting reviewed main, create the notes commit N adding only `notes/0.1.1.md`. Use `## English` and `## 日本語` in this order, with **FAIL 8/18** in each section. Review the exact text. For hosted verification the assigned preparer pushes N to `release/0.1.1-<N>` using its full lowercase commit ID. Keep prior drafts and evidence separate.
+4. Run the pinned offline checks above and `python3 -B tools/rehearse_release.py --prepare 0.1.1 --consumed 0.1.0` on clean N. Expect only the unstaged change to `CHANGELOG.md` and the new untracked `contract/releases/0.1.1.json`. Review those canonical files and the full inventory, then commit just those files as N's sole direct successor C. Keep the original manifest and private baseline unchanged. Push only the checked C to that same topic. Run `python3 -B tools/rehearse_release.py --active` on clean C.
 
-Each check requires a distinct first-attempt run on main under the owner account. Supply `base` (current main), `notes`, `head` (current topic tip) and `tree` (tip tree) as full lowercase Git IDs. Use only public object IDs and digests. Omit unused inputs.
+### Separate verification runs
+
+For each hosted check, use a distinct first-attempt run on main under the owner account. Supply `base` (current main), `notes` (N), `head` (current topic tip) and `tree` (tip tree) as full lowercase Git IDs. Use only public object IDs and digests. Omit unused inputs. Run the optional generation check while the topic still points to N.
 
 | Role | Topic tip | Additional SHA-256 inputs | Required result |
 | --- | --- | --- | --- |
-| `prepare` | Notes commit | None | Run the offline checks and `--prepare 0.1.0`. Verify the two generated files. The preparation report stays on HOLD. |
-| `preparer` | Candidate | `manifest` from preparation | Run `--active` before opening the fresh PR. Record the exact rehearsal digest. |
-| `reviewer` | Same candidate | Same `manifest` and preparer's active `rehearsal` | Independently reproduce and compare the exact evidence. |
-| `manager` | Same candidate | Same `manifest` and independently confirmed active `rehearsal` | Reproduce the same evidence before the separate admission procedure. |
+| `prepare` | N | None | Reproduce the two generated files using the exact preparation command. The report stays on HOLD. |
+| `preparer` | C | `manifest` from preparation | Rehearse the active candidate before opening the fresh PR. Record the exact evidence digest. |
+| `reviewer` | C | Same `manifest` and preparer's active `rehearsal` | Independently reproduce and compare the exact evidence. |
+| `manager` | C | Same `manifest` and independently confirmed active `rehearsal` | Reproduce the same evidence before the separate admission procedure. |
 
-**Private handoff stays closed.** This repository is public. Generated files, logs of the offline checks, raw evidence and package archives stay on the disposable runner. Only identities, results and hashes are reported. This workflow has no file export path. Before any private transfer, require separate owner authorization for the exact run, recipient, path allowlist, digests and private channel. Do not paste files into logs or use a public artifact. Without an approved handoff, the preparer must reproduce the files in a qualified checkout using the documented commands or stop. Never reconstruct a manifest from printed hashes.
+**Private handoff stays closed.** This repository is public. Generated files, offline logs, raw evidence and package archives stay on the disposable runner. Only identities, results, measurements and hashes are reported. This workflow has no file export path. Before any private transfer require separate owner authorization for the exact run, recipient, path allowlist, digests and private channel. Without an approved handoff, reproduce the files in a qualified checkout or stop. Never reconstruct a manifest from printed hashes.
 
-Compare the canonical files and digests before committing only `CHANGELOG.md` and `contract/releases/0.1.0.json` together as the direct child of the notes commit. Review the full inventory, consumer and byte measurements. The candidate must still match the admitted private package pin. Push only the checked commit to the same topic. Stop on stale refs, unexpected files, mismatched evidence, unavailable browser or any missing prerequisite.
-
-Moya must separately verify distinct run IDs, the reviewed workflow and source identities, successful executed steps and matching hashes. Role labels and a shared account cannot establish independent review. Require the assigned independent reviewer's own clean active rehearsal, tests, consumer and inventory review. Preserve all four first-attempt PR jobs, the manager's clean exact-head rehearsal and both canonical comments described above. A digest alone cannot supply the local evidence required by the admission command. Any change to the base, head or evidence invalidates the review.
+Moya must verify each distinct run ID, role, workflow and source identity, successful executed steps and matching hashes. A shared account or role label cannot establish independent review. Require the independent reviewer's own clean active rehearsal, tests, consumer and inventory review. Preserve all four first-attempt PR jobs, the manager's clean exact-head rehearsal and both canonical comments. A digest alone cannot supply the local evidence required by the admission command. Stop on a changed base, head or evidence, a missing runtime or a failed or incomplete job. Repeat the private queue check before the successor merge.

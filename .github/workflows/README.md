@@ -4,10 +4,12 @@ Both PR checks target main and the integration branch. Full Git history is neede
 
 Package publication runs automatically after a qualified release PR merge and successful main contracts. Code-only changes and missing manifests stay on HOLD. See [release controls](../../RELEASE.md) for the exact review, admission, OIDC and recovery requirements.
 
-## First-release verification stays read-only
+## Optional 0.1.1 verification
 
-[Verify first release offline](release-rehearsal.yml) is separate from the two PR workflows and the publisher. It accepts only an owner dispatch on main, attempt one. It has repository contents read access and runs on a fresh Ubuntu 24.04 runner without persisted checkout credentials, deployment environments, release authority or artifact uploads. Its name and trigger do not start the publisher. No change to the four mandatory PR jobs is intended.
+[Verify 0.1.1 successor offline](release-rehearsal.yml) accepts only an owner dispatch on main, attempt one. It has read-only repository contents access and runs on fresh Ubuntu 24.04 without persisted checkout credentials, deployment environments, OIDC or artifact uploads. It cannot start the publisher. All four mandatory PR jobs remain separate.
 
-The runner checks out the dispatch SHA with full history. Before switching to the topic it checks the current main and topic refs, the reviewed workflow SHA, exact parents, regular file modes, path additions and tree. It checks the remote refs again after verification. It installs the lockfile dependencies, Noto CJK and core fonts and the official Playwright 1.66.1 Linux headless shell in an empty directory. The expected revision is 1260 and the consumer must report Chromium 161.0.8219.4. The offline phase runs the existing tests and rehearsal with the pinned Node 24.19.0, npm 11.9.0 and Python 3.12.14.
+Before leaving the dispatch SHA, the runner checks full history, current main and topic refs, the frozen 0.1.0 tag objects, the isolated recovery merge and the exact data-only changes. The notes commit adds one bilingual file. Its child modifies the changelog and adds the 0.1.1 manifest. Before installing dependencies the runner checks the detached checkout. It rechecks the refs after verification. Missing recovery evidence stops the run.
 
-Run `python3 -B tools/test_release_rehearsal.py` for isolated guard tests. The [operator procedure](../../RELEASE.md#optional-first-release-verification) describes the inputs, evidence limits and independent checks. A skipped, incomplete or failed job leaves the release on HOLD.
+The runner installs locked dependencies, Noto CJK and core fonts, and official Playwright 1.66.1 tools in an empty browser directory. It checks the executable digests for Linux Chromium headless shell 1260 and FFmpeg 1013 before and after the tests. The consumer must report Chromium 161.0.8219.4. The offline phase uses Node 24.19.0, npm 11.9.0 and Python 3.12.14. It runs the existing tests and either `--prepare 0.1.1 --consumed 0.1.0` on the notes commit or `--active` on the candidate.
+
+Run `python3 -B tools/test_release_rehearsal.py` for isolated guard tests. The [operator procedure](../../RELEASE.md#optional-011-verification) explains the separate runs and evidence limits. A skipped, incomplete or failed job leaves the release on HOLD.
