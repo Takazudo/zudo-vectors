@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import * as playwright from "playwright";
 import { checkLoading } from "./loading-test.js";
-import { checkLocalSwitch } from "./local-switch-test.js";
+import { checkLocalSwitch, testSwitchObserver } from "./local-switch-test.js";
 import { preview } from "./preview.js";
 import { checkRouter } from "./router-test.js";
 import { checkLogo, checkShell } from "./shell-test.js";
@@ -121,43 +121,223 @@ async function checkTour(browser, base) {
     }
 }
 
-const engine = process.argv[2];
-const server = preview([]).listen(0, "127.0.0.1");
-await new Promise((resolve) => server.once("listening", resolve));
-const base = "http://127.0.0.1:" + server.address().port + "/demo/";
-// checkAuthoring and checkHighlight are missing because they read the
-// clipboard, which only Chromium allows in a test. checkPaint compares pixels
-// with limits measured in Chromium.
-for (const check of [
-  checkTour,
-  checkShell,
-  checkLogo,
-  checkLocalSwitch,
-  checkStability,
-  checkRouter,
-  checkThemes,
-  checkShowcase,
-  checkLoading,
-]) {
-  const browser = await playwright[engine].launch();
-  const start = performance.now();
-  const seconds = () => ((performance.now() - start) / 1000).toFixed(1) + " s";
-  // Closing the browser shows where a check hangs in a browser call. The
-  // rejection ends a check that waits for a request instead.
-  const { promise: late, reject } = Promise.withResolvers();
-  const timer = setTimeout(async () => {
-    await browser.close();
-    reject(Error("Still running after 90 seconds"));
-  }, 90000);
-  try {
-    await Promise.race([check(browser, base), late]);
-    console.log("passed", engine, browser.version(), check.name, seconds());
-  } catch (error) {
-    // Report every check. The engines run only in CI, where a round is slow.
-    process.exitCode = 1;
-    console.error("FAILED", engine, check.name, seconds(), error);
+const clock = { now: () => performance.now(), setTimeout, clearTimeout };
+
+async function runCheck(browser, check, base, time = clock) {
+  const start = time.now();
+  let locale,
+    phase = "check",
+    since = start;
+  let observed = new Map();
+  function record(language, scenario, step, request) {
+    if (language !== locale) observed = new Map();
+    locale = language;
+    phase = scenario + "." + step;
+    since = time.now();
+    if (request) {
+      const flags = observed;
+      flags.set(scenario, false);
+      request.seen.then(() => flags.set(scenario, true));
+    }
   }
-  clearTimeout(timer);
-  await browser.close();
+  function timeout() {
+    const now = time.now();
+    const flags = [...observed].map(([key, seen]) => key + "=" + seen);
+    return Error(
+      [
+        "Still running after 90 seconds",
+        "elapsedMs=" + Math.round(now - start),
+        "locale=" + (locale ?? "none"),
+        "phase=" + phase,
+        "phaseMs=" + Math.round(now - since),
+        ...flags,
+      ].join(" "),
+    );
+  }
+
+  // Freeze the phase and settle the race before touching the browser.
+  const deadline = Promise.withResolvers();
+  const limit = 90000;
+  const timer = time.setTimeout(() => deadline.reject(timeout()), limit);
+  let passed = false;
+  try {
+    const work = check(browser, base, record);
+    await Promise.race([work, deadline.promise]);
+    // A busy event loop can delay the timer past the actual deadline.
+    if (time.now() - start >= limit) throw timeout();
+    passed = true;
+  } finally {
+    time.clearTimeout(timer);
+    // A rejected or stuck close must not replace or delay a check failure.
+    const closing = Promise.resolve().then(() => browser.close());
+    if (passed) await closing;
+    else void closing.catch(() => {});
+  }
 }
-server.close();
+
+// Exercise the actual watchdog with no browser, network or wall-clock waits.
+export async function testWatchdog() {
+  function setup(check, close = () => {}) {
+    let now = 0,
+      fire,
+      closes = 0;
+    const timer = {
+      now: () => now,
+      setTimeout(fn, ms) {
+        assert.equal(ms, 90000);
+        fire = fn;
+        return fn;
+      },
+      clearTimeout(fn) {
+        assert.equal(fn, fire);
+        fire = undefined;
+      },
+    };
+    const browser = {
+      close() {
+        closes++;
+        return close();
+      },
+    };
+    const result = runCheck(browser, check, "", timer);
+    return {
+      result,
+      advance(ms) {
+        now = ms;
+      },
+      expire() {
+        now = 90000;
+        fire();
+      },
+      cleaned() {
+        assert.equal(closes, 1);
+        assert.equal(fire, undefined);
+      },
+    };
+  }
+  for (const [scenario, step] of [
+    ["page", "create"],
+    ["held", "seen"],
+    ["toolbar", "frame"],
+  ]) {
+    const pending = Promise.withResolvers();
+    const stuck = Promise.withResolvers();
+    const run = setup(
+      (_, __, record) => {
+        record(
+          "ja",
+          scenario,
+          step,
+          step === "seen" ? { seen: pending.promise } : undefined,
+        );
+        return pending.promise;
+      },
+      () => stuck.promise,
+    );
+    run.expire();
+    await assert.rejects(run.result, (error) => {
+      assert(
+        error.message.includes(
+          "elapsedMs=90000 locale=ja phase=" + scenario + "." + step,
+        ),
+      );
+      if (step === "seen") assert(error.message.includes("held=false"));
+      return true;
+    });
+    run.cleaned();
+    stuck.resolve();
+  }
+
+  const pixel = Promise.withResolvers(),
+    reverse = Promise.withResolvers();
+  const late = Promise.withResolvers();
+  let mark;
+  const race = setup(
+    (_, __, record) => {
+      mark = record;
+      record("en", "pixel", "action", { seen: pixel.promise });
+      record("en", "reverse", "action", { seen: reverse.promise });
+      return late.promise;
+    },
+    () => {
+      pixel.resolve();
+      late.resolve();
+      throw Error("close failed");
+    },
+  );
+  reverse.resolve();
+  await reverse.promise;
+  race.advance(80000);
+  mark("en", "reverse", "frame");
+  race.expire();
+  await assert.rejects(
+    race.result,
+    /phase=reverse.frame phaseMs=10000 pixel=false reverse=true/,
+  );
+  await late.promise;
+  race.cleaned();
+
+  const early = Promise.withResolvers();
+  const success = setup(() => early.promise);
+  success.advance(89999);
+  early.resolve();
+  await success.result;
+  success.cleaned();
+
+  // The timer task itself may be queued behind an already-due check.
+  const overdue = Promise.withResolvers();
+  const delayed = setup(() => overdue.promise);
+  delayed.advance(90000);
+  overdue.resolve();
+  await assert.rejects(delayed.result, /Still running after 90 seconds/);
+  delayed.cleaned();
+
+  const failure = Error("original failure");
+  const failed = setup(
+    async () => {
+      throw failure;
+    },
+    async () => {
+      throw Error("secondary");
+    },
+  );
+  await assert.rejects(failed.result, (error) => error === failure);
+  failed.cleaned();
+}
+
+if (import.meta.main) {
+  await testWatchdog();
+  await testSwitchObserver();
+  const engine = process.argv[2];
+  const server = preview([]).listen(0, "127.0.0.1");
+  await new Promise((resolve) => server.once("listening", resolve));
+  const base = "http://127.0.0.1:" + server.address().port + "/demo/";
+  // checkAuthoring and checkHighlight are missing because they read the
+  // clipboard, which only Chromium allows in a test. checkPaint compares pixels
+  // with limits measured in Chromium.
+  for (const check of [
+    checkTour,
+    checkShell,
+    checkLogo,
+    checkLocalSwitch,
+    checkStability,
+    checkRouter,
+    checkThemes,
+    checkShowcase,
+    checkLoading,
+  ]) {
+    const browser = await playwright[engine].launch();
+    const start = performance.now();
+    const seconds = () =>
+      ((performance.now() - start) / 1000).toFixed(1) + " s";
+    try {
+      await runCheck(browser, check, base);
+      console.log("passed", engine, browser.version(), check.name, seconds());
+    } catch (error) {
+      // Report every check. The engines run only in CI, where a round is slow.
+      process.exitCode = 1;
+      console.error("FAILED", engine, check.name, seconds(), error);
+    }
+  }
+  server.close();
+}
