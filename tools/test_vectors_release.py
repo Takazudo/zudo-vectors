@@ -15,6 +15,7 @@ from unittest.mock import patch
 
 import vectors_registry as registry
 import release_evidence as evidence
+import release_010 as legacy
 import vectors_release as r
 import release_spec as spec
 
@@ -326,6 +327,11 @@ class Controls(unittest.TestCase):
         self.assertEqual(text.count("id-token: write"), 1)
         self.assertEqual(text.count("contents: write"), 3)
         witness = text.split("  witness:")[1].split("  submit:")[0]
+        submit = text.split("  submit:")[1].split("  verify:")[0]
+        self.assertEqual(submit.count("tools/vectors_release.py submit"), 1)
+        self.assertIn("env -u ACTIONS_ID_TOKEN_REQUEST_TOKEN -u ACTIONS_ID_TOKEN_REQUEST_URL", submit)
+        self.assertLess(submit.index("tools/vectors_release.py await-witness"), submit.index(evidence.UPLOAD))
+        self.assertIn("if: success() && !cancelled() && github.run_attempt == '1'", submit)
         self.assertIn("tools/vectors_release.py witness", witness)
         self.assertNotIn("id-token:", witness)
         self.assertNotIn("npm ", witness)
@@ -426,14 +432,17 @@ class Controls(unittest.TestCase):
         proof = r.draft_digest(self.binding, 7, self.release, rev)
         with patch.dict(r.ENV, REVISION=rev, DRAFT_PROOF=proof, DRAFT="7", MARKER="m", TAG_OBJECT="t",
                         GH_TOKEN="blocked", GITHUB_TOKEN="blocked", GITHUB_RUN_ID="25",
+                        GITHUB_JOB="submit", GITHUB_RUN_ATTEMPT="1",
                         ACTIONS_ID_TOKEN_REQUEST_TOKEN="fixture", ACTIONS_ID_TOKEN_REQUEST_URL="fixture"), \
              patch.object(r, "verify_tag"), patch.object(r, "ready"), \
-             patch.object(evidence, "rendezvous", return_value=r.time.time()), \
+             patch.object(evidence, "upload_witness", return_value=r.time.time()), \
              patch.object(r, "api", return_value=dict(commit=dict(sha=self.sha))), \
              patch.object(Path, "read_bytes", return_value=raw), \
              patch.object(subprocess, "check_output", return_value=b"11.9.0"), \
              patch.object(subprocess, "run", side_effect=TimeoutError) as send:
             with patch.dict(r.ENV, REVISION="changed"), self.assertRaises(ValueError):
+                r.submit(self.binding, self.release)
+            with patch.object(evidence, "upload_witness", return_value=r.time.time()-91), self.assertRaises(ValueError):
                 r.submit(self.binding, self.release)
             send.assert_not_called()
             with self.assertRaises(TimeoutError):
@@ -446,9 +455,9 @@ class Controls(unittest.TestCase):
             self.assertNotIn("GITHUB_TOKEN", kwargs["env"])
 
     def test_consumed_or_published(self):
-        first = self.release
         with tempfile.TemporaryDirectory() as tmp:
-            second = hypothetical(tmp, version="0.1.1", previous=first.version)
+            first = hypothetical(tmp, version="0.2.0", previous=None)
+            second = hypothetical(tmp, version="0.2.1", previous=first.version)
             package = {"name": spec.NAME, "maintainers": [dict(name="takazudo")],
                        "versions": {first.version: dict(name=spec.NAME, version=first.version,
                                                        dist=dict(integrity=first.integrity))},
@@ -512,7 +521,7 @@ class Controls(unittest.TestCase):
         with patch.dict(r.ENV, GITHUB_JOB="witness", GITHUB_RUN_ID="1", DRAFT="7",
                         REVISION=rev, DRAFT_PROOF=proof, MARKER="m", TAG_OBJECT="t"), \
              patch.object(evidence, "current_jobs", return_value={"submit": {}}), \
-             patch.object(evidence, "active_upload", return_value=1), \
+             patch.object(evidence, "active_readiness", return_value=1), \
              patch.object(r, "ready"), patch.object(r, "verify_tag"):
             with self.assertRaisesRegex(ValueError, "read-only"):
                 r.api("releases", draft)
@@ -535,10 +544,10 @@ class Controls(unittest.TestCase):
             r.accepted(self.release, raw)
 
     def test_prior_requires_verified_registry_and_finalization(self):
-        prior = self.release
+        prior = hypothetical(self.release.notes.parent, version="0.2.0")
         prior.manifest["policy"] = "p"
         verified = "a"*64
-        published = dict(self.draft(), draft=False, updated_at=stamp(15), published_at=stamp(12))
+        published = dict(self.draft(), name=prior.title, tag_name=prior.tag, body=prior.notes.read_text(), draft=False, updated_at=stamp(15), published_at=stamp(12))
         bound = dict(source=self.sha, tree="tree", publisherId=evidence.PUBLISHER, contractId=469846376, attempt=1,
                      package=r.NAME, version=prior.version, manifest=prior.digest, sha256=prior.sha256,
                      proof="f"*64, archive="sha256:"+"a"*64, admission={"receipt": 1})
@@ -559,6 +568,66 @@ class Controls(unittest.TestCase):
             check(recorded="b"*64)
         with self.assertRaises(ValueError):
             check(audit=complete.replace("marker", "alien"))
+
+    def test_legacy_failure_only(self):
+        # Synthetic evidence substitutes only the expected content digests.
+        op = dict(id=legacy.RUN, run_attempt=1, head_sha=legacy.SOURCE, status="completed",
+                  conclusion="failure")
+        binding = dict(source=legacy.SOURCE, run=legacy.RUN, attempt=1, version="0.1.0")
+        jobs = {k: dict.fromkeys(legacy.FIELDS) for k in evidence.PUBLISH_JOBS}
+        for k, ident in (("witness", 164184569043), ("submit", 164184569085)):
+            jobs[k].update(id=ident, name=k, status="completed", conclusion="failure")
+        logs = {k: f"Traceback (most recent call last):\n{k}\n##[error]Process completed with exit code 1.".encode()
+                for k in legacy.TRACES}
+        def check():
+            def read(path, binary):
+                self.assertTrue(binary)
+                return logs[int(path.split("/")[2])]
+            legacy.failure(read, binding, op, jobs)
+        with patch.object(legacy, "BINDING", r.digest(r.canonical(binding).encode())), \
+             patch.object(legacy, "JOBS", r.digest(r.canonical(jobs).encode())), \
+             patch.object(legacy, "TRACES", {k: r.digest(v) for k, v in logs.items()}):
+            check()
+            for key, value in logs.items():
+                for broken in (b"", value+value, value.replace(b"1.", b"0.")):
+                    with patch.dict(logs, {key: broken}), self.assertRaises(ValueError):
+                        check()
+            for obj, change in [(op, dict(run_attempt=2)), (op, dict(id=legacy.RUN+1)),
+                                (op, dict(conclusion="cancelled")), (binding, dict(source=self.sha)),
+                                (binding, dict(version="0.1.1")), (binding, dict(extra=True)),
+                                (jobs["submit"], dict(id=1)), (jobs["witness"], dict(conclusion="success"))]:
+                with patch.dict(obj, change), self.assertRaises(ValueError):
+                    check()
+
+    def test_frozen_draft_and_reservation(self):
+        row = dict(self.draft(), id=legacy.DRAFT, target_commitish=legacy.SOURCE)
+        def check(actual, assets):
+            with patch.object(r, "listed", return_value=row):
+                legacy.draft(lambda path: assets if path.endswith("/assets") else actual, self.release)
+        with patch.object(legacy, "REVISION", r.revision(row)):
+            check(row, [])
+            for change in [dict(id=1), dict(tag_name="v0.1.1"), dict(node_id="changed"),
+                           dict(target_commitish="main"), dict(draft=False), dict(assets=[1]),
+                           dict(published_at=stamp(55)), dict(body="changed")]:
+                with self.assertRaises(ValueError):
+                    check(dict(row, **change), [])
+            with self.assertRaises(ValueError):
+                check(row, [1])
+        stage = "0.0.0-stage"
+        package = dict(name=r.NAME, maintainers=[dict(name="takazudo")], time={},
+                       versions={stage: dict(name=r.NAME, version=stage)})
+        package["dist-tags"] = {"latest": stage}
+        sha = r.digest(r.canonical(package).encode())
+        next_release = hypothetical(self.release.notes.parent, version="0.1.1")
+        self.assertEqual(legacy.STAGE, r.tag_policy()["stageSha256"])
+        with patch.object(r, "predecessor", return_value=None), patch.object(spec, "manifests", return_value=[]), \
+             patch.object(r, "tag_policy", return_value=dict(stageSha256=sha)), patch.object(legacy, "STAGE", sha):
+            r.registration(package, next_release)
+            with self.assertRaises(ValueError):
+                r.registration(dict(package, extra=True), next_release)
+            next_release.version = "0.1.2"
+            with self.assertRaises(ValueError):
+                r.registration(package, next_release)
 
     def test_recovery_is_a_separate_owner_merge(self):
         binding = dict(source=self.sha)
@@ -588,6 +657,16 @@ class Controls(unittest.TestCase):
             check()
         with patch.dict(pr["merged_by"], id=2), self.assertRaises(ValueError):
             check()
+
+        with patch.dict(op, id=legacy.RUN):
+            with self.assertRaises(ValueError):
+                check()
+            attested = dict(decision, run=legacy.RUN, pendingSubmission="NONE",
+                            draft=legacy.DRAFT, revision=legacy.REVISION)
+            check((r.canonical(attested)+"\n").encode())
+            for change in [dict(pendingSubmission="unknown"), dict(draft=8), dict(revision="wrong")]:
+                with self.assertRaises(ValueError):
+                    check((r.canonical(dict(attested, **change))+"\n").encode())
 
 
 def stamp(sec):
@@ -747,18 +826,74 @@ class Evidence(unittest.TestCase):
         with self.assertRaises(ValueError):
             check(False)
         upload["conclusion"] = "skipped"
+        with self.assertRaises(ValueError):
+            check(False)
+        upload["started_at"] = upload["completed_at"]
         self.assertEqual(check(False), op)
+        with patch.dict(upload, name="Await fresh draft witness and publish once"), self.assertRaises(ValueError):
+            check(False)
+
+    def test_wait_for_readiness(self):
+        submit = self.job("submit", [evidence.READINESS], 3, 90)
+        submit.update(status="in_progress", conclusion=None, completed_at=None)
+        step = submit["steps"][0]
+        step.update(status="in_progress", conclusion=None, completed_at=None)
+        for status in ("pending", "queued"):
+            queued = dict(step, status=status, started_at=None)
+            pending = dict(submit, steps=[queued])
+            waiting = dict(pending, status=status, started_at=None)
+            with patch.object(evidence, "current_jobs", side_effect=[
+                    {"submit": waiting}, {"submit": pending}, {"submit": submit}]), \
+                 patch.object(evidence.time, "sleep") as pause:
+                self.assertEqual(evidence.rendezvous(self.get, 3, self.head, True), r.timestamp(stamp(4)))
+                self.assertEqual(pause.call_count, 2)
+            for obj in (waiting, queued):
+                for change in (dict(started_at=stamp(3)), dict(completed_at=stamp(4)),
+                               dict(conclusion="failure"), dict(status="unknown")):
+                    with patch.dict(obj, change), self.assertRaises(ValueError):
+                        evidence.active_readiness(waiting if obj is waiting else pending)
+            with self.assertRaises(ValueError):
+                evidence.active_readiness(dict(pending, steps=[queued, queued]))
+            with patch.object(evidence.time, "monotonic", side_effect=[1, 2, 902]), \
+                 patch.object(evidence.time, "sleep"), patch.object(evidence, "current_jobs",
+                 return_value={"submit": pending}), self.assertRaises(TimeoutError):
+                evidence.rendezvous(self.get, 3, self.head, True)
+
+    def test_final_read_cannot_wait_or_reuse_a_witness(self):
+        submit = self.job("submit", evidence.PUBLISH_JOBS["submit"], 3, 90)
+        submit.update(status="in_progress", conclusion=None, completed_at=None)
+        build, wait, upload = submit["steps"]
+        wait.update(completed_at=stamp(22))
+        upload.update(started_at=stamp(23), completed_at=None, status="in_progress", conclusion=None)
+        witness = self.job("witness", evidence.PUBLISH_JOBS["witness"], 3, 91)
+        self.jobs[3] = [submit, witness]
+        def final(age=25):
+            with patch.object(evidence.time, "time", return_value=r.timestamp(stamp(0))+age), \
+                 patch.object(evidence.time, "sleep", side_effect=AssertionError):
+                return evidence.upload_witness(self.get, 3, self.head)
+        self.assertEqual(final(95), r.timestamp(stamp(5)))
+        with self.assertRaises(ValueError):
+            final(96)
+        for obj, change in [(build, dict(conclusion="failure")), (wait, dict(conclusion="skipped")),
+                            (wait, dict(completed_at=stamp(20))), (wait, dict(started_at=stamp(6))),
+                            (upload, dict(status="pending")), (upload, dict(started_at=stamp(20))),
+                            (witness, dict(run_id=2)), (witness, dict(conclusion="failure")),
+                            (submit, dict(run_attempt=2)), (submit, dict(steps=[build, wait, wait, upload]))]:
+            with patch.dict(obj, change), self.assertRaises(ValueError):
+                final()
 
     def test_fresh_witness(self):
-        submit = self.job("submit", [evidence.UPLOAD], 3, 90)
-        submit.update(status="in_progress", conclusion=None)
-        submit["steps"][0].update(status="in_progress", conclusion=None)
+        submit = self.job("submit", [evidence.READINESS], 3, 90)
+        submit.update(status="in_progress", conclusion=None, completed_at=None)
+        submit["steps"][0].update(status="in_progress", conclusion=None, completed_at=None)
         witness = self.job("witness", evidence.PUBLISH_JOBS["witness"], 3, 91)
         self.jobs[3] = [submit, witness]
         def check(sec):
             with patch.object(evidence.time, "time", return_value=r.timestamp(stamp(0))+sec):
                 return evidence.rendezvous(self.get, 3, self.head, False)
         self.assertEqual(check(23), r.timestamp(stamp(5)))
+        with patch.dict(witness, id=submit["id"]), self.assertRaises(ValueError):
+            check(23)
         with self.assertRaises(ValueError):
             check(120)
         for obj, change in [(witness, dict(run_attempt=2)), (witness, dict(head_sha="wrong")),

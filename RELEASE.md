@@ -24,7 +24,7 @@ Review a separate contract/release-tag-policy.json before creating the release b
 
 ## Dedicated release PR
 
-Invoke l-make-release on clean current main with complete history and tags. Ordinary qualified releases have standing authorization. No individual version approval, per-release variable or manual workflow dispatch is required. Verify origin/main, run `python3 -B tools/vectors_release.py status` and inspect the previous publication and any consumed attempts. The proposed first version is 0.1.0.
+Invoke l-make-release on clean current main with complete history and tags. Ordinary qualified releases have standing authorization. No individual version approval, per-release variable or manual workflow dispatch is required. Verify origin/main, run `python3 -B tools/vectors_release.py status` and inspect the previous publication and any consumed attempts. The original 0.1.0 attempt is frozen. Follow the recovery requirements below before preparing its successor.
 
 1. Create a dedicated topic branch from origin/main. Commit only notes/X.Y.Z.md with headings `## English` and `## 日本語`, the changes and supplemental raster FAIL 8/18 disclosure.
 2. Run the pinned prerequisites and tests above, then `python3 -B tools/rehearse_release.py --prepare X.Y.Z`. It checks the notes-only commit, generates CHANGELOG.md as a newest-first index and writes contract/releases/X.Y.Z.json exclusively. Commit these two generated files together. A measurement-only run with `--measure X.Y.Z` creates no review files.
@@ -54,7 +54,9 @@ Check the output and post it unchanged as the second comment. It records ADMIT, 
 
 Prepare verifies the successful first main Vector contracts run, executed job, artifact, workflow IDs, owner merge, admission, protected policy and independent reproduction. Every subsequent stage checks the same binding digest. Claim writes protected annotated attempt and version tags and creates a draft.
 
-Only submit receives OIDC. It has read-only repository access and rebuilds the pinned tarball. A separate sibling waits for the upload step and witnesses the exact draft ID, revision, assets, tag, claim, main and release list. GitHub requires push access to see drafts, so the witness has contents write permission but its API client allows only reads. It has no OIDC. Submit requires successful completion of that job on the same run and attempt, with the draft check started during the upload step and at most 90 seconds old. It checks main again and invokes npm once with GitHub API credentials excluded.
+Only submit receives OIDC. It has read-only repository access and rebuilds the pinned tarball. Its readiness step waits for the sibling witness. Pending and queued states qualify for waiting only before a start, completion or conclusion. An active readiness step lets the witness check the exact draft ID, revision, assets, tag, claim, main and release list. GitHub requires push access to see drafts, so the witness has contents write permission but its API client allows only reads. It has no OIDC.
+
+The separate publication step reads the same attempt once more. It requires the successful rebuild, successful readiness step and the exact successful witness job. The witness must have started its draft check during readiness and completed by the end of that step. After rechecking main, submit enforces the 90-second limit from the start of the draft check and invokes npm once with GitHub API credentials excluded. Any failure of this publication step freezes the attempt, even if npm appears empty.
 
 Verify checks npm signatures against TUF keys, Sigstore transparency and exact workflow provenance, downloaded bytes, metadata and installed consumer. Finalize rechecks the verified binding, tags and unchanged draft, sends one explicit PATCH by ID and checks the response, timestamps, direct ID, lists and public tag. Only then does it record an annotated `zudo-vectors-attempt/X.Y.Z/verified` completion tag.
 
@@ -68,9 +70,19 @@ An unpublished claim is eligible for recovery only when the original operation f
 
 After investigation, authorize consumption in a separate normal owner-merged PR adding only contract/release-outcomes/X.Y.Z.json. Use canonical JSON plus one newline, containing exactly `outcome` set to `CONSUMED_WITHOUT_UPLOAD`, `version`, `marker` (publish tag object SHA), `source` (original merge SHA), `run` (numeric publisher ID), `manifest` (SHA-256) and `receipt` (SHA-256 of the original canonical binding string in that marker). The recovery merge must follow the completed operation. Only then prepare a new version, passing `--consumed PREVIOUS` to `--prepare` for an unchanged candidate.
 
+### Frozen 0.1.0 predecessor
+
+[Run 53023375302](https://github.com/Takazudo/zudo-vectors/actions/runs/53023375302), attempt 1, used the old combined wait and publish step. Preserve both protected tags and the unpublished draft. Never rerun or reuse 0.1.0. Only this specific failure can qualify through the historical check in [release_010.py](tools/release_010.py). The check pins the original merge and claim, all seven jobs with their steps and times, and the timestamped exception traces through runner exit. The submit trace ends at the failed witness check on line 696 before the only publish invocation on line 699. Missing logs, any drift, a different combined-step failure or an uncertain result must stop recovery.
+
+Before the separate outcome PR, independently recheck the protected objects, draft ID and revision, zero assets, original logs, unchanged full registry reservation, absence of the version and attestation, and absence of any pending npm submission. The registry document cannot attest the private queue. The owner must inspect that queue directly, retain the evidence privately and repeat the check immediately before the successor merge. Freeze on any change, concurrent activity or uncertainty. Never approve a placeholder.
+
+For this run alone the owner-merged outcome must also include `pendingSubmission` set to `NONE`, numeric `draft` and string `revision` matching the frozen pins. This is an explicit owner attestation. No new registry access is granted to Actions. Both claim and witness recheck the frozen draft by ID and list with their existing access. The immediate successor is restricted to 0.1.1 with the original reservation. This tooling change does not record an outcome or authorize a candidate.
+
 The site has independent deployment controls. This package workflow grants no deployment authority.
 
 ## Optional first-release verification
+
+Historical procedure only. The first attempt has been consumed. Do not use this workflow for the successor.
 
 The separate [verification workflow](.github/workflows/release-rehearsal.yml) can check the first 0.1.0 preparation and independently reproduce a submitted candidate. It cannot grant release authority. Ordinary releases still require no manual dispatch. Use this optional check only with coordinator authorization after the infrastructure has been independently reviewed and merged. Preserve the owner's site-first order and the separate one-shot site controls.
 
