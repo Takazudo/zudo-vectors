@@ -11767,5 +11767,5405 @@
       ]
     ],
     "parameters": {}
+  },
+  {
+    "id": "cotton-bolls",
+    "category": "plants",
+    "width": 300,
+    "height": 420,
+    "name": {
+      "en": "Open cotton bolls",
+      "ja": "はじけた綿の実"
+    },
+    "description": {
+      "en": "Tufts spill from dry bracts on the left fork of a branching stem.",
+      "ja": "二股の枝の左側で乾いた殻が開き、白い繊維が丸くふくらむ。"
+    },
+    "aliases": {
+      "en": [
+        "cotton branch"
+      ],
+      "ja": [
+        "コットンフラワー"
+      ]
+    },
+    "features": {
+      "en": [
+        "fluffy lint"
+      ],
+      "ja": [
+        "綿毛の房"
+      ]
+    },
+    "uses": {
+      "en": [
+        "textile labels"
+      ],
+      "ja": [
+        "綿製品のタグ"
+      ]
+    },
+    "connections": [
+      [
+        "boll",
+        30,
+        40
+      ],
+      [
+        "stem",
+        55,
+        95
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "milkweed-pods",
+    "category": "plants",
+    "width": 360,
+    "height": 400,
+    "name": {
+      "en": "Milkweed seeds in flight",
+      "ja": "トウワタの種の旅立ち"
+    },
+    "description": {
+      "en": "A split pod releases one silky seed above its unopened neighbor.",
+      "ja": "割れた袋から絹毛のついた種が一つ、隣の閉じた実の上へ舞い上がる。"
+    },
+    "aliases": {
+      "en": [
+        "silkweed"
+      ],
+      "ja": [
+        "トウワタの実"
+      ]
+    },
+    "features": {
+      "en": [
+        "windborne seed"
+      ],
+      "ja": [
+        "風に乗る種髪"
+      ]
+    },
+    "uses": {
+      "en": [
+        "seed dispersal charts"
+      ],
+      "ja": [
+        "種の散布の解説図"
+      ]
+    },
+    "connections": [
+      [
+        "pod",
+        35,
+        55
+      ],
+      [
+        "seed",
+        85,
+        15
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "pitcher-trap",
+    "category": "plants",
+    "width": 280,
+    "height": 420,
+    "name": {
+      "en": "Hanging pitcher trap",
+      "ja": "ウツボカズラの落とし穴"
+    },
+    "description": {
+      "en": "A lifted lid reveals a thick oval lip above a pouch on a curling tendril.",
+      "ja": "反り返るふたの下に楕円の厚い縁が見え、袋の底から巻きひげが伸びる。"
+    },
+    "aliases": {
+      "en": [
+        "pitcher plant"
+      ],
+      "ja": [
+        "ネペンテス"
+      ]
+    },
+    "features": {
+      "en": [
+        "flared mouth"
+      ],
+      "ja": [
+        "広がった袋の口"
+      ]
+    },
+    "uses": {
+      "en": [
+        "carnivorous plant guides"
+      ],
+      "ja": [
+        "食虫植物の図鑑"
+      ]
+    },
+    "connections": [
+      [
+        "lid",
+        55,
+        10
+      ],
+      [
+        "rim",
+        45,
+        30
+      ],
+      [
+        "tendril",
+        30,
+        90
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "sundew-coil",
+    "category": "plants",
+    "width": 320,
+    "height": 400,
+    "name": {
+      "en": "Curling sundew leaf",
+      "ja": "巻き込むモウセンゴケ"
+    },
+    "description": {
+      "en": "A leaf rolls inward beneath a fringe of stalks tipped with sticky beads.",
+      "ja": "粘液の粒をのせた腺毛が縁に並び、葉先が内側へ巻き込む。"
+    },
+    "aliases": {
+      "en": [
+        "Drosera"
+      ],
+      "ja": [
+        "毛氈苔"
+      ]
+    },
+    "features": {
+      "en": [
+        "beaded tentacles"
+      ],
+      "ja": [
+        "しずく状の粘液"
+      ]
+    },
+    "uses": {
+      "en": [
+        "wetland trail signs"
+      ],
+      "ja": [
+        "湿原の観察案内"
+      ]
+    },
+    "connections": [
+      [
+        "curl",
+        55,
+        30
+      ],
+      [
+        "droplet",
+        85,
+        25
+      ],
+      [
+        "base",
+        30,
+        95
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "baobab-crown",
+    "category": "plants",
+    "width": 440,
+    "height": 360,
+    "name": {
+      "en": "Baobab canopy",
+      "ja": "バオバブの樹冠"
+    },
+    "description": {
+      "en": "A swollen trunk divides into bare angular limbs that fan out like roots.",
+      "ja": "ずんぐりした幹から角張った裸の枝が分かれ、根のように空へ広がる。"
+    },
+    "aliases": {
+      "en": [
+        "upside-down tree"
+      ],
+      "ja": [
+        "逆さまの木"
+      ]
+    },
+    "features": {
+      "en": [
+        "barrel trunk"
+      ],
+      "ja": [
+        "樽形の幹"
+      ]
+    },
+    "uses": {
+      "en": [
+        "savanna maps"
+      ],
+      "ja": [
+        "サバンナの植生図"
+      ]
+    },
+    "connections": [
+      [
+        "crown",
+        50,
+        20
+      ],
+      [
+        "roots",
+        50,
+        90
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "ginkgo-carpet",
+    "category": "plants",
+    "width": 480,
+    "height": 260,
+    "name": {
+      "en": "Carpet of ginkgo leaves",
+      "ja": "イチョウの落ち葉のじゅうたん"
+    },
+    "description": {
+      "en": "Overlapping fans leave one notched leaf and a long stray stalk in view.",
+      "ja": "扇形の葉が幾重にも重なり、切れ込みのある一枚と長い葉柄がのぞく。"
+    },
+    "aliases": {
+      "en": [
+        "maidenhair tree"
+      ],
+      "ja": [
+        "銀杏の黄葉"
+      ]
+    },
+    "features": {
+      "en": [
+        "fan-shaped leaves"
+      ],
+      "ja": [
+        "扇形の葉"
+      ]
+    },
+    "uses": {
+      "en": [
+        "autumn walk flyers"
+      ],
+      "ja": [
+        "紅葉散歩のチラシ"
+      ]
+    },
+    "connections": [
+      [
+        "leaf",
+        35,
+        45
+      ],
+      [
+        "stalk",
+        75,
+        75
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "cacao-split",
+    "category": "plants",
+    "width": 440,
+    "height": 300,
+    "name": {
+      "en": "Split cacao pod",
+      "ja": "カカオの実の断面"
+    },
+    "description": {
+      "en": "A ribbed half lies beside rows of beans wrapped in pale pulp.",
+      "ja": "縦に筋のある果皮の横に、白い果肉に包まれた豆が列をなす。"
+    },
+    "aliases": {
+      "en": [
+        "cocoa fruit"
+      ],
+      "ja": [
+        "カカオポッド"
+      ]
+    },
+    "features": {
+      "en": [
+        "pulp-covered beans"
+      ],
+      "ja": [
+        "果肉に覆われた種子"
+      ]
+    },
+    "uses": {
+      "en": [
+        "chocolate wrappers"
+      ],
+      "ja": [
+        "チョコレートの包み紙"
+      ]
+    },
+    "connections": [
+      [
+        "husk",
+        20,
+        45
+      ],
+      [
+        "beans",
+        65,
+        55
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "dragonfruit-vine",
+    "category": "plants",
+    "width": 300,
+    "height": 440,
+    "name": {
+      "en": "Dragon fruit on a cactus",
+      "ja": "サボテンに実るドラゴンフルーツ"
+    },
+    "description": {
+      "en": "A winged stem bends at a joint and bears an oval fruit with recurved scales.",
+      "ja": "ひれのある茎が節で曲がり、反り返るうろこ状の突起をまとった実をつける。"
+    },
+    "aliases": {
+      "en": [
+        "pitaya"
+      ],
+      "ja": [
+        "ピタヤ"
+      ]
+    },
+    "features": {
+      "en": [
+        "trailing cactus stem"
+      ],
+      "ja": [
+        "垂れ下がる三稜の茎"
+      ]
+    },
+    "uses": {
+      "en": [
+        "tropical fruit labels"
+      ],
+      "ja": [
+        "南国フルーツのラベル"
+      ]
+    },
+    "connections": [
+      [
+        "joint",
+        45,
+        20
+      ],
+      [
+        "fruit",
+        60,
+        65
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "leek-bloom",
+    "category": "plants",
+    "width": 260,
+    "height": 440,
+    "name": {
+      "en": "Leek flower head",
+      "ja": "リーキのねぎ坊主"
+    },
+    "description": {
+      "en": "Tiny starry flowers form a globe above a long stalk and a curling sheath.",
+      "ja": "長い花茎の先で星形の小花が球状に集まり、薄いさやがめくれる。"
+    },
+    "aliases": {
+      "en": [
+        "flowering leek"
+      ],
+      "ja": [
+        "西洋ネギの花"
+      ]
+    },
+    "features": {
+      "en": [
+        "round umbel"
+      ],
+      "ja": [
+        "球形の花序"
+      ]
+    },
+    "uses": {
+      "en": [
+        "vegetable seed packets"
+      ],
+      "ja": [
+        "野菜の種袋"
+      ]
+    },
+    "connections": [
+      [
+        "umbel",
+        50,
+        30
+      ],
+      [
+        "shaft",
+        45,
+        95
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "moss-capsules",
+    "category": "plants",
+    "width": 400,
+    "height": 320,
+    "name": {
+      "en": "Moss spore capsules",
+      "ja": "コケの胞子のう"
+    },
+    "description": {
+      "en": "Slender stalks rise at different angles from a cushion of moss and nod under their capsules.",
+      "ja": "こんもりしたコケから細い柄が思い思いの向きに伸び、先の胞子のうがうつむく。"
+    },
+    "aliases": {
+      "en": [
+        "moss sporophytes"
+      ],
+      "ja": [
+        "コケの胞子体"
+      ]
+    },
+    "features": {
+      "en": [
+        "nodding capsules"
+      ],
+      "ja": [
+        "傾いた蒴"
+      ]
+    },
+    "uses": {
+      "en": [
+        "forest floor field notes"
+      ],
+      "ja": [
+        "林床の観察ノート"
+      ]
+    },
+    "connections": [
+      [
+        "capsule",
+        70,
+        20
+      ],
+      [
+        "tuft",
+        45,
+        85
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "pangolin-roll",
+    "category": "animals",
+    "width": 360,
+    "height": 360,
+    "name": {
+      "en": "Pangolin curled into a ball",
+      "ja": "丸くなるセンザンコウ"
+    },
+    "description": {
+      "en": "A tapering tail wraps over a tucked snout in a spiral of overlapping scales.",
+      "ja": "うろこが渦巻き状に重なり、細くなる尾が内へしまった鼻先を覆う。"
+    },
+    "aliases": {
+      "en": [
+        "scaly anteater"
+      ],
+      "ja": [
+        "穿山甲"
+      ]
+    },
+    "features": {
+      "en": [
+        "armored spiral"
+      ],
+      "ja": [
+        "渦を巻くうろこ"
+      ]
+    },
+    "uses": {
+      "en": [
+        "wildlife protection posters"
+      ],
+      "ja": [
+        "野生動物保護のポスター"
+      ]
+    },
+    "connections": [
+      [
+        "snout",
+        45,
+        55
+      ],
+      [
+        "tail",
+        75,
+        30
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "pelican-scoop",
+    "category": "animals",
+    "width": 460,
+    "height": 300,
+    "name": {
+      "en": "Pelican scooping fish",
+      "ja": "魚をすくうペリカン"
+    },
+    "description": {
+      "en": "A long bill dips into the water as a fish bulges against the throat pouch.",
+      "ja": "長いくちばしが水に入り、のど袋が魚の形にふくらむ。"
+    },
+    "aliases": {
+      "en": [
+        "fishing pelican"
+      ],
+      "ja": [
+        "ペリカンの漁"
+      ]
+    },
+    "features": {
+      "en": [
+        "distended throat pouch"
+      ],
+      "ja": [
+        "ふくらむのど袋"
+      ]
+    },
+    "uses": {
+      "en": [
+        "waterbird feeding charts"
+      ],
+      "ja": [
+        "水鳥の採餌図"
+      ]
+    },
+    "connections": [
+      [
+        "eye",
+        40,
+        20
+      ],
+      [
+        "bill",
+        90,
+        70
+      ],
+      [
+        "pouch",
+        65,
+        80
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "crab-burrow",
+    "category": "animals",
+    "width": 420,
+    "height": 280,
+    "name": {
+      "en": "Crab at its burrow",
+      "ja": "巣穴からのぞくカニ"
+    },
+    "description": {
+      "en": "One large claw rises above the sand beside a dark opening ringed with pellets.",
+      "ja": "砂団子に囲まれた巣穴の脇に大きなはさみが一つ突き出す。"
+    },
+    "aliases": {
+      "en": [
+        "fiddler crab"
+      ],
+      "ja": [
+        "シオマネキ"
+      ]
+    },
+    "features": {
+      "en": [
+        "sand pellets"
+      ],
+      "ja": [
+        "砂の団子"
+      ]
+    },
+    "uses": {
+      "en": [
+        "tidal flat signs"
+      ],
+      "ja": [
+        "干潟の観察看板"
+      ]
+    },
+    "connections": [
+      [
+        "claw",
+        25,
+        35
+      ],
+      [
+        "entrance",
+        60,
+        65
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "octopus-jar",
+    "category": "animals",
+    "width": 340,
+    "height": 400,
+    "name": {
+      "en": "Octopus in a jar",
+      "ja": "つぼに潜むタコ"
+    },
+    "description": {
+      "en": "Two eyes peek over a pottery rim while a sucker-lined arm curls down the outside.",
+      "ja": "陶器の口から両目がのぞき、吸盤の並ぶ腕が外側を伝って丸まる。"
+    },
+    "aliases": {
+      "en": [
+        "octopus pot"
+      ],
+      "ja": [
+        "タコつぼ"
+      ]
+    },
+    "features": {
+      "en": [
+        "curled arm"
+      ],
+      "ja": [
+        "巻いた腕と吸盤"
+      ]
+    },
+    "uses": {
+      "en": [
+        "aquarium exhibit labels"
+      ],
+      "ja": [
+        "水族館の展示札"
+      ]
+    },
+    "connections": [
+      [
+        "rim",
+        50,
+        30
+      ],
+      [
+        "eye",
+        45,
+        20
+      ],
+      [
+        "arm",
+        85,
+        75
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "bat-roost",
+    "category": "animals",
+    "width": 280,
+    "height": 420,
+    "name": {
+      "en": "Roosting bat",
+      "ja": "逆さに休むコウモリ"
+    },
+    "description": {
+      "en": "Hooked feet clasp a branch above folded wings that part around pointed ears.",
+      "ja": "枝に足を掛けて逆さに下がり、たたんだ翼の間から尖った耳が出る。"
+    },
+    "aliases": {
+      "en": [
+        "hanging bat"
+      ],
+      "ja": [
+        "逆さコウモリ"
+      ]
+    },
+    "features": {
+      "en": [
+        "wrapped wings"
+      ],
+      "ja": [
+        "体を包む翼"
+      ]
+    },
+    "uses": {
+      "en": [
+        "nocturnal mammal guides"
+      ],
+      "ja": [
+        "夜行性哺乳類の図鑑"
+      ]
+    },
+    "connections": [
+      [
+        "feet",
+        50,
+        10
+      ],
+      [
+        "nose",
+        50,
+        85
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "flamingo-stand",
+    "category": "animals",
+    "width": 280,
+    "height": 460,
+    "name": {
+      "en": "Flamingo on one leg",
+      "ja": "片脚で立つフラミンゴ"
+    },
+    "description": {
+      "en": "A curved bill rests near an S-shaped neck above one bent leg and one planted foot.",
+      "ja": "くちばしをＳ字の首に寄せ、片脚を折りたたんで水面に立つ。"
+    },
+    "aliases": {
+      "en": [
+        "wading flamingo"
+      ],
+      "ja": [
+        "ベニヅル"
+      ]
+    },
+    "features": {
+      "en": [
+        "single leg stance"
+      ],
+      "ja": [
+        "片脚立ち"
+      ]
+    },
+    "uses": {
+      "en": [
+        "lagoon bird checklists"
+      ],
+      "ja": [
+        "潟湖の探鳥リスト"
+      ]
+    },
+    "connections": [
+      [
+        "beak",
+        25,
+        30
+      ],
+      [
+        "bend",
+        75,
+        60
+      ],
+      [
+        "foot",
+        50,
+        95
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "chameleon-strike",
+    "category": "animals",
+    "width": 520,
+    "height": 240,
+    "name": {
+      "en": "Chameleon tongue strike",
+      "ja": "舌を伸ばすカメレオン"
+    },
+    "description": {
+      "en": "A coiled tail braces the lizard on a twig as its tongue reaches a flying insect.",
+      "ja": "枝に尾を巻きつけたカメレオンが、飛ぶ虫まで舌を伸ばす。"
+    },
+    "aliases": {
+      "en": [
+        "hunting chameleon"
+      ],
+      "ja": [
+        "カメレオンの捕食"
+      ]
+    },
+    "features": {
+      "en": [
+        "extended tongue"
+      ],
+      "ja": [
+        "長く伸びた舌"
+      ]
+    },
+    "uses": {
+      "en": [
+        "predator and prey diagrams"
+      ],
+      "ja": [
+        "捕食関係の図解"
+      ]
+    },
+    "connections": [
+      [
+        "tail",
+        15,
+        60
+      ],
+      [
+        "mouth",
+        55,
+        40
+      ],
+      [
+        "prey",
+        90,
+        30
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "puffin-catch",
+    "category": "animals",
+    "width": 360,
+    "height": 380,
+    "name": {
+      "en": "Puffin with a catch",
+      "ja": "魚をくわえたニシツノメドリ"
+    },
+    "description": {
+      "en": "Several small fish hang crosswise from the striped bill of a stocky seabird.",
+      "ja": "ずんぐりした海鳥の縞模様のくちばしから、小魚が横並びに下がる。"
+    },
+    "aliases": {
+      "en": [
+        "Atlantic puffin"
+      ],
+      "ja": [
+        "パフィン"
+      ]
+    },
+    "features": {
+      "en": [
+        "bill full of fish"
+      ],
+      "ja": [
+        "くちばしに並ぶ小魚"
+      ]
+    },
+    "uses": {
+      "en": [
+        "seabird colony maps"
+      ],
+      "ja": [
+        "海鳥の繁殖地マップ"
+      ]
+    },
+    "connections": [
+      [
+        "bill",
+        70,
+        35
+      ],
+      [
+        "catch",
+        75,
+        55
+      ],
+      [
+        "feet",
+        45,
+        90
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "seahorse-grip",
+    "category": "animals",
+    "width": 280,
+    "height": 440,
+    "name": {
+      "en": "Seahorse gripping seagrass",
+      "ja": "海草につかまるタツノオトシゴ"
+    },
+    "description": {
+      "en": "Below an arched neck and ridged belly the tail curls tightly around a blade of seagrass.",
+      "ja": "反った首から節のある腹へと続き、尾が細い海草に巻きつく。"
+    },
+    "aliases": {
+      "en": [
+        "sea horse"
+      ],
+      "ja": [
+        "竜の落とし子"
+      ]
+    },
+    "features": {
+      "en": [
+        "prehensile tail"
+      ],
+      "ja": [
+        "巻きつく尾"
+      ]
+    },
+    "uses": {
+      "en": [
+        "seagrass habitat panels"
+      ],
+      "ja": [
+        "藻場の生き物紹介"
+      ]
+    },
+    "connections": [
+      [
+        "snout",
+        20,
+        25
+      ],
+      [
+        "coil",
+        55,
+        80
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "beetle-lift",
+    "category": "animals",
+    "width": 440,
+    "height": 300,
+    "name": {
+      "en": "Rhinoceros beetle lifting a twig",
+      "ja": "小枝を持ち上げるカブトムシ"
+    },
+    "description": {
+      "en": "The beetle plants its hind legs and levers a twig upward with its forked horn.",
+      "ja": "後ろ脚を踏ん張り、二股に分かれた角で小枝を持ち上げる。"
+    },
+    "aliases": {
+      "en": [
+        "horned beetle"
+      ],
+      "ja": [
+        "甲虫の力比べ"
+      ]
+    },
+    "features": {
+      "en": [
+        "forked horn"
+      ],
+      "ja": [
+        "二股の角"
+      ]
+    },
+    "uses": {
+      "en": [
+        "insect observation cards"
+      ],
+      "ja": [
+        "昆虫観察カード"
+      ]
+    },
+    "connections": [
+      [
+        "hindleg",
+        20,
+        80
+      ],
+      [
+        "horn",
+        70,
+        35
+      ],
+      [
+        "load",
+        80,
+        20
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "parhelion-pair",
+    "category": "sky",
+    "width": 500,
+    "height": 260,
+    "name": {
+      "en": "Twin sun dogs",
+      "ja": "左右の幻日"
+    },
+    "description": {
+      "en": "Two bright patches flank a low sun at the same height along a faint halo.",
+      "ja": "低い太陽の両側で、淡い光輪に沿って同じ高さに二つの光点が浮かぶ。"
+    },
+    "aliases": {
+      "en": [
+        "parhelia"
+      ],
+      "ja": [
+        "げんじつ"
+      ]
+    },
+    "features": {
+      "en": [
+        "paired mock suns"
+      ],
+      "ja": [
+        "太陽の両脇の光"
+      ]
+    },
+    "uses": {
+      "en": [
+        "atmospheric optics charts"
+      ],
+      "ja": [
+        "大気光学の解説図"
+      ]
+    },
+    "connections": [
+      [
+        "left",
+        15,
+        55
+      ],
+      [
+        "sun",
+        50,
+        55
+      ],
+      [
+        "right",
+        85,
+        55
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "noctilucent-bands",
+    "category": "sky",
+    "width": 520,
+    "height": 260,
+    "name": {
+      "en": "Bands of noctilucent clouds",
+      "ja": "帯状の夜光雲"
+    },
+    "description": {
+      "en": "Fine luminous ripples cross a twilight sky above a dark strip of land.",
+      "ja": "暗い地平線の上で、細かく波打つ光の帯が薄明の空を横切る。"
+    },
+    "aliases": {
+      "en": [
+        "night-shining clouds"
+      ],
+      "ja": [
+        "よこううん"
+      ]
+    },
+    "features": {
+      "en": [
+        "silvery ripples"
+      ],
+      "ja": [
+        "銀色の波紋"
+      ]
+    },
+    "uses": {
+      "en": [
+        "twilight observation logs"
+      ],
+      "ja": [
+        "薄明の観測記録"
+      ]
+    },
+    "connections": [
+      [
+        "crest",
+        30,
+        25
+      ],
+      [
+        "horizon",
+        70,
+        80
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "mammatus-pouches",
+    "category": "sky",
+    "width": 460,
+    "height": 300,
+    "name": {
+      "en": "Mammatus cloud lobes",
+      "ja": "垂れ下がる乳房雲"
+    },
+    "description": {
+      "en": "Rounded pockets of uneven depth hang in rows from a storm cloud base.",
+      "ja": "雷雲の底に深さの違う丸い袋が何列も垂れ下がる。"
+    },
+    "aliases": {
+      "en": [
+        "pouch clouds"
+      ],
+      "ja": [
+        "乳房状雲"
+      ]
+    },
+    "features": {
+      "en": [
+        "bulging cloud base"
+      ],
+      "ja": [
+        "こぶ状の雲底"
+      ]
+    },
+    "uses": {
+      "en": [
+        "cloud classification cards"
+      ],
+      "ja": [
+        "雲の分類カード"
+      ]
+    },
+    "connections": [
+      [
+        "cloud",
+        45,
+        20
+      ],
+      [
+        "lobe",
+        65,
+        80
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "diamond-dust",
+    "category": "sky",
+    "width": 320,
+    "height": 420,
+    "name": {
+      "en": "Diamond dust in sunlight",
+      "ja": "朝日に輝く細氷"
+    },
+    "description": {
+      "en": "Pinpoint flashes drift through a slanting beam above an unbroken snowfield.",
+      "ja": "一面の雪原に斜めに差す光の中で、小さな氷の粒が点々ときらめく。"
+    },
+    "aliases": {
+      "en": [
+        "ice crystal fog"
+      ],
+      "ja": [
+        "ダイヤモンドダスト"
+      ]
+    },
+    "features": {
+      "en": [
+        "suspended ice crystals"
+      ],
+      "ja": [
+        "浮遊する氷晶"
+      ]
+    },
+    "uses": {
+      "en": [
+        "winter weather bulletins"
+      ],
+      "ja": [
+        "冬の気象だより"
+      ]
+    },
+    "connections": [
+      [
+        "glint",
+        40,
+        25
+      ],
+      [
+        "snow",
+        60,
+        85
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "green-flash",
+    "category": "sky",
+    "width": 480,
+    "height": 240,
+    "name": {
+      "en": "Green flash at sunset",
+      "ja": "日没のグリーンフラッシュ"
+    },
+    "description": {
+      "en": "A narrow bright cap crowns the last sliver of sun above a flat sea horizon.",
+      "ja": "水平線に沈む太陽の最後のひとかけらに、細い光の縁が浮かぶ。"
+    },
+    "aliases": {
+      "en": [
+        "green ray"
+      ],
+      "ja": [
+        "緑閃光"
+      ]
+    },
+    "features": {
+      "en": [
+        "bright upper rim"
+      ],
+      "ja": [
+        "太陽の上縁の光"
+      ]
+    },
+    "uses": {
+      "en": [
+        "sunset viewing guides"
+      ],
+      "ja": [
+        "夕日観賞ガイド"
+      ]
+    },
+    "connections": [
+      [
+        "flash",
+        60,
+        55
+      ],
+      [
+        "horizon",
+        60,
+        65
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "virga-streaks",
+    "category": "sky",
+    "width": 420,
+    "height": 340,
+    "name": {
+      "en": "Virga beneath a cloud",
+      "ja": "雲の下の尾流雲"
+    },
+    "description": {
+      "en": "Slanting rain trails taper away in open air well above a low ridge.",
+      "ja": "雲から斜めに引いた雨の筋が、低い尾根に届く前に細く消える。"
+    },
+    "aliases": {
+      "en": [
+        "fallstreaks"
+      ],
+      "ja": [
+        "びりゅううん"
+      ]
+    },
+    "features": {
+      "en": [
+        "rain evaporating aloft"
+      ],
+      "ja": [
+        "地面に届かない雨"
+      ]
+    },
+    "uses": {
+      "en": [
+        "precipitation diagrams"
+      ],
+      "ja": [
+        "降水現象の模式図"
+      ]
+    },
+    "connections": [
+      [
+        "cloud",
+        35,
+        20
+      ],
+      [
+        "streak",
+        65,
+        70
+      ],
+      [
+        "ground",
+        65,
+        90
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "mountain-shadow",
+    "category": "sky",
+    "width": 500,
+    "height": 280,
+    "name": {
+      "en": "Mountain shadow at dawn",
+      "ja": "夜明けの山影"
+    },
+    "description": {
+      "en": "A dark triangle stretches from a foreground summit to a point on the distant haze.",
+      "ja": "手前の山頂から遠くのかすみに向かい、三角形の影が先細りに伸びる。"
+    },
+    "aliases": {
+      "en": [
+        "peak shadow"
+      ],
+      "ja": [
+        "影富士"
+      ]
+    },
+    "features": {
+      "en": [
+        "projected triangle"
+      ],
+      "ja": [
+        "三角の投影"
+      ]
+    },
+    "uses": {
+      "en": [
+        "summit sunrise guides"
+      ],
+      "ja": [
+        "山頂のご来光案内"
+      ]
+    },
+    "connections": [
+      [
+        "summit",
+        20,
+        70
+      ],
+      [
+        "point",
+        80,
+        35
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "zodiacal-glow",
+    "category": "sky",
+    "width": 360,
+    "height": 420,
+    "name": {
+      "en": "Cone of zodiacal light",
+      "ja": "黄道光の光芒"
+    },
+    "description": {
+      "en": "A tapering wedge of light rises obliquely from a dark horizon through scattered stars.",
+      "ja": "暗い地平線から星の間を縫って、先細りの光が斜めに立ち上がる。"
+    },
+    "aliases": {
+      "en": [
+        "zodiacal glow"
+      ],
+      "ja": [
+        "こうどうこう"
+      ]
+    },
+    "features": {
+      "en": [
+        "slanted light cone"
+      ],
+      "ja": [
+        "斜めの光のくさび"
+      ]
+    },
+    "uses": {
+      "en": [
+        "stargazing calendars"
+      ],
+      "ja": [
+        "星空観察カレンダー"
+      ]
+    },
+    "connections": [
+      [
+        "base",
+        35,
+        85
+      ],
+      [
+        "apex",
+        65,
+        15
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "earthshine-crescent",
+    "category": "sky",
+    "width": 360,
+    "height": 360,
+    "name": {
+      "en": "Crescent moon with earthshine",
+      "ja": "地球照を伴う細い月"
+    },
+    "description": {
+      "en": "A bright curved sliver outlines one side of a faintly visible lunar disk.",
+      "ja": "うっすら見える月の円盤の片側を、細い弧状の光が縁取る。"
+    },
+    "aliases": {
+      "en": [
+        "ashen glow"
+      ],
+      "ja": [
+        "月の地球照"
+      ]
+    },
+    "features": {
+      "en": [
+        "dim lunar disk"
+      ],
+      "ja": [
+        "暗部に浮かぶ円盤"
+      ]
+    },
+    "uses": {
+      "en": [
+        "lunar phase lessons"
+      ],
+      "ja": [
+        "月の満ち欠けの教材"
+      ]
+    },
+    "connections": [
+      [
+        "disk",
+        50,
+        50
+      ],
+      [
+        "crescent",
+        85,
+        55
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "sprites-above-storm",
+    "category": "sky",
+    "width": 380,
+    "height": 420,
+    "name": {
+      "en": "Sprites above a storm",
+      "ja": "雷雲の上のスプライト"
+    },
+    "description": {
+      "en": "A high cluster of luminous columns trails branching filaments toward a distant thunderhead.",
+      "ja": "遠い雷雲のはるか上に光の柱が集まり、枝分かれした糸が雲へ垂れる。"
+    },
+    "aliases": {
+      "en": [
+        "red sprites"
+      ],
+      "ja": [
+        "レッドスプライト"
+      ]
+    },
+    "features": {
+      "en": [
+        "forked streamers"
+      ],
+      "ja": [
+        "枝分かれした発光の筋"
+      ]
+    },
+    "uses": {
+      "en": [
+        "upper atmosphere exhibits"
+      ],
+      "ja": [
+        "高層大気の展示"
+      ]
+    },
+    "connections": [
+      [
+        "crown",
+        55,
+        15
+      ],
+      [
+        "streamer",
+        45,
+        55
+      ],
+      [
+        "storm",
+        50,
+        80
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "salt-polygons",
+    "category": "landscapes",
+    "width": 500,
+    "height": 280,
+    "name": {
+      "en": "Salt flat polygons",
+      "ja": "塩原の多角形模様"
+    },
+    "description": {
+      "en": "Raised salt seams surround broad foreground tiles that narrow toward the horizon.",
+      "ja": "盛り上がった塩の筋が手前の広い多角形を囲み、地平線に近づくほど目が細かくなる。"
+    },
+    "aliases": {
+      "en": [
+        "salt pan"
+      ],
+      "ja": [
+        "塩湖の干上がった湖底"
+      ]
+    },
+    "features": {
+      "en": [
+        "crust ridges"
+      ],
+      "ja": [
+        "塩の結晶の畝"
+      ]
+    },
+    "uses": {
+      "en": [
+        "desert geology panels"
+      ],
+      "ja": [
+        "砂漠の地質解説"
+      ]
+    },
+    "connections": [
+      [
+        "junction",
+        35,
+        70
+      ],
+      [
+        "horizon",
+        60,
+        25
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "glacier-seracs",
+    "category": "landscapes",
+    "width": 400,
+    "height": 360,
+    "name": {
+      "en": "Glacier ice towers",
+      "ja": "氷河の氷塔群"
+    },
+    "description": {
+      "en": "A deep crevasse cuts between tilted ice pinnacles on a broken glacier slope.",
+      "ja": "崩れた氷河の斜面で、傾いた氷の塔の間に深い割れ目が走る。"
+    },
+    "aliases": {
+      "en": [
+        "seracs"
+      ],
+      "ja": [
+        "セラック"
+      ]
+    },
+    "features": {
+      "en": [
+        "jagged ice blocks"
+      ],
+      "ja": [
+        "とがった氷塊"
+      ]
+    },
+    "uses": {
+      "en": [
+        "glacier trail maps"
+      ],
+      "ja": [
+        "氷河トレイルの地図"
+      ]
+    },
+    "connections": [
+      [
+        "pinnacle",
+        35,
+        15
+      ],
+      [
+        "crevasse",
+        60,
+        65
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "geyser-basin",
+    "category": "landscapes",
+    "width": 340,
+    "height": 420,
+    "name": {
+      "en": "Geyser in a mineral basin",
+      "ja": "鉱物の縁に囲まれた間欠泉"
+    },
+    "description": {
+      "en": "A narrow jet opens into a spray above a shallow pool with a scalloped mineral rim.",
+      "ja": "浅い池の中央から細い湯柱が噴き上がり、波打つ鉱物の縁の上でしぶきが広がる。"
+    },
+    "aliases": {
+      "en": [
+        "hot spring eruption"
+      ],
+      "ja": [
+        "間欠泉の噴出"
+      ]
+    },
+    "features": {
+      "en": [
+        "spray column"
+      ],
+      "ja": [
+        "湯しぶきの柱"
+      ]
+    },
+    "uses": {
+      "en": [
+        "geothermal park guides"
+      ],
+      "ja": [
+        "地熱公園の案内図"
+      ]
+    },
+    "connections": [
+      [
+        "plume",
+        50,
+        10
+      ],
+      [
+        "vent",
+        50,
+        70
+      ],
+      [
+        "rim",
+        80,
+        85
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "basalt-columns",
+    "category": "landscapes",
+    "width": 420,
+    "height": 340,
+    "name": {
+      "en": "Steps of columnar basalt",
+      "ja": "玄武岩の柱状節理"
+    },
+    "description": {
+      "en": "Polygonal tops form a descending staircase above long vertical joints.",
+      "ja": "縦に割れ目の走る石柱が並び、多角形の上面が階段状に低くなる。"
+    },
+    "aliases": {
+      "en": [
+        "basalt pillars"
+      ],
+      "ja": [
+        "六角柱の岩場"
+      ]
+    },
+    "features": {
+      "en": [
+        "stepped rock faces"
+      ],
+      "ja": [
+        "段差のある岩壁"
+      ]
+    },
+    "uses": {
+      "en": [
+        "volcanic rock displays"
+      ],
+      "ja": [
+        "火山岩の展示パネル"
+      ]
+    },
+    "connections": [
+      [
+        "cap",
+        30,
+        20
+      ],
+      [
+        "ledge",
+        70,
+        70
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "braided-stream",
+    "category": "landscapes",
+    "width": 480,
+    "height": 320,
+    "name": {
+      "en": "Braided river channels",
+      "ja": "網状に流れる川"
+    },
+    "description": {
+      "en": "Seen from above, several channels split around spindle-shaped gravel bars and rejoin downstream.",
+      "ja": "上空から見ると、川筋が紡錘形の砂礫州をよけて分かれ、下流で合流する。"
+    },
+    "aliases": {
+      "en": [
+        "braided stream"
+      ],
+      "ja": [
+        "網状河川"
+      ]
+    },
+    "features": {
+      "en": [
+        "gravel islands"
+      ],
+      "ja": [
+        "砂礫の中州"
+      ]
+    },
+    "uses": {
+      "en": [
+        "river process diagrams"
+      ],
+      "ja": [
+        "河川地形の模式図"
+      ]
+    },
+    "connections": [
+      [
+        "inlet",
+        40,
+        10
+      ],
+      [
+        "bar",
+        55,
+        50
+      ],
+      [
+        "outlet",
+        65,
+        90
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "sinkhole-eye",
+    "category": "landscapes",
+    "width": 420,
+    "height": 360,
+    "name": {
+      "en": "Pool inside a sinkhole",
+      "ja": "陥没穴の底の池"
+    },
+    "description": {
+      "en": "An oval rim frames a small pool at the foot of steep inward-facing walls.",
+      "ja": "楕円の縁から岩壁が急に落ち込み、底に小さな池がのぞく。"
+    },
+    "aliases": {
+      "en": [
+        "cenote"
+      ],
+      "ja": [
+        "セノーテ"
+      ]
+    },
+    "features": {
+      "en": [
+        "submerged floor"
+      ],
+      "ja": [
+        "水をたたえた窪地"
+      ]
+    },
+    "uses": {
+      "en": [
+        "karst landscape guides"
+      ],
+      "ja": [
+        "カルスト地形の案内"
+      ]
+    },
+    "connections": [
+      [
+        "lip",
+        50,
+        20
+      ],
+      [
+        "pool",
+        45,
+        60
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "chalk-needles",
+    "category": "landscapes",
+    "width": 480,
+    "height": 280,
+    "name": {
+      "en": "Chalk sea stacks",
+      "ja": "海に立つ白亜の尖塔"
+    },
+    "description": {
+      "en": "Narrow chalk pinnacles trail away from a cliff with broken surf around their bases.",
+      "ja": "崖から沖へ細い白亜の岩塔が連なり、足元で波が砕ける。"
+    },
+    "aliases": {
+      "en": [
+        "chalk needles"
+      ],
+      "ja": [
+        "海食柱"
+      ]
+    },
+    "features": {
+      "en": [
+        "pointed white rocks"
+      ],
+      "ja": [
+        "白い針状の岩"
+      ]
+    },
+    "uses": {
+      "en": [
+        "coastal walk maps"
+      ],
+      "ja": [
+        "海岸散策マップ"
+      ]
+    },
+    "connections": [
+      [
+        "cliff",
+        15,
+        35
+      ],
+      [
+        "spire",
+        65,
+        20
+      ],
+      [
+        "surf",
+        80,
+        75
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "hoodoo-field",
+    "category": "landscapes",
+    "width": 460,
+    "height": 340,
+    "name": {
+      "en": "Field of hoodoos",
+      "ja": "きのこ岩の群れ"
+    },
+    "description": {
+      "en": "Flat caps balance on narrow stone necks in staggered rows across a ravine.",
+      "ja": "谷を埋めるように細い岩柱が前後に並び、その上に平たい笠石がのる。"
+    },
+    "aliases": {
+      "en": [
+        "fairy chimneys"
+      ],
+      "ja": [
+        "土柱群"
+      ]
+    },
+    "features": {
+      "en": [
+        "erosion pillars"
+      ],
+      "ja": [
+        "侵食で残った柱"
+      ]
+    },
+    "uses": {
+      "en": [
+        "badlands hiking guides"
+      ],
+      "ja": [
+        "荒地のハイキング案内"
+      ]
+    },
+    "connections": [
+      [
+        "capstone",
+        35,
+        15
+      ],
+      [
+        "pedestal",
+        35,
+        80
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "fjord-inlet",
+    "category": "landscapes",
+    "width": 500,
+    "height": 300,
+    "name": {
+      "en": "Winding fjord",
+      "ja": "入り組むフィヨルド"
+    },
+    "description": {
+      "en": "A long inlet winds between sheer cliffs and pinches to a narrow head in the distance.",
+      "ja": "切り立つ両岸の間を細長い入り江が曲がり、奥で細くすぼまる。"
+    },
+    "aliases": {
+      "en": [
+        "glacial inlet"
+      ],
+      "ja": [
+        "氷食湾"
+      ]
+    },
+    "features": {
+      "en": [
+        "steep valley walls"
+      ],
+      "ja": [
+        "急峻な谷壁"
+      ]
+    },
+    "uses": {
+      "en": [
+        "coastal cruise itineraries"
+      ],
+      "ja": [
+        "沿岸クルーズの旅程表"
+      ]
+    },
+    "connections": [
+      [
+        "head",
+        55,
+        35
+      ],
+      [
+        "mouth",
+        35,
+        90
+      ],
+      [
+        "cliff",
+        80,
+        20
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "travertine-pools",
+    "category": "landscapes",
+    "width": 440,
+    "height": 340,
+    "name": {
+      "en": "Travertine pool terraces",
+      "ja": "石灰華の段々池"
+    },
+    "description": {
+      "en": "Water spills over curved mineral lips from one shallow terrace to the next.",
+      "ja": "弧を描く石灰華の縁を越え、浅い池から一段下の池へ水が流れる。"
+    },
+    "aliases": {
+      "en": [
+        "limestone terraces"
+      ],
+      "ja": [
+        "石灰棚"
+      ]
+    },
+    "features": {
+      "en": [
+        "cascading basins"
+      ],
+      "ja": [
+        "階段状の水盤"
+      ]
+    },
+    "uses": {
+      "en": [
+        "hot spring travel guides"
+      ],
+      "ja": [
+        "温泉地の観光案内"
+      ]
+    },
+    "connections": [
+      [
+        "spring",
+        65,
+        15
+      ],
+      [
+        "spill",
+        50,
+        50
+      ],
+      [
+        "basin",
+        30,
+        80
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "tidal-mill",
+    "category": "buildings",
+    "width": 480,
+    "height": 300,
+    "name": {
+      "en": "Tide mill and sluice",
+      "ja": "水門のある潮汐水車小屋"
+    },
+    "description": {
+      "en": "A timber mill straddles a channel with a sluice upstream of its broad paddle wheel.",
+      "ja": "水路をまたぐ木造の小屋の脇に幅広の水車があり、その上流に水門が立つ。"
+    },
+    "aliases": {
+      "en": [
+        "tidal watermill"
+      ],
+      "ja": [
+        "潮力水車"
+      ]
+    },
+    "features": {
+      "en": [
+        "paddle wheel"
+      ],
+      "ja": [
+        "羽根のついた水輪"
+      ]
+    },
+    "uses": {
+      "en": [
+        "industrial heritage maps"
+      ],
+      "ja": [
+        "産業遺産マップ"
+      ]
+    },
+    "connections": [
+      [
+        "wheel",
+        65,
+        65
+      ],
+      [
+        "sluice",
+        25,
+        75
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "stilt-granary",
+    "category": "buildings",
+    "width": 360,
+    "height": 400,
+    "name": {
+      "en": "Raised granary",
+      "ja": "高床式の穀倉"
+    },
+    "description": {
+      "en": "A leaning ladder reaches a small door above tall posts fitted with rat guards.",
+      "ja": "ねずみ返しのある高い柱の上に倉が載り、小さな戸にはしごが掛かる。"
+    },
+    "aliases": {
+      "en": [
+        "stilt storehouse"
+      ],
+      "ja": [
+        "高床倉庫"
+      ]
+    },
+    "features": {
+      "en": [
+        "disk-shaped rat guards"
+      ],
+      "ja": [
+        "円盤状のねずみ返し"
+      ]
+    },
+    "uses": {
+      "en": [
+        "agricultural history exhibits"
+      ],
+      "ja": [
+        "農耕史の展示"
+      ]
+    },
+    "connections": [
+      [
+        "ridge",
+        50,
+        10
+      ],
+      [
+        "door",
+        50,
+        45
+      ],
+      [
+        "ladder",
+        70,
+        90
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "drydock-cradle",
+    "category": "buildings",
+    "width": 500,
+    "height": 320,
+    "name": {
+      "en": "Ship on dry dock supports",
+      "ja": "乾ドックの船台"
+    },
+    "description": {
+      "en": "A bow faces the viewer between stepped dock walls with angled props beneath the hull.",
+      "ja": "階段状の側壁の間に船首が正面を向き、斜めの支柱が船底を支える。"
+    },
+    "aliases": {
+      "en": [
+        "dry dock cradle"
+      ],
+      "ja": [
+        "船渠"
+      ]
+    },
+    "features": {
+      "en": [
+        "hull braces"
+      ],
+      "ja": [
+        "船体の支え"
+      ]
+    },
+    "uses": {
+      "en": [
+        "shipyard tours"
+      ],
+      "ja": [
+        "造船所の見学案内"
+      ]
+    },
+    "connections": [
+      [
+        "bow",
+        50,
+        25
+      ],
+      [
+        "keel",
+        50,
+        70
+      ],
+      [
+        "block",
+        25,
+        85
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "hillside-theatre",
+    "category": "buildings",
+    "width": 480,
+    "height": 300,
+    "name": {
+      "en": "Hillside theatre",
+      "ja": "斜面の野外劇場"
+    },
+    "description": {
+      "en": "Fan-shaped seating climbs a hillside in concentric tiers cut by radial aisles above the stage.",
+      "ja": "舞台の上方に扇形の客席が同心円状に続き、放射状の通路が斜面を上る。"
+    },
+    "aliases": {
+      "en": [
+        "open-air theater"
+      ],
+      "ja": [
+        "円形劇場"
+      ]
+    },
+    "features": {
+      "en": [
+        "tiered seating"
+      ],
+      "ja": [
+        "階段状の観客席"
+      ]
+    },
+    "uses": {
+      "en": [
+        "performance venue maps"
+      ],
+      "ja": [
+        "公演会場の案内図"
+      ]
+    },
+    "connections": [
+      [
+        "stage",
+        50,
+        75
+      ],
+      [
+        "aisle",
+        70,
+        35
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "cliff-dwellings",
+    "category": "buildings",
+    "width": 480,
+    "height": 320,
+    "name": {
+      "en": "Dwellings under a cliff",
+      "ja": "岩陰の住居群"
+    },
+    "description": {
+      "en": "Boxy rooms step up beneath a sweeping rock shelter with ladders linking the roofs.",
+      "ja": "大きく張り出した岩の下に四角い部屋が段状に並び、屋根をはしごが結ぶ。"
+    },
+    "aliases": {
+      "en": [
+        "rock shelters"
+      ],
+      "ja": [
+        "崖の集落"
+      ]
+    },
+    "features": {
+      "en": [
+        "stacked rooms"
+      ],
+      "ja": [
+        "積み重なる住戸"
+      ]
+    },
+    "uses": {
+      "en": [
+        "settlement history panels"
+      ],
+      "ja": [
+        "集落史の解説板"
+      ]
+    },
+    "connections": [
+      [
+        "overhang",
+        50,
+        20
+      ],
+      [
+        "entrance",
+        40,
+        65
+      ],
+      [
+        "ladder",
+        70,
+        75
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "timber-belfry",
+    "category": "buildings",
+    "width": 280,
+    "height": 440,
+    "name": {
+      "en": "Timber bell tower",
+      "ja": "木組みの鐘楼"
+    },
+    "description": {
+      "en": "A heavy bell hangs under a pitched roof between posts stiffened with crossed braces.",
+      "ja": "切妻屋根の下に大きな鐘が下がり、両脇の柱を交差する筋交いが固める。"
+    },
+    "aliases": {
+      "en": [
+        "wooden belfry"
+      ],
+      "ja": [
+        "木造の鐘つき堂"
+      ]
+    },
+    "features": {
+      "en": [
+        "cross bracing"
+      ],
+      "ja": [
+        "交差する筋交い"
+      ]
+    },
+    "uses": {
+      "en": [
+        "historic building tours"
+      ],
+      "ja": [
+        "歴史建築の巡覧案内"
+      ]
+    },
+    "connections": [
+      [
+        "ridge",
+        50,
+        10
+      ],
+      [
+        "bell",
+        50,
+        40
+      ],
+      [
+        "footing",
+        25,
+        90
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "canal-lock",
+    "category": "buildings",
+    "width": 500,
+    "height": 280,
+    "name": {
+      "en": "Canal lock chamber",
+      "ja": "運河の閘門"
+    },
+    "description": {
+      "en": "Two pairs of angled gates enclose a narrow chamber between different water levels.",
+      "ja": "高さの違う水面の間で、山形に閉じる二組の扉が細長い閘室を囲む。"
+    },
+    "aliases": {
+      "en": [
+        "navigation lock"
+      ],
+      "ja": [
+        "閘門式運河"
+      ]
+    },
+    "features": {
+      "en": [
+        "mitre gates"
+      ],
+      "ja": [
+        "合掌式の扉"
+      ]
+    },
+    "uses": {
+      "en": [
+        "waterway diagrams"
+      ],
+      "ja": [
+        "水路の仕組みの図解"
+      ]
+    },
+    "connections": [
+      [
+        "upper",
+        15,
+        35
+      ],
+      [
+        "chamber",
+        50,
+        50
+      ],
+      [
+        "lower",
+        85,
+        70
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "windcatcher-court",
+    "category": "buildings",
+    "width": 360,
+    "height": 420,
+    "name": {
+      "en": "Windcatcher courtyard",
+      "ja": "風採り塔のある中庭"
+    },
+    "description": {
+      "en": "A tall vented tower rises above an arched courtyard surrounding a shallow pool.",
+      "ja": "上部に通風口のある塔が立ち、アーチの連なる中庭が浅い水盤を囲む。"
+    },
+    "aliases": {
+      "en": [
+        "badgir"
+      ],
+      "ja": [
+        "バードギール"
+      ]
+    },
+    "features": {
+      "en": [
+        "vertical air slots"
+      ],
+      "ja": [
+        "縦長の風の取り入れ口"
+      ]
+    },
+    "uses": {
+      "en": [
+        "passive cooling diagrams"
+      ],
+      "ja": [
+        "自然換気の解説図"
+      ]
+    },
+    "connections": [
+      [
+        "vent",
+        65,
+        15
+      ],
+      [
+        "court",
+        40,
+        80
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "radar-array",
+    "category": "buildings",
+    "width": 500,
+    "height": 280,
+    "name": {
+      "en": "Radar dish array",
+      "ja": "レーダーアンテナ群"
+    },
+    "description": {
+      "en": "Tilted dishes stand in a receding row with feed arms reaching above each bowl.",
+      "ja": "傾いた皿形アンテナが奥へ連なり、それぞれの皿から給電部の支柱が伸びる。"
+    },
+    "aliases": {
+      "en": [
+        "parabolic antennas"
+      ],
+      "ja": [
+        "パラボラアンテナ"
+      ]
+    },
+    "features": {
+      "en": [
+        "projecting feed arms"
+      ],
+      "ja": [
+        "突き出す支持アーム"
+      ]
+    },
+    "uses": {
+      "en": [
+        "radar station maps"
+      ],
+      "ja": [
+        "レーダー施設の配置図"
+      ]
+    },
+    "connections": [
+      [
+        "dish",
+        30,
+        40
+      ],
+      [
+        "focus",
+        45,
+        15
+      ],
+      [
+        "base",
+        65,
+        85
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "bathhouse-chimney",
+    "category": "buildings",
+    "width": 400,
+    "height": 380,
+    "name": {
+      "en": "Bathhouse with a tall chimney",
+      "ja": "煙突のある銭湯"
+    },
+    "description": {
+      "en": "A striped chimney rises behind a tiled roof and a split curtain marks the entrance.",
+      "ja": "瓦屋根の奥から縞のある煙突が伸び、正面の入口にのれんが掛かる。"
+    },
+    "aliases": {
+      "en": [
+        "public bath"
+      ],
+      "ja": [
+        "風呂屋"
+      ]
+    },
+    "features": {
+      "en": [
+        "entrance curtain"
+      ],
+      "ja": [
+        "湯のれん"
+      ]
+    },
+    "uses": {
+      "en": [
+        "neighborhood bathing guides"
+      ],
+      "ja": [
+        "銭湯めぐりの地図"
+      ]
+    },
+    "connections": [
+      [
+        "chimney",
+        75,
+        10
+      ],
+      [
+        "door",
+        40,
+        85
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "snowshoe-tracks",
+    "category": "journeys",
+    "width": 320,
+    "height": 440,
+    "name": {
+      "en": "Snowshoe tracks",
+      "ja": "雪原のかんじき跡"
+    },
+    "description": {
+      "en": "Two staggered rows of broad oval impressions curve away across fresh snow.",
+      "ja": "新雪についた幅広の楕円の跡が左右交互に並び、奥へ緩く曲がる。"
+    },
+    "aliases": {
+      "en": [
+        "snowshoe prints"
+      ],
+      "ja": [
+        "スノーシューの足跡"
+      ]
+    },
+    "features": {
+      "en": [
+        "alternating oval tracks"
+      ],
+      "ja": [
+        "交互に並ぶ踏み跡"
+      ]
+    },
+    "uses": {
+      "en": [
+        "winter trail maps"
+      ],
+      "ja": [
+        "雪道のルート図"
+      ]
+    },
+    "connections": [
+      [
+        "first",
+        35,
+        85
+      ],
+      [
+        "last",
+        65,
+        15
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "passport-wallet",
+    "category": "journeys",
+    "width": 400,
+    "height": 300,
+    "name": {
+      "en": "Open passport wallet",
+      "ja": "開いたパスポートケース"
+    },
+    "description": {
+      "en": "A passport peeks from the left pocket opposite a boarding pass tucked under a strap.",
+      "ja": "左のポケットから旅券がのぞき、向かい側の帯には搭乗券が差し込まれている。"
+    },
+    "aliases": {
+      "en": [
+        "travel document holder"
+      ],
+      "ja": [
+        "旅券入れ"
+      ]
+    },
+    "features": {
+      "en": [
+        "boarding pass slot"
+      ],
+      "ja": [
+        "搭乗券の差し込み口"
+      ]
+    },
+    "uses": {
+      "en": [
+        "departure checklists"
+      ],
+      "ja": [
+        "出発前の持ち物リスト"
+      ]
+    },
+    "connections": [
+      [
+        "spine",
+        50,
+        50
+      ],
+      [
+        "passport",
+        25,
+        40
+      ],
+      [
+        "ticket",
+        75,
+        25
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "dog-sled",
+    "category": "journeys",
+    "width": 540,
+    "height": 260,
+    "name": {
+      "en": "Dog team pulling a sled",
+      "ja": "雪を駆ける犬ぞり"
+    },
+    "description": {
+      "en": "Taut lines connect running dogs to a low sled with upturned runners.",
+      "ja": "走る犬たちと、滑り木の先が反った低いそりを張った綱が結ぶ。"
+    },
+    "aliases": {
+      "en": [
+        "dogsled"
+      ],
+      "ja": [
+        "犬橇"
+      ]
+    },
+    "features": {
+      "en": [
+        "taut towlines"
+      ],
+      "ja": [
+        "張りつめた引き綱"
+      ]
+    },
+    "uses": {
+      "en": [
+        "snow tour brochures"
+      ],
+      "ja": [
+        "雪上ツアーのパンフレット"
+      ]
+    },
+    "connections": [
+      [
+        "runner",
+        20,
+        80
+      ],
+      [
+        "harness",
+        60,
+        50
+      ],
+      [
+        "leader",
+        90,
+        45
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "switchback-tram",
+    "category": "journeys",
+    "width": 460,
+    "height": 340,
+    "name": {
+      "en": "Tram on a switchback",
+      "ja": "折り返し線の山岳電車"
+    },
+    "description": {
+      "en": "A tram climbs the lower track toward a reversing point where the upper line doubles back.",
+      "ja": "斜面の下の線路を電車が上り、折り返し地点から上段の線路が逆向きに延びる。"
+    },
+    "aliases": {
+      "en": [
+        "zigzag railway"
+      ],
+      "ja": [
+        "スイッチバック"
+      ]
+    },
+    "features": {
+      "en": [
+        "reversing siding"
+      ],
+      "ja": [
+        "折り返し用の引き上げ線"
+      ]
+    },
+    "uses": {
+      "en": [
+        "mountain rail itineraries"
+      ],
+      "ja": [
+        "登山電車の旅案内"
+      ]
+    },
+    "connections": [
+      [
+        "upper",
+        75,
+        20
+      ],
+      [
+        "points",
+        15,
+        55
+      ],
+      [
+        "car",
+        60,
+        65
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "hammock-camp",
+    "category": "journeys",
+    "width": 500,
+    "height": 280,
+    "name": {
+      "en": "Hammock campsite",
+      "ja": "ハンモックの野営地"
+    },
+    "description": {
+      "en": "A fabric sling sags between two trunks beneath a pitched rain tarp.",
+      "ja": "二本の幹に渡した布が弧を描いてたわみ、その上に雨よけのタープが張られる。"
+    },
+    "aliases": {
+      "en": [
+        "tree hammock"
+      ],
+      "ja": [
+        "ハンモック泊"
+      ]
+    },
+    "features": {
+      "en": [
+        "rain fly"
+      ],
+      "ja": [
+        "雨よけの天幕"
+      ]
+    },
+    "uses": {
+      "en": [
+        "camp setup guides"
+      ],
+      "ja": [
+        "キャンプの設営図"
+      ]
+    },
+    "connections": [
+      [
+        "left",
+        15,
+        35
+      ],
+      [
+        "sling",
+        50,
+        75
+      ],
+      [
+        "right",
+        85,
+        30
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "camel-caravan",
+    "category": "journeys",
+    "width": 560,
+    "height": 260,
+    "name": {
+      "en": "Camel caravan",
+      "ja": "砂丘を行くラクダの隊商"
+    },
+    "description": {
+      "en": "Loaded camels follow a lead animal in single file over a dune crest.",
+      "ja": "荷を積んだラクダが先頭の一頭に続き、砂丘の稜線を一列で越える。"
+    },
+    "aliases": {
+      "en": [
+        "desert caravan"
+      ],
+      "ja": [
+        "キャラバン"
+      ]
+    },
+    "features": {
+      "en": [
+        "hump-mounted bundles"
+      ],
+      "ja": [
+        "こぶに載せた荷物"
+      ]
+    },
+    "uses": {
+      "en": [
+        "desert trade route maps"
+      ],
+      "ja": [
+        "砂漠の交易路地図"
+      ]
+    },
+    "connections": [
+      [
+        "rear",
+        15,
+        45
+      ],
+      [
+        "saddle",
+        50,
+        40
+      ],
+      [
+        "lead",
+        90,
+        25
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "rickshaw-ride",
+    "category": "journeys",
+    "width": 460,
+    "height": 320,
+    "name": {
+      "en": "Rickshaw in motion",
+      "ja": "走る人力車"
+    },
+    "description": {
+      "en": "A runner grips the shafts ahead of a hooded seat and a large spoked wheel.",
+      "ja": "車夫が前方で梶棒を握り、幌のついた座席と大きなスポーク車輪を引く。"
+    },
+    "aliases": {
+      "en": [
+        "hand-pulled carriage"
+      ],
+      "ja": [
+        "観光人力車"
+      ]
+    },
+    "features": {
+      "en": [
+        "curved canopy"
+      ],
+      "ja": [
+        "弓形の幌"
+      ]
+    },
+    "uses": {
+      "en": [
+        "old town sightseeing maps"
+      ],
+      "ja": [
+        "旧市街の観光地図"
+      ]
+    },
+    "connections": [
+      [
+        "axle",
+        30,
+        70
+      ],
+      [
+        "seat",
+        30,
+        45
+      ],
+      [
+        "grip",
+        70,
+        55
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "airport-carousel",
+    "category": "journeys",
+    "width": 500,
+    "height": 280,
+    "name": {
+      "en": "Airport baggage carousel",
+      "ja": "空港の手荷物受取台"
+    },
+    "description": {
+      "en": "Suitcases emerge from a curtained chute and round the bend of a slatted conveyor.",
+      "ja": "カーテンの奥から出たスーツケースが、板を連ねたベルトのカーブを回る。"
+    },
+    "aliases": {
+      "en": [
+        "baggage claim"
+      ],
+      "ja": [
+        "ターンテーブル"
+      ]
+    },
+    "features": {
+      "en": [
+        "luggage conveyor"
+      ],
+      "ja": [
+        "荷物の搬送ベルト"
+      ]
+    },
+    "uses": {
+      "en": [
+        "airport arrival signs"
+      ],
+      "ja": [
+        "空港の到着案内"
+      ]
+    },
+    "connections": [
+      [
+        "chute",
+        70,
+        25
+      ],
+      [
+        "suitcase",
+        25,
+        65
+      ],
+      [
+        "bend",
+        85,
+        70
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "dive-bell",
+    "category": "journeys",
+    "width": 300,
+    "height": 420,
+    "name": {
+      "en": "Suspended diving bell",
+      "ja": "つり下げ式の潜水鐘"
+    },
+    "description": {
+      "en": "A taut cable supports a domed chamber with a round viewport and a flared open base.",
+      "ja": "張ったケーブルの下に、丸窓と裾の広い開口部を持つドーム形の潜水鐘が下がる。"
+    },
+    "aliases": {
+      "en": [
+        "diving chamber"
+      ],
+      "ja": [
+        "ダイビングベル"
+      ]
+    },
+    "features": {
+      "en": [
+        "round porthole"
+      ],
+      "ja": [
+        "円形ののぞき窓"
+      ]
+    },
+    "uses": {
+      "en": [
+        "undersea exploration timelines"
+      ],
+      "ja": [
+        "海中探検の年表"
+      ]
+    },
+    "connections": [
+      [
+        "cable",
+        50,
+        10
+      ],
+      [
+        "port",
+        50,
+        55
+      ],
+      [
+        "rim",
+        50,
+        90
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "ferry-ramp",
+    "category": "journeys",
+    "width": 500,
+    "height": 280,
+    "name": {
+      "en": "Ferry boarding ramp",
+      "ja": "フェリーの乗船ランプ"
+    },
+    "description": {
+      "en": "A hinged ramp slopes from an open vehicle deck to the edge of the quay.",
+      "ja": "開いた車両甲板から岸壁の縁へ、ちょうつがいでつながる渡し板が下る。"
+    },
+    "aliases": {
+      "en": [
+        "linkspan"
+      ],
+      "ja": [
+        "乗船用の可動橋"
+      ]
+    },
+    "features": {
+      "en": [
+        "sloping vehicle ramp"
+      ],
+      "ja": [
+        "車両用の斜路"
+      ]
+    },
+    "uses": {
+      "en": [
+        "port boarding instructions"
+      ],
+      "ja": [
+        "港の乗船案内"
+      ]
+    },
+    "connections": [
+      [
+        "deck",
+        25,
+        45
+      ],
+      [
+        "hinge",
+        55,
+        50
+      ],
+      [
+        "quay",
+        85,
+        75
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "staggered-keys",
+    "category": "ornaments",
+    "width": 520,
+    "height": 180,
+    "name": {
+      "en": "Staggered key pattern",
+      "ja": "段違いの雷文"
+    },
+    "description": {
+      "en": "Square spirals alternate above and below a horizontal band in an offset rhythm.",
+      "ja": "角形の渦巻きが横帯の上下に半歩ずつずれて交互に並ぶ。"
+    },
+    "aliases": {
+      "en": [
+        "Greek key border"
+      ],
+      "ja": [
+        "角渦文様"
+      ]
+    },
+    "features": {
+      "en": [
+        "offset square spirals"
+      ],
+      "ja": [
+        "ずらした四角い渦"
+      ]
+    },
+    "uses": {
+      "en": [
+        "book jacket borders"
+      ],
+      "ja": [
+        "装丁の縁飾り"
+      ]
+    },
+    "connections": [
+      [
+        "first",
+        10,
+        35
+      ],
+      [
+        "offset",
+        50,
+        65
+      ],
+      [
+        "last",
+        90,
+        35
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "chain-mail",
+    "category": "ornaments",
+    "width": 400,
+    "height": 340,
+    "name": {
+      "en": "Interlocked mail rings",
+      "ja": "鎖かたびらの輪"
+    },
+    "description": {
+      "en": "Staggered rows of rings weave over and under their neighbors at each crossing.",
+      "ja": "ずれて並ぶ輪の列が、交点ごとに隣の輪の上と下をくぐる。"
+    },
+    "aliases": {
+      "en": [
+        "chainmail"
+      ],
+      "ja": [
+        "鎖帷子"
+      ]
+    },
+    "features": {
+      "en": [
+        "woven metal loops"
+      ],
+      "ja": [
+        "編んだ金属の環"
+      ]
+    },
+    "uses": {
+      "en": [
+        "armor pattern samples"
+      ],
+      "ja": [
+        "甲冑の文様見本"
+      ]
+    },
+    "connections": [
+      [
+        "link",
+        30,
+        35
+      ],
+      [
+        "crossing",
+        65,
+        60
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "scallop-border",
+    "category": "ornaments",
+    "width": 540,
+    "height": 160,
+    "name": {
+      "en": "Scalloped edging",
+      "ja": "波形の縁飾り"
+    },
+    "description": {
+      "en": "A straight top rail carries a row of equal downward arcs with pointed joins.",
+      "ja": "まっすぐな上辺から同じ大きさの弧が連なり、弧の継ぎ目が鋭くとがる。"
+    },
+    "aliases": {
+      "en": [
+        "scallop trim"
+      ],
+      "ja": [
+        "スカラップ"
+      ]
+    },
+    "features": {
+      "en": [
+        "repeating half circles"
+      ],
+      "ja": [
+        "半円の繰り返し"
+      ]
+    },
+    "uses": {
+      "en": [
+        "invitation borders"
+      ],
+      "ja": [
+        "招待状の縁取り"
+      ]
+    },
+    "connections": [
+      [
+        "left",
+        5,
+        25
+      ],
+      [
+        "arc",
+        50,
+        80
+      ],
+      [
+        "right",
+        95,
+        25
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "hinged-stars",
+    "category": "ornaments",
+    "width": 480,
+    "height": 240,
+    "name": {
+      "en": "Hinged star pair",
+      "ja": "星をつなぐちょうつがい"
+    },
+    "description": {
+      "en": "Two pointed stars face each other across a short joint with a central pin.",
+      "ja": "二つの星の先端が向かい合い、中央にピンのある短い継ぎ手でつながる。"
+    },
+    "aliases": {
+      "en": [
+        "linked stars"
+      ],
+      "ja": [
+        "連結星飾り"
+      ]
+    },
+    "features": {
+      "en": [
+        "pivot joint"
+      ],
+      "ja": [
+        "回転軸のある継ぎ手"
+      ]
+    },
+    "uses": {
+      "en": [
+        "bracelet motifs"
+      ],
+      "ja": [
+        "腕飾りの図案"
+      ]
+    },
+    "connections": [
+      [
+        "left",
+        25,
+        50
+      ],
+      [
+        "hinge",
+        50,
+        50
+      ],
+      [
+        "right",
+        75,
+        50
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "maze-medallion",
+    "category": "ornaments",
+    "width": 360,
+    "height": 360,
+    "name": {
+      "en": "Labyrinth medallion",
+      "ja": "迷路の円飾り"
+    },
+    "description": {
+      "en": "A gap at the foot of a circular maze opens onto winding passages around a central disk.",
+      "ja": "円形迷路の下の切れ目から、中央の円盤を囲む曲がり道が始まる。"
+    },
+    "aliases": {
+      "en": [
+        "maze seal"
+      ],
+      "ja": [
+        "迷宮の紋章"
+      ]
+    },
+    "features": {
+      "en": [
+        "concentric corridors"
+      ],
+      "ja": [
+        "同心円状の通路"
+      ]
+    },
+    "uses": {
+      "en": [
+        "puzzle book covers"
+      ],
+      "ja": [
+        "パズル本の表紙"
+      ]
+    },
+    "connections": [
+      [
+        "entrance",
+        50,
+        90
+      ],
+      [
+        "core",
+        50,
+        50
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "comb-spine",
+    "category": "ornaments",
+    "width": 200,
+    "height": 460,
+    "name": {
+      "en": "Comb ornament",
+      "ja": "くし形の飾り"
+    },
+    "description": {
+      "en": "Long and short teeth project to the right from a single vertical spine.",
+      "ja": "縦に通る一本の背から長短の歯が交互に右へ伸びる。"
+    },
+    "aliases": {
+      "en": [
+        "toothed strip"
+      ],
+      "ja": [
+        "櫛目模様"
+      ]
+    },
+    "features": {
+      "en": [
+        "alternating teeth"
+      ],
+      "ja": [
+        "交互に並ぶ歯"
+      ]
+    },
+    "uses": {
+      "en": [
+        "page margin dividers"
+      ],
+      "ja": [
+        "ページ脇の区切り"
+      ]
+    },
+    "connections": [
+      [
+        "top",
+        25,
+        10
+      ],
+      [
+        "tooth",
+        85,
+        50
+      ],
+      [
+        "bottom",
+        25,
+        90
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "wave-fret",
+    "category": "ornaments",
+    "width": 540,
+    "height": 180,
+    "name": {
+      "en": "Running wave fret",
+      "ja": "連続する波頭文"
+    },
+    "description": {
+      "en": "Repeated crests curl in one direction over deep hook-shaped gaps.",
+      "ja": "一方向に巻く波頭が連なり、波の間に鉤形の深い隙間ができる。"
+    },
+    "aliases": {
+      "en": [
+        "wave scroll"
+      ],
+      "ja": [
+        "波唐草"
+      ]
+    },
+    "features": {
+      "en": [
+        "hooked crests"
+      ],
+      "ja": [
+        "巻き込む波頭"
+      ]
+    },
+    "uses": {
+      "en": [
+        "ceramic rim decoration"
+      ],
+      "ja": [
+        "器の口縁の絵付け"
+      ]
+    },
+    "connections": [
+      [
+        "crest",
+        25,
+        20
+      ],
+      [
+        "trough",
+        50,
+        80
+      ],
+      [
+        "repeat",
+        75,
+        20
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "lantern-garland",
+    "category": "ornaments",
+    "width": 540,
+    "height": 220,
+    "name": {
+      "en": "Lantern garland",
+      "ja": "連なる提灯"
+    },
+    "description": {
+      "en": "Ribbed lanterns hang at intervals from a cord that dips in the middle.",
+      "ja": "中央がたわんだひもから、骨の筋が見える提灯が等間隔に下がる。"
+    },
+    "aliases": {
+      "en": [
+        "string of lanterns"
+      ],
+      "ja": [
+        "ちょうちん飾り"
+      ]
+    },
+    "features": {
+      "en": [
+        "ribbed shades"
+      ],
+      "ja": [
+        "蛇腹の火袋"
+      ]
+    },
+    "uses": {
+      "en": [
+        "festival banners"
+      ],
+      "ja": [
+        "祭りの横断幕"
+      ]
+    },
+    "connections": [
+      [
+        "left",
+        5,
+        15
+      ],
+      [
+        "lantern",
+        50,
+        65
+      ],
+      [
+        "right",
+        95,
+        15
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "broken-meander",
+    "category": "ornaments",
+    "width": 520,
+    "height": 180,
+    "name": {
+      "en": "Interrupted meander",
+      "ja": "途切れた折れ線文"
+    },
+    "description": {
+      "en": "A band turns back on itself at right angles and stops short of a central gap on either side.",
+      "ja": "直角に折り返す帯が左右から延び、中央に一か所だけ切れ目を残す。"
+    },
+    "aliases": {
+      "en": [
+        "broken fret"
+      ],
+      "ja": [
+        "切れ目のある回文"
+      ]
+    },
+    "features": {
+      "en": [
+        "open center gap"
+      ],
+      "ja": [
+        "中央の余白"
+      ]
+    },
+    "uses": {
+      "en": [
+        "section heading dividers"
+      ],
+      "ja": [
+        "章見出しの仕切り"
+      ]
+    },
+    "connections": [
+      [
+        "left",
+        10,
+        50
+      ],
+      [
+        "break",
+        55,
+        50
+      ],
+      [
+        "right",
+        90,
+        50
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "tassel-pair",
+    "category": "ornaments",
+    "width": 320,
+    "height": 400,
+    "name": {
+      "en": "Paired tassels",
+      "ja": "二つの房飾り"
+    },
+    "description": {
+      "en": "Two cords fall from a common knot to fringed tassels at different heights.",
+      "ja": "一つの結び目から二本のひもが下がり、長さの違う房が裾を広げる。"
+    },
+    "aliases": {
+      "en": [
+        "double fringe"
+      ],
+      "ja": [
+        "双房"
+      ]
+    },
+    "features": {
+      "en": [
+        "uneven hanging cords"
+      ],
+      "ja": [
+        "段違いの飾りひも"
+      ]
+    },
+    "uses": {
+      "en": [
+        "bookmark decorations"
+      ],
+      "ja": [
+        "しおりの飾り"
+      ]
+    },
+    "connections": [
+      [
+        "knot",
+        50,
+        15
+      ],
+      [
+        "left",
+        30,
+        75
+      ],
+      [
+        "right",
+        70,
+        85
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "engraver-burr",
+    "category": "print",
+    "width": 460,
+    "height": 280,
+    "name": {
+      "en": "Burr on an incised plate",
+      "ja": "銅版のまくれ"
+    },
+    "description": {
+      "en": "A drypoint needle scores a groove and pushes a ridge of metal up along its edge.",
+      "ja": "ドライポイントの針が銅版に溝を刻み、縁の金属が押し上げられてまくれる。"
+    },
+    "aliases": {
+      "en": [
+        "drypoint burr"
+      ],
+      "ja": [
+        "銅版画のバリ"
+      ]
+    },
+    "features": {
+      "en": [
+        "raised metal lip"
+      ],
+      "ja": [
+        "溝の縁の盛り上がり"
+      ]
+    },
+    "uses": {
+      "en": [
+        "intaglio technique diagrams"
+      ],
+      "ja": [
+        "凹版技法の図解"
+      ]
+    },
+    "connections": [
+      [
+        "needle",
+        35,
+        40
+      ],
+      [
+        "groove",
+        50,
+        65
+      ],
+      [
+        "burr",
+        70,
+        50
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "blind-emboss",
+    "category": "print",
+    "width": 380,
+    "height": 320,
+    "name": {
+      "en": "Blind embossing",
+      "ja": "空押しの浮き出し"
+    },
+    "description": {
+      "en": "Paired contours around a raised leaf show the relief of uninked paper.",
+      "ja": "インキを使わず紙に浮かせた葉の輪郭を二重の縁で表す。"
+    },
+    "aliases": {
+      "en": [
+        "inkless emboss"
+      ],
+      "ja": [
+        "エンボス加工"
+      ]
+    },
+    "features": {
+      "en": [
+        "raised paper motif"
+      ],
+      "ja": [
+        "紙の浮き模様"
+      ]
+    },
+    "uses": {
+      "en": [
+        "stationery finish samples"
+      ],
+      "ja": [
+        "便箋の加工見本"
+      ]
+    },
+    "connections": [
+      [
+        "crest",
+        45,
+        35
+      ],
+      [
+        "edge",
+        65,
+        75
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "ink-trap",
+    "category": "print",
+    "width": 360,
+    "height": 360,
+    "name": {
+      "en": "Ink trap in a letterform",
+      "ja": "字画のインクトラップ"
+    },
+    "description": {
+      "en": "A narrow wedge cuts into the tight junction of two heavy diagonal strokes.",
+      "ja": "太い斜線が出会う狭い接合部に、細いくさび形の切り込みが入る。"
+    },
+    "aliases": {
+      "en": [
+        "ink relief notch"
+      ],
+      "ja": [
+        "墨だまり防止の切り欠き"
+      ]
+    },
+    "features": {
+      "en": [
+        "recessed stroke junction"
+      ],
+      "ja": [
+        "字画の交点のくぼみ"
+      ]
+    },
+    "uses": {
+      "en": [
+        "type design lessons"
+      ],
+      "ja": [
+        "書体設計の教材"
+      ]
+    },
+    "connections": [
+      [
+        "join",
+        50,
+        60
+      ],
+      [
+        "notch",
+        50,
+        40
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "proof-loupe",
+    "category": "print",
+    "width": 400,
+    "height": 320,
+    "name": {
+      "en": "Loupe on a print proof",
+      "ja": "校正刷りのルーペ"
+    },
+    "description": {
+      "en": "A folding loupe stands over a patch of halftone dots enlarged inside its round lens.",
+      "ja": "校正紙の網点の上に折りたたみ式のルーペを置き、丸いレンズの中で点を拡大する。"
+    },
+    "aliases": {
+      "en": [
+        "printer’s magnifier"
+      ],
+      "ja": [
+        "印刷用拡大鏡"
+      ]
+    },
+    "features": {
+      "en": [
+        "magnified dot screen"
+      ],
+      "ja": [
+        "拡大した網点"
+      ]
+    },
+    "uses": {
+      "en": [
+        "proofreading desk guides"
+      ],
+      "ja": [
+        "校正道具の手引き"
+      ]
+    },
+    "connections": [
+      [
+        "lens",
+        45,
+        35
+      ],
+      [
+        "dots",
+        45,
+        65
+      ],
+      [
+        "base",
+        75,
+        85
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "squeegee-flood",
+    "category": "print",
+    "width": 480,
+    "height": 280,
+    "name": {
+      "en": "Squeegee flooding a screen",
+      "ja": "スキージで広げるインキ"
+    },
+    "description": {
+      "en": "A slanted blade pushes a bead of ink across open mesh and leaves a broad film behind.",
+      "ja": "傾けたへらが網の上でインキのたまりを押し、後ろに広く薄い膜を残す。"
+    },
+    "aliases": {
+      "en": [
+        "screen printing blade"
+      ],
+      "ja": [
+        "スクリーン印刷のへら"
+      ]
+    },
+    "features": {
+      "en": [
+        "ink bead"
+      ],
+      "ja": [
+        "帯状のインキだまり"
+      ]
+    },
+    "uses": {
+      "en": [
+        "silkscreen workshop handouts"
+      ],
+      "ja": [
+        "シルクスクリーン講習の資料"
+      ]
+    },
+    "connections": [
+      [
+        "handle",
+        35,
+        25
+      ],
+      [
+        "blade",
+        50,
+        55
+      ],
+      [
+        "ink",
+        75,
+        70
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "litho-grain",
+    "category": "print",
+    "width": 440,
+    "height": 300,
+    "name": {
+      "en": "Lithographic stone grain",
+      "ja": "石版の砂目"
+    },
+    "description": {
+      "en": "Irregular crayon flecks thin out across the rough face of a lithographic stone.",
+      "ja": "石版のざらついた表面に残るクレヨンの粒が、左から右へまばらになる。"
+    },
+    "aliases": {
+      "en": [
+        "lithograph texture"
+      ],
+      "ja": [
+        "リトグラフの粒子"
+      ]
+    },
+    "features": {
+      "en": [
+        "granular shading"
+      ],
+      "ja": [
+        "粒で表す濃淡"
+      ]
+    },
+    "uses": {
+      "en": [
+        "print texture swatches"
+      ],
+      "ja": [
+        "版画の質感見本"
+      ]
+    },
+    "connections": [
+      [
+        "dense",
+        25,
+        50
+      ],
+      [
+        "sparse",
+        80,
+        50
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "stencil-bridges",
+    "category": "print",
+    "width": 400,
+    "height": 300,
+    "name": {
+      "en": "Bridges in a stencil",
+      "ja": "ステンシルのつなぎ"
+    },
+    "description": {
+      "en": "Two narrow strips connect the island inside a cut ring to the surrounding sheet.",
+      "ja": "輪形に切り抜いた中央の島を、左右の細いつなぎで外側の板に留める。"
+    },
+    "aliases": {
+      "en": [
+        "stencil tabs"
+      ],
+      "ja": [
+        "型紙のブリッジ"
+      ]
+    },
+    "features": {
+      "en": [
+        "supported counter"
+      ],
+      "ja": [
+        "支えのある中抜き"
+      ]
+    },
+    "uses": {
+      "en": [
+        "stencil cutting guides"
+      ],
+      "ja": [
+        "型紙の切り抜き手順"
+      ]
+    },
+    "connections": [
+      [
+        "counter",
+        50,
+        50
+      ],
+      [
+        "left",
+        25,
+        50
+      ],
+      [
+        "right",
+        75,
+        50
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "type-case",
+    "category": "print",
+    "width": 500,
+    "height": 320,
+    "name": {
+      "en": "Printer’s type case",
+      "ja": "活字ケース"
+    },
+    "description": {
+      "en": "Dividers split a shallow drawer into unequal boxes holding rows of metal sorts.",
+      "ja": "浅い引き出しを大小のますに仕切り、金属活字を列にして収める。"
+    },
+    "aliases": {
+      "en": [
+        "letterpress drawer"
+      ],
+      "ja": [
+        "活字棚"
+      ]
+    },
+    "features": {
+      "en": [
+        "compartments for sorts"
+      ],
+      "ja": [
+        "活字の仕切り箱"
+      ]
+    },
+    "uses": {
+      "en": [
+        "letterpress studio tours"
+      ],
+      "ja": [
+        "活版工房の見学案内"
+      ]
+    },
+    "connections": [
+      [
+        "tray",
+        50,
+        50
+      ],
+      [
+        "sort",
+        75,
+        35
+      ],
+      [
+        "handle",
+        50,
+        90
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "saddle-stitch",
+    "category": "print",
+    "width": 420,
+    "height": 320,
+    "name": {
+      "en": "Saddle-stitched booklet",
+      "ja": "中綴じの冊子"
+    },
+    "description": {
+      "en": "Two pairs of bent wire ends lie along the center fold of an open booklet.",
+      "ja": "見開いた冊子の中央の折り目に、内側へ曲げた針金の両端が二組並ぶ。"
+    },
+    "aliases": {
+      "en": [
+        "stapled binding"
+      ],
+      "ja": [
+        "中とじ製本"
+      ]
+    },
+    "features": {
+      "en": [
+        "wire staples in the fold"
+      ],
+      "ja": [
+        "折り目のホチキス針"
+      ]
+    },
+    "uses": {
+      "en": [
+        "binding method comparisons"
+      ],
+      "ja": [
+        "製本方式の比較表"
+      ]
+    },
+    "connections": [
+      [
+        "upper",
+        50,
+        25
+      ],
+      [
+        "lower",
+        50,
+        75
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "screen-moire",
+    "category": "print",
+    "width": 400,
+    "height": 360,
+    "name": {
+      "en": "Moiré from crossed screens",
+      "ja": "重ねた網のモアレ"
+    },
+    "description": {
+      "en": "Two fine grids cross at a slight angle and form broad repeating interference bands.",
+      "ja": "細かな格子を少し傾けて重ねると、幅の広い干渉縞が繰り返し現れる。"
+    },
+    "aliases": {
+      "en": [
+        "moire pattern"
+      ],
+      "ja": [
+        "モワレ"
+      ]
+    },
+    "features": {
+      "en": [
+        "interference fringes"
+      ],
+      "ja": [
+        "干渉縞"
+      ]
+    },
+    "uses": {
+      "en": [
+        "screen angle examples"
+      ],
+      "ja": [
+        "網角度の比較見本"
+      ]
+    },
+    "connections": [
+      [
+        "overlap",
+        50,
+        50
+      ],
+      [
+        "band",
+        75,
+        30
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "orchid-arch",
+    "category": "plants",
+    "width": 420,
+    "height": 360,
+    "name": {
+      "en": "Arching orchid spray",
+      "ja": "弓なりに咲くラン"
+    },
+    "description": {
+      "en": "A stem arches over broad leaves with open butterfly-shaped flowers giving way to buds.",
+      "ja": "幅広の葉から花茎が弓なりに伸び、蝶形の花の先につぼみが続く。"
+    },
+    "aliases": {
+      "en": [
+        "moth orchid"
+      ],
+      "ja": [
+        "コチョウラン"
+      ]
+    },
+    "features": {
+      "en": [
+        "arching flower spike"
+      ],
+      "ja": [
+        "弧を描く花茎"
+      ]
+    },
+    "uses": {
+      "en": [
+        "orchid show invitations"
+      ],
+      "ja": [
+        "洋ラン展の招待状"
+      ]
+    },
+    "connections": [
+      [
+        "stem",
+        20,
+        90
+      ],
+      [
+        "crest",
+        50,
+        15
+      ],
+      [
+        "bloom",
+        80,
+        45
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "rhubarb-stalks",
+    "category": "plants",
+    "width": 320,
+    "height": 420,
+    "name": {
+      "en": "Rhubarb stalks",
+      "ja": "ルバーブの葉柄"
+    },
+    "description": {
+      "en": "Thick ridged stalks fan out from cut ends into broad crinkled leaves.",
+      "ja": "切り口から太く筋のある葉柄が扇状に広がり、大きく波打つ葉へ続く。"
+    },
+    "aliases": {
+      "en": [
+        "garden rhubarb"
+      ],
+      "ja": [
+        "ショクヨウダイオウ"
+      ]
+    },
+    "features": {
+      "en": [
+        "ribbed petioles"
+      ],
+      "ja": [
+        "筋の通った葉柄"
+      ]
+    },
+    "uses": {
+      "en": [
+        "produce identification cards"
+      ],
+      "ja": [
+        "青果の見分け方カード"
+      ]
+    },
+    "connections": [
+      [
+        "leaf",
+        45,
+        20
+      ],
+      [
+        "rib",
+        65,
+        55
+      ],
+      [
+        "cut",
+        40,
+        90
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "passionflower-wheel",
+    "category": "plants",
+    "width": 380,
+    "height": 380,
+    "name": {
+      "en": "Passionflower face",
+      "ja": "正面から見たトケイソウ"
+    },
+    "description": {
+      "en": "A ring of fine filaments surrounds three projecting stigmas above five stamens.",
+      "ja": "細い糸状の副花冠が輪を描き、五本のおしべの上に三つの柱頭が突き出す。"
+    },
+    "aliases": {
+      "en": [
+        "Passiflora"
+      ],
+      "ja": [
+        "時計草"
+      ]
+    },
+    "features": {
+      "en": [
+        "radial corona"
+      ],
+      "ja": [
+        "放射状の副花冠"
+      ]
+    },
+    "uses": {
+      "en": [
+        "flower anatomy diagrams"
+      ],
+      "ja": [
+        "花のつくりの図解"
+      ]
+    },
+    "connections": [
+      [
+        "center",
+        50,
+        50
+      ],
+      [
+        "fringe",
+        80,
+        25
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "sycamore-keys",
+    "category": "plants",
+    "width": 420,
+    "height": 260,
+    "name": {
+      "en": "Paired sycamore keys",
+      "ja": "カエデの双翼果"
+    },
+    "description": {
+      "en": "Two veined wings splay from joined seed cases to form a wide V.",
+      "ja": "付け根でつながる二つの種子から、細い筋のある翼がＶ字に開く。"
+    },
+    "aliases": {
+      "en": [
+        "maple samaras"
+      ],
+      "ja": [
+        "セイヨウカジカエデの実"
+      ]
+    },
+    "features": {
+      "en": [
+        "paired seed wings"
+      ],
+      "ja": [
+        "一対の翼"
+      ]
+    },
+    "uses": {
+      "en": [
+        "tree seed charts"
+      ],
+      "ja": [
+        "樹木の種子一覧"
+      ]
+    },
+    "connections": [
+      [
+        "joint",
+        50,
+        20
+      ],
+      [
+        "left",
+        15,
+        80
+      ],
+      [
+        "right",
+        85,
+        80
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "garlic-braid",
+    "category": "plants",
+    "width": 260,
+    "height": 460,
+    "name": {
+      "en": "Braid of garlic",
+      "ja": "編み込みニンニク"
+    },
+    "description": {
+      "en": "Plaited dry stems form a hanging loop above alternating rows of papery bulbs.",
+      "ja": "乾いた茎を編んでつり輪を作り、その下に薄皮の球が左右交互に並ぶ。"
+    },
+    "aliases": {
+      "en": [
+        "garlic plait"
+      ],
+      "ja": [
+        "ニンニクの束"
+      ]
+    },
+    "features": {
+      "en": [
+        "interwoven stems"
+      ],
+      "ja": [
+        "編み合わせた茎"
+      ]
+    },
+    "uses": {
+      "en": [
+        "pantry storage guides"
+      ],
+      "ja": [
+        "食材の保存ガイド"
+      ]
+    },
+    "connections": [
+      [
+        "loop",
+        50,
+        10
+      ],
+      [
+        "braid",
+        45,
+        40
+      ],
+      [
+        "bulb",
+        55,
+        85
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "durian-shell",
+    "category": "plants",
+    "width": 420,
+    "height": 340,
+    "name": {
+      "en": "Durian split along a seam",
+      "ja": "殻の割れたドリアン"
+    },
+    "description": {
+      "en": "A thick spiny husk opens along a ridge to show plump lobes of fruit.",
+      "ja": "とげに覆われた厚い殻が筋に沿って開き、ふっくらした果肉の房が見える。"
+    },
+    "aliases": {
+      "en": [
+        "durian husk"
+      ],
+      "ja": [
+        "ドリアンの外皮"
+      ]
+    },
+    "features": {
+      "en": [
+        "spiked rind"
+      ],
+      "ja": [
+        "とげのある殻"
+      ]
+    },
+    "uses": {
+      "en": [
+        "tropical produce displays"
+      ],
+      "ja": [
+        "熱帯果実の店頭表示"
+      ]
+    },
+    "connections": [
+      [
+        "stalk",
+        30,
+        15
+      ],
+      [
+        "seam",
+        50,
+        45
+      ],
+      [
+        "flesh",
+        70,
+        60
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "lily-of-valley",
+    "category": "plants",
+    "width": 280,
+    "height": 420,
+    "name": {
+      "en": "Lily of the valley",
+      "ja": "スズラン"
+    },
+    "description": {
+      "en": "Small bells hang on one side of a curved stalk between two upright leaves.",
+      "ja": "二枚の立ち葉の間で花茎がしなり、片側に小さな鈴形の花が下がる。"
+    },
+    "aliases": {
+      "en": [
+        "May bells"
+      ],
+      "ja": [
+        "鈴蘭"
+      ]
+    },
+    "features": {
+      "en": [
+        "nodding bell flowers"
+      ],
+      "ja": [
+        "下向きの鐘形の花"
+      ]
+    },
+    "uses": {
+      "en": [
+        "spring bloom calendars"
+      ],
+      "ja": [
+        "春の開花カレンダー"
+      ]
+    },
+    "connections": [
+      [
+        "bend",
+        40,
+        15
+      ],
+      [
+        "bell",
+        70,
+        45
+      ],
+      [
+        "base",
+        35,
+        95
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "vanilla-cure",
+    "category": "plants",
+    "width": 440,
+    "height": 280,
+    "name": {
+      "en": "Bundle of cured vanilla beans",
+      "ja": "熟成したバニラの束"
+    },
+    "description": {
+      "en": "A narrow tie holds wrinkled dark pods together while one hooked end slips free.",
+      "ja": "しわの寄った濃色のさやを細いひもで束ね、先が曲がった一本だけが外へはみ出す。"
+    },
+    "aliases": {
+      "en": [
+        "vanilla pods"
+      ],
+      "ja": [
+        "バニラビーンズ"
+      ]
+    },
+    "features": {
+      "en": [
+        "hooked pod ends"
+      ],
+      "ja": [
+        "鉤状のさやの先"
+      ]
+    },
+    "uses": {
+      "en": [
+        "spice jar labels"
+      ],
+      "ja": [
+        "香辛料の瓶ラベル"
+      ]
+    },
+    "connections": [
+      [
+        "tie",
+        40,
+        50
+      ],
+      [
+        "pod",
+        85,
+        70
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "fiddle-leaf-fig",
+    "category": "plants",
+    "width": 300,
+    "height": 440,
+    "name": {
+      "en": "Potted fiddle-leaf fig",
+      "ja": "鉢植えのカシワバゴムノキ"
+    },
+    "description": {
+      "en": "Waisted leaves with strong branching veins alternate along a slender trunk in a pot.",
+      "ja": "鉢から伸びる細い幹に、中央がくびれた葉が交互につく。葉脈は太く枝分かれする。"
+    },
+    "aliases": {
+      "en": [
+        "Ficus lyrata"
+      ],
+      "ja": [
+        "フィカス・リラータ"
+      ]
+    },
+    "features": {
+      "en": [
+        "violin-shaped leaves"
+      ],
+      "ja": [
+        "バイオリン形の葉"
+      ]
+    },
+    "uses": {
+      "en": [
+        "houseplant care cards"
+      ],
+      "ja": [
+        "観葉植物の管理カード"
+      ]
+    },
+    "connections": [
+      [
+        "leaf",
+        60,
+        20
+      ],
+      [
+        "vein",
+        35,
+        45
+      ],
+      [
+        "pot",
+        50,
+        90
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "fig-wasp-section",
+    "category": "plants",
+    "width": 340,
+    "height": 380,
+    "name": {
+      "en": "Fig wasp inside a fig",
+      "ja": "イチジクの断面とイチジクコバチ"
+    },
+    "description": {
+      "en": "A cut fig reveals a tiny wasp among inward-facing flowers above a narrow opening.",
+      "ja": "イチジクを縦に割ると、下の小さな入口の奥に内向きの花が並び、小さなハチが見える。"
+    },
+    "aliases": {
+      "en": [
+        "fig pollinator"
+      ],
+      "ja": [
+        "イチジクの送粉者"
+      ]
+    },
+    "features": {
+      "en": [
+        "internal flowers"
+      ],
+      "ja": [
+        "内側に咲く花"
+      ]
+    },
+    "uses": {
+      "en": [
+        "pollination diagrams"
+      ],
+      "ja": [
+        "送粉の仕組みの図解"
+      ]
+    },
+    "connections": [
+      [
+        "opening",
+        50,
+        85
+      ],
+      [
+        "wasp",
+        55,
+        50
+      ],
+      [
+        "flowers",
+        30,
+        40
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "weaver-nest",
+    "category": "animals",
+    "width": 320,
+    "height": 420,
+    "name": {
+      "en": "Weaver bird at its nest",
+      "ja": "巣を編むハタオリドリ"
+    },
+    "description": {
+      "en": "A bird threads grass into a hanging pouch beside its downward-facing entrance.",
+      "ja": "枝から下がる袋形の巣に鳥が草を編み込む。入口は下を向いている。"
+    },
+    "aliases": {
+      "en": [
+        "hanging bird nest"
+      ],
+      "ja": [
+        "機織鳥の巣"
+      ]
+    },
+    "features": {
+      "en": [
+        "woven grass pouch"
+      ],
+      "ja": [
+        "草を編んだ袋"
+      ]
+    },
+    "uses": {
+      "en": [
+        "nest building charts"
+      ],
+      "ja": [
+        "鳥の巣作りの図表"
+      ]
+    },
+    "connections": [
+      [
+        "branch",
+        50,
+        10
+      ],
+      [
+        "bird",
+        25,
+        50
+      ],
+      [
+        "entrance",
+        65,
+        80
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "mole-tunnel",
+    "category": "animals",
+    "width": 480,
+    "height": 300,
+    "name": {
+      "en": "Mole in a tunnel",
+      "ja": "地下道のモグラ"
+    },
+    "description": {
+      "en": "A cutaway below a soil mound shows broad paws pushing toward the tunnel face.",
+      "ja": "盛り土の下を断面で見せ、モグラが幅広の前足で坑道の先を掘り進む。"
+    },
+    "aliases": {
+      "en": [
+        "mole burrow"
+      ],
+      "ja": [
+        "モグラ塚"
+      ]
+    },
+    "features": {
+      "en": [
+        "digging forepaws"
+      ],
+      "ja": [
+        "土を掘る前足"
+      ]
+    },
+    "uses": {
+      "en": [
+        "underground habitat diagrams"
+      ],
+      "ja": [
+        "地中の生態図"
+      ]
+    },
+    "connections": [
+      [
+        "mound",
+        30,
+        20
+      ],
+      [
+        "snout",
+        75,
+        60
+      ],
+      [
+        "tunnel",
+        15,
+        70
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "sardine-ball",
+    "category": "animals",
+    "width": 380,
+    "height": 360,
+    "name": {
+      "en": "Sardine bait ball",
+      "ja": "球状に群れるイワシ"
+    },
+    "description": {
+      "en": "Curving ranks of small fish pack tightly around a center while a few peel away.",
+      "ja": "小魚の列が中心を囲むように曲がって密集し、外側の数匹が群れを離れる。"
+    },
+    "aliases": {
+      "en": [
+        "school of sardines"
+      ],
+      "ja": [
+        "イワシ玉"
+      ]
+    },
+    "features": {
+      "en": [
+        "swirling shoal"
+      ],
+      "ja": [
+        "渦を巻く魚群"
+      ]
+    },
+    "uses": {
+      "en": [
+        "schooling behavior panels"
+      ],
+      "ja": [
+        "群泳行動の解説板"
+      ]
+    },
+    "connections": [
+      [
+        "core",
+        50,
+        50
+      ],
+      [
+        "leader",
+        80,
+        30
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "nautilus-shell",
+    "category": "animals",
+    "width": 380,
+    "height": 360,
+    "name": {
+      "en": "Nautilus shell section",
+      "ja": "オウムガイの殻の断面"
+    },
+    "description": {
+      "en": "Curved partitions divide an expanding spiral into chambers leading to a wide aperture.",
+      "ja": "広がる渦巻きの内側を弧状の隔壁が仕切り、最後の部屋が大きな殻口へ続く。"
+    },
+    "aliases": {
+      "en": [
+        "chambered nautilus"
+      ],
+      "ja": [
+        "鸚鵡貝"
+      ]
+    },
+    "features": {
+      "en": [
+        "spiral chambers"
+      ],
+      "ja": [
+        "らせん状の気室"
+      ]
+    },
+    "uses": {
+      "en": [
+        "mollusk anatomy plates"
+      ],
+      "ja": [
+        "軟体動物の解剖図"
+      ]
+    },
+    "connections": [
+      [
+        "spiral",
+        45,
+        50
+      ],
+      [
+        "aperture",
+        80,
+        65
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "crocodile-lurk",
+    "category": "animals",
+    "width": 540,
+    "height": 220,
+    "name": {
+      "en": "Crocodile at the waterline",
+      "ja": "水面に潜むワニ"
+    },
+    "description": {
+      "en": "Only raised eyes, nostrils and a few back ridges interrupt the ripples.",
+      "ja": "波紋の間から突き出た目と鼻孔、背中の突起だけがのぞく。"
+    },
+    "aliases": {
+      "en": [
+        "submerged crocodile"
+      ],
+      "ja": [
+        "水中のクロコダイル"
+      ]
+    },
+    "features": {
+      "en": [
+        "exposed snout"
+      ],
+      "ja": [
+        "水面に出た鼻先"
+      ]
+    },
+    "uses": {
+      "en": [
+        "wetland wildlife signs"
+      ],
+      "ja": [
+        "湿地の生き物案内"
+      ]
+    },
+    "connections": [
+      [
+        "eye",
+        45,
+        35
+      ],
+      [
+        "nostril",
+        85,
+        40
+      ],
+      [
+        "surface",
+        65,
+        55
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "meerkat-watch",
+    "category": "animals",
+    "width": 260,
+    "height": 440,
+    "name": {
+      "en": "Meerkat on lookout",
+      "ja": "見張りをするミーアキャット"
+    },
+    "description": {
+      "en": "A meerkat stands upright with forepaws tucked in and its tail braced against the ground.",
+      "ja": "前足を胸元に引き寄せ、尾を地面につけたミーアキャットが立って辺りを見渡す。"
+    },
+    "aliases": {
+      "en": [
+        "meerkat sentry"
+      ],
+      "ja": [
+        "スリカータ"
+      ]
+    },
+    "features": {
+      "en": [
+        "upright stance"
+      ],
+      "ja": [
+        "直立姿勢"
+      ]
+    },
+    "uses": {
+      "en": [
+        "animal behavior cards"
+      ],
+      "ja": [
+        "動物の行動カード"
+      ]
+    },
+    "connections": [
+      [
+        "gaze",
+        70,
+        20
+      ],
+      [
+        "paws",
+        60,
+        45
+      ],
+      [
+        "feet",
+        50,
+        90
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "ant-bridge",
+    "category": "animals",
+    "width": 520,
+    "height": 260,
+    "name": {
+      "en": "Living ant bridge",
+      "ja": "アリの生きた橋"
+    },
+    "description": {
+      "en": "Ants link legs across a gap between two ledges as another ant crosses their backs.",
+      "ja": "両岸からアリが脚をつないで隙間に橋を架け、別の一匹が背中を渡る。"
+    },
+    "aliases": {
+      "en": [
+        "army ant chain"
+      ],
+      "ja": [
+        "グンタイアリの橋"
+      ]
+    },
+    "features": {
+      "en": [
+        "interlocked legs"
+      ],
+      "ja": [
+        "つなぎ合う脚"
+      ]
+    },
+    "uses": {
+      "en": [
+        "cooperation diagrams"
+      ],
+      "ja": [
+        "協力行動の図解"
+      ]
+    },
+    "connections": [
+      [
+        "left",
+        15,
+        40
+      ],
+      [
+        "chain",
+        50,
+        60
+      ],
+      [
+        "right",
+        85,
+        40
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "bison-charge",
+    "category": "animals",
+    "width": 480,
+    "height": 320,
+    "name": {
+      "en": "Charging bison",
+      "ja": "突進するバイソン"
+    },
+    "description": {
+      "en": "A shaggy head dips below a high shoulder hump as the front hooves reach forward.",
+      "ja": "盛り上がった肩より低く毛深い頭を構え、前脚のひづめを突き出して走る。"
+    },
+    "aliases": {
+      "en": [
+        "running buffalo"
+      ],
+      "ja": [
+        "アメリカバイソン"
+      ]
+    },
+    "features": {
+      "en": [
+        "lowered horns"
+      ],
+      "ja": [
+        "低く構えた角"
+      ]
+    },
+    "uses": {
+      "en": [
+        "prairie wildlife posters"
+      ],
+      "ja": [
+        "草原の動物ポスター"
+      ]
+    },
+    "connections": [
+      [
+        "hump",
+        55,
+        20
+      ],
+      [
+        "horn",
+        85,
+        50
+      ],
+      [
+        "hoof",
+        70,
+        85
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "seal-icehole",
+    "category": "animals",
+    "width": 420,
+    "height": 320,
+    "name": {
+      "en": "Seal at a breathing hole",
+      "ja": "氷の穴から顔を出すアザラシ"
+    },
+    "description": {
+      "en": "A whiskered muzzle rises from an oval opening edged with broken ice.",
+      "ja": "割れた氷に縁取られた楕円の穴から、ひげの生えた鼻先がのぞく。"
+    },
+    "aliases": {
+      "en": [
+        "surfacing seal"
+      ],
+      "ja": [
+        "アザラシの呼吸穴"
+      ]
+    },
+    "features": {
+      "en": [
+        "icy rim"
+      ],
+      "ja": [
+        "氷の縁"
+      ]
+    },
+    "uses": {
+      "en": [
+        "polar habitat guides"
+      ],
+      "ja": [
+        "極地の生息環境ガイド"
+      ]
+    },
+    "connections": [
+      [
+        "nose",
+        55,
+        25
+      ],
+      [
+        "whiskers",
+        70,
+        40
+      ],
+      [
+        "rim",
+        35,
+        70
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "shrimp-snap",
+    "category": "animals",
+    "width": 480,
+    "height": 300,
+    "name": {
+      "en": "Snapping shrimp",
+      "ja": "はさみを鳴らすテッポウエビ"
+    },
+    "description": {
+      "en": "A shrimp spreads its tail fan as a bubble forms just beyond its oversized snapping claw.",
+      "ja": "尾扇を広げたエビが大きなはさみを閉じ、そのすぐ先に泡が生まれる。"
+    },
+    "aliases": {
+      "en": [
+        "pistol shrimp"
+      ],
+      "ja": [
+        "鉄砲蝦"
+      ]
+    },
+    "features": {
+      "en": [
+        "oversized snapping claw"
+      ],
+      "ja": [
+        "片側だけ大きなはさみ"
+      ]
+    },
+    "uses": {
+      "en": [
+        "underwater sound exhibits"
+      ],
+      "ja": [
+        "水中の音の展示"
+      ]
+    },
+    "connections": [
+      [
+        "fan",
+        15,
+        65
+      ],
+      [
+        "claw",
+        65,
+        45
+      ],
+      [
+        "bubble",
+        85,
+        40
+      ]
+    ],
+    "parameters": {}
   }
 ]
