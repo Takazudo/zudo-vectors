@@ -668,10 +668,10 @@ function checkPage(path, envelope) {
   );
 }
 
-// Direct Uploads documents a null errors/messages pair for the initial
-// manifest session. A missing field or an object with no length is not an
-// empty error list. Never include provider data in failure messages.
-function checkEnvelope(envelope, method, path) {
+// Direct Uploads documents a null pair for the initial manifest session.
+// The two empty domain lookups also return this pair. checkPage still
+// requires complete zero counts. Never include provider data in failures.
+function checkEnvelope(envelope, method, path, status) {
   const empty = (value) => Array.isArray(value) && value.length === 0;
   const fields = ["success", "result", "errors", "messages"];
   if (method === "GET") fields.push("result_info");
@@ -683,6 +683,12 @@ function checkEnvelope(envelope, method, path) {
         (!Object.hasOwn(envelope, "messages") || empty(envelope.messages))) ||
         (method === "POST" &&
           path === scripts + "/assets-upload-session" &&
+          envelope.errors === null &&
+          envelope.messages === null) ||
+        (method === "GET" &&
+          status === 200 &&
+          (path === byName || path === byHost) &&
+          empty(envelope.result) &&
           envelope.errors === null &&
           envelope.messages === null)),
     "unsuccessful or ambiguous provider response",
@@ -809,7 +815,7 @@ export function transport(env, fresh, send = fetch, progress = diagnostics()) {
     progress.checking("json");
     const envelope = await response.json();
     progress.checking("envelope");
-    checkEnvelope(envelope, method, path);
+    checkEnvelope(envelope, method, path, response.status);
     progress.checking("validation");
     return envelope;
   }

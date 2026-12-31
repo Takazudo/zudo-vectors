@@ -52,7 +52,10 @@ On failure, disable opt-in and inspect the active version before any new push. A
 
 **HOLD.** [Run 52255195071](https://github.com/Takazudo/zudo-vectors/actions/runs/52255195071)
 consumed run 1, attempt 1. Verification passed and provisioning stopped.
-The generic failure cannot establish whether a creation request was sent.
+The provider audit recorded five successful GETs ending with the service
+domain lookup and no provisioning write. The historical response body is
+unavailable. Replaying the current empty response reproduces a stop at that
+lookup, but cannot establish the exact historical cause.
 The original procedure below is retained for audit. Do not rerun or dispatch
 it again. Installing diagnostics does not authorize a new run.
 
@@ -196,9 +199,10 @@ confirmed state privately and follow the recovery guidance below.
    Normal opt-in remains a separate approval.
 
 Require an explicit successful bootstrap response, a result field and an empty
-error array. Any messages must also be an empty array. The Direct Uploads
-manifest session alone may return the documented pair of null errors and null
-messages. Stop on missing errors, unknown response fields or malformed values.
+error array. Any messages must also be an empty array. Two cases allow
+both `errors` and `messages` to be explicitly null. These are the documented
+Direct Uploads manifest session and the observed empty domain lookups below.
+Stop on missing errors, mixed nulls, unknown fields or malformed values.
 Only the four changeset categories `added`, `removed`, `updated` and
 `conflicting` are recognized. Additional categories stop domain attachment.
 
@@ -229,6 +233,13 @@ require an array and a `result_info` object with exactly four fields. Require
 array length. Require zero rows before attachment and one matching domain
 afterwards. Missing metadata, extra keys (including `total_pages` or a
 cursor), contradictory counts and multiple rows stop the bootstrap.
+
+Both exact filtered GETs returned HTTP 200 with `success: true`, `result: []`,
+`errors: null` and `messages: null`. Accept this pair only for those empty
+HTTP 200 lookups with the complete zero counts above. The target's one-row
+response after attachment remains unverified. A null pair on a nonempty
+result still stops verification. This compatibility change leaves HOLD and
+the consumed first attempt in force.
 
 [List Worker Versions](https://developers.cloudflare.com/api/resources/workers/subresources/beta/subresources/workers/subresources/versions/methods/list/)
 uses the newly created Worker’s immutable ID and exactly `page=1&per_page=2`.
