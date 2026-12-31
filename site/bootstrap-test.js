@@ -36,6 +36,16 @@ const verification = yaml.split("\n  provision:")[0];
 assert(!/secrets\.|environment:/.test(verification));
 assert(verification.includes("node site/bootstrap.js --admit"));
 assert(verification.includes("run_id: ${{ steps.admit.outputs.run_id }}"));
+assert(
+  verification.includes(
+    "approval_sha256: ${{ steps.admit.outputs.approval_sha256 }}",
+  ),
+);
+assert(
+  finalStep.includes(
+    "VECTORS_BOOTSTRAP_APPROVAL_SHA256: ${{ needs.verify.outputs.approval_sha256 }}",
+  ),
+);
 assert(!yaml.includes("vars.VECTORS_BOOTSTRAP_RUN_ID"));
 assert(yaml.includes("environment: site-bootstrap"));
 assert.equal(
@@ -43,10 +53,14 @@ assert.equal(
   3,
 );
 assert.equal(
-  yaml.split("github.run_number == '2' && github.run_attempt == '1'").length,
+  yaml.split("github.run_number == '3' && github.run_attempt == '1'").length,
   4,
 );
 assert.equal(yaml.split("github.run_number").length, 4);
+assert.equal(
+  yaml.split("needs.verify.outputs.approval_sha256 != ''").length,
+  3,
+);
 assert.equal(yaml.split("github.run_attempt").length, 4);
 assert.equal(yaml.split("github.actor_id == '128233'").length, 3);
 assert(
@@ -92,13 +106,16 @@ assert.equal(
   `'"$CF_NODE" site/deploy.js --deploy'`,
 );
 
+const started = Math.floor(Date.now() / 1000) - 30;
+const expires = started + 3600;
+const approval = `CREATE ${host} 470303294/3/1 AFTER-52255195071-52957088535 ${sha} ${tree} 1 2 ${receipt} EXPIRES-${expires}`;
 const env = {
   GITHUB_ACTIONS: "true",
   GITHUB_RUN_ATTEMPT: "1",
   GITHUB_RUN_ID: "42",
   GITHUB_ACTOR_ID: "128233",
   GITHUB_ACTOR: "Takazudo",
-  GITHUB_RUN_NUMBER: "2",
+  GITHUB_RUN_NUMBER: "3",
   GITHUB_SHA: sha,
   GITHUB_REF: "refs/heads/main",
   GITHUB_WORKFLOW_SHA: sha,
@@ -107,7 +124,8 @@ const env = {
   GITHUB_REPOSITORY_ID: String(repository.id),
   GITHUB_EVENT_NAME: "workflow_dispatch",
   VECTORS_SITE_AUTODEPLOY: "",
-  VECTORS_BOOTSTRAP_APPROVAL: `CREATE ${host} 470303294/2/1 AFTER-52255195071 ${sha} ${tree} 1 2 ${receipt}`,
+  VECTORS_BOOTSTRAP_APPROVAL: approval,
+  VECTORS_BOOTSTRAP_APPROVAL_SHA256: hash(approval),
   VECTORS_BOOTSTRAP_RUN_ID: "42",
   VECTORS_RECEIPT_SHA256: receipt,
   VECTORS_ZONE_ID: zone,
@@ -127,10 +145,20 @@ for (const key of Object.keys(env))
 for (const change of [
   { GITHUB_RUN_ATTEMPT: "2" },
   { GITHUB_RUN_NUMBER: "1" },
-  { GITHUB_RUN_NUMBER: "3" },
+  { GITHUB_RUN_NUMBER: "2" },
+  { GITHUB_RUN_NUMBER: "4" },
+  { GITHUB_RUN_ID: "52957088535" },
   { GITHUB_RUN_ID: "52255195071", VECTORS_BOOTSTRAP_RUN_ID: "52255195071" },
   { GITHUB_ACTOR: "other" },
   { VECTORS_BOOTSTRAP_RUN_ID: "41" },
+  { GITHUB_RUN_ID: "52957088535", VECTORS_BOOTSTRAP_RUN_ID: "52957088535" },
+  { VECTORS_BOOTSTRAP_APPROVAL_SHA256: receipt },
+  {
+    VECTORS_BOOTSTRAP_APPROVAL: approval.replace(
+      String(expires),
+      String(expires - 1),
+    ),
+  },
   { GITHUB_RUN_ID: "43" },
   { GITHUB_REF: "refs/heads/other" },
   { GITHUB_EVENT_NAME: "push" },
@@ -160,7 +188,8 @@ const shared = {
 const own = {
   ...shared,
   id: 42,
-  run_number: 2,
+  run_number: 3,
+  created_at: new Date(started * 1000).toISOString().replace(".000Z", "Z"),
   workflow_id: 470303294,
   path: workflow,
   event: "workflow_dispatch",
@@ -187,7 +216,7 @@ const site = {
   workflow_id: 469970700,
   path: ".github/workflows/main-deploy.yml",
 };
-const history = "/actions/workflows/470303294/runs?per_page=3";
+const history = "/actions/workflows/470303294/runs?per_page=4";
 const failed = {
   ...own,
   id: 52255195071,
@@ -196,30 +225,47 @@ const failed = {
   status: "completed",
   conclusion: "failure",
 };
+const secondFailure = {
+  ...failed,
+  id: 52957088535,
+  run_number: 2,
+  head_sha: "96e60b452d4e4ebea792d64668763c78bcd6da8d",
+};
 const previous = "/actions/runs/52255195071";
 const previousJobs = previous + "/attempts/1/jobs?per_page=3";
-const attempt = {
-  run_id: failed.id,
-  run_attempt: 1,
-  head_sha: failed.head_sha,
-  head_branch: "main",
-  status: "completed",
-};
-const runs = {
-  [history]: { total_count: 2, workflow_runs: structuredClone([own, failed]) },
-  [previous]: failed,
-  [previousJobs]: {
+const recent = "/actions/runs/52957088535";
+const recentJobs = recent + "/attempts/1/jobs?per_page=3";
+function failedJobs(run, verify, provision) {
+  const attempt = {
+    run_id: run.id,
+    run_attempt: 1,
+    head_sha: run.head_sha,
+    head_branch: "main",
+    status: "completed",
+  };
+  return {
     total_count: 2,
     jobs: [
-      { ...attempt, id: 161595526525, name: "verify", conclusion: "success" },
+      { ...attempt, id: verify, name: "verify", conclusion: "success" },
       {
         ...attempt,
-        id: 161598220088,
+        id: provision,
         name: "provision",
         conclusion: "failure",
+        steps: [{ number: 6, status: "completed", conclusion: "failure" }],
       },
     ],
+  };
+}
+const runs = {
+  [history]: {
+    total_count: 3,
+    workflow_runs: structuredClone([own, failed, secondFailure]),
   },
+  [previous]: failed,
+  [previousJobs]: failedJobs(failed, 161595526525, 161598220088),
+  [recent]: secondFailure,
+  [recentJobs]: failedJobs(secondFailure, 163960632902, 163963367603),
   "/actions/runs/42": own,
   "/git/ref/heads/main": { object: { sha } },
 };
@@ -252,6 +298,7 @@ for (const run of [contract, site]) {
 const read = (path) => runs[path];
 const unprivileged = { ...env };
 delete unprivileged.VECTORS_BOOTSTRAP_RUN_ID;
+delete unprivileged.VECTORS_BOOTSTRAP_APPROVAL_SHA256;
 const credentials = [
   "CLOUDFLARE_ACCOUNT_ID",
   "VECTORS_ZONE_ID",
@@ -278,21 +325,44 @@ assert.throws(() =>
     sha,
   ),
 );
-const reordered = structuredClone(runs);
-reordered[history].workflow_runs.reverse();
-reordered[previousJobs].jobs.reverse();
-assert.equal(
-  await admit(unprivileged, event, sha, tree, (path) => reordered[path]),
-  admitted,
-);
+for (const order of [
+  [0, 1, 2],
+  [0, 2, 1],
+  [1, 0, 2],
+  [1, 2, 0],
+  [2, 0, 1],
+  [2, 1, 0],
+]) {
+  const reordered = structuredClone(runs);
+  reordered[history].workflow_runs = order.map(
+    (i) => reordered[history].workflow_runs[i],
+  );
+  reordered[previousJobs].jobs.reverse();
+  reordered[recentJobs].jobs.reverse();
+  assert.equal(
+    await admit(unprivileged, event, sha, tree, (path) => reordered[path]),
+    admitted,
+  );
+}
 
+await assert.rejects(
+  admit(
+    { ...unprivileged, VECTORS_BOOTSTRAP_APPROVAL_SHA256: hash(approval) },
+    event,
+    sha,
+    tree,
+    read,
+  ),
+);
 for (const key of credentials)
   await assert.rejects(
     admit({ ...unprivileged, [key]: env[key] }, event, sha, tree, read),
   );
 for (const change of [
   { GITHUB_RUN_NUMBER: "1" },
-  { GITHUB_RUN_NUMBER: "3" },
+  { GITHUB_RUN_NUMBER: "2" },
+  { GITHUB_RUN_NUMBER: "4" },
+  { GITHUB_RUN_ID: "52957088535" },
   { GITHUB_RUN_ID: "52255195071", VECTORS_BOOTSTRAP_RUN_ID: "52255195071" },
   { GITHUB_RUN_ATTEMPT: "2" },
   { GITHUB_RUN_ID: "43" },
@@ -322,11 +392,20 @@ for (const value of [
   pin + " ",
   pin.replace(host, "other"),
   pin.replace("470303294", "470303295"),
-  pin.replace("/2/1 AFTER-52255195071", "/1/1"),
-  pin.replace("/2/1", "/1/1"),
-  pin.replace("/2/1", "/2/2"),
-  pin.replace(" AFTER-52255195071", ""),
+  `CREATE ${host} 470303294/1/1 ${sha} ${tree} 1 2 ${receipt}`,
+  `CREATE ${host} 470303294/2/1 AFTER-52255195071 ${sha} ${tree} 1 2 ${receipt}`,
+  pin.replace("/3/1", "/2/1"),
+  pin.replace("/3/1", "/3/2"),
+  pin.replace("/3/1", "/4/1"),
+  pin.replace(" AFTER-52255195071-52957088535", ""),
   pin.replace("52255195071", "52255195072"),
+  pin.replace("-52957088535", ""),
+  pin.replace("52957088535", "52255195071"),
+  pin.replace("52255195071-52957088535", "52957088535-52255195071"),
+  pin.split(" EXPIRES-")[0],
+  ...[started, expires + 1, "0" + expires, expires + ".5", "NaN"].map((value) =>
+    pin.replace(String(expires), String(value)),
+  ),
   pin.replace(sha, tree),
   pin.replace(tree, sha),
   pin.replace(" 1 2 ", " 3 2 "),
@@ -337,7 +416,17 @@ for (const value of [
   await assert.rejects(
     admit({ ...unprivileged, ...change }, event, sha, tree, read),
   );
-  await assert.rejects(checkRuns({ ...env, ...change }, read, tree));
+  await assert.rejects(
+    checkRuns(
+      {
+        ...env,
+        ...change,
+        VECTORS_BOOTSTRAP_APPROVAL_SHA256: hash(value ?? ""),
+      },
+      read,
+      tree,
+    ),
+  );
 }
 
 async function rejectEvidence(change) {
@@ -353,13 +442,15 @@ async function rejectEvidence(change) {
 for (const select of [
   (x) => x[history].workflow_runs[0],
   (x) => x[history].workflow_runs[1],
+  (x) => x[history].workflow_runs[2],
   (x) => x[previous],
+  (x) => x[recent],
   (x) => x["/actions/runs/42"],
 ]) {
   for (const change of [
     { id: 43 },
     { workflow_id: 1 },
-    { run_number: 3 },
+    { run_number: 4 },
     { run_attempt: 2 },
     { head_sha: tree },
     { head_branch: "other" },
@@ -375,43 +466,59 @@ for (const select of [
   ])
     await rejectEvidence((x) => Object.assign(select(x), change));
 }
-for (const index of [0, 1])
-  for (const change of [
-    { id: 8 },
-    { run_id: 42 },
-    { name: "other" },
-    { head_sha: sha },
-    { head_branch: "other" },
-    { run_attempt: 2 },
-    { status: "in_progress" },
-    { conclusion: "cancelled" },
-    { conclusion: index ? "success" : "failure" },
-  ])
-    await rejectEvidence((x) =>
-      Object.assign(x[previousJobs].jobs[index], change),
-    );
+for (const key of [previousJobs, recentJobs]) {
+  for (const index of [0, 1])
+    for (const change of [
+      { id: 8 },
+      { run_id: 42 },
+      { name: "other" },
+      { head_sha: sha },
+      { head_branch: "other" },
+      { run_attempt: 2 },
+      { status: "in_progress" },
+      { conclusion: "cancelled" },
+      { conclusion: index ? "success" : "failure" },
+    ])
+      await rejectEvidence((x) => Object.assign(x[key].jobs[index], change));
 
+  for (const change of [
+    (x) => delete x[key],
+    (x) => (x[key].total_count = 3),
+    (x) => x[key].jobs.pop(),
+    (x) => x[key].jobs.push(x[key].jobs[0]),
+    (x) => (x[key].jobs[1] = x[key].jobs[0]),
+    (x) => delete x[key].jobs[1].steps,
+    (x) => x[key].jobs[1].steps.push({ number: 6, conclusion: "success" }),
+    (x) => x[key].jobs[1].steps.push({ number: 7, conclusion: "failure" }),
+    (x) => (x[key].jobs[1].steps[0].number = 5),
+    (x) => (x[key].jobs[1].steps[0].conclusion = "success"),
+  ])
+    await rejectEvidence(change);
+}
 for (const change of [
   (x) => delete x[previous],
-  (x) => delete x[previousJobs],
+  (x) => delete x[recent],
   (x) => delete x["/actions/runs/42"],
-  (x) => (x[previousJobs].total_count = 3),
-  (x) => x[previousJobs].jobs.pop(),
-  (x) => x[previousJobs].jobs.push(x[previousJobs].jobs[0]),
-  (x) => (x[previousJobs].jobs[1] = x[previousJobs].jobs[0]),
+  (x) => delete x["/actions/runs/42"].created_at,
+  (x) => (x[history].workflow_runs[0].created_at = "invalid"),
+  (x) => (x[recentJobs] = x[previousJobs]),
+  (x) => (x[history].workflow_runs = [own, failed, failed]),
+  (x) => (x[history].workflow_runs = [own, own, secondFailure]),
+  (x) => (x[history].workflow_runs = [secondFailure, failed, failed]),
   (x) => {
-    x[history].total_count = 3;
+    x[history].total_count = 4;
     x[history].workflow_runs.push({
       ...own,
       id: 43,
-      run_number: 3,
+      run_number: 4,
       head_branch: "other",
     });
   },
   (x) => (x["/git/ref/heads/main"].object.sha = "b".repeat(40)),
   (x) => (x[history].total_count = 0),
   (x) => (x[history].total_count = 1),
-  (x) => (x[history].total_count = 3),
+  (x) => (x[history].total_count = 2),
+  (x) => (x[history].total_count = 4),
   (x) => x[history].workflow_runs.pop(),
   (x) => x[history].workflow_runs.shift(),
   (x) => (x[history].workflow_runs = [own, own]),
@@ -440,6 +547,57 @@ for (const change of [
 ])
   await rejectEvidence(change);
 
+// Detect a competitor or cancellation after the first history read, and
+// reject approval expiry during the last main-ref lookup.
+for (const change of [
+  (x) => x[history].total_count++,
+  (x) => x[history].workflow_runs[1].run_attempt++,
+  (x) => (x[history].workflow_runs[2].conclusion = "success"),
+  (x) => (x[history].workflow_runs[0].status = "completed"),
+  (x) => (x[history].workflow_runs[0].created_at = "invalid"),
+]) {
+  let lists = 0;
+  const changed = structuredClone(runs);
+  change(changed);
+  await assert.rejects(
+    checkRuns(
+      env,
+      (path) =>
+        path === history && ++lists === 2 ? changed[path] : read(path),
+      tree,
+    ),
+  );
+  assert.equal(lists, 2);
+}
+const realNow = Date.now;
+try {
+  Date.now = () => (started - 1) * 1000;
+  await assert.rejects(checkRuns(env, read, tree), /approval window/);
+  Date.now = () => expires * 1000 - 1;
+  await checkRuns(env, read, tree);
+  await assert.rejects(
+    checkRuns(
+      env,
+      (path) => {
+        if (path === "/git/ref/heads/main") Date.now = () => expires * 1000;
+        return read(path);
+      },
+      tree,
+    ),
+    /approval window/,
+  );
+  assert.throws(() => authorize(env, event, sha));
+  await assert.rejects(admit(unprivileged, event, sha, tree, read));
+} finally {
+  Date.now = realNow;
+}
+
+// The same final evidence check must suppress the summary after a late race.
+const mainSource = readFileSync("site/bootstrap.js", "utf8");
+assert.match(
+  mainSource,
+  /progress\.at\("github-final"\);\s+await fresh\(\);\s+progress\.at\("summary"\);/,
+);
 const paths = [
   "_headers",
   "index.html",
@@ -1150,7 +1308,7 @@ async function simulate(
         ) {
           const competing = (path) =>
             path === history
-              ? { ...runs[history], total_count: 3 }
+              ? { ...runs[history], total_count: 4 }
               : read(path);
           await checkRuns(env, competing, tree);
         }
@@ -1263,15 +1421,35 @@ const stopLabels = new Map([
 for (let beforeWrite = 1; beforeWrite <= expected.length; beforeWrite++)
   for (const change of [
     (x) => x[previous].run_attempt++,
+    (x) => x[recent].run_attempt++,
+    (x) => (x[recentJobs].jobs[1].conclusion = "success"),
     (x) => (x[previousJobs].jobs[1].conclusion = "success"),
     (x) => x[history].total_count++,
     (x) => (x["/actions/runs/42"].status = "completed"),
     (x) => (x["/git/ref/heads/main"].object.sha = tree),
+    (x) => x[history].workflow_runs.push({ ...own, id: 43, run_number: 4 }),
+    (x) => (x[recent].actor = { ...owner, id: 8 }),
   ])
     assert.deepEqual(
       await simulate({ beforeWrite, change }),
       expected.slice(0, beforeWrite - 1),
     );
+
+for (let beforeWrite = 1; beforeWrite <= expected.length; beforeWrite++) {
+  try {
+    assert.deepEqual(
+      await simulate({
+        beforeWrite,
+        change: () => {
+          Date.now = () => expires * 1000;
+        },
+      }),
+      expected.slice(0, beforeWrite - 1),
+    );
+  } finally {
+    Date.now = realNow;
+  }
+}
 
 // Errors, response messages, URLs and unrecognized labels must stay private.
 for (const [check, reply] of [

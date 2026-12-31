@@ -27,11 +27,12 @@ jobs:
   verify:
     outputs:
       run_id: ${{ steps.admit.outputs.run_id }}
+      approval_sha256: ${{ steps.admit.outputs.approval_sha256 }}
     if: >-
       github.repository == 'Takazudo/zudo-vectors' && github.event.repository.id == 1512335506 &&
       github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
       github.actor == 'Takazudo' && github.actor_id == '128233' && github.triggering_actor == 'Takazudo' &&
-      github.run_number == '2' && github.run_attempt == '1' && github.sha == inputs.sha &&
+      github.run_number == '3' && github.run_attempt == '1' && github.sha == inputs.sha &&
       vars.VECTORS_BOOTSTRAP_APPROVAL != '' &&
       inputs.confirm == 'CREATE zudo-vectors.zudolab.dev' && vars.VECTORS_SITE_AUTODEPLOY == ''
     runs-on: ubuntu-24.04
@@ -50,7 +51,7 @@ jobs:
       - run: node site/build.js
       - run: node site/admission.js
       - id: admit
-        name: Bind the approved first run to this verified receipt
+        name: Bind the approved successor to this verified receipt
         run: node site/bootstrap.js --admit
         env:
           GH_TOKEN: ${{ github.token }}
@@ -68,10 +69,10 @@ jobs:
     needs: verify
     if: >-
       success() && !cancelled() && needs.verify.result == 'success' &&
-      needs.verify.outputs.run_id == github.run_id &&
+      needs.verify.outputs.run_id == github.run_id && needs.verify.outputs.approval_sha256 != '' &&
       github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
       github.actor == 'Takazudo' && github.actor_id == '128233' && github.triggering_actor == 'Takazudo' &&
-      github.run_number == '2' && github.run_attempt == '1' && github.sha == inputs.sha &&
+      github.run_number == '3' && github.run_attempt == '1' && github.sha == inputs.sha &&
       vars.VECTORS_BOOTSTRAP_APPROVAL != '' && vars.VECTORS_SITE_AUTODEPLOY == ''
     environment: site-bootstrap
     runs-on: ubuntu-24.04
@@ -90,12 +91,13 @@ jobs:
       - run: npm ci --ignore-scripts
       - name: Create only the approved Worker, verify its version, attach the hostname and verify HTTPS
         if: >-
-          success() && !cancelled() && needs.verify.outputs.run_id == github.run_id &&
-          github.run_number == '2' && github.run_attempt == '1' && vars.VECTORS_SITE_AUTODEPLOY == ''
+          success() && !cancelled() && needs.verify.outputs.run_id == github.run_id && needs.verify.outputs.approval_sha256 != '' &&
+          github.run_number == '3' && github.run_attempt == '1' && vars.VECTORS_SITE_AUTODEPLOY == ''
         env:
           GH_TOKEN: ${{ github.token }}
           VECTORS_SITE_AUTODEPLOY: ${{ vars.VECTORS_SITE_AUTODEPLOY }}
           VECTORS_BOOTSTRAP_RUN_ID: ${{ needs.verify.outputs.run_id }}
+          VECTORS_BOOTSTRAP_APPROVAL_SHA256: ${{ needs.verify.outputs.approval_sha256 }}
           VECTORS_BOOTSTRAP_APPROVAL: ${{ vars.VECTORS_BOOTSTRAP_APPROVAL }}
           VECTORS_RECEIPT_SHA256: ${{ inputs.receipt }}
           VECTORS_ZONE_ID: ${{ secrets.VECTORS_ZONE_ID }}

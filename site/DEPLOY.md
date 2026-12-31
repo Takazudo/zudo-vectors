@@ -13,9 +13,9 @@ rewriting and analytics injection off this hostname so the served bytes match
 the receipt.
 
 - **No Worker or domain yet.** Keep automatic deployment on HOLD. Both
-  [first-site attempts](#first-site-only) are consumed. No dispatch remains
-  available. Do not create a Worker or attach a domain by hand. Stop if
-  only part of the target exists.
+  [first-site attempts](#first-site-only) are consumed. A single successor
+  requires separate owner execution approval. Do not create a Worker or
+  attach a domain by hand. Stop if only part of the target exists.
 - **Existing, verified site.** Skip bootstrap. Complete the operator preflight
   before enabling [Canonical site](../.github/workflows/main-deploy.yml).
 
@@ -65,9 +65,9 @@ against the original validator reproduces this stop. The historical body is
 unavailable, so the exact cause remains unconfirmed.
 
 **Both slots are permanently consumed.** Preserve both records. Never rerun
-either attempt or dispatch another run. Keep temporary access retired and
-`VECTORS_SITE_AUTODEPLOY` unset. This compatibility correction grants no
-execution slot or authority to provision.
+either attempt. Engineering approval and a merge do not authorize execution.
+Keep temporary access retired until a separate owner decision on the exact
+evidence below. Leave `VECTORS_SITE_AUTODEPLOY` unset.
 
 ### Diagnosing a stop
 
@@ -83,38 +83,38 @@ stays set, including after a conflict or a lost reply. It cannot prove that
 a request reached the provider or succeeded. Treat missing diagnostics,
 cancellation or any uncertainty as an unknown outcome.
 
-### Single successor (audit only)
+### Single successor subject to execution approval
 
-The following scope and procedure record the requirements for the consumed
-successor. They must not be executed again.
+Only run **3**, attempt **1** of workflow `470303294` can qualify. Before
+dispatch require exactly two historical records across all branches, events
+and statuses. Match each to its direct run and both original attempt 1 jobs.
+Both runs must have completed with failure, with successful verification
+and a failed provisioning step 6. Retain the original receipts and private
+reconciliation evidence.
 
-The sole successor was run **2**, attempt **1** of workflow
-`470303294`. Before dispatch it required exactly one historical record across
-all branches, events and statuses. Match the list to the direct run and its
-attempt 1 jobs.
+| Consumed run | Commit | Successful verify | Failed provision |
+| --- | --- | --- | --- |
+| 1 · `52255195071` | `a5d49e03822ca8a96f479ccad2b61412f04cfa7e` | `161595526525` | `161598220088` |
+| 2 · `52957088535` | `96e60b452d4e4ebea792d64668763c78bcd6da8d` | `163960632902` | `163963367603` |
 
-| Evidence | Required value |
-| --- | --- |
-| Predecessor | `52255195071` at `a5d49e03822ca8a96f479ccad2b61412f04cfa7e`, run 1, attempt 1, completed with failure |
-| `verify` | Job `161595526525`, completed successfully |
-| `provision` | Job `161598220088`, completed with failure |
+After dispatch each unfiltered history read must return exactly those two
+failures and the sole in-progress successor. The guard requests four rows
+and checks the list twice around the job evidence. All three runs must
+match their direct records, with distinct IDs, the same owner and repository,
+owner actor and triggering actor, workflow path and manual dispatch on main.
+The successor must match the reviewed current main SHA. Stop on missing,
+expired or additional records, a rerun, cancellation or disagreement.
+Never reset the counter. Run 4 and later runs are ineligible.
 
-After dispatch the unfiltered workflow history must contain exactly this
-predecessor and the in-progress successor. Both must match their direct
-records, with distinct IDs, the same owner and repository, owner actor and
-triggering actor, workflow path and manual dispatch on main. The successor
-must match the reviewed current main SHA. Any missing or additional record,
-rerun, cancellation or disagreement stops admission. Never reset the counter.
-
-### Publication scope (audit only)
+### Publication scope
 
 The normal workflow cannot provision a missing Worker. The separate
 `bootstrap-site.yml` workflow accepts only a manual dispatch on reviewed main.
 Keep `VECTORS_SITE_AUTODEPLOY` unset throughout this procedure. A merge or PR
 cannot start the bootstrap. Never use this procedure to repair or replace a site.
 
-The **First canonical site** workflow was limited to one successor. Its two
-stages required one operator. No cross-resource transaction is available or
+The **First canonical site** workflow allows one successor. Its two
+stages require one operator. No cross-resource transaction is available or
 required. Keep other dashboard, CLI and automation writers off these targets
 until verification finishes.
 
@@ -137,24 +137,25 @@ acknowledges an intermediate upload bucket. Never retry a write, switch to
 another provisioning method or delete a partial site. Record the last
 confirmed state privately and freeze further action for independent review.
 
-### Operator steps (audit only, both slots consumed)
+### Operator steps after independent review
 
 1. Require independent review of the exact successor PR head and all four
    ordinary PR checks passing on attempt one before merge. Obtain independent
-   acceptance of the private reconciliation of the failed attempt. Verify
+   acceptance of the private reconciliation of both failed attempts. Verify
    fresh merged-main evidence as described below. Obtain explicit owner
    execution approval covering the exact main SHA, tree, both push run IDs,
-   receipt, temporary minimum access, this single slot and mandatory cleanup.
+   receipt, temporary minimum access, this single slot, the approval deadline
+   and mandatory cleanup.
    A reviewed merge alone grants no permission to execute. Maintain exclusive
    control of the account target, zone, repository settings and main.
    Independently verify account ownership, the active zudolab.dev zone, absence
    of the Worker, exact hostname, wildcard DNS and conflicting Worker routes.
    Stop on any ambiguity. Confirm certificate issuance is available.
 2. Verify **First canonical site** has workflow ID `470303294`, the expected
-   path `.github/workflows/bootstrap-site.yml` and only the pinned predecessor
+   path `.github/workflows/bootstrap-site.yml` and only the two pinned predecessors
    and jobs above. GitHub assigns each
    [workflow run number](https://docs.github.com/en/actions/reference/workflows-and-actions/variables)
-   before jobs start. Reserve only run **2**, attempt **1**
+   before jobs start. Reserve only run **3**, attempt **1**
    of this workflow. A new dispatch increments the run number. A rerun keeps
    that number and increments the attempt. Either consumes the opportunity,
    even if a job was skipped. Never test by dispatching.
@@ -185,13 +186,21 @@ confirmed state privately and freeze further action for independent review.
 5. Immediately before dispatch, set the **repository variable**
    `VECTORS_BOOTSTRAP_APPROVAL` to this single line. Substitute the full
    lowercase commit, tree, decimal GitHub run IDs from the two push run URLs
-   in that order, and lowercase I07 digest. Use single spaces. This public
+   in that order, lowercase I07 digest and the approved expiry as ten decimal
+   Unix seconds (UTC). Use single spaces. This public
    authorization contains no account IDs, zone IDs or secrets. Do not set
    same-named environment or organization variables.
 
    ```text
-   CREATE zudo-vectors.zudolab.dev 470303294/2/1 AFTER-52255195071 <sha> <tree> <contract-run-id> <canonical-run-id> <receipt>
+   CREATE zudo-vectors.zudolab.dev 470303294/3/1 AFTER-52255195071-52957088535 <sha> <tree> <contract-run-id> <canonical-run-id> <receipt> EXPIRES-<unix-seconds>
    ```
+
+   Set the deadline at most one hour ahead, before the temporary token expires.
+   The guard requires a matching GitHub creation time on both history reads
+   and the direct record. The deadline must be within one hour of that time.
+   Queuing and setup count against this window. At or after expiry, stop.
+   Never extend the deadline in flight. Neither earlier approval format
+   qualifies.
 
 6. Immediately repeat the exclusive-control, clean-target and predecessor
    checks. Stop on any change or uncertainty. The repository owner
@@ -204,13 +213,16 @@ confirmed state privately and freeze further action for independent review.
    [workflow history](https://docs.github.com/en/rest/actions/workflow-runs#list-workflow-runs-for-a-workflow).
    Only the matching in-progress successor can pass its GitHub run ID to the
    production step. This is the ID assigned by GitHub to the selected run,
-   distinct from its workflow-local number. Both jobs check the handoff.
-   The final step repeats the evidence checks before provider access and
-   before every write and final proof. An additional visible run, changed main, cancellation
-   or uncertain response stops progress. Keep exclusive control throughout.
+   distinct from its workflow-local number. Verification also passes the
+   SHA-256 of the complete public approval line (UTF-8, no newline). The
+   final step checks the handoff, approval digest, deadline and evidence
+   before provider access, every write and the final proof. An additional
+   visible run, changed main, cancellation or uncertain response stops
+   progress. Keep exclusive control throughout.
    Treat the approval as fixed for that run. Changing a variable does not
    reliably revoke an in-flight job. Cancel and revoke the temporary token
-   if approval is withdrawn. Neither can recall a request already sent.
+   if approval is withdrawn. Neither revocation nor expiry can recall a request
+   already sent. Freeze and reconcile any partial or uncertain result.
 7. Remove the approval variable, temporary environment secrets and temporary
    bootstrap access and revoke the short-lived token after **any** outcome,
    including a skipped job, cancellation or failed setup. Confirm removal.
