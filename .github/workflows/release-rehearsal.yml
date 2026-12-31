@@ -1,4 +1,4 @@
-name: Verify first release offline
+name: Verify 0.1.1 successor offline
 on:
   workflow_dispatch:
     inputs:
@@ -66,6 +66,7 @@ jobs:
           python3 -B tools/test_release_rehearsal.py source
           git switch --quiet --detach "$CHECK_HEAD"
           test "$(git rev-parse HEAD)" = "$CHECK_HEAD"
+          python3 -B tools/test_release_rehearsal.py checkout
           echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/vectors-playwright" >> "$GITHUB_ENV"
       - name: Install the locked tools and official Linux headless shell in an empty directory
         run: |
@@ -75,6 +76,8 @@ jobs:
           test "$(python3 --version)" = "Python 3.12.14"
           sudo apt-get update
           sudo apt-get install -y fonts-noto-cjk fonts-noto-core
+          fc-match -f '%{family}\n' 'Noto Sans' | grep -Fx 'Noto Sans'
+          fc-match -f '%{family}\n' 'Noto Sans CJK JP' | grep -Fx 'Noto Sans CJK JP'
           npm ci --ignore-scripts --no-audit
           mkdir "$PLAYWRIGHT_BROWSERS_PATH"
           python3 -B tools/test_release_rehearsal.py installer
@@ -92,7 +95,7 @@ jobs:
           python3 -B tools/test_vectors_release.py
           if [[ "$CHECK_ROLE" == prepare ]]; then
             python3 -B tools/rehearse_release.py
-            python3 -B tools/rehearse_release.py --prepare 0.1.0
+            python3 -B tools/rehearse_release.py --prepare 0.1.1 --consumed 0.1.0
           else
             python3 -B tools/rehearse_release.py --active
           fi
