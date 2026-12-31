@@ -201,7 +201,7 @@ confirmed state privately and follow the recovery guidance below.
 Require an explicit successful bootstrap response, a result field and an empty
 error array. Any messages must also be an empty array. Two cases allow
 both `errors` and `messages` to be explicitly null. These are the documented
-Direct Uploads manifest session and the observed empty domain lookups below.
+Direct Uploads manifest session and the specific domain lookups below.
 Stop on missing errors, mixed nulls, unknown fields or malformed values.
 Only the four changeset categories `added`, `removed`, `updated` and
 `conflicting` are recognized. Additional categories stop domain attachment.
@@ -235,11 +235,31 @@ afterwards. Missing metadata, extra keys (including `total_pages` or a
 cursor), contradictory counts and multiple rows stop the bootstrap.
 
 Both exact filtered GETs returned HTTP 200 with `success: true`, `result: []`,
-`errors: null` and `messages: null`. Accept this pair only for those empty
-HTTP 200 lookups with the complete zero counts above. The target's one-row
-response after attachment remains unverified. A null pair on a nonempty
-result still stops verification. This compatibility change leaves HOLD and
-the consumed first attempt in force.
+`errors: null` and `messages: null` on the empty target. Before attachment,
+require the complete zero counts above. Any existing domain stops the run.
+
+Read-only checks of an existing domain also found paired nulls on one-row
+responses to both filters. The target's own attached response is still
+unknown. Only after the single no-override attachment PUT succeeds may the
+bootstrap accept a one-row null pair. Require an exact filtered GET, HTTP
+200, explicit success and all four metadata values equal to one. The row
+must contain exactly `id`, `cert_id`, `zone_id`, `zone_name`, `service`,
+`environment`, `hostname`, `enabled` and `previews_enabled`. Require the
+approved zone and service, production environment, exact canonical host,
+enabled domain and disabled previews.
+
+The [domain ID](https://developers.cloudflare.com/api/resources/workers/subresources/domains/methods/list/)
+is an immutable string. For a one-row null pair require the observed 40
+hexadecimal characters and a certificate ID in lowercase UUID form. Reject
+all-zero IDs. An ordinary array response can also use the legacy 32-character
+hexadecimal domain ID, for which the certificate field may be absent.
+Account, zone and Worker IDs retain their 32-character rules.
+
+Pin the complete first service row provisionally. Both service and hostname
+must return the identical fields and values before and after HTTPS checks.
+Preserve ID case and length in every comparison and in the activation digest.
+Any drift, missing evidence or uncertain attachment stops verification.
+Keep HOLD and the consumed first attempt in force.
 
 [List Worker Versions](https://developers.cloudflare.com/api/resources/workers/subresources/beta/subresources/workers/subresources/versions/methods/list/)
 uses the newly created Worker’s immutable ID and exactly `page=1&per_page=2`.
