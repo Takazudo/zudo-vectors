@@ -205,7 +205,7 @@ function report(steady) {
   };
 }
 
-export async function checkLocalSwitch(browser, base, report) {
+export async function checkLocalSwitch(browser, base, onPhase) {
   for (const [prefix, motion, scheme, fallback] of [
     ["", "no-preference", "dark", false],
     ["ja/", "reduce", "light", true],
@@ -215,7 +215,7 @@ export async function checkLocalSwitch(browser, base, report) {
     let scenario = "page";
     function phase(step, name = scenario, request) {
       scenario = name;
-      report?.(locale, name, step, request);
+      onPhase?.(locale, name, step, request);
     }
     phase("create", "page");
     const p = await browser.newPage({
@@ -900,6 +900,6 @@ export async function checkLocalSwitch(browser, base, report) {
     phase("close", "page");
     await p.close();
   }
-  if (!report)
+  if (!onPhase)
     console.log("Local desktop Gallery family switching passed", base);
 }
