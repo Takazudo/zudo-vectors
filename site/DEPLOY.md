@@ -13,7 +13,8 @@ rewriting and analytics injection off this hostname so the served bytes match
 the receipt.
 
 - **No Worker or domain yet.** Keep automatic deployment on HOLD. Follow
-  [First site only](#first-site-only) once, then use the verified live IDs
+  [First site only](#first-site-only) only after separate execution approval,
+  then use the verified live IDs
   for the operator preflight. Do not also create a Worker or attach a domain
   by hand. Stop if only part of the target exists.
 - **Existing, verified site.** Skip bootstrap. Complete the operator preflight
@@ -56,8 +57,9 @@ The provider audit recorded five successful GETs ending with the service
 domain lookup and no provisioning write. The historical response body is
 unavailable. Replaying the current empty response reproduces a stop at that
 lookup, but cannot establish the exact historical cause.
-The original procedure below is retained for audit. Do not rerun or dispatch
-it again. Installing diagnostics does not authorize a new run.
+The failed slot is permanently consumed. Preserve its history and never
+rerun it. Engineering approval covers the successor code and review only.
+Keep temporary access retired until the owner approves execution separately.
 
 ### Diagnosing a stop
 
@@ -73,24 +75,27 @@ stays set, including after a conflict or a lost reply. It cannot prove that
 a request reached the provider or succeeded. Treat missing diagnostics,
 cancellation or any uncertainty as an unknown outcome.
 
-### Recovery proposal only
+### Single successor
 
-1. Keep temporary access retired. Reconcile the failed run with private
-   provider audit history and fresh account, Worker, domain, DNS and route
-   reads. If a write is pending, state is partial or the result remains
-   ambiguous, freeze and review that state separately.
-2. Only after confirming a clean target and resolving the blocker, obtain
-   explicit authorization for a new one-shot attempt. A separate reviewed
-   change would pin this exact completed failed predecessor in workflow
-   history and preselect run 2, attempt 1 on the same workflow. Require
-   exactly those two records, matching direct run reads, no reruns, and
-   reject any missing, competing or later run. Never reset the counter.
-3. Bind that single slot to a fresh reviewed main commit, tree, successful
-   push checks, receipt and new approval. Preserve the owner, environment,
-   exclusive control, time limit and existing least privileges. Repeat all
-   checks before writes and retire temporary access after any outcome.
+The only eligible successor is run **2**, attempt **1** of workflow
+`470303294`. Before dispatch require exactly one historical record across
+all branches, events and statuses. Match the list to the direct run and its
+attempt 1 jobs.
 
-### Original first-run contract
+| Evidence | Required value |
+| --- | --- |
+| Predecessor | `52255195071` at `a5d49e03822ca8a96f479ccad2b61412f04cfa7e`, run 1, attempt 1, completed with failure |
+| `verify` | Job `161595526525`, completed successfully |
+| `provision` | Job `161598220088`, completed with failure |
+
+After dispatch the unfiltered workflow history must contain exactly this
+predecessor and the in-progress successor. Both must match their direct
+records, with distinct IDs, the same owner and repository, owner actor and
+triggering actor, workflow path and manual dispatch on main. The successor
+must match the reviewed current main SHA. Any missing or additional record,
+rerun, cancellation or disagreement stops admission. Never reset the counter.
+
+### Publication scope
 
 The normal workflow cannot provision a missing Worker. The separate
 `bootstrap-site.yml` workflow accepts only a manual dispatch on reviewed main.
@@ -119,19 +124,26 @@ A concurrent change can still occur between a read and a write. On conflict,
 a lost response or an uncertain outcome, stop at that stage. An HTTP 202 only
 acknowledges an intermediate upload bucket. Never retry a write, switch to
 another provisioning method or delete a partial site. Record the last
-confirmed state privately and follow the recovery guidance below.
+confirmed state privately and freeze further action for independent review.
 
 ### Operator steps
 
-1. Confirm first publication is authorized and maintain exclusive control
-   of the account target, zone, repository settings and main during the run.
+1. Require independent review of the exact successor PR head and all four
+   ordinary PR checks passing on attempt one before merge. Obtain independent
+   acceptance of the private reconciliation of the failed attempt. Verify
+   fresh merged-main evidence as described below. Obtain explicit owner
+   execution approval covering the exact main SHA, tree, both push run IDs,
+   receipt, temporary minimum access, this single slot and mandatory cleanup.
+   A reviewed merge alone grants no permission to execute. Maintain exclusive
+   control of the account target, zone, repository settings and main.
    Independently verify account ownership, the active zudolab.dev zone, absence
    of the Worker, exact hostname, wildcard DNS and conflicting Worker routes.
    Stop on any ambiguity. Confirm certificate issuance is available.
 2. Verify **First canonical site** has workflow ID `470303294`, the expected
-   path and **zero previous runs** across all branches. GitHub assigns each
+   path `.github/workflows/bootstrap-site.yml` and only the pinned predecessor
+   and jobs above. GitHub assigns each
    [workflow run number](https://docs.github.com/en/actions/reference/workflows-and-actions/variables)
-   before jobs start. This procedure authorizes only run **1**, attempt **1**
+   before jobs start. Reserve only run **2**, attempt **1**
    of this workflow. A new dispatch increments the run number. A rerun keeps
    that number and increments the attempt. Either consumes the opportunity,
    even if a job was skipped. Never test by dispatching.
@@ -167,33 +179,41 @@ confirmed state privately and follow the recovery guidance below.
    same-named environment or organization variables.
 
    ```text
-   CREATE zudo-vectors.zudolab.dev 470303294/1/1 <sha> <tree> <contract-run-id> <canonical-run-id> <receipt>
+   CREATE zudo-vectors.zudolab.dev 470303294/2/1 AFTER-52255195071 <sha> <tree> <contract-run-id> <canonical-run-id> <receipt>
    ```
 
-6. The repository owner `Takazudo` alone may now dispatch **First canonical
+6. Immediately repeat the exclusive-control, clean-target and predecessor
+   checks. Stop on any change or uncertainty. The repository owner
+   `Takazudo` alone may now dispatch **First canonical
    site** once on `main` with that `sha`, `receipt` and `confirm` set to
    `CREATE zudo-vectors.zudolab.dev`. The operator selects the unique run
    before dispatch. There is no run ID to guess or variable to change while
    the workflow executes. The first job has no provider secrets. It checks
    the signed-in actor, current main, exact rebuild, approval and
    [workflow history](https://docs.github.com/en/rest/actions/workflow-runs#list-workflow-runs-for-a-workflow).
-   Only a matching, sole in-progress run can pass its GitHub run ID to the
+   Only the matching in-progress successor can pass its GitHub run ID to the
    production step. This is the ID assigned by GitHub to the selected run,
    distinct from its workflow-local number. Both jobs check the handoff.
    The final step repeats the evidence checks before provider access and
-   before every write. An additional visible run, changed main, cancellation
+   before every write and final proof. An additional visible run, changed main, cancellation
    or uncertain response stops progress. Keep exclusive control throughout.
    Treat the approval as fixed for that run. Changing a variable does not
    reliably revoke an in-flight job. Cancel and revoke the temporary token
    if approval is withdrawn. Neither can recall a request already sent.
-7. Remove the approval variable and temporary bootstrap access after the
-   attempt, including on failure. Revoke the short-lived token. On success,
+7. Remove the approval variable, temporary environment secrets and temporary
+   bootstrap access and revoke the short-lived token after **any** outcome,
+   including a skipped job, cancellation or failed setup. Confirm removal.
+   Never automatically delete, adopt or replay a partial deployment. Freeze
+   uncertain state for independent reconciliation. On success,
    check the job summary against fresh private provider reads.
    Require the new Worker ID, only the approved domain ID, the first active
    deployment ID and its single 100% version ID. Recompute the lowercase
    SHA-256 of UTF-8 `JSON.stringify([accountId, workerId, domainId, sha, deploymentId, versionId])`
    and match the activation digest. Independently verify DNS, TLS and site
-   contents.
+   contents, including all 259 files, both localized 404s, headers and
+   compression. Confirm all five domain reads agree, the first version
+   holds 100% of traffic and no other routes, bindings, schedules, subdomain
+   or previews are active. Preserve domain ID case and length in the proof.
    Only then pass the verified IDs to the normal operator preflight above,
    using the deployment ID for `VECTORS_SITE_INITIAL_DEPLOYMENT_ID`.
    Normal opt-in remains a separate approval.

@@ -58,6 +58,13 @@ function validDomainId(value) {
 }
 const sha256 = /^[0-9a-f]{64}$/;
 const mainRef = "refs/heads/main";
+const predecessor = {
+  id: 52255195071,
+  run_number: 1,
+  head_sha: "a5d49e03822ca8a96f479ccad2b61412f04cfa7e",
+  status: "completed",
+  conclusion: "failure",
+};
 
 function assertDispatch(env, event, head) {
   assert(
@@ -68,14 +75,16 @@ function assertDispatch(env, event, head) {
       env.GITHUB_REF === mainRef &&
       env.GITHUB_WORKFLOW_REF === repo + "/" + workflow + "@" + mainRef &&
       env.GITHUB_WORKFLOW_SHA === head &&
-      env.GITHUB_RUN_NUMBER === "1" &&
+      env.GITHUB_RUN_NUMBER === "2" &&
       env.GITHUB_RUN_ATTEMPT === "1" &&
       /^[1-9]\d*$/.test(env.GITHUB_RUN_ID) &&
+      env.GITHUB_RUN_ID !== String(predecessor.id) &&
       env.GITHUB_ACTOR === owner &&
       env.GITHUB_ACTOR_ID === String(ownerId) &&
       event.sender.id === ownerId &&
       event.sender.login === owner &&
       event.repository.owner.id === ownerId &&
+      event.repository.owner.login === owner &&
       event.repository.id === repoId &&
       event.repository.full_name === repo &&
       ["main", mainRef].includes(event.ref) &&
@@ -91,11 +100,12 @@ function assertDispatch(env, event, head) {
   );
 }
 
-// The operator preselects workflow 470303294, run 1, attempt 1. Only the
+// The operator preselects workflow 470303294, run 2, attempt 1. Only the
 // admission job resolves that slot to a GitHub run ID. No provider secrets.
 export async function admit(env, event, head, tree, github) {
   assertDispatch(env, event, head);
   for (const key of [
+    "VECTORS_BOOTSTRAP_RUN_ID",
     "CLOUDFLARE_ACCOUNT_ID",
     "VECTORS_ZONE_ID",
     "CLOUDFLARE_API_TOKEN",
@@ -116,40 +126,91 @@ export function authorize(env, event, head) {
   );
 }
 
+function assertBootstrapRun(run, expected) {
+  assert(
+    run?.id === expected.id &&
+      run.run_number === expected.run_number &&
+      run.head_sha === expected.head_sha &&
+      run.status === expected.status &&
+      run.conclusion === expected.conclusion &&
+      run.workflow_id === workflowId &&
+      run.run_attempt === 1 &&
+      run.path === workflow &&
+      run.event === "workflow_dispatch" &&
+      run.head_branch === "main",
+    "unexpected bootstrap run",
+  );
+  for (const project of [run.repository, run.head_repository]) {
+    assert(project.id === repoId && project.full_name === repo);
+    assert(project.owner.id === ownerId && project.owner.login === owner);
+  }
+  for (const actor of [run.actor, run.triggering_actor])
+    assert(actor.id === ownerId && actor.login === owner);
+}
+
+async function checkPredecessorJobs(github) {
+  const { total_count, jobs } = await github(
+    "/actions/runs/" + predecessor.id + "/attempts/1/jobs?per_page=3",
+  );
+  assert(total_count === 2 && Array.isArray(jobs) && jobs.length === 2);
+  for (const [id, name, conclusion] of [
+    [161595526525, "verify", "success"],
+    [161598220088, "provision", "failure"],
+  ]) {
+    const job = jobs.find((item) => item.id === id);
+    assert(
+      job?.name === name &&
+        job.run_id === predecessor.id &&
+        job.head_sha === predecessor.head_sha &&
+        job.head_branch === "main" &&
+        job.run_attempt === 1 &&
+        job.status === "completed" &&
+        job.conclusion === conclusion,
+      "unexpected predecessor job",
+    );
+  }
+}
+
 export async function checkRuns(env, github, tree) {
   const sha = env.GITHUB_SHA;
   assert(/^[a-f0-9]{40}$/.test(tree));
-  const history = await github(
-    "/actions/workflows/" + workflowId + "/runs?per_page=2",
+  const successor = {
+    id: Number(env.GITHUB_RUN_ID),
+    run_number: 2,
+    head_sha: sha,
+    status: "in_progress",
+    conclusion: null,
+  };
+  assert(
+    env.GITHUB_RUN_NUMBER === "2" &&
+      env.GITHUB_RUN_ATTEMPT === "1" &&
+      Number.isSafeInteger(successor.id) &&
+      successor.id > 0 &&
+      String(successor.id) === env.GITHUB_RUN_ID &&
+      successor.id !== predecessor.id &&
+      sha !== predecessor.head_sha,
+  );
+  // Unfiltered across all branches. Ask for a third row so any additional
+  // visible run is fatal even if the reported count is inconsistent.
+  const { total_count, workflow_runs } = await github(
+    "/actions/workflows/" + workflowId + "/runs?per_page=3",
   );
   assert(
-    history.total_count === 1 && history.workflow_runs.length === 1,
-    "expected this bootstrap run alone",
+    total_count === 2 &&
+      Array.isArray(workflow_runs) &&
+      workflow_runs.length === 2,
+    "expected only the consumed predecessor and this successor",
   );
-  const [only] = history.workflow_runs;
-  const own = await github("/actions/runs/" + env.GITHUB_RUN_ID);
-  for (const run of [only, own])
-    assert(
-      Number.isSafeInteger(run.id) &&
-        String(run.id) === env.GITHUB_RUN_ID &&
-        run.workflow_id === workflowId &&
-        run.run_number === 1 &&
-        run.run_attempt === 1 &&
-        run.path === workflow &&
-        run.event === "workflow_dispatch" &&
-        run.head_sha === sha &&
-        run.head_branch === "main" &&
-        run.repository.id === repoId &&
-        run.head_repository.id === repoId &&
-        run.repository.full_name === repo &&
-        run.head_repository.full_name === repo &&
-        run.actor.id === ownerId &&
-        run.actor.login === owner &&
-        run.triggering_actor.id === ownerId &&
-        run.triggering_actor.login === owner &&
-        run.status === "in_progress" &&
-        run.conclusion === null,
+  for (const expected of [predecessor, successor])
+    assertBootstrapRun(
+      workflow_runs.find((run) => run.id === expected.id),
+      expected,
     );
+  assertBootstrapRun(
+    await github("/actions/runs/" + predecessor.id),
+    predecessor,
+  );
+  await checkPredecessorJobs(github);
   const evidence = [];
   for (const [id, title] of [
     [469846376, "vector-contract"],
@@ -165,6 +226,11 @@ export async function checkRuns(env, github, tree) {
     const [run] = list.workflow_runs;
     assert(
       Number.isSafeInteger(run.id) && run.id > 0 && run.workflow_id === id,
+    );
+    assert(
+      run.id !== predecessor.id &&
+        run.id !== successor.id &&
+        !evidence.includes(run.id),
     );
     evidence.push(run.id);
     if (id === 469970700) assertRun(run, sha, false);
@@ -215,7 +281,8 @@ export async function checkRuns(env, github, tree) {
       [
         "CREATE",
         host,
-        workflowId + "/1/1",
+        workflowId + "/2/1",
+        "AFTER-" + predecessor.id,
         sha,
         tree,
         ...evidence,
@@ -223,6 +290,8 @@ export async function checkRuns(env, github, tree) {
       ].join(" "),
     "missing or stale first-site approval",
   );
+  const own = await github("/actions/runs/" + successor.id);
+  assertBootstrapRun(own, successor);
   assertRevision(
     sha,
     own.head_sha,

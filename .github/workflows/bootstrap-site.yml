@@ -31,7 +31,7 @@ jobs:
       github.repository == 'Takazudo/zudo-vectors' && github.event.repository.id == 1512335506 &&
       github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
       github.actor == 'Takazudo' && github.actor_id == '128233' && github.triggering_actor == 'Takazudo' &&
-      github.run_number == '1' && github.run_attempt == '1' && github.sha == inputs.sha &&
+      github.run_number == '2' && github.run_attempt == '1' && github.sha == inputs.sha &&
       vars.VECTORS_BOOTSTRAP_APPROVAL != '' &&
       inputs.confirm == 'CREATE zudo-vectors.zudolab.dev' && vars.VECTORS_SITE_AUTODEPLOY == ''
     runs-on: ubuntu-24.04
@@ -71,7 +71,7 @@ jobs:
       needs.verify.outputs.run_id == github.run_id &&
       github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
       github.actor == 'Takazudo' && github.actor_id == '128233' && github.triggering_actor == 'Takazudo' &&
-      github.run_number == '1' && github.run_attempt == '1' && github.sha == inputs.sha &&
+      github.run_number == '2' && github.run_attempt == '1' && github.sha == inputs.sha &&
       vars.VECTORS_BOOTSTRAP_APPROVAL != '' && vars.VECTORS_SITE_AUTODEPLOY == ''
     environment: site-bootstrap
     runs-on: ubuntu-24.04
@@ -91,7 +91,7 @@ jobs:
       - name: Create only the approved Worker, verify its version, attach the hostname and verify HTTPS
         if: >-
           success() && !cancelled() && needs.verify.outputs.run_id == github.run_id &&
-          github.run_number == '1' && github.run_attempt == '1' && vars.VECTORS_SITE_AUTODEPLOY == ''
+          github.run_number == '2' && github.run_attempt == '1' && vars.VECTORS_SITE_AUTODEPLOY == ''
         env:
           GH_TOKEN: ${{ github.token }}
           VECTORS_SITE_AUTODEPLOY: ${{ vars.VECTORS_SITE_AUTODEPLOY }}

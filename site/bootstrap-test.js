@@ -42,7 +42,12 @@ assert.equal(
   yaml.split("needs.verify.outputs.run_id == github.run_id").length,
   3,
 );
-assert.equal(yaml.split("github.run_number == '1'").length, 4);
+assert.equal(
+  yaml.split("github.run_number == '2' && github.run_attempt == '1'").length,
+  4,
+);
+assert.equal(yaml.split("github.run_number").length, 4);
+assert.equal(yaml.split("github.run_attempt").length, 4);
 assert.equal(yaml.split("github.actor_id == '128233'").length, 3);
 assert(
   !yaml.slice(0, yaml.indexOf("- name: Create only")).includes("secrets."),
@@ -93,7 +98,7 @@ const env = {
   GITHUB_RUN_ID: "42",
   GITHUB_ACTOR_ID: "128233",
   GITHUB_ACTOR: "Takazudo",
-  GITHUB_RUN_NUMBER: "1",
+  GITHUB_RUN_NUMBER: "2",
   GITHUB_SHA: sha,
   GITHUB_REF: "refs/heads/main",
   GITHUB_WORKFLOW_SHA: sha,
@@ -102,7 +107,7 @@ const env = {
   GITHUB_REPOSITORY_ID: String(repository.id),
   GITHUB_EVENT_NAME: "workflow_dispatch",
   VECTORS_SITE_AUTODEPLOY: "",
-  VECTORS_BOOTSTRAP_APPROVAL: `CREATE ${host} 470303294/1/1 ${sha} ${tree} 1 2 ${receipt}`,
+  VECTORS_BOOTSTRAP_APPROVAL: `CREATE ${host} 470303294/2/1 AFTER-52255195071 ${sha} ${tree} 1 2 ${receipt}`,
   VECTORS_BOOTSTRAP_RUN_ID: "42",
   VECTORS_RECEIPT_SHA256: receipt,
   VECTORS_ZONE_ID: zone,
@@ -121,7 +126,9 @@ for (const key of Object.keys(env))
   assert.throws(() => authorize({ ...env, [key]: undefined }, event, sha), key);
 for (const change of [
   { GITHUB_RUN_ATTEMPT: "2" },
-  { GITHUB_RUN_NUMBER: "2" },
+  { GITHUB_RUN_NUMBER: "1" },
+  { GITHUB_RUN_NUMBER: "3" },
+  { GITHUB_RUN_ID: "52255195071", VECTORS_BOOTSTRAP_RUN_ID: "52255195071" },
   { GITHUB_ACTOR: "other" },
   { VECTORS_BOOTSTRAP_RUN_ID: "41" },
   { GITHUB_RUN_ID: "43" },
@@ -153,7 +160,7 @@ const shared = {
 const own = {
   ...shared,
   id: 42,
-  run_number: 1,
+  run_number: 2,
   workflow_id: 470303294,
   path: workflow,
   event: "workflow_dispatch",
@@ -180,9 +187,39 @@ const site = {
   workflow_id: 469970700,
   path: ".github/workflows/main-deploy.yml",
 };
-const history = "/actions/workflows/470303294/runs?per_page=2";
+const history = "/actions/workflows/470303294/runs?per_page=3";
+const failed = {
+  ...own,
+  id: 52255195071,
+  head_sha: "a5d49e03822ca8a96f479ccad2b61412f04cfa7e",
+  run_number: 1,
+  status: "completed",
+  conclusion: "failure",
+};
+const previous = "/actions/runs/52255195071";
+const previousJobs = previous + "/attempts/1/jobs?per_page=3";
+const attempt = {
+  run_id: failed.id,
+  run_attempt: 1,
+  head_sha: failed.head_sha,
+  head_branch: "main",
+  status: "completed",
+};
 const runs = {
-  [history]: { total_count: 1, workflow_runs: [structuredClone(own)] },
+  [history]: { total_count: 2, workflow_runs: structuredClone([own, failed]) },
+  [previous]: failed,
+  [previousJobs]: {
+    total_count: 2,
+    jobs: [
+      { ...attempt, id: 161595526525, name: "verify", conclusion: "success" },
+      {
+        ...attempt,
+        id: 161598220088,
+        name: "provision",
+        conclusion: "failure",
+      },
+    ],
+  },
   "/actions/runs/42": own,
   "/git/ref/heads/main": { object: { sha } },
 };
@@ -225,13 +262,38 @@ const admitted = await admit(unprivileged, event, sha, tree, read);
 assert.equal(admitted, "42");
 authorize({ ...env, VECTORS_BOOTSTRAP_RUN_ID: admitted }, event, sha);
 await checkRuns(env, read, tree);
+await assert.rejects(
+  admit(
+    { ...unprivileged, VECTORS_BOOTSTRAP_RUN_ID: admitted },
+    event,
+    sha,
+    tree,
+    read,
+  ),
+);
+assert.throws(() =>
+  authorize(
+    { ...env, VECTORS_BOOTSTRAP_RUN_ID: String(failed.id) },
+    event,
+    sha,
+  ),
+);
+const reordered = structuredClone(runs);
+reordered[history].workflow_runs.reverse();
+reordered[previousJobs].jobs.reverse();
+assert.equal(
+  await admit(unprivileged, event, sha, tree, (path) => reordered[path]),
+  admitted,
+);
 
 for (const key of credentials)
   await assert.rejects(
     admit({ ...unprivileged, [key]: env[key] }, event, sha, tree, read),
   );
 for (const change of [
-  { GITHUB_RUN_NUMBER: "2" },
+  { GITHUB_RUN_NUMBER: "1" },
+  { GITHUB_RUN_NUMBER: "3" },
+  { GITHUB_RUN_ID: "52255195071", VECTORS_BOOTSTRAP_RUN_ID: "52255195071" },
   { GITHUB_RUN_ATTEMPT: "2" },
   { GITHUB_RUN_ID: "43" },
   { GITHUB_ACTOR_ID: "8", GITHUB_ACTOR: "other" },
@@ -260,8 +322,11 @@ for (const value of [
   pin + " ",
   pin.replace(host, "other"),
   pin.replace("470303294", "470303295"),
-  pin.replace("/1/1", "/2/1"),
-  pin.replace("/1/1", "/1/2"),
+  pin.replace("/2/1 AFTER-52255195071", "/1/1"),
+  pin.replace("/2/1", "/1/1"),
+  pin.replace("/2/1", "/2/2"),
+  pin.replace(" AFTER-52255195071", ""),
+  pin.replace("52255195071", "52255195072"),
   pin.replace(sha, tree),
   pin.replace(tree, sha),
   pin.replace(" 1 2 ", " 3 2 "),
@@ -275,10 +340,82 @@ for (const value of [
   await assert.rejects(checkRuns({ ...env, ...change }, read, tree));
 }
 
+async function rejectEvidence(change) {
+  const copy = structuredClone(runs);
+  change(copy);
+  const changed = (path) => copy[path];
+  await assert.rejects(admit(unprivileged, event, sha, tree, changed));
+  await assert.rejects(checkRuns(env, changed, tree));
+}
+
+// Mutate each list and direct record independently. Neither source can
+// substitute for the other, even when both run IDs are still present.
+for (const select of [
+  (x) => x[history].workflow_runs[0],
+  (x) => x[history].workflow_runs[1],
+  (x) => x[previous],
+  (x) => x["/actions/runs/42"],
+]) {
+  for (const change of [
+    { id: 43 },
+    { workflow_id: 1 },
+    { run_number: 3 },
+    { run_attempt: 2 },
+    { head_sha: tree },
+    { head_branch: "other" },
+    { path: site.path },
+    { event: "push" },
+    { actor: { ...owner, login: "other" } },
+    { triggering_actor: { ...owner, id: 8 } },
+    { repository: { ...repository, owner: { ...owner, id: 8 } } },
+    { head_repository: { ...repository, full_name: "other/fork" } },
+    { status: "cancelled" },
+    { conclusion: "cancelled" },
+    { conclusion: "success" },
+  ])
+    await rejectEvidence((x) => Object.assign(select(x), change));
+}
+for (const index of [0, 1])
+  for (const change of [
+    { id: 8 },
+    { run_id: 42 },
+    { name: "other" },
+    { head_sha: sha },
+    { head_branch: "other" },
+    { run_attempt: 2 },
+    { status: "in_progress" },
+    { conclusion: "cancelled" },
+    { conclusion: index ? "success" : "failure" },
+  ])
+    await rejectEvidence((x) =>
+      Object.assign(x[previousJobs].jobs[index], change),
+    );
+
 for (const change of [
+  (x) => delete x[previous],
+  (x) => delete x[previousJobs],
+  (x) => delete x["/actions/runs/42"],
+  (x) => (x[previousJobs].total_count = 3),
+  (x) => x[previousJobs].jobs.pop(),
+  (x) => x[previousJobs].jobs.push(x[previousJobs].jobs[0]),
+  (x) => (x[previousJobs].jobs[1] = x[previousJobs].jobs[0]),
+  (x) => {
+    x[history].total_count = 3;
+    x[history].workflow_runs.push({
+      ...own,
+      id: 43,
+      run_number: 3,
+      head_branch: "other",
+    });
+  },
   (x) => (x["/git/ref/heads/main"].object.sha = "b".repeat(40)),
   (x) => (x[history].total_count = 0),
-  (x) => (x[history].total_count = 2),
+  (x) => (x[history].total_count = 1),
+  (x) => (x[history].total_count = 3),
+  (x) => x[history].workflow_runs.pop(),
+  (x) => x[history].workflow_runs.shift(),
+  (x) => (x[history].workflow_runs = [own, own]),
+  (x) => (x[history].workflow_runs = [failed, failed]),
   (x) => x[history].workflow_runs.push({ ...own, id: 43, run_number: 2 }),
   (x) => (x[history].workflow_runs[0].id = 43),
   (x) => (x[history].workflow_runs[0].actor = { ...owner, id: 8 }),
@@ -300,13 +437,8 @@ for (const change of [
     (Object.values(x).find(
       (v) => v.workflow_runs?.[0].event === "push",
     ).workflow_runs[0].run_attempt = 2),
-]) {
-  const copy = structuredClone(runs);
-  change(copy);
-  const changed = (path) => copy[path];
-  await assert.rejects(admit(unprivileged, event, sha, tree, changed));
-  await assert.rejects(checkRuns(env, changed, tree));
-}
+])
+  await rejectEvidence(change);
 
 const paths = [
   "_headers",
@@ -1001,13 +1133,18 @@ async function simulate(
       env,
       async () => {
         fresh++;
+        if (fault?.beforeWrite) {
+          const records = structuredClone(runs);
+          if (fresh === fault.beforeWrite) fault.change(records);
+          await checkRuns(env, (path) => records[path], tree);
+        }
         if (
           fault === "competition" ||
           (fault === "late competition" && fresh === 7)
         ) {
           const competing = (path) =>
             path === history
-              ? { ...runs[history], total_count: 2 }
+              ? { ...runs[history], total_count: 3 }
               : read(path);
           await checkRuns(env, competing, tree);
         }
@@ -1028,7 +1165,11 @@ async function simulate(
       if (fault === "TLS") throw Error("TLS");
     },
   });
-  if (fixture && fault) {
+  if (fault?.beforeWrite) {
+    await assert.rejects(run, assert.AssertionError);
+    assert.equal(fresh, fault.beforeWrite);
+    assert.equal(readback, false);
+  } else if (fixture && fault) {
     await assert.rejects(run, assert.AssertionError);
     assert.equal(preflightReads, fault.collision ?? 10);
     assert.equal(attachedReads.length, fault.stop ?? 0);
@@ -1099,6 +1240,21 @@ const stopLabels = new Map([
   ["late competition", "github-before-write check=validation"],
   ["lost PUT", "attach-domain check=transport"],
 ]);
+
+// Reconciliation must stop the exact next write, including each bucket,
+// the domain plan and the final no-override attachment.
+for (let beforeWrite = 1; beforeWrite <= expected.length; beforeWrite++)
+  for (const change of [
+    (x) => x[previous].run_attempt++,
+    (x) => (x[previousJobs].jobs[1].conclusion = "success"),
+    (x) => x[history].total_count++,
+    (x) => (x["/actions/runs/42"].status = "completed"),
+    (x) => (x["/git/ref/heads/main"].object.sha = tree),
+  ])
+    assert.deepEqual(
+      await simulate({ beforeWrite, change }),
+      expected.slice(0, beforeWrite - 1),
+    );
 
 // Errors, response messages, URLs and unrecognized labels must stay private.
 for (const [check, reply] of [
