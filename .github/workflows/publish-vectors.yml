@@ -141,7 +141,7 @@ jobs:
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           cache: false
-      - name: Wait for upload step
+      - name: Wait for submit readiness
         run: python3 -B tools/vectors_release.py synchronize
         env:
           GH_TOKEN: ${{ github.token }}
@@ -183,7 +183,14 @@ jobs:
         run: |
           env -i PATH="$PATH" HOME="$HOME" npm ci --ignore-scripts
           env -i PATH="$PATH" HOME="$HOME" python3 -B tools/vectors_release.py rebuild
-      - name: Await fresh draft witness and publish once
+      - name: Await fresh draft witness
+        run: >-
+          env -u ACTIONS_ID_TOKEN_REQUEST_TOKEN -u ACTIONS_ID_TOKEN_REQUEST_URL
+          python3 -B tools/vectors_release.py await-witness
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Publish verified package once
+        if: success() && !cancelled() && github.run_attempt == '1'
         run: python3 -B tools/vectors_release.py submit
         id: gate
         env:
