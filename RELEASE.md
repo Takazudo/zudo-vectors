@@ -69,3 +69,24 @@ An unpublished claim is eligible for recovery only when the original operation f
 After investigation, authorize consumption in a separate normal owner-merged PR adding only contract/release-outcomes/X.Y.Z.json. Use canonical JSON plus one newline, containing exactly `outcome` set to `CONSUMED_WITHOUT_UPLOAD`, `version`, `marker` (publish tag object SHA), `source` (original merge SHA), `run` (numeric publisher ID), `manifest` (SHA-256) and `receipt` (SHA-256 of the original canonical binding string in that marker). The recovery merge must follow the completed operation. Only then prepare a new version, passing `--consumed PREVIOUS` to `--prepare` for an unchanged candidate.
 
 The site has independent deployment controls. This package workflow grants no deployment authority.
+
+## Optional first-release verification
+
+The separate [verification workflow](.github/workflows/release-rehearsal.yml) can check the first 0.1.0 preparation and independently reproduce a submitted candidate. It cannot grant release authority. Ordinary releases still require no manual dispatch. Use this optional check only with coordinator authorization after the infrastructure has been independently reviewed and merged. Preserve the owner's site-first order and the separate one-shot site controls.
+
+Start with the provider, tag policy and predecessor checks above on the new current main. Stop if any tag, previous release, claim, consumed attempt, changed pin or unresolved objection exists. Review the bilingual notes and supplemental strict Chromium raster **FAIL 8/18** disclosure. Use a fresh topic named `release/0.1.0-<notes>`, where `<notes>` is the full notes-only commit SHA. Its sole parent must be main. The assigned preparer pushes the reviewed notes commit to that topic. Keep prior drafts and their evidence separate.
+
+Each check requires a distinct first-attempt run on main under the owner account. Supply `base` (current main), `notes`, `head` (current topic tip) and `tree` (tip tree) as full lowercase Git IDs. Use only public object IDs and digests. Omit unused inputs.
+
+| Role | Topic tip | Additional SHA-256 inputs | Required result |
+| --- | --- | --- | --- |
+| `prepare` | Notes commit | None | Run the offline checks and `--prepare 0.1.0`. Verify the two generated files. The preparation report stays on HOLD. |
+| `preparer` | Candidate | `manifest` from preparation | Run `--active` before opening the fresh PR. Record the exact rehearsal digest. |
+| `reviewer` | Same candidate | Same `manifest` and preparer's active `rehearsal` | Independently reproduce and compare the exact evidence. |
+| `manager` | Same candidate | Same `manifest` and independently confirmed active `rehearsal` | Reproduce the same evidence before the separate admission procedure. |
+
+**Private handoff stays closed.** This repository is public. Generated files, logs of the offline checks, raw evidence and package archives stay on the disposable runner. Only identities, results and hashes are reported. This workflow has no file export path. Before any private transfer, require separate owner authorization for the exact run, recipient, path allowlist, digests and private channel. Do not paste files into logs or use a public artifact. Without an approved handoff, the preparer must reproduce the files in a qualified checkout using the documented commands or stop. Never reconstruct a manifest from printed hashes.
+
+Compare the canonical files and digests before committing only `CHANGELOG.md` and `contract/releases/0.1.0.json` together as the direct child of the notes commit. Review the full inventory, consumer and byte measurements. The candidate must still match the admitted private package pin. Push only the checked commit to the same topic. Stop on stale refs, unexpected files, mismatched evidence, unavailable browser or any missing prerequisite.
+
+Moya must separately verify distinct run IDs, the reviewed workflow and source identities, successful executed steps and matching hashes. Role labels and a shared account cannot establish independent review. Require the assigned independent reviewer's own clean active rehearsal, tests, consumer and inventory review. Preserve all four first-attempt PR jobs, the manager's clean exact-head rehearsal and both canonical comments described above. A digest alone cannot supply the local evidence required by the admission command. Any change to the base, head or evidence invalidates the review.

@@ -1,0 +1,100 @@
+name: Verify first release offline
+on:
+  workflow_dispatch:
+    inputs:
+      role:
+        type: choice
+        required: true
+        description: Separate runs for generation and exact-head reproductions
+        options: [prepare, preparer, reviewer, manager]
+      base:
+        type: string
+        required: true
+        description: Reviewed current main SHA
+      notes:
+        type: string
+        required: true
+        description: Notes-only commit SHA
+      head:
+        type: string
+        required: true
+        description: Topic tip SHA (notes for prepare)
+      tree:
+        type: string
+        required: true
+        description: Expected topic tip tree SHA
+      manifest:
+        type: string
+        description: Prepared manifest SHA-256 (all roles except prepare)
+      rehearsal:
+        type: string
+        description: Preparer active rehearsal SHA-256 (reviewer and manager only)
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: >-
+      github.repository == 'Takazudo/zudo-vectors' && github.event.repository.id == 1512335506 &&
+      github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
+      github.actor == 'Takazudo' && github.actor_id == '128233' && github.triggering_actor == 'Takazudo' &&
+      github.run_attempt == '1' && github.sha == inputs.base
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      CHECK_ROLE: ${{ inputs.role }}
+      CHECK_BASE: ${{ inputs.base }}
+      CHECK_NOTES: ${{ inputs.notes }}
+      CHECK_HEAD: ${{ inputs.head }}
+      CHECK_TREE: ${{ inputs.tree }}
+      CHECK_MANIFEST: ${{ inputs.manifest }}
+      CHECK_REHEARSAL: ${{ inputs.rehearsal }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          cache: false
+      - name: Verify the reviewed main and data-only history before checkout
+        run: |
+          set -euo pipefail
+          python3 -B tools/test_release_rehearsal.py
+          python3 -B tools/test_release_rehearsal.py source
+          git switch --quiet --detach "$CHECK_HEAD"
+          test "$(git rev-parse HEAD)" = "$CHECK_HEAD"
+          echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/vectors-playwright" >> "$GITHUB_ENV"
+      - name: Install the locked tools and official Linux headless shell in an empty directory
+        run: |
+          set -euo pipefail
+          test "$(node --version)" = v24.19.0
+          test "$(npm --version)" = 11.9.0
+          test "$(python3 --version)" = "Python 3.12.14"
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk fonts-noto-core
+          npm ci --ignore-scripts --no-audit
+          mkdir "$PLAYWRIGHT_BROWSERS_PATH"
+          python3 -B tools/test_release_rehearsal.py installer
+          node_modules/.bin/playwright install chromium --only-shell
+          shell_sha="$(python3 -B tools/test_release_rehearsal.py shell)"
+          echo "Headless shell 1260 SHA-256 $shell_sha"
+          echo "CHECK_SHELL_SHA256=$shell_sha" >> "$GITHUB_ENV"
+      - name: Run the offline contract and reproduce the package
+        env:
+          npm_config_offline: "true"
+        run: |
+          set -euo pipefail
+          exec >"$RUNNER_TEMP/vectors-offline.log" 2>&1
+          npm test
+          python3 -B tools/test_vectors_release.py
+          if [[ "$CHECK_ROLE" == prepare ]]; then
+            python3 -B tools/rehearse_release.py
+            python3 -B tools/rehearse_release.py --prepare 0.1.0
+          else
+            python3 -B tools/rehearse_release.py --active
+          fi
+      - name: Compare exact evidence and emit digests only
+        run: python3 -B tools/test_release_rehearsal.py evidence
