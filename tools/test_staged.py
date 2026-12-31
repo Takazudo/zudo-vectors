@@ -27,7 +27,7 @@ class Registration(unittest.TestCase):
         self.assertEqual(digest(plan),
                          'd1216894c420ce2ac4592a2f2949b28b7d50c6a5e6fea93de7a379aaf51e801f')
         self.assertEqual(digest(rows),
-                         '1375ea78407d91cb6ca615f87c549060751a401ef86b90f84b81c578105d411c')
+                         'ebb8763b9072dbf1e819e029a9bc4e4bb72219940efa8ea094e736e8ae7eeeb7')
 
 
 class Intake(unittest.TestCase):

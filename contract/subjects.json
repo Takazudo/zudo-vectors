@@ -18777,10 +18777,10 @@
     },
     "features": {
       "en": [
-        "interlocking fingers"
+        "clasped hands"
       ],
       "ja": [
-        "組み合う指"
+        "握り合う手"
       ]
     },
     "uses": {
@@ -20964,7 +20964,7 @@
     "height": 380,
     "name": {
       "en": "Shop scale",
-      "ja": "量り"
+      "ja": "はかり"
     },
     "description": {
       "en": "Fruit rests in a shallow pan above a scale with a round dial.",
@@ -20975,7 +20975,7 @@
         "grocer’s scale"
       ],
       "ja": [
-        "はかり"
+        "秤"
       ]
     },
     "features": {
@@ -21066,7 +21066,7 @@
     "height": 340,
     "name": {
       "en": "Piggy bank",
-      "ja": "貯金箱の豚"
+      "ja": "豚の貯金箱"
     },
     "description": {
       "en": "A coin hangs above the slot in the back of a round pig seen from the side.",
@@ -21077,7 +21077,7 @@
         "money box"
       ],
       "ja": [
-        "ブタの貯金箱"
+        "ブタ型貯金箱"
       ]
     },
     "features": {
@@ -21427,7 +21427,7 @@
     },
     "description": {
       "en": "Noodles lift above a deep bowl holding half an egg, sliced pork and nori.",
-      "ja": "半熟卵、チャーシュー、海苔の入った深い丼から、麺が持ち上がる。"
+      "ja": "半分に切った卵、チャーシュー、海苔の入った深い丼から、麺が持ち上がる。"
     },
     "aliases": {
       "en": [
@@ -22141,7 +22141,7 @@
     },
     "description": {
       "en": "Three tapering roots are tied together beneath a spread of feathery leaves.",
-      "ja": "羽のような葉を広げた三本の細長い根が、束ねてひもで結ばれる。"
+      "ja": "羽のような葉を広げた三本の細長い根が、ひもで一つに束ねられている。"
     },
     "aliases": {
       "en": [
@@ -22596,7 +22596,7 @@
     "height": 280,
     "name": {
       "en": "Clothesline",
-      "ja": "洗濯物の物干し"
+      "ja": "物干しロープの洗濯物"
     },
     "description": {
       "en": "Three garments blow at different angles from a sagging line.",
@@ -25762,7 +25762,7 @@
     },
     "description": {
       "en": "Separate bubbles surround two cupped hands beneath a running tap.",
-      "ja": "蛇口の下で両手を合わせ、まわりに泡が一つずつ浮かぶ。"
+      "ja": "蛇口の下で両手を器の形に寄せ、まわりに泡が一つずつ浮かぶ。"
     },
     "aliases": {
       "en": [
@@ -25777,7 +25777,7 @@
         "cupped hands"
       ],
       "ja": [
-        "合わせた両手"
+        "器の形に寄せた両手"
       ]
     },
     "uses": {
@@ -26374,7 +26374,7 @@
     },
     "description": {
       "en": "Six tuning pegs top a slanted guitar with a cutaway body and round sound hole.",
-      "ja": "斜めに構えたギターの胴に丸い穴と片側のくびれがあり、先に六つの糸巻きが付く。"
+      "ja": "斜めに構えたギターの胴に丸い穴と片側をえぐった切り欠きがあり、先に六つの糸巻きが付く。"
     },
     "aliases": {
       "en": [
@@ -26578,7 +26578,7 @@
     },
     "description": {
       "en": "A beamed pair and a single note sit on five bending lines.",
-      "ja": "しなる五本の線に、旗でつながる二つの音符と単独の音符が一つ載る。"
+      "ja": "しなる五本の線に、太い横棒でつながる二つの音符と単独の音符が一つ載る。"
     },
     "aliases": {
       "en": [
@@ -26782,7 +26782,7 @@
     },
     "description": {
       "en": "A ball hangs above a tilted rim with an open net and square backboard.",
-      "ja": "四角い板に付いた傾く輪の上にボールが浮き、下に網が開く。"
+      "ja": "四角い板に付いた傾いた輪の上にボールが浮き、下に網が開く。"
     },
     "aliases": {
       "en": [

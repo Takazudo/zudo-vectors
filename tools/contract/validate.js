@@ -93,7 +93,7 @@ export function plan(subjects) {
   );
   check(
     digest(subjects) ===
-      "1375ea78407d91cb6ca615f87c549060751a401ef86b90f84b81c578105d411c",
+      "ebb8763b9072dbf1e819e029a9bc4e4bb72219940efa8ea094e736e8ae7eeeb7",
     "Catalog registration mismatch",
   );
   return subjects;
