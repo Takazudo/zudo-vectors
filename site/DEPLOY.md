@@ -12,11 +12,10 @@ Check for competing Pages projects, redirects and Git integrations. Keep HTML
 rewriting and analytics injection off this hostname so the served bytes match
 the receipt.
 
-- **No Worker or domain yet.** Keep automatic deployment on HOLD. Follow
-  [First site only](#first-site-only) only after separate execution approval,
-  then use the verified live IDs
-  for the operator preflight. Do not also create a Worker or attach a domain
-  by hand. Stop if only part of the target exists.
+- **No Worker or domain yet.** Keep automatic deployment on HOLD. Both
+  [first-site attempts](#first-site-only) are consumed. No dispatch remains
+  available. Do not create a Worker or attach a domain by hand. Stop if
+  only part of the target exists.
 - **Existing, verified site.** Skip bootstrap. Complete the operator preflight
   before enabling [Canonical site](../.github/workflows/main-deploy.yml).
 
@@ -57,9 +56,18 @@ The provider audit recorded five successful GETs ending with the service
 domain lookup and no provisioning write. The historical response body is
 unavailable. Replaying the current empty response reproduces a stop at that
 lookup, but cannot establish the exact historical cause.
-The failed slot is permanently consumed. Preserve its history and never
-rerun it. Engineering approval covers the successor code and review only.
-Keep temporary access retired until the owner approves execution separately.
+
+[Run 52957088535](https://github.com/Takazudo/zudo-vectors/actions/runs/52957088535)
+consumed run 2, attempt 1. Verification job `163960632902` passed. Provisioning
+job `163963367603` stopped at step 6 with `Stage=worker-inventory check=envelope`
+and `provider-write-attempted=no`. Replaying the measured Worker response below
+against the original validator reproduces this stop. The historical body is
+unavailable, so the exact cause remains unconfirmed.
+
+**Both slots are permanently consumed.** Preserve both records. Never rerun
+either attempt or dispatch another run. Keep temporary access retired and
+`VECTORS_SITE_AUTODEPLOY` unset. This compatibility correction grants no
+execution slot or authority to provision.
 
 ### Diagnosing a stop
 
@@ -75,10 +83,13 @@ stays set, including after a conflict or a lost reply. It cannot prove that
 a request reached the provider or succeeded. Treat missing diagnostics,
 cancellation or any uncertainty as an unknown outcome.
 
-### Single successor
+### Single successor (audit only)
 
-The only eligible successor is run **2**, attempt **1** of workflow
-`470303294`. Before dispatch require exactly one historical record across
+The following scope and procedure record the requirements for the consumed
+successor. They must not be executed again.
+
+The sole successor was run **2**, attempt **1** of workflow
+`470303294`. Before dispatch it required exactly one historical record across
 all branches, events and statuses. Match the list to the direct run and its
 attempt 1 jobs.
 
@@ -95,15 +106,15 @@ triggering actor, workflow path and manual dispatch on main. The successor
 must match the reviewed current main SHA. Any missing or additional record,
 rerun, cancellation or disagreement stops admission. Never reset the counter.
 
-### Publication scope
+### Publication scope (audit only)
 
 The normal workflow cannot provision a missing Worker. The separate
 `bootstrap-site.yml` workflow accepts only a manual dispatch on reviewed main.
 Keep `VECTORS_SITE_AUTODEPLOY` unset throughout this procedure. A merge or PR
 cannot start the bootstrap. Never use this procedure to repair or replace a site.
 
-Use the existing **First canonical site** workflow once. It publishes in two
-stages under one operator. No cross-resource transaction is available or
+The **First canonical site** workflow was limited to one successor. Its two
+stages required one operator. No cross-resource transaction is available or
 required. Keep other dashboard, CLI and automation writers off these targets
 until verification finishes.
 
@@ -126,7 +137,7 @@ acknowledges an intermediate upload bucket. Never retry a write, switch to
 another provisioning method or delete a partial site. Record the last
 confirmed state privately and freeze further action for independent review.
 
-### Operator steps
+### Operator steps (audit only, both slots consumed)
 
 1. Require independent review of the exact successor PR head and all four
    ordinary PR checks passing on attempt one before merge. Obtain independent
@@ -218,20 +229,32 @@ confirmed state privately and freeze further action for independent review.
    using the deployment ID for `VECTORS_SITE_INITIAL_DEPLOYMENT_ID`.
    Normal opt-in remains a separate approval.
 
+### Bootstrap response checks
+
 Require an explicit successful bootstrap response, a result field and an empty
-error array. Any messages must also be an empty array. Two cases allow
-both `errors` and `messages` to be explicitly null. These are the documented
-Direct Uploads manifest session and the specific domain lookups below.
+error array. Any messages must also be an empty array. Only the documented
+Direct Uploads manifest session and the narrowly defined Worker inventory
+and domain reads below allow both `errors` and `messages` to be explicitly null.
 Stop on missing errors, mixed nulls, unknown fields or malformed values.
 Only the four changeset categories `added`, `removed`, `updated` and
 `conflicting` are recognized. Additional categories stop domain attachment.
 
-Use the account's [List Workers](https://developers.cloudflare.com/api/resources/workers/subresources/beta/subresources/workers/methods/list/)
+Use the account's [List Workers](https://developers.cloudflare.com/api/workers/methods/list/)
 endpoint. It supports numbered pages starting at one, up to 100 Workers per
 page, and ascending name order. Read the unfiltered inventory twice using
 `per_page=100&order_by=name&order=asc`. Each pass must return the same ordered
 Worker IDs and names. For example, 165 Workers require pages of 100 and 65
 in each pass. Pages applications do not count toward the Worker inventory.
+
+The published schema describes arrays. A measured first page instead had
+both fields explicitly null, 100 rows, `total_count=172` and no `total_pages`.
+Only the private inventory reader may accept this variant on an HTTP 200
+GET of `/workers/workers?page=N&per_page=100&order_by=name&order=asc` under
+the approved account. Require exactly `success` (true), `result` (a nonempty
+array), `result_info` (the complete metadata below), `errors` and `messages`.
+The returned page must match the requested number. An empty inventory still
+requires the ordinary array envelope. No other endpoint or write inherits
+this exception.
 
 The bootstrap accepts at most three pages per pass (300 Workers). Require
 `page`, `per_page`, `count` and `total_count` on every Worker page. List Workers
@@ -279,7 +302,7 @@ Pin the complete first service row provisionally. Both service and hostname
 must return the identical fields and values before and after HTTPS checks.
 Preserve ID case and length in every comparison and in the activation digest.
 Any drift, missing evidence or uncertain attachment stops verification.
-Keep HOLD and the consumed first attempt in force.
+Keep HOLD and preserve both consumed attempts.
 
 [List Worker Versions](https://developers.cloudflare.com/api/resources/workers/subresources/beta/subresources/workers/subresources/versions/methods/list/)
 uses the newly created Worker’s immutable ID and exactly `page=1&per_page=2`.

@@ -798,6 +798,7 @@ async function simulate(
   omitVersionTotal = false,
   nullDomains = false,
   fixture,
+  nullInventory = () => false,
 ) {
   const pages = Math.ceil(size / 100);
   const reads = [];
@@ -985,7 +986,7 @@ async function simulate(
         if (fault === "worker cursor") info.cursor = "more";
         if (fault === "worker missing") delete info.page;
         if (fault === "worker size") info.per_page = 10;
-        if (reads.length === fault?.readNumber) fault.change(info, rows);
+        if (reads.length === fault?.readNumber) fault.change?.(info, rows);
         return rows;
       }
       if (path === workers + "/" + name) {
@@ -1082,12 +1083,17 @@ async function simulate(
     };
     if (
       path === session ||
+      (path.startsWith(workers + "?") && nullInventory(reads.length)) ||
       ((path === byName || path === byHost) &&
         ((nullDomains && value.length === 0) ||
           fault === "null attached domain"))
     ) {
       envelope.errors = null;
       envelope.messages = null;
+    }
+    if (path.startsWith(workers + "?") && reads.length === fault?.readNumber) {
+      fault.mutate?.(envelope);
+      status = fault.status ?? status;
     }
     if (fault === "mixed domain" && path === byHost) envelope.errors = null;
     if (fault === "preflight error" && path === "/zones/" + zone)
@@ -1183,7 +1189,13 @@ async function simulate(
   } else if (fault?.readNumber) {
     await assert.rejects(run, fault.reason);
     assert.equal(reads.length, fault.readNumber);
-    assert.equal(fresh, 0);
+    assert(
+      progress
+        .failure()
+        .includes(
+          "Stage=worker-inventory check=" + (fault.check ?? "validation") + " ",
+        ),
+    );
   } else if (fault) await assert.rejects(run);
   else {
     const pins = {
@@ -1210,6 +1222,11 @@ async function simulate(
   }
   if (fault) {
     const message = progress.failure();
+    if (message.includes("Stage=worker-inventory ")) {
+      assert.equal(fresh, 0);
+      assert.deepEqual(writes, []);
+      assert.equal(readback, false);
+    }
     assert(
       message.endsWith(
         "provider-write-attempted=" +
@@ -1480,6 +1497,111 @@ for (let mask = 1; mask < 15; mask++)
     expected,
   );
 
+// The measured first page had 100 of 172 Workers, paired nulls and no
+// total_pages. Mix both envelope forms and both total forms independently
+// across [1, 2, 1, 2], through all seven writes and five attached reads.
+const selected = (mask) => (read) => Boolean(mask & (1 << (read - 1)));
+for (let nulls = 0; nulls < 16; nulls++)
+  for (let omitted = 0; omitted < 16; omitted++)
+    assert.deepEqual(
+      await simulate(
+        undefined,
+        172,
+        selected(omitted),
+        true,
+        true,
+        { mask: 31, row: measured },
+        selected(nulls),
+      ),
+      expected,
+    );
+
+const pairedInventory = (fault, size = 172, omit = () => true) =>
+  simulate(fault, size, omit, true, true, undefined, () => true);
+for (const size of [1, 100, 101, 165, 200, 201, 300])
+  for (const omit of pageTotals)
+    assert.deepEqual(await pairedInventory(undefined, size, omit), expected);
+assert.deepEqual(
+  await pairedInventory(
+    { readNumber: 1, reason: ambiguous, check: "envelope" },
+    0,
+  ),
+  [],
+);
+
+for (const changes of [
+  { success: false },
+  { success: 1 },
+  { success: undefined },
+  { pending: [] },
+  { cursor: null },
+  ...[undefined, null, {}, { length: 100 }, "rows", []].map((result) => ({
+    result,
+  })),
+  ...[undefined, null, [], "page"].map((result_info) => ({ result_info })),
+  ...["errors", "messages"].flatMap((key) =>
+    [undefined, [], [{ code: 1000 }], { length: 0 }, false, ""].map(
+      (value) => ({ [key]: value }),
+    ),
+  ),
+])
+  assert.deepEqual(
+    await pairedInventory({
+      readNumber: 4,
+      reason: ambiguous,
+      check: "envelope",
+      mutate: (envelope) => Object.assign(envelope, changes),
+    }),
+    [],
+  );
+for (const status of [201, 202, 206, 403, 500])
+  assert.deepEqual(
+    await pairedInventory({
+      readNumber: 1,
+      status,
+      reason: status === 201 ? ambiguous : assert.AssertionError,
+      check: status === 201 ? "envelope" : status === 403 ? "access" : "http",
+    }),
+    [],
+  );
+
+// Even a complete page cannot grant the private inventory read marker.
+const canonical = workers + "?page=1&per_page=100&order_by=name&order=asc";
+const single = {
+  success: true,
+  result: [sampleWorker(1)],
+  errors: null,
+  messages: null,
+  result_info: page(100, 1),
+};
+const ordinary = transport(
+  env,
+  () => assert.fail(),
+  async () => Response.json(single),
+);
+for (const path of [
+  canonical,
+  canonical + "&extra=1",
+  workers + "?per_page=100&page=1&order_by=name&order=asc",
+  canonical.replace("page=1", "page=01"),
+  workers,
+  versionList,
+  service,
+])
+  for (const marker of [
+    undefined,
+    true,
+    "worker inventory read",
+    Symbol("worker inventory read"),
+  ])
+    await assert.rejects(ordinary.get(path, marker), ambiguous);
+for (const path of [canonical, create, activate, plan, attach])
+  for (const method of ["POST", "PUT"])
+    await assert.rejects(
+      domainReply(path, { ...single, result_info: undefined }, 200, method),
+      ambiguous,
+    );
+
 // Mutate later pages and the confirmation pass. No failed inventory may
 // reach the first write, even if its totals look plausible.
 const inconsistent = /inconsistent Worker page/;
@@ -1488,7 +1610,7 @@ const duplicate = /duplicate Worker identity/;
 const identity = /invalid Worker identity/;
 const changed = /Worker inventory changed/;
 const collision = /Worker already exists/;
-for (const [readNumber, reason, change, size] of [
+for (const [readNumber, reason, change, size, pairedReason] of [
   [1, /excessive Worker inventory/, () => {}, 301],
   [1, /invalid or excessive/, (p) => (p.total_pages = 3)],
   [
@@ -1499,8 +1621,18 @@ for (const [readNumber, reason, change, size] of [
       p.count--;
     },
   ],
-  [2, inconsistent, (p) => (p.page = 1)],
-  [2, inconsistent, (p) => (p.page = 3)],
+  [2, inconsistent, (p) => (p.page = 1), 165, ambiguous],
+  [2, inconsistent, (p) => (p.page = 3), 165, ambiguous],
+  [2, inconsistent, (p) => (p.count = "65")],
+  [2, inconsistent, (p) => (p.count = 65.5)],
+  [
+    2,
+    inconsistent,
+    (p, rows) => {
+      rows.pop();
+      p.count--;
+    },
+  ],
   [2, inconsistent, (p) => (p.per_page = 50)],
   [2, inconsistent, (p) => (p.total_pages = 1)],
   [
@@ -1519,11 +1651,13 @@ for (const [readNumber, reason, change, size] of [
       rows.length = 0;
       p.count = 0;
     },
+    165,
+    ambiguous,
   ],
   [2, metadata, (p) => delete p.total_count],
   [2, metadata, (p) => delete p.count],
   [2, metadata, (p) => delete p.per_page],
-  [2, metadata, (p) => delete p.page],
+  [2, metadata, (p) => delete p.page, 165, /invalid Worker page index/],
   [3, /invalid or excessive/, (p) => (p.total_count = 165.5)],
   [3, /invalid or excessive/, (p) => (p.total_count = "165")],
   [3, /invalid or excessive/, (p) => (p.total_count = -1)],
@@ -1544,6 +1678,9 @@ for (const [readNumber, reason, change, size] of [
   [2, identity, (_, rows) => (rows[0].id = "3".repeat(40))],
   [2, identity, (_, rows) => (rows[0].account_id = "9".repeat(32))],
   [2, identity, (_, rows) => (rows[0].name = " ")],
+  [2, identity, (_, rows) => delete rows[0].id],
+  [2, identity, (_, rows) => delete rows[0].name],
+  [1, collision, (_, rows) => (rows[0].name = name)],
   [2, collision, (_, rows) => (rows.at(-1).name = name)],
   [3, collision, (_, rows) => (rows.at(-1).name = name.toUpperCase()), 201],
   [4, collision, (_, rows) => (rows.at(-1).name = name)],
@@ -1551,11 +1688,27 @@ for (const [readNumber, reason, change, size] of [
   [4, changed, (_, rows) => (rows[0].name = "renamed")],
   [4, changed, (_, rows) => rows.reverse()],
 ])
-  for (const omit of pageTotals)
+  for (const omit of pageTotals) {
     assert.deepEqual(
       await simulate({ readNumber, reason, change }, size, omit),
       [],
     );
+    // A null pair must additionally bind the returned page to its path
+    // and cannot describe an empty page, even in a nonempty inventory.
+    assert.deepEqual(
+      await pairedInventory(
+        {
+          readNumber,
+          reason: pairedReason ?? reason,
+          change,
+          check: pairedReason ? "envelope" : "validation",
+        },
+        size,
+        omit,
+      ),
+      [],
+    );
+  }
 
 for (const [count, faults] of [
   [
@@ -1696,5 +1849,18 @@ await assert.rejects(
   locked.get("/zones/" + "9".repeat(32) + "/workers/routes"),
   /unapproved zone/,
 );
+for (const index of [
+  undefined,
+  null,
+  0,
+  -1,
+  1.5,
+  "1",
+  4,
+  NaN,
+  Infinity,
+  2 ** 53,
+])
+  assert.throws(() => locked.workerPage(index), /invalid Worker page index/);
 assert.equal(sent, false);
 console.log("First site bootstrap guard checks passed");
