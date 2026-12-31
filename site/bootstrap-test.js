@@ -1,6 +1,6 @@
 // No network. Exercise real request methods, response validation and handoff.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import {
   admit,
   assets,
@@ -29,82 +29,23 @@ const host = "zudo-vectors.zudolab.dev",
 const workflow = ".github/workflows/bootstrap-site.yml",
   owner = { id: 128233, login: "Takazudo" },
   repository = { full_name: repo, id: 1512335506, owner };
-// Step env values are printed by Actions before the process can mask them.
-const yaml = readFileSync(".github/workflows/bootstrap-site.yml", "utf8");
-const finalStep = yaml.slice(yaml.indexOf("- name: Create only"));
-const verification = yaml.split("\n  provision:")[0];
-assert(!/secrets\.|environment:/.test(verification));
-assert(verification.includes("node site/bootstrap.js --admit"));
-assert(verification.includes("run_id: ${{ steps.admit.outputs.run_id }}"));
-assert(
-  verification.includes(
-    "approval_sha256: ${{ steps.admit.outputs.approval_sha256 }}",
-  ),
-);
-assert(
-  finalStep.includes(
-    "VECTORS_BOOTSTRAP_APPROVAL_SHA256: ${{ needs.verify.outputs.approval_sha256 }}",
-  ),
-);
-assert(!yaml.includes("vars.VECTORS_BOOTSTRAP_RUN_ID"));
-assert(yaml.includes("environment: site-bootstrap"));
-assert.equal(
-  yaml.split("needs.verify.outputs.run_id == github.run_id").length,
-  3,
-);
-assert.equal(
-  yaml.split("github.run_number == '3' && github.run_attempt == '1'").length,
-  4,
-);
-assert.equal(yaml.split("github.run_number").length, 4);
-assert.equal(
-  yaml.split("needs.verify.outputs.approval_sha256 != ''").length,
-  3,
-);
-assert.equal(yaml.split("github.run_attempt").length, 4);
-assert.equal(yaml.split("github.actor_id == '128233'").length, 3);
-assert(
-  !yaml.slice(0, yaml.indexOf("- name: Create only")).includes("secrets."),
-);
-assert(
-  finalStep.includes(
-    "VECTORS_BOOTSTRAP_RUN_ID: ${{ needs.verify.outputs.run_id }}",
-  ),
-);
-assert(
-  finalStep.includes(
-    "CLOUDFLARE_API_TOKEN: ${{ secrets.VECTORS_BOOTSTRAP_TOKEN }}",
-  ),
-);
-for (const key of ["VECTORS_ZONE_ID", "CLOUDFLARE_ACCOUNT_ID"]) {
-  assert.equal(yaml.split(key).length, 3);
-  assert(finalStep.includes(key + ": ${{ secrets." + key + " }}"));
+// Keep the historical simulations below, but no runnable provisioning path.
+assert.equal(existsSync(workflow), false);
+for (const file of readdirSync(".github/workflows")) {
+  if (!/\.ya?ml$/i.test(file)) continue;
+  const source = readFileSync(".github/workflows/" + file, "utf8");
+  assert.doesNotMatch(
+    source,
+    /bootstrap-site|site-bootstrap|bootstrap\.js|--create-once|VECTORS_BOOTSTRAP_/i,
+    file,
+  );
+  if (file !== "main-deploy.yml")
+    assert.doesNotMatch(
+      source,
+      /site-production|site\/deploy\.js --deploy/,
+      file,
+    );
 }
-assert.equal(
-  finalStep.split("run: ").at(-1).trim(),
-  "node site/bootstrap.js --create-once",
-);
-
-const mainWorkflow = readFileSync(".github/workflows/main-deploy.yml", "utf8");
-const promotion = mainWorkflow
-  .split("      - id: activate")[1]
-  .split("  receipt:")[0];
-assert(mainWorkflow.includes("environment: site-production"));
-for (const key of [
-  "CLOUDFLARE_ACCOUNT_ID",
-  "VECTORS_SITE_WORKER_ID",
-  "VECTORS_SITE_DOMAIN_ID",
-  "VECTORS_SITE_INITIAL_DEPLOYMENT_ID",
-  "CLOUDFLARE_API_TOKEN",
-]) {
-  assert.equal(mainWorkflow.split(key).length, 3);
-  assert(promotion.includes(key + ": ${{ secrets." + key + " }}"));
-}
-assert(promotion.includes("vars.VECTORS_SITE_AUTODEPLOY == 'true'"));
-assert.equal(
-  promotion.split("run: ").at(-1).trim(),
-  `'"$CF_NODE" site/deploy.js --deploy'`,
-);
 
 const started = Math.floor(Date.now() / 1000) - 30;
 const expires = started + 3600;
@@ -2041,4 +1982,4 @@ for (const index of [
 ])
   assert.throws(() => locked.workerPage(index), /invalid Worker page index/);
 assert.equal(sent, false);
-console.log("First site bootstrap guard checks passed");
+console.log("Retired bootstrap simulations and workflow isolation passed");

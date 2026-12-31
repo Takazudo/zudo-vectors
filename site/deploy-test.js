@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import {
@@ -15,6 +16,81 @@ import {
   result,
   uploadedId,
 } from "./deploy.js";
+
+const mainWorkflow = readFileSync(".github/workflows/main-deploy.yml", "utf8");
+const promotion = mainWorkflow
+  .split("      - id: activate")[1]
+  .split("  receipt:")[0];
+assert(mainWorkflow.includes("environment: site-production"));
+for (const key of [
+  "CLOUDFLARE_ACCOUNT_ID",
+  "VECTORS_SITE_WORKER_ID",
+  "VECTORS_SITE_DOMAIN_ID",
+  "VECTORS_SITE_INITIAL_DEPLOYMENT_ID",
+  "CLOUDFLARE_API_TOKEN",
+]) {
+  assert.equal(mainWorkflow.split(key).length, 3);
+  assert(promotion.includes(key + ": ${{ secrets." + key + " }}"));
+}
+assert(promotion.includes("vars.VECTORS_SITE_AUTODEPLOY == 'true'"));
+assert.equal(
+  promotion.split("run: ").at(-1).trim(),
+  `'"$CF_NODE" site/deploy.js --deploy'`,
+);
+
+// Credentials belong only to the final step. The default download must stay
+// in this run and its digest must come from the credential-free verification.
+const [verifyJob, production, proofJob] = mainWorkflow.split(
+  /\n  (?:deploy|receipt):\n/,
+);
+assert.equal(
+  verifyJob.split("permissions:")[0].trim(),
+  "name: Canonical site\non:\n  push:\n    branches: [main]",
+);
+assert.doesNotMatch(
+  verifyJob + production.split("- id: activate")[0] + proofJob,
+  /secrets\s*[.\[]/i,
+);
+assert.doesNotMatch(verifyJob + proofJob, /environment:/);
+assert.match(
+  production,
+  /needs: site\n[\s\S]*?success\(\) && !cancelled\(\) && needs.site.result == 'success'/,
+);
+for (const job of [verifyJob, production]) {
+  for (const gate of [
+    "github.repository == 'Takazudo/zudo-vectors'",
+    "github.event.repository.id == 1512335506",
+    "github.ref == 'refs/heads/main'",
+    "github.event.after == github.sha",
+    "github.run_attempt == '1'",
+    "vars.VECTORS_SITE_AUTODEPLOY == 'true'",
+    "ref: ${{ github.sha }}",
+    "persist-credentials: false",
+    "name: verified-site-${{ github.sha }}\n          path: evidence/vectors/",
+  ])
+    assert(job.includes(gate), gate);
+}
+assert(verifyJob.includes("!github.event.deleted && !github.event.forced"));
+assert(verifyJob.includes("receipt: ${{ steps.admit.outputs.digest }}"));
+assert(verifyJob.includes("sha256sum evidence/vectors/receipt.json"));
+assert(verifyJob.includes("actions/upload-artifact@"));
+assert(verifyJob.includes("if-no-files-found: error"));
+assert(production.includes("github.event_name == 'push'"));
+assert(production.includes("actions/download-artifact@"));
+assert.doesNotMatch(
+  production,
+  /\b(?:repository|run-id|github-token|artifact-ids|pattern):/,
+);
+assert(
+  promotion.includes(
+    "VECTORS_RECEIPT_SHA256: ${{ needs.site.outputs.receipt }}",
+  ),
+);
+assert(
+  proofJob.includes("Verified activation ${{ needs.deploy.outputs.proof }}"),
+);
+assert.equal(mainWorkflow.split("site/deploy.js --deploy").length, 2);
+assert.doesNotMatch(mainWorkflow, /--force|--override|\bcf deploy\b/);
 
 const head = execFileSync("git", ["rev-parse", "HEAD"], {
   encoding: "utf8",
@@ -58,6 +134,15 @@ for (const change of [
   { GITHUB_RUN_ATTEMPT: "2" },
   { GITHUB_REF: "refs/heads/topic" },
   { GITHUB_EVENT_NAME: "pull_request" },
+  { GITHUB_EVENT_NAME: "workflow_dispatch" },
+  { GITHUB_WORKFLOW_SHA: "b".repeat(40) },
+  {
+    GITHUB_WORKFLOW_REF: pins.GITHUB_WORKFLOW_REF.replace(
+      "main-deploy",
+      "bootstrap-site",
+    ),
+  },
+  { VECTORS_RECEIPT_SHA256: head },
   { VECTORS_SITE_AUTODEPLOY: "false" },
   { CLOUDFLARE_ACCOUNT_ID: "0".repeat(32) },
 ])
@@ -275,7 +360,42 @@ for (const key of Object.keys(state).filter((k) => !k.includes("/versions/"))) {
     inspect(pins, async (path) => (path === key ? undefined : state[path])),
   );
 }
-for (const fault of ["stale", "canceled", "changed", "tamper", "none"]) {
+// Missing infrastructure is never a signal to provision or adopt a target.
+for (const [path, value] of [
+  [workerPath, null],
+  [workerPath, { ...state[workerPath], id: "1".repeat(32) }],
+  ["/workers/domains?service=zudo-vectors", []],
+  [
+    "/workers/domains?hostname=zudo-vectors.zudolab.dev",
+    [{ ...domain, id: "2".repeat(40) }],
+  ],
+  [latest, { deployments: [] }],
+  [latest, { deployments: [next] }],
+]) {
+  const writes = [];
+  await assert.rejects(
+    promote({
+      pins,
+      github: async (key) =>
+        key.startsWith("/actions/") ? run : { object: { sha: head } },
+      get: async (key) => (key === path ? value : state[key]),
+      verify: () => {},
+      upload: () => writes.push("upload"),
+      activate: () => writes.push("activate"),
+    }),
+  );
+  assert.deepEqual(writes, [], path);
+}
+
+for (const fault of [
+  "stale",
+  "canceled",
+  "changed",
+  "tamper",
+  "late tamper",
+  "late stale",
+  "none",
+]) {
   const writes = [];
   let active = prior;
   let checked = 0;
@@ -286,12 +406,20 @@ for (const fault of ["stale", "canceled", "changed", "tamper", "none"]) {
         ? fault === "canceled" && writes.length
           ? { ...run, conclusion: "cancelled" }
           : run
-        : { object: { sha: fault === "stale" ? previous : head } },
+        : {
+            object: {
+              sha:
+                fault === "stale" || (fault === "late stale" && writes.length)
+                  ? previous
+                  : head,
+            },
+          },
     get: async (path) =>
       path === latest ? { deployments: [active] } : state[path],
     verify: () => {
       checked++;
-      if (fault === "tamper") throw Error("asset mismatch");
+      if (fault === "tamper" || (fault === "late tamper" && checked === 2))
+        throw Error("asset mismatch");
     },
     upload: () => {
       writes.push("upload");
@@ -314,7 +442,9 @@ for (const fault of ["stale", "canceled", "changed", "tamper", "none"]) {
     await assert.rejects(operation);
     assert.deepEqual(
       writes,
-      ["changed", "canceled"].includes(fault) ? ["upload"] : [],
+      ["changed", "canceled", "late stale", "late tamper"].includes(fault)
+        ? ["upload"]
+        : [],
     );
   }
 }
