@@ -4,6 +4,7 @@ import { execFileSync } from "node:child_process";
 import { appendFileSync, readFileSync } from "node:fs";
 import { extname } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
+import { isDeepStrictEqual } from "node:util";
 import { folder, hash, origin } from "./admission.js";
 import {
   activationDigest,
@@ -44,6 +45,17 @@ const assetConfig = {
 };
 
 const id32 = /^(?!0{32}$)[0-9a-f]{32}$/;
+const afterAttachment = Symbol("attached domain readback");
+const certificateId =
+  /^(?!00000000-0000-0000-0000-000000000000$)[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
+
+// A domain ID is opaque. Never normalize its case or widen id32 for other resources.
+function validDomainId(value) {
+  return (
+    typeof value === "string" &&
+    /^(?!0+$)[a-f0-9]{32}(?:[a-f0-9]{8})?$/i.test(value)
+  );
+}
 const sha256 = /^[0-9a-f]{64}$/;
 const mainRef = "refs/heads/main";
 
@@ -542,22 +554,44 @@ export async function bootstrap({
   });
   // Never derive a zone request from a provider-supplied domain until both
   // the Worker and hostname lookup have been checked against the approved zone.
+  let firstDomain;
   async function pinnedGet(path) {
-    const data = await get(path);
+    const domainRead = path === byName || path === byHost;
+    const data = domainRead
+      ? await get(path, afterAttachment)
+      : await get(path);
     if (path === workers + "/" + name)
       isolated(data, worker.id, env.CLOUDFLARE_ACCOUNT_ID);
-    if (path === byName || path === byHost) {
+    if (domainRead) {
       assert(Array.isArray(data) && data.length === 1);
+      const [row] = data;
+      assert(validDomainId(row?.id), "invalid domain ID");
+      const expected = {
+        ...originSpec,
+        id: row.id,
+        zone_name: zone,
+        environment: "production",
+        service: name,
+      };
+      // Only the legacy 32-character array response can lack a certificate.
+      if (row.id.length === 40 || Object.hasOwn(row, "cert_id")) {
+        assert(
+          typeof row.cert_id === "string" && certificateId.test(row.cert_id),
+          "invalid domain certificate",
+        );
+        expected.cert_id = row.cert_id;
+      }
+      assert(isDeepStrictEqual(row, expected), "unexpected attached domain");
+      firstDomain ??= expected;
       assert(
-        data[0].zone_id === zoneId && data[0].zone_name === zone,
-        "unexpected domain zone",
+        isDeepStrictEqual(row, firstDomain),
+        "attached domain changed during readback",
       );
     }
     return data;
   }
   const attached = await pinnedGet(byName);
   const [domain] = attached;
-  assert(id32.test(domain.id));
   const pins = {
     ...env,
     VECTORS_SITE_WORKER_ID: worker.id,
@@ -669,12 +703,16 @@ function checkPage(path, envelope) {
 }
 
 // Direct Uploads documents a null pair for the initial manifest session.
-// The two empty domain lookups also return this pair. checkPage still
-// requires complete zero counts. Never include provider data in failures.
-function checkEnvelope(envelope, method, path, status) {
+// The two domain filters can also return this pair. Only pinnedGet can
+// admit an attached row. checkPage and pinnedGet still validate it in full.
+function checkEnvelope(envelope, method, path, status, phase) {
   const empty = (value) => Array.isArray(value) && value.length === 0;
   const fields = ["success", "result", "errors", "messages"];
   if (method === "GET") fields.push("result_info");
+  const domainLookup =
+    method === "GET" && status === 200 && (path === byName || path === byHost);
+  if (phase === afterAttachment)
+    assert(domainLookup, "unexpected domain readback");
   assert(
     envelope?.success === true &&
       Object.hasOwn(envelope, "result") &&
@@ -685,10 +723,13 @@ function checkEnvelope(envelope, method, path, status) {
           path === scripts + "/assets-upload-session" &&
           envelope.errors === null &&
           envelope.messages === null) ||
-        (method === "GET" &&
-          status === 200 &&
-          (path === byName || path === byHost) &&
-          empty(envelope.result) &&
+        (domainLookup &&
+          (empty(envelope.result) ||
+            (phase === afterAttachment &&
+              Array.isArray(envelope.result) &&
+              envelope.result.length === 1 &&
+              validDomainId(envelope.result[0]?.id) &&
+              envelope.result[0].id.length === 40)) &&
           envelope.errors === null &&
           envelope.messages === null)),
     "unsuccessful or ambiguous provider response",
@@ -767,7 +808,7 @@ export function diagnostics() {
 
 // No automatic retry, redirect, provider output or token forwarding.
 export function transport(env, fresh, send = fetch, progress = diagnostics()) {
-  async function request(method, path, body, uploadToken, status) {
+  async function request(method, path, phase, body, uploadToken, status) {
     const files = path === "/workers/assets/upload?base64=true";
     assert(
       files === Boolean(uploadToken) && files === body instanceof FormData,
@@ -815,7 +856,7 @@ export function transport(env, fresh, send = fetch, progress = diagnostics()) {
     progress.checking("json");
     const envelope = await response.json();
     progress.checking("envelope");
-    checkEnvelope(envelope, method, path, response.status);
+    checkEnvelope(envelope, method, path, response.status, phase);
     progress.checking("validation");
     return envelope;
   }
@@ -835,11 +876,11 @@ export function transport(env, fresh, send = fetch, progress = diagnostics()) {
         "GET",
         workers + `?page=${index}&per_page=${pageSize}&order_by=name&order=asc`,
       ),
-    get: (path) => api("GET", path),
-    write: async (...args) => {
+    get: (path, phase) => api("GET", path, phase),
+    write: async (method, path, ...args) => {
       progress.at("github-before-write");
       await fresh();
-      return api(...args);
+      return api(method, path, undefined, ...args);
     },
   };
 }

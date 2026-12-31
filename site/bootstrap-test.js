@@ -10,7 +10,12 @@ import {
   diagnostics,
   transport,
 } from "./bootstrap.js";
-import { activationDigest, assertPrior } from "./deploy.js";
+import {
+  activationDigest,
+  assertPrior,
+  assertTarget,
+  result,
+} from "./deploy.js";
 import { hash, origin } from "./admission.js";
 
 const sha = "a".repeat(40),
@@ -125,6 +130,8 @@ for (const change of [
   { VECTORS_SITE_AUTODEPLOY: "true" },
   { GITHUB_ACTOR_ID: "8" },
   { VECTORS_ZONE_ID: account },
+  { VECTORS_ZONE_ID: "2".repeat(40) },
+  { CLOUDFLARE_ACCOUNT_ID: "1".repeat(40) },
 ])
   assert.throws(() => authorize({ ...env, ...change }, event, sha));
 for (const input of [
@@ -337,6 +344,11 @@ const domain = {
   previews_enabled: false,
   environment: "production",
   service: name,
+};
+const measured = {
+  ...domain,
+  id: "aB".repeat(20),
+  cert_id: "abcde123-1234-4567-8abc-123456789012",
 };
 const version = {
   number: 1,
@@ -653,14 +665,19 @@ async function simulate(
   omitPages = () => false,
   omitVersionTotal = false,
   nullDomains = false,
+  fixture,
 ) {
   const pages = Math.ceil(size / 100);
   const reads = [];
   const writes = [];
+  const attachedReads = [];
+  let requests = 0,
+    preflightReads = 0;
   let workerReads = 0,
     fresh = 0,
     readback = false;
   async function send(url, options) {
+    requests++;
     const prefix = "https://api.cloudflare.com/client/v4";
     assert(url.startsWith(prefix));
     const path = url.slice(prefix.length).replace("/accounts/" + account, "");
@@ -959,6 +976,22 @@ async function simulate(
     }
     if (fault === "attachment error" && path === attach)
       envelope.errors = { code: 1000 };
+    if (fixture && (path === byName || path === byHost)) {
+      if (writes.includes(attach)) {
+        const index = attachedReads.length;
+        attachedReads.push(path);
+        envelope.result = [fixture.row];
+        if (fixture.mask & (1 << index))
+          envelope.errors = envelope.messages = null;
+        if (index === fault?.at) {
+          fault.mutate(envelope);
+          status = fault.status ?? status;
+        }
+      } else if (++preflightReads === fault?.collision) {
+        envelope.result = [fixture.row];
+        envelope.result_info = domainInfo(1);
+      }
+    }
     return Response.json(envelope, { status });
   }
   const progress = diagnostics();
@@ -995,7 +1028,13 @@ async function simulate(
       if (fault === "TLS") throw Error("TLS");
     },
   });
-  if (fault?.workerRead) {
+  if (fixture && fault) {
+    await assert.rejects(run, assert.AssertionError);
+    assert.equal(preflightReads, fault.collision ?? 10);
+    assert.equal(attachedReads.length, fault.stop ?? 0);
+    assert.equal(readback, attachedReads.length > 3);
+    assert.equal(fresh, writes.length);
+  } else if (fault?.workerRead) {
     await assert.rejects(run, assert.AssertionError);
     assert.equal(workerReads, fault.workerRead);
     assert.equal(readback, fault.workerRead === 8);
@@ -1009,10 +1048,15 @@ async function simulate(
     const pins = {
       ...env,
       VECTORS_SITE_WORKER_ID: worker.id,
-      VECTORS_SITE_DOMAIN_ID: domain.id,
+      VECTORS_SITE_DOMAIN_ID: (fixture?.row ?? domain).id,
       VECTORS_SITE_INITIAL_DEPLOYMENT_ID: active.id,
     };
     assert.equal(await run, activationDigest(active, pins, sha));
+    if (fixture) {
+      assert.equal(requests, 101);
+      assert.equal(preflightReads, 10);
+      assert.deepEqual(attachedReads, [byName, byName, byHost, byName, byHost]);
+    }
     assert(readback);
     const pass = Array.from({ length: Math.max(1, pages) }, (_, i) => i + 1);
     assert.deepEqual(reads, [...pass, ...pass]);
@@ -1104,6 +1148,158 @@ for (const workerRead of [6, 8])
     assert.deepEqual(await simulate({ workerRead, change }), expected);
 
 const pageTotals = [() => false, () => true];
+const replay = (fault, mask = 31, row = measured) =>
+  simulate(fault, 165, () => true, true, true, { mask, row });
+// Five attached lookups can independently use the array or paired-null envelope.
+for (let mask = 0; mask < 32; mask++)
+  assert.deepEqual(await replay(undefined, mask), expected);
+
+// A complete, otherwise valid row cannot grant the readback phase.
+const oneDomain = {
+  ...emptyDomains,
+  result: [measured],
+  result_info: domainInfo(1),
+};
+for (const path of [byName, byHost]) {
+  const client = transport(
+    env,
+    () => assert.fail(),
+    async () => Response.json(oneDomain),
+  );
+  for (const phase of [
+    undefined,
+    true,
+    "attached",
+    Symbol("attached domain readback"),
+  ])
+    await assert.rejects(client.get(path, phase), ambiguous);
+}
+// Both filters in each of the five pre-attachment sweeps must still stop.
+for (const [i, count] of [0, 0, 0, 0, 1, 1, 4, 4, 6, 6].entries())
+  assert.deepEqual(
+    await replay({ collision: i + 1 }),
+    expected.slice(0, count),
+  );
+
+const malformedRows = [
+  ...Object.keys(measured).flatMap((key) => [
+    { [key]: undefined },
+    { [key]: null },
+  ]),
+  ...[
+    "0".repeat(32),
+    "0".repeat(40),
+    "a".repeat(31),
+    "a".repeat(33),
+    "a".repeat(39),
+    "a".repeat(41),
+    "g".repeat(40),
+    measured.id + " ",
+    [measured.id],
+    42,
+  ].map((id) => ({ id })),
+  ...[
+    "00000000-0000-0000-0000-000000000000",
+    measured.cert_id.toUpperCase(),
+    measured.cert_id.replaceAll("-", ""),
+    measured.cert_id + " ",
+    [measured.cert_id],
+    "x" + measured.cert_id.slice(1),
+  ].map((cert_id) => ({ cert_id })),
+  { extra: true },
+  { service: name + "-other" },
+  { hostname: host + "." },
+  { environment: "staging" },
+  { zone_id: "9".repeat(32) },
+  { zone_name: "other.dev" },
+  { enabled: 1 },
+  { previews_enabled: 0 },
+];
+const short = { ...measured, id: measured.id.slice(0, 32) };
+assert.deepEqual(await replay(undefined, 0, short), expected);
+for (let at = 0; at < 5; at++) {
+  const stop = at + 1;
+  for (const change of malformedRows) {
+    const mutate = (e) => {
+      e.result = [{ ...measured, ...change }];
+    };
+    for (const mask of [0, 31])
+      assert.deepEqual(await replay({ at, stop, mutate }, mask), expected);
+  }
+  // On a provisional first-row substitution the next read must detect drift.
+  for (const row of [short, measured]) {
+    const mutate = (e) => {
+      e.result = [{ ...row, id: row.id.toLowerCase() }];
+    };
+    assert.deepEqual(
+      await replay({ at, stop: Math.max(2, stop), mutate }, 0, row),
+      expected,
+    );
+  }
+  for (const replacement of [short, { ...measured, cert_id: version.id }]) {
+    const mutate = (e) => {
+      e.result = [replacement];
+    };
+    assert.deepEqual(
+      await replay({ at, stop: Math.max(2, stop), mutate }, 0),
+      expected,
+    );
+  }
+  for (const change of [
+    { errors: [] },
+    { messages: [] },
+    { messages: undefined },
+    { errors: undefined },
+    { success: false },
+    { pending: [] },
+    { result: [short] },
+    { result: [measured, measured] },
+    { result_info: undefined },
+    { result_info: domainInfo(0) },
+    { result_info: { ...domainInfo(1), cursor: "" } },
+    ...Object.keys(domainInfo(1)).flatMap((key) =>
+      [undefined, 0, "1"].map((value) => ({
+        result_info: { ...domainInfo(1), [key]: value },
+      })),
+    ),
+  ]) {
+    const mutate = (e) => Object.assign(e, change);
+    assert.deepEqual(await replay({ at, stop, mutate }), expected);
+  }
+  for (const status of [201, 202, 409])
+    assert.deepEqual(
+      await replay({ at, stop, status, mutate: () => {} }),
+      expected,
+    );
+}
+
+// The next main deployment must verify the original ID bytes in its proof.
+const bound = {
+  ...env,
+  GITHUB_SHA: "d".repeat(40),
+  VECTORS_SITE_WORKER_ID: worker.id,
+  VECTORS_SITE_DOMAIN_ID: measured.id,
+};
+const prior = {
+  ...active,
+  annotations: { "workers/message": `zudo-vectors ${sha} 2 ${version.id}` },
+};
+const proof = activationDigest(prior, bound, sha);
+const github = (path) => {
+  if (path === "/actions/runs/2") return site;
+  assert.equal(path, "/actions/runs/2/jobs");
+  return { jobs: [{ ...good, name: "Verified activation " + proof }] };
+};
+assertTarget(result(oneDomain, byName), flags, bound);
+await assertPrior(prior, bound, github, (head) => assert.equal(head, sha));
+for (const id of [short.id, measured.id.toLowerCase()]) {
+  const swapped = { ...bound, VECTORS_SITE_DOMAIN_ID: id };
+  assert.throws(() => assertTarget([measured], flags, swapped));
+  await assert.rejects(
+    assertPrior(prior, swapped, github, () => assert.fail()),
+    /unverified prior/,
+  );
+}
 assert.deepEqual(
   await simulate(undefined, 165, () => true, true, true),
   expected,
@@ -1189,6 +1385,7 @@ for (const [readNumber, reason, change, size] of [
   ],
   [2, duplicate, (_, rows) => (rows[1] = rows[0])],
   [2, identity, (_, rows) => (rows[0].id = "0".repeat(32))],
+  [2, identity, (_, rows) => (rows[0].id = "3".repeat(40))],
   [2, identity, (_, rows) => (rows[0].account_id = "9".repeat(32))],
   [2, identity, (_, rows) => (rows[0].name = " ")],
   [2, collision, (_, rows) => (rows.at(-1).name = name)],
