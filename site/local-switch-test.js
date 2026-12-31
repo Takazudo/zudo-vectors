@@ -205,11 +205,19 @@ function report(steady) {
   };
 }
 
-export async function checkLocalSwitch(browser, base) {
+export async function checkLocalSwitch(browser, base, report) {
   for (const [prefix, motion, scheme, fallback] of [
     ["", "no-preference", "dark", false],
     ["ja/", "reduce", "light", true],
   ]) {
+    // Only fixed scenario and step names cross the diagnostic boundary.
+    const locale = prefix ? "ja" : "en";
+    let scenario = "page";
+    function phase(step, name = scenario, request) {
+      scenario = name;
+      report?.(locale, name, step, request);
+    }
+    phase("create", "page");
     const p = await browser.newPage({
       viewport: { width: 1440, height: 900 },
       reducedMotion: motion,
@@ -223,6 +231,7 @@ export async function checkLocalSwitch(browser, base) {
       if (m.type() === "error") errors.push(m.text());
     });
     p.on("request", (r) => documents.push(new URL(r.url()).pathname));
+    phase("setup", "page");
     await p.addInitScript(countListeners);
     if (fallback)
       await p.addInitScript(
@@ -247,6 +256,7 @@ export async function checkLocalSwitch(browser, base) {
         "utf8",
       );
     async function stationary(steady) {
+      phase("stationary", "verify");
       assert.deepEqual(await p.evaluate(report, steady), {
         frames: true,
         overlay: false,
@@ -267,6 +277,7 @@ export async function checkLocalSwitch(browser, base) {
     }
     // Compare live family-dependent nodes with the verified destination.
     async function matches(family, ids) {
+      phase("matches", "verify");
       const result = await p.evaluate(
         ({ source, family, ids }) => {
           const page = new DOMParser().parseFromString(source, "text/html");
@@ -332,6 +343,7 @@ export async function checkLocalSwitch(browser, base) {
     }
     // Every export reflects the committed family and the selected subject.
     async function exportsMatch(family, id) {
+      phase("exports", "verify");
       const leaf = await p.evaluate(
         ({ source, id }) => {
           const page = new DOMParser().parseFromString(source, "text/html");
@@ -369,25 +381,33 @@ export async function checkLocalSwitch(browser, base) {
       );
     }
     async function settled(family) {
+      phase("settle");
       await p.waitForSelector("main[data-family=" + family + "]");
+      phase("frame");
       await frame(p);
+      phase("verify");
       assert.equal(await loader.count(), 0);
       assert.equal(await p.locator("[aria-busy]").count(), 0);
     }
     const quiet = async () => {
+      phase("quiet");
       await p.waitForTimeout(150);
+      phase("frame");
       await frame(p);
     };
 
     // Start deep in the grid with a scrolled panel, as a reader would.
+    phase("navigate", "page");
     await p.goto(
       gallery + "fine-line/?vector=arrow-curved#vector-arrow-curved",
     );
+    phase("ready", "page");
     await style("solid").waitFor();
     await p.evaluate(() => {
       scrollTo(0, scrollY + 37);
       document.querySelector("#details").scrollTop = 41;
     });
+    phase("frame");
     await frame(p);
     const counts = () =>
       p.evaluate(() =>
@@ -404,15 +424,21 @@ export async function checkLocalSwitch(browser, base) {
           "#details",
         ].map((s) => listenerCount(document.querySelector(s))),
       );
+    phase("listeners", "page");
     const listeners = await counts();
     const history0 = await p.evaluate(() => history.length);
 
     // B. A detail-originated change stays inside the preview.
+    phase("focus", "detail");
     await style("solid").focus();
     await p.evaluate(installProbe);
+    phase("intercept", "held");
     const held = await hold(p, gallery + "solid/");
+    phase("action", "held", held);
     await style("solid").press("Enter");
+    phase("seen", "held");
     await held.seen;
+    phase("pending", "held");
     await loader.waitFor();
     assert.deepEqual(
       await loader.evaluate((el) => [
@@ -453,6 +479,7 @@ export async function checkLocalSwitch(browser, base) {
     );
     assert.equal(await p.locator(".route-loader[data-visible]").count(), 0);
     assert(new URL(p.url()).pathname.endsWith("/fine-line/"));
+    phase("release", "held");
     held.release();
     await settled("solid");
     await stationary(true);
@@ -469,6 +496,7 @@ export async function checkLocalSwitch(browser, base) {
     assert.equal(url.searchParams.get("vector"), "arrow-curved");
     assert.equal(url.hash, "#vector-arrow-curved");
     assert.equal(await p.evaluate(() => history.length), history0 + 1);
+    phase("status", "detail");
     await p.waitForFunction(
       () =>
         document.querySelector("#route-status").textContent === document.title,
@@ -476,40 +504,62 @@ export async function checkLocalSwitch(browser, base) {
 
     // Rapid A → B → C with responses out of order: only the newest commits.
     await p.evaluate(installProbe);
+    phase("intercept", "pixel");
     const pixel = await hold(p, gallery + "pixel/");
+    phase("intercept", "reverse");
     const reverse = await hold(p, gallery + "reverse/");
+    phase("action", "pixel", pixel);
     await style("pixel").click();
+    phase("seen", "pixel");
     await pixel.seen;
+    phase("action", "reverse", reverse);
     await style("reverse").click();
+    phase("seen", "reverse");
     await reverse.seen;
+    phase("pending", "reverse");
     assert.equal(await loader.count(), 1);
+    phase("release", "reverse");
     reverse.release();
     await settled("reverse");
+    phase("release", "pixel");
     pixel.release();
     await quiet();
     await stationary(false);
     await matches("reverse", ["arrow-curved", "banking-swallow"]);
 
     // Returning to the committed family cancels the pending one.
+    phase("intercept", "prism");
     const prism = await hold(p, gallery + "prism/");
+    phase("action", "prism", prism);
     await style("prism").click();
+    phase("seen", "prism");
     await prism.seen;
+    phase("pending", "prism");
     await loader.waitFor();
+    phase("action", "cancel");
     await style("reverse").click();
+    phase("settle", "cancel");
     await loader.waitFor({ state: "detached" });
     assert.equal(await p.locator("[aria-busy]").count(), 0);
+    phase("release", "prism");
     prism.release();
     await quiet();
     await matches("reverse", ["arrow-curved"]);
     assert(new URL(p.url()).pathname.endsWith("/reverse/"));
 
     // A failed request keeps the last verified content with local retry.
+    phase("intercept", "broken");
     const broken = await hold(p, gallery + "pixel/");
+    phase("action", "broken", broken);
     await style("pixel").press("Enter");
+    phase("seen", "broken");
     await broken.seen;
+    phase("pending", "broken");
     await loader.waitFor();
+    phase("release", "broken");
     broken.release(true);
     const retry = panel.locator("#error button");
+    phase("settle", "failure");
     await retry.waitFor();
     assert.equal(await loader.count(), 0);
     assert.equal(await p.locator("[aria-busy]").count(), 0);
@@ -531,6 +581,7 @@ export async function checkLocalSwitch(browser, base) {
       new URL(gallery + "pixel/").pathname,
     );
     assert.equal(await retry.textContent(), prefix ? "再試行" : "Retry");
+    phase("action", "retry");
     await retry.press("Enter");
     await settled("pixel");
     assert.equal(await p.locator("#error:not(:empty)").count(), 0);
@@ -539,15 +590,20 @@ export async function checkLocalSwitch(browser, base) {
     // C. The toolbar select uses the same preview feedback and keeps focus.
     await p.locator("#family-filter").focus();
     await p.evaluate(installProbe);
+    phase("intercept", "toolbar");
     const toolbar = await hold(p, gallery + "prism/");
+    phase("action", "toolbar", toolbar);
     await p.locator("#family-filter").selectOption("prism");
+    phase("seen", "toolbar");
     await toolbar.seen;
+    phase("pending", "toolbar");
     await loader.waitFor();
     assert(
       await loader.evaluate((el) =>
         el.parentElement.matches("#details article:not([hidden]) .stamp"),
       ),
     );
+    phase("release", "toolbar");
     toolbar.release();
     await settled("prism");
     await stationary(true);
@@ -557,8 +613,10 @@ export async function checkLocalSwitch(browser, base) {
 
     // Back and Forward between family entries stay local as well.
     await p.evaluate(installProbe);
+    phase("back", "history");
     await p.goBack();
     await settled("pixel");
+    phase("forward", "history");
     await p.goForward();
     await settled("prism");
     assert.deepEqual(
@@ -575,16 +633,24 @@ export async function checkLocalSwitch(browser, base) {
     await matches("prism", ["arrow-curved", "banking-swallow"]);
 
     // Back to an entry that selects another icon, with a local error shown.
+    phase("select", "history");
     await style("fine-line").click();
     await settled("fine-line");
+    phase("search", "history");
     await p.locator("#search").fill("banking-swallow");
     await panel.locator("#vector-banking-swallow").waitFor();
+    phase("intercept", "refused");
     const refused = await hold(p, gallery + "pixel/");
+    phase("action", "refused", refused);
     await style("pixel").click();
+    phase("seen", "refused");
     await refused.seen;
+    phase("release", "refused");
     refused.release(true);
+    phase("settle", "refused");
     await panel.locator("#error button").waitFor();
     const kept = await p.evaluateHandle(() => document.querySelector("main"));
+    phase("return", "history");
     await p.goBack();
     await settled("prism");
     await panel.locator("#vector-arrow-curved").waitFor();
@@ -612,11 +678,13 @@ export async function checkLocalSwitch(browser, base) {
     // Retained controls must not gain handlers, and a click pushes once.
     assert.deepEqual(await counts(), listeners);
     const before = await p.evaluate(() => [history.length, counters.syncs]);
+    phase("select", "listeners");
     await p.locator("#row-arrow-curved").click();
     assert.deepEqual(await p.evaluate(() => [history.length, counters.syncs]), [
       before[0] + 1,
       before[1] + 1,
     ]);
+    phase("search", "listeners");
     await p.locator("#search").pressSequentially("a");
     assert.equal(await p.evaluate(() => counters.syncs), before[1] + 2);
     await p.locator("#search").fill("");
@@ -625,13 +693,20 @@ export async function checkLocalSwitch(browser, base) {
 
     // Selecting another icon during loading cancels the family change.
     const requested = documents.length;
+    phase("intercept", "selecting");
     const selecting = await hold(p, gallery + "fine-line/");
+    phase("action", "selecting", selecting);
     await style("fine-line").click();
+    phase("seen", "selecting");
     await selecting.seen;
+    phase("pending", "selecting");
     await loader.waitFor();
+    phase("cancel", "selecting");
     await p.locator("#row-arrow-curved").click();
+    phase("settle", "selecting");
     await loader.waitFor({ state: "detached" });
     assert.equal(await p.locator("[aria-busy]").count(), 0);
+    phase("release", "selecting");
     selecting.release();
     await quiet();
     await matches("prism", ["arrow-curved"]);
@@ -642,17 +717,24 @@ export async function checkLocalSwitch(browser, base) {
     );
 
     // Filtering while pending also cancels it deterministically.
+    phase("intercept", "filtering");
     const filtering = await hold(p, gallery + "solid/");
+    phase("action", "filtering", filtering);
     await style("solid").click();
+    phase("seen", "filtering");
     await filtering.seen;
+    phase("cancel", "filtering");
     await p.locator("#search").fill("curved");
+    phase("settle", "filtering");
     await loader.waitFor({ state: "detached" });
+    phase("release", "filtering");
     filtering.release();
     await quiet();
     await matches("prism", ["arrow-curved"]);
     assert.equal(await p.inputValue("#family-filter"), "prism");
 
     // Text style links (no previews yet) are patched in place, keeping focus.
+    phase("search", "text");
     await p.locator("#search").fill("moth-at-rest");
     await panel.locator("#vector-moth-at-rest").waitFor();
     const text = panel.locator(
@@ -660,6 +742,7 @@ export async function checkLocalSwitch(browser, base) {
     );
     await text.focus();
     const textLink = await text.elementHandle();
+    phase("action", "text");
     await text.press("Enter");
     await settled("fine-line");
     assert(await textLink.evaluate((a) => a === document.activeElement));
@@ -667,25 +750,36 @@ export async function checkLocalSwitch(browser, base) {
     await matches("fine-line", ["moth-at-rest", "arrow-curved"]);
 
     // Scrolling while a toolbar change is pending is kept at commit.
+    phase("setup", "scrolling");
     await p.locator("#search").fill("");
     await p.locator("#row-arrow-curved").click();
     await p.locator("#family-filter").focus();
+    phase("intercept", "scrolling");
     const scrolling = await hold(p, gallery + "prism/");
+    phase("action", "scrolling", scrolling);
     await p.locator("#family-filter").selectOption("prism");
+    phase("seen", "scrolling");
     await scrolling.seen;
+    phase("pending", "scrolling");
     await p.evaluate(() => scrollTo(0, scrollY + 600));
     const moved = await p.evaluate(() => scrollY);
+    phase("release", "scrolling");
     scrolling.release();
     await settled("prism");
     assert.equal(await p.evaluate(() => scrollY), moved);
 
     // An empty result has no preview; feedback stays with the Style control.
+    phase("setup", "empty");
     await p.locator("#search").fill("zz-no-match");
     await p.locator(".empty").waitFor();
     await p.locator("#family-filter").focus();
+    phase("intercept", "empty");
     const empty = await hold(p, gallery + "solid/");
+    phase("action", "empty", empty);
     await p.locator("#family-filter").selectOption("solid");
+    phase("seen", "empty");
     await empty.seen;
+    phase("pending", "empty");
     await loader.waitFor();
     assert.deepEqual(
       await loader.evaluate((el) => [
@@ -700,6 +794,7 @@ export async function checkLocalSwitch(browser, base) {
       document.querySelector("main"),
       document.querySelector("#tools"),
     ]);
+    phase("release", "empty");
     empty.release();
     await settled("solid");
     assert(
@@ -713,18 +808,26 @@ export async function checkLocalSwitch(browser, base) {
     assert(await p.locator(".empty").isVisible());
     assert(await p.locator("#family-filter:focus").count());
     assert.equal(new URL(p.url()).searchParams.get("q"), "zz-no-match");
+    phase("reset", "empty");
     await p.locator("#search").fill("");
     await p.locator("#row-banking-swallow").click();
     await panel.locator("#vector-banking-swallow").waitFor();
 
     // Resizing across the breakpoint while pending cancels the change.
+    phase("intercept", "resizing");
     const resizing = await hold(p, gallery + "fine-line/");
+    phase("action", "resizing", resizing);
     await style("fine-line").click();
+    phase("seen", "resizing");
     await resizing.seen;
+    phase("cancel", "resizing");
     await p.setViewportSize({ width: 920, height: 900 });
+    phase("settle", "resizing");
     await loader.waitFor({ state: "detached" });
+    phase("release", "resizing");
     resizing.release();
     await quiet();
+    phase("restore", "resizing");
     await p.setViewportSize({ width: 1440, height: 900 });
     await p.locator("#details #vector-banking-swallow:visible").waitFor();
     await matches("solid", ["banking-swallow"]);
@@ -740,34 +843,51 @@ export async function checkLocalSwitch(browser, base) {
         ),
       );
     });
+    phase("intercept", "guide");
     const guide = await hold(p, site + "guide/");
+    phase("action", "guide", guide);
     await p.locator(".nav a").nth(1).click();
+    phase("seen", "guide");
     await guide.seen;
+    phase("pending", "guide");
     await p.locator(".route-loader[data-visible]").waitFor();
     assert.equal(await loader.count(), 0);
+    phase("release", "guide");
     guide.release();
+    phase("settle", "guide");
     await p.waitForSelector(".reader");
+    phase("navigate", "concept");
     await p.locator(".nav a").nth(2).click();
+    phase("settle", "concept");
     await p.waitForURL(site + "concept/");
     await p.waitForFunction(() => arrivals.length === 2);
     assert.deepEqual(
       await p.evaluate(() => arrivals),
       fallback || motion === "reduce" ? [false, false] : [true, true],
     );
+    phase("back", "guide");
     await p.goBack();
+    phase("ready", "guide");
     await p.waitForSelector(".reader");
+    phase("back", "gallery");
     await p.goBack();
     await settled("solid");
     assert.equal(await p.locator(".route-loader[data-visible]").count(), 0);
 
     // Navigating away while a local change is pending lets the page win.
     await panel.locator(".families").waitFor();
+    phase("intercept", "away");
     const away = await hold(p, gallery + "pixel/");
+    phase("action", "away", away);
     await style("pixel").click();
+    phase("seen", "away");
     await away.seen;
+    phase("navigate", "away");
     await p.locator(".nav a").nth(2).click();
+    phase("settle", "away");
     await p.waitForURL(site + "concept/");
     assert.equal(await loader.count(), 0);
+    phase("release", "away");
     away.release();
     await quiet();
     assert(p.url().startsWith(site + "concept/"));
@@ -777,7 +897,9 @@ export async function checkLocalSwitch(browser, base) {
       errors,
       Array(reported).fill("Failed to load resource: net::ERR_FAILED"),
     );
+    phase("close", "page");
     await p.close();
   }
-  console.log("Local desktop Gallery family switching passed", base);
+  if (!report)
+    console.log("Local desktop Gallery family switching passed", base);
 }
