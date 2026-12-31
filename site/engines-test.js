@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import * as playwright from "playwright";
 import { checkLoading } from "./loading-test.js";
-import { checkLocalSwitch } from "./local-switch-test.js";
+import { checkLocalSwitch, testSwitchObserver } from "./local-switch-test.js";
 import { preview } from "./preview.js";
 import { checkRouter } from "./router-test.js";
 import { checkLogo, checkShell } from "./shell-test.js";
@@ -307,6 +307,7 @@ export async function testWatchdog() {
 
 if (import.meta.main) {
   await testWatchdog();
+  await testSwitchObserver();
   const engine = process.argv[2];
   const server = preview([]).listen(0, "127.0.0.1");
   await new Promise((resolve) => server.once("listening", resolve));

@@ -903,3 +903,60 @@ export async function checkLocalSwitch(browser, base, onPhase) {
   if (!onPhase)
     console.log("Local desktop Gallery family switching passed", base);
 }
+
+// Drive the real first switch up to stationary(true). The optional Node-side
+// observer must never shadow the page's report function in either caller.
+export async function testSwitchObserver() {
+  const evaluators = [];
+  for (const instrumented of [false, true]) {
+    let url, intercept, lastPhase;
+    const stop = Error("reached the first stationary sample");
+    const locator = {
+      locator: () => locator,
+      waitFor() {},
+      focus() {},
+      press() {
+        void intercept({ continue: async () => {} });
+      },
+      evaluate: () => ["status", "Loading", true, "true", "loading-spin"],
+      isVisible: () => true,
+      boundingBox: () => ({ x: 0, y: 0, width: 50, height: 50 }),
+      count: () => 0,
+    };
+    const page = {
+      setDefaultTimeout() {},
+      on() {},
+      addInitScript() {},
+      locator: () => locator,
+      goto(link) {
+        url = link;
+      },
+      url: () => url,
+      route(_, handler) {
+        intercept = handler;
+      },
+      waitForFunction() {},
+      waitForSelector() {},
+      evaluate(fn, arg) {
+        if (arg === true) {
+          evaluators.push(fn);
+          throw stop;
+        }
+      },
+    };
+    function observe(locale, scenario, step) {
+      lastPhase = [locale, scenario, step];
+    }
+    await assert.rejects(
+      checkLocalSwitch(
+        { newPage: () => page },
+        "http://localhost/demo/",
+        instrumented ? observe : undefined,
+      ),
+      (error) => error === stop,
+    );
+    if (instrumented)
+      assert.deepEqual(lastPhase, ["en", "verify", "stationary"]);
+  }
+  assert.deepEqual(evaluators, [report, report]);
+}
