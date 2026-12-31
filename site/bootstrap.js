@@ -46,6 +46,7 @@ const assetConfig = {
 
 const id32 = /^(?!0{32}$)[0-9a-f]{32}$/;
 const afterAttachment = Symbol("attached domain readback");
+const workerInventoryRead = Symbol("worker inventory read");
 const certificateId =
   /^(?!00000000-0000-0000-0000-000000000000$)[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
 
@@ -396,6 +397,15 @@ function isolated(worker, id, account) {
 // Request numbers locally, never follow a returned URL or cursor.
 const pageSize = 100,
   maxPages = 3;
+function inventoryPath(index) {
+  assert(
+    Number.isSafeInteger(index) && index >= 1 && index <= maxPages,
+    "invalid Worker page index",
+  );
+  return (
+    workers + `?page=${index}&per_page=${pageSize}&order_by=name&order=asc`
+  );
+}
 async function inventoryPass(workerPage, account) {
   const ids = new Set(),
     names = new Set(),
@@ -792,6 +802,20 @@ function checkEnvelope(envelope, method, path, status, phase) {
           path === scripts + "/assets-upload-session" &&
           envelope.errors === null &&
           envelope.messages === null) ||
+        // Only workerPage can admit this nonempty response. inventoryPass
+        // still verifies every count and identity on both complete scans.
+        (phase === workerInventoryRead &&
+          method === "GET" &&
+          status === 200 &&
+          Object.keys(envelope).length === 5 &&
+          envelope.errors === null &&
+          envelope.messages === null &&
+          Array.isArray(envelope.result) &&
+          envelope.result.length > 0 &&
+          envelope.result_info !== null &&
+          typeof envelope.result_info === "object" &&
+          !Array.isArray(envelope.result_info) &&
+          path === inventoryPath(envelope.result_info.page)) ||
         (domainLookup &&
           (empty(envelope.result) ||
             (phase === afterAttachment &&
@@ -941,10 +965,7 @@ export function transport(env, fresh, send = fetch, progress = diagnostics()) {
   }
   return {
     workerPage: (index) =>
-      request(
-        "GET",
-        workers + `?page=${index}&per_page=${pageSize}&order_by=name&order=asc`,
-      ),
+      request("GET", inventoryPath(index), workerInventoryRead),
     get: (path, phase) => api("GET", path, phase),
     write: async (method, path, ...args) => {
       progress.at("github-before-write");
