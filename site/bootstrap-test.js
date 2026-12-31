@@ -389,6 +389,80 @@ const domainInfo = (count) => ({
 const byName = "/workers/domains?service=" + name,
   byHost = "/workers/domains?hostname=" + host;
 
+// Observed on both exact filters before attachment. Exercise the transport
+// so HTTP status, envelope and pagination are checked together.
+const emptyDomains = {
+  success: true,
+  result: [],
+  errors: null,
+  messages: null,
+  result_info: domainInfo(0),
+};
+function domainReply(path, changes = {}, status = 200, method = "GET") {
+  const client = transport(
+    env,
+    () => {},
+    async () => Response.json({ ...emptyDomains, ...changes }, { status }),
+  );
+  return method === "GET" ? client.get(path) : client.write(method, path);
+}
+const ambiguous = /unsuccessful or ambiguous provider response/;
+for (const query of [byName, byHost]) {
+  assert.deepEqual(await domainReply(query), []);
+  for (const change of [
+    { success: false },
+    { success: 1 },
+    { success: undefined },
+    { result: undefined },
+    { result: null },
+    { result: { length: 0 } },
+    { result: [domain], result_info: domainInfo(1) },
+    { pending: [] },
+    { cursor: null },
+  ])
+    await assert.rejects(domainReply(query, change), ambiguous);
+  for (const key of ["errors", "messages"])
+    for (const value of [undefined, [], [{ code: 1000 }], {}, "", false, 0])
+      await assert.rejects(domainReply(query, { [key]: value }), ambiguous);
+  for (const result_info of [
+    undefined,
+    null,
+    domainInfo(1),
+    { ...domainInfo(0), count: undefined },
+    { ...domainInfo(0), page: 2 },
+    { ...domainInfo(0), per_page: 100 },
+    { ...domainInfo(0), total_count: 1 },
+    { ...domainInfo(0), total_pages: 1 },
+    { ...domainInfo(0), cursor: "" },
+  ])
+    await assert.rejects(
+      domainReply(query, { result_info }),
+      /domain metadata/,
+    );
+  await assert.rejects(domainReply(query, {}, 201), ambiguous);
+  for (const status of [202, 206, 301, 403, 409, 500])
+    await assert.rejects(domainReply(query, {}, status));
+  for (const method of ["POST", "PUT"])
+    await assert.rejects(
+      domainReply(query, { result_info: undefined }, 200, method),
+      ambiguous,
+    );
+  for (const suffix of ["-other", "&page=1", "&service=" + name])
+    await assert.rejects(domainReply(query + suffix), ambiguous);
+}
+for (const path of [
+  "/workers/domains",
+  "/workers/domains?zone_name=zudolab.dev",
+  "/zones/" + zone + "/workers/routes",
+  "/zones/" + zone + "/dns_records?name=" + host + "&page=1&per_page=100",
+  workers,
+  resource + "/versions?page=1&per_page=2",
+  service + "/environments/production/bindings",
+  script + "/schedules",
+  session,
+])
+  await assert.rejects(domainReply(path), ambiguous);
+
 async function listRead(path, result, result_info) {
   const { get } = transport(
     env,
@@ -578,6 +652,7 @@ async function simulate(
   size = 165,
   omitPages = () => false,
   omitVersionTotal = false,
+  nullDomains = false,
 ) {
   const pages = Math.ceil(size / 100);
   const reads = [];
@@ -856,10 +931,16 @@ async function simulate(
       errors: [],
       messages: [],
     };
-    if (path === session) {
+    if (
+      path === session ||
+      ((path === byName || path === byHost) &&
+        ((nullDomains && value.length === 0) ||
+          fault === "null attached domain"))
+    ) {
       envelope.errors = null;
       envelope.messages = null;
     }
+    if (fault === "mixed domain" && path === byHost) envelope.errors = null;
     if (fault === "preflight error" && path === "/zones/" + zone)
       envelope.errors = { code: 1000 };
     if (path === plan) {
@@ -964,6 +1045,8 @@ const stopLabels = new Map([
   ["DNS count", "hostname-dns check=metadata"],
   ["wildcard after inventory", "wildcard-dns check=validation"],
   ["domains count", "service-domains check=metadata"],
+  ["mixed domain", "hostname-domains check=envelope"],
+  ["null attached domain", "service-domains check=envelope"],
   ["host collision", "hostname-domains check=validation"],
   ["exists", "worker-inventory check=validation"],
   ["withdrawn", "github-before-write check=validation"],
@@ -1021,6 +1104,14 @@ for (const workerRead of [6, 8])
     assert.deepEqual(await simulate({ workerRead, change }), expected);
 
 const pageTotals = [() => false, () => true];
+assert.deepEqual(
+  await simulate(undefined, 165, () => true, true, true),
+  expected,
+);
+assert.deepEqual(
+  await simulate("domains count", 165, () => true, true, true),
+  [],
+);
 for (const size of [0, 1, 100, 101, 165, 200, 201, 300])
   for (const omit of pageTotals)
     for (const omitVersions of [true, false])
@@ -1137,6 +1228,7 @@ for (const [count, faults] of [
       "DNS page total",
       "routes page",
       "domains count",
+      "mixed domain",
       "domain metadata missing",
       "host collision",
       "wildcard after inventory",
@@ -1221,6 +1313,7 @@ for (const [count, faults] of [
       "readback metadata",
       "version readback drift",
       "duplicate domains",
+      "null attached domain",
       "domain missing after attach",
       "wrong domain service",
       "wrong domain host",
