@@ -5,6 +5,7 @@ export async function hold(page, url) {
   let release, started;
   const pending = new Promise((resolve) => (release = resolve));
   const seen = new Promise((resolve) => (started = resolve));
+  const settled = Promise.withResolvers();
   await page.route(
     url,
     async (route) => {
@@ -12,10 +13,11 @@ export async function hold(page, url) {
       const fail = await pending;
       if (fail) await route.abort();
       else await route.continue().catch(() => {});
+      settled.resolve();
     },
     { times: 1 },
   );
-  return { release, seen };
+  return { release, seen, settled: settled.promise };
 }
 
 export async function checkLoading(browser, base) {

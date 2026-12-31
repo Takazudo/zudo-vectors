@@ -708,6 +708,10 @@ export async function checkLocalSwitch(browser, base, onPhase) {
     assert.equal(await p.locator("[aria-busy]").count(), 0);
     phase("release", "selecting");
     selecting.release();
+    // Removing the loader confirms the UI abort, not completion of the
+    // one-shot handler. A late continuation can release the next held fetch.
+    phase("drain", "selecting");
+    await selecting.settled;
     await quiet();
     await matches("prism", ["arrow-curved"]);
     assert.equal(
@@ -719,6 +723,11 @@ export async function checkLocalSwitch(browser, base, onPhase) {
     // Filtering while pending also cancels it deterministically.
     phase("intercept", "filtering");
     const filtering = await hold(p, gallery + "solid/");
+    let earlyResponse = false;
+    const observeResponse = (response) => {
+      if (response.url() === gallery + "solid/") earlyResponse = true;
+    };
+    p.on("response", observeResponse);
     phase("action", "filtering", filtering);
     await style("solid").click();
     phase("seen", "filtering");
@@ -728,7 +737,9 @@ export async function checkLocalSwitch(browser, base, onPhase) {
     phase("settle", "filtering");
     await loader.waitFor({ state: "detached" });
     phase("release", "filtering");
+    p.off("response", observeResponse);
     filtering.release();
+    assert.equal(earlyResponse, false, "solid responded before release");
     await quiet();
     await matches("prism", ["arrow-curved"]);
     assert.equal(await p.inputValue("#family-filter"), "prism");
