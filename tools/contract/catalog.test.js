@@ -16,7 +16,7 @@ test("single canonical registration includes all typed controls in fixed order",
     ),
     JSON.stringify(plan(subjects), null, 2) + "\n",
   );
-  assert.equal(new Set(subjects.map((s) => s.id)).size, 300);
+  assert.equal(new Set(subjects.map((s) => s.id)).size, 500);
   assert.deepEqual(
     subjects.filter((s) => Object.keys(s.parameters).length).map((s) => s.id),
     functionalIds,
@@ -41,6 +41,16 @@ test("single canonical registration includes all typed controls in fixed order",
       journeys: 26,
       ornaments: 26,
       print: 26,
+      devices: 20,
+      workplace: 20,
+      diagrams: 20,
+      commerce: 20,
+      food: 20,
+      home: 20,
+      tools: 20,
+      learning: 20,
+      health: 20,
+      leisure: 20,
     },
   );
   for (const s of subjects) {
@@ -56,7 +66,7 @@ test("single canonical registration includes all typed controls in fixed order",
   }
 });
 
-test("the extension has static inputs and distinct fixed contacts", () => {
+test("the extensions have static inputs and distinct fixed contacts", () => {
   for (const s of subjects.slice(200)) {
     assert.deepEqual(s.parameters, {});
     assert.ok([2, 3].includes(s.connections.length), s.id);
@@ -69,14 +79,17 @@ test("the extension has static inputs and distinct fixed contacts", () => {
   }
 });
 
-test("original registration and extension are pinned independently", () => {
+test("the original, first 300 and complete registrations are pinned independently", () => {
   const rows = structuredClone(subjects);
   rows[199].features.ja.push("変更");
   assert.throws(() => plan(rows), /Original 200/);
   rows[199] = subjects[199];
   rows[200].description.en += "!";
+  assert.throws(() => plan(rows), /First 300/);
+  rows[200] = subjects[200];
+  rows[300].description.en += "!";
   assert.throws(() => plan(rows), /Catalog registration/);
-  rows[299].connections[0][1]++;
+  rows[499].connections[0][1]++;
   assert.throws(() => plan(rows), /Fixed plan/);
 });
 
@@ -103,26 +116,30 @@ test("drift fails before accepting submissions", () => {
   }
 });
 
-test("the 60 assignments partition the exact production paths", () => {
+test("the 100 assignments partition the exact production paths", () => {
   const groups = assignments();
-  assert.equal(Object.keys(groups).length, 60);
+  assert.equal(Object.keys(groups).length, 100);
   for (const paths of Object.values(groups)) assert.equal(paths.length, 50);
   const paths = Object.values(groups).flat();
   const pathDigest = (list) =>
     createHash("sha256")
       .update(list.join("\n") + "\n")
       .digest("hex");
-  // V001–V040 in docs/catalog-audit.md, then the additional V041–V060.
+  // V001–V040 in docs/catalog-audit.md, then the additional V041–V060 and V061–V100.
   assert.equal(
     pathDigest(paths.slice(0, 2000)),
     "ddfb5eb50ab16d9e04ed7bcc867d1036cb7e133834796717b9e4db944f9c4e60",
   );
   assert.equal(
-    pathDigest(paths.slice(2000)),
+    pathDigest(paths.slice(2000, 3000)),
     "6ac236f694068a40b8f2663f6d222d696d1a8b29befe1e56bba5f0f4411f72f9",
   );
-  assert.equal(paths.length, 3000);
-  assert.equal(new Set(paths).size, 3000);
+  assert.equal(
+    pathDigest(paths.slice(3000)),
+    "bb71f1e0b30cb141d9054f23d3f7d6090154c14fd49fee747797ce91c1360df3",
+  );
+  assert.equal(paths.length, 5000);
+  assert.equal(new Set(paths).size, 5000);
   const tones = [
     "fine-line rounded chisel solid duotone",
     "folded pixel reverse copper prism",
@@ -142,6 +159,8 @@ test("the 60 assignments partition the exact production paths", () => {
 for (const [assignment, rows, tones] of [
   ["V039", subjects.slice(190, 200), "fine-line rounded chisel solid duotone"],
   ["V060", subjects.slice(290, 300), "folded pixel reverse copper prism"],
+  ["V061", subjects.slice(300, 310), "fine-line rounded chisel solid duotone"],
+  ["V100", subjects.slice(490, 500), "folded pixel reverse copper prism"],
 ]) {
   test(`synthetic ${assignment} intake stays on HOLD and rejects foreign or incomplete work`, () => {
     const entries = rows.flatMap((s) =>
@@ -177,13 +196,13 @@ for (const [assignment, rows, tones] of [
     );
     const intake = (entries) => validate({ subjects, assignment, entries });
     assert.deepEqual(status([], []), {
-      planned: 3000,
+      planned: 5000,
       checked: 0,
       admitted: 0,
       release: "HOLD",
     });
     assert.deepEqual(intake(entries), {
-      planned: 3000,
+      planned: 5000,
       checked: 50,
       admitted: 0,
       release: "HOLD",
@@ -205,6 +224,6 @@ for (const [assignment, rows, tones] of [
       /Partial admission/,
     );
     assert.throws(() => validate({ subjects, entries, assignment: "V040" }));
-    assert.throws(() => validate({ subjects, entries }), /Missing 2950/);
+    assert.throws(() => validate({ subjects, entries }), /Missing 4950/);
   });
 }

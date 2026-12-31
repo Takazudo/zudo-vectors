@@ -9,7 +9,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = 'contract/staged/'
-SCOPES = ['full'] + [f'V{i:03}' for i in range(1, 61)]
+SCOPES = ['full'] + [f'V{i:03}' for i in range(1, 101)]
 CHECKER = ['tools/contract', 'tools/review', 'tools/staged.py', 'package.json',
            'package-lock.json', 'contract/subjects.json']
 
@@ -95,7 +95,7 @@ def submission(source, scope, base):
         if any(not p.startswith(PREFIX) for p in paths):
             raise ValueError('foreign path')
         files = [f for f in blobs(source, PREFIX) if f[0] in paths]
-    if len(files) != (3000 if scope == 'full' else 50):
+    if len(files) != (5000 if scope == 'full' else 50):
         raise ValueError('incorrect submission size')
     for name, oid, size in files:
         relative = name.removeprefix(PREFIX)

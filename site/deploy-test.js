@@ -20,11 +20,11 @@ import {
 
 // The expanded site must fail the historical bootstrap before any file read.
 const expanded = Object.fromEntries(
-  Array.from({ length: 359 }, (_, i) => [i + ".json", null]),
+  Array.from({ length: 559 }, (_, i) => [i + ".json", null]),
 );
 assert.throws(
   () => assets({ origin, files: expanded }, () => assert.fail("read asset")),
-  { code: "ERR_ASSERTION", actual: 359, expected: 259 },
+  { code: "ERR_ASSERTION", actual: 559, expected: 259 },
 );
 
 const head = execFileSync("git", ["rev-parse", "HEAD"], {

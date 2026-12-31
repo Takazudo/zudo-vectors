@@ -22,10 +22,12 @@ class Registration(unittest.TestCase):
 
         self.assertEqual(digest(rows[:200]),
                          '3cb37018a67870bdda060adac5cb37831480d994f5ef54dc6d3910a42f4127e2')
-        self.assertEqual(digest(plan),
-                         'e81ffc521dd200f01c25c8f3aeb69e4f27b1ac86697f38dc8d70ce4e8c1b8699')
-        self.assertEqual(digest(rows),
+        self.assertEqual(digest(rows[:300]),
                          '04ff17e8e6475624f7794b614b3c5e0eaa210d1f25729a4113c0e3f0ae6e340a')
+        self.assertEqual(digest(plan),
+                         'd1216894c420ce2ac4592a2f2949b28b7d50c6a5e6fea93de7a379aaf51e801f')
+        self.assertEqual(digest(rows),
+                         '1375ea78407d91cb6ca615f87c549060751a401ef86b90f84b81c578105d411c')
 
 
 class Intake(unittest.TestCase):
@@ -55,8 +57,8 @@ class Intake(unittest.TestCase):
         return staged.submission(sha, 'V001', self.base)
 
     def test_scope_limits_and_paths(self):
-        self.assertEqual(staged.submission(self.source, 'V060', self.base), self.read(self.source))
-        for scope in ('V000', 'V061', 'V60'):
+        self.assertEqual(staged.submission(self.source, 'V100', self.base), self.read(self.source))
+        for scope in ('V000', 'V101', 'V60', 'V0100'):
             with self.assertRaisesRegex(ValueError, 'invalid assignment'):
                 staged.submission(self.source, scope, self.base)
         with self.assertRaisesRegex(ValueError, 'submission size'):

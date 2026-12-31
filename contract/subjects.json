@@ -17167,5 +17167,10220 @@
       ]
     ],
     "parameters": {}
+  },
+  {
+    "id": "laptop-open",
+    "category": "devices",
+    "width": 460,
+    "height": 300,
+    "name": {
+      "en": "Open laptop",
+      "ja": "開いたノートパソコン"
+    },
+    "description": {
+      "en": "A thin screen tilts back from a wedge-shaped deck with rows of keys and a trackpad notch.",
+      "ja": "薄い画面が奥へ傾き、くさび形の本体にキーの列とトラックパッドの切り欠きが見える。"
+    },
+    "aliases": {
+      "en": [
+        "notebook computer"
+      ],
+      "ja": [
+        "ノートPC"
+      ]
+    },
+    "features": {
+      "en": [
+        "tilted screen"
+      ],
+      "ja": [
+        "奥へ傾いた画面"
+      ]
+    },
+    "uses": {
+      "en": [
+        "remote work guides"
+      ],
+      "ja": [
+        "在宅勤務の案内"
+      ]
+    },
+    "connections": [
+      [
+        "screen",
+        50,
+        30
+      ],
+      [
+        "deck",
+        50,
+        85
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "smartphone-tilt",
+    "category": "devices",
+    "width": 260,
+    "height": 440,
+    "name": {
+      "en": "Tilted smartphone",
+      "ja": "傾けたスマートフォン"
+    },
+    "description": {
+      "en": "A handset leans to the right, showing its thin side edge and a pill-shaped camera opening.",
+      "ja": "右へ傾いた端末の薄い側面がのぞき、画面の上部に錠剤形のカメラ穴がある。"
+    },
+    "aliases": {
+      "en": [
+        "mobile phone"
+      ],
+      "ja": [
+        "スマホ"
+      ]
+    },
+    "features": {
+      "en": [
+        "pill-shaped camera"
+      ],
+      "ja": [
+        "錠剤形のカメラ穴"
+      ]
+    },
+    "uses": {
+      "en": [
+        "app introductions"
+      ],
+      "ja": [
+        "アプリの紹介"
+      ]
+    },
+    "connections": [
+      [
+        "top",
+        60,
+        8
+      ],
+      [
+        "base",
+        40,
+        92
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "tablet-stylus",
+    "category": "devices",
+    "width": 420,
+    "height": 340,
+    "name": {
+      "en": "Tablet and stylus",
+      "ja": "タブレットとペン"
+    },
+    "description": {
+      "en": "A landscape slate lies flat while a stylus crosses its lower right corner.",
+      "ja": "横向きの端末の右下を、ペンが斜めに横切る。"
+    },
+    "aliases": {
+      "en": [
+        "drawing tablet"
+      ],
+      "ja": [
+        "タブレット端末"
+      ]
+    },
+    "features": {
+      "en": [
+        "slanted stylus"
+      ],
+      "ja": [
+        "斜めのペン"
+      ]
+    },
+    "uses": {
+      "en": [
+        "digital drawing lessons"
+      ],
+      "ja": [
+        "デジタル作画の講座"
+      ]
+    },
+    "connections": [
+      [
+        "screen",
+        42,
+        45
+      ],
+      [
+        "nib",
+        72,
+        68
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "desktop-monitor",
+    "category": "devices",
+    "width": 440,
+    "height": 360,
+    "name": {
+      "en": "Desktop monitor",
+      "ja": "デスクトップモニター"
+    },
+    "description": {
+      "en": "A wide panel balances on a narrow neck above an oval foot.",
+      "ja": "横長の画面を細い首が支え、楕円の台座が足元に広がる。"
+    },
+    "aliases": {
+      "en": [
+        "computer display"
+      ],
+      "ja": [
+        "PCディスプレイ"
+      ]
+    },
+    "features": {
+      "en": [
+        "oval foot"
+      ],
+      "ja": [
+        "楕円の台座"
+      ]
+    },
+    "uses": {
+      "en": [
+        "workstation setup guides"
+      ],
+      "ja": [
+        "作業環境の設定ガイド"
+      ]
+    },
+    "connections": [
+      [
+        "screen",
+        50,
+        35
+      ],
+      [
+        "foot",
+        50,
+        94
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "wireless-headphones",
+    "category": "devices",
+    "width": 360,
+    "height": 380,
+    "name": {
+      "en": "Over-ear headphones",
+      "ja": "ヘッドホン"
+    },
+    "description": {
+      "en": "An arched band joins two offset ear cups, with the soft pad of the nearer cup in view.",
+      "ja": "弧を描くバンドが左右の耳当てをつなぎ、手前側では内側のパッドが見える。"
+    },
+    "aliases": {
+      "en": [
+        "wireless headset"
+      ],
+      "ja": [
+        "ワイヤレスヘッドホン"
+      ]
+    },
+    "features": {
+      "en": [
+        "cushioned ear cup"
+      ],
+      "ja": [
+        "パッド付きの耳当て"
+      ]
+    },
+    "uses": {
+      "en": [
+        "music app screens"
+      ],
+      "ja": [
+        "音楽アプリの画面"
+      ]
+    },
+    "connections": [
+      [
+        "band",
+        50,
+        7
+      ],
+      [
+        "near-cup",
+        20,
+        70
+      ],
+      [
+        "far-cup",
+        80,
+        66
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "smartwatch-strap",
+    "category": "devices",
+    "width": 240,
+    "height": 460,
+    "name": {
+      "en": "Smartwatch",
+      "ja": "スマートウォッチ"
+    },
+    "description": {
+      "en": "A square case with a side crown sits between strap ends that curl away.",
+      "ja": "側面にりゅうずのある四角い本体から、上下のバンドが丸まりながら伸びる。"
+    },
+    "aliases": {
+      "en": [
+        "wearable device"
+      ],
+      "ja": [
+        "腕時計型端末"
+      ]
+    },
+    "features": {
+      "en": [
+        "curling strap"
+      ],
+      "ja": [
+        "丸まったバンド"
+      ]
+    },
+    "uses": {
+      "en": [
+        "activity tracking pages"
+      ],
+      "ja": [
+        "活動記録のページ"
+      ]
+    },
+    "connections": [
+      [
+        "case",
+        50,
+        50
+      ],
+      [
+        "buckle",
+        50,
+        94
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "router-antennas",
+    "category": "devices",
+    "width": 420,
+    "height": 320,
+    "name": {
+      "en": "Wi-Fi router",
+      "ja": "無線ルーター"
+    },
+    "description": {
+      "en": "Three antennas fan out above a low box with a row of status lights.",
+      "ja": "平たい箱の上に三本のアンテナが扇状に開き、前面に表示灯が並ぶ。"
+    },
+    "aliases": {
+      "en": [
+        "wireless access point"
+      ],
+      "ja": [
+        "Wi-Fiルーター"
+      ]
+    },
+    "features": {
+      "en": [
+        "fanned antennas"
+      ],
+      "ja": [
+        "扇状のアンテナ"
+      ]
+    },
+    "uses": {
+      "en": [
+        "home network setup"
+      ],
+      "ja": [
+        "家庭用回線の設定案内"
+      ]
+    },
+    "connections": [
+      [
+        "antenna",
+        50,
+        8
+      ],
+      [
+        "port",
+        78,
+        84
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "server-rack",
+    "category": "devices",
+    "width": 280,
+    "height": 460,
+    "name": {
+      "en": "Server rack",
+      "ja": "サーバーラック"
+    },
+    "description": {
+      "en": "One drawer slides out of a tall cabinet filled with drive bays of uneven height.",
+      "ja": "高さの異なる機器が収まる縦長の棚から、一段だけ手前へ引き出されている。"
+    },
+    "aliases": {
+      "en": [
+        "data center cabinet"
+      ],
+      "ja": [
+        "サーバー棚"
+      ]
+    },
+    "features": {
+      "en": [
+        "extended drawer"
+      ],
+      "ja": [
+        "引き出された一段"
+      ]
+    },
+    "uses": {
+      "en": [
+        "hosting service diagrams"
+      ],
+      "ja": [
+        "ホスティングの構成図"
+      ]
+    },
+    "connections": [
+      [
+        "top",
+        50,
+        5
+      ],
+      [
+        "drawer",
+        78,
+        55
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "usb-plug-cable",
+    "category": "devices",
+    "width": 480,
+    "height": 240,
+    "name": {
+      "en": "USB cable",
+      "ja": "USBケーブル"
+    },
+    "description": {
+      "en": "A flat connector faces forward as its cable trails behind in one loose S.",
+      "ja": "手前に平たい端子を置き、ケーブルが緩いS字を描いて奥へ伸びる。"
+    },
+    "aliases": {
+      "en": [
+        "charging cable"
+      ],
+      "ja": [
+        "充電ケーブル"
+      ]
+    },
+    "features": {
+      "en": [
+        "S-shaped cord"
+      ],
+      "ja": [
+        "S字のコード"
+      ]
+    },
+    "uses": {
+      "en": [
+        "connection instructions"
+      ],
+      "ja": [
+        "接続手順の説明"
+      ]
+    },
+    "connections": [
+      [
+        "plug",
+        10,
+        45
+      ],
+      [
+        "tail",
+        92,
+        60
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "webcam-clip",
+    "category": "devices",
+    "width": 300,
+    "height": 320,
+    "name": {
+      "en": "Clip-on webcam",
+      "ja": "ウェブカメラ"
+    },
+    "description": {
+      "en": "A round lens sits in a wide body whose clip grips the top edge of a monitor.",
+      "ja": "横長の本体に丸いレンズがあり、下のクリップが画面の縁をはさむ。"
+    },
+    "aliases": {
+      "en": [
+        "video call camera"
+      ],
+      "ja": [
+        "PC用カメラ"
+      ]
+    },
+    "features": {
+      "en": [
+        "monitor clip"
+      ],
+      "ja": [
+        "画面をはさむクリップ"
+      ]
+    },
+    "uses": {
+      "en": [
+        "video meeting tips"
+      ],
+      "ja": [
+        "ビデオ会議のヒント"
+      ]
+    },
+    "connections": [
+      [
+        "lens",
+        50,
+        32
+      ],
+      [
+        "clip",
+        50,
+        88
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "desk-microphone",
+    "category": "devices",
+    "width": 280,
+    "height": 440,
+    "name": {
+      "en": "Podcast microphone",
+      "ja": "卓上マイク"
+    },
+    "description": {
+      "en": "A capsule microphone hangs in a ring mount above a hinged arm and weighted base.",
+      "ja": "輪の支えに収まったカプセル形のマイクを、関節のある腕と重い台座が支える。"
+    },
+    "aliases": {
+      "en": [
+        "recording mic"
+      ],
+      "ja": [
+        "配信用マイク"
+      ]
+    },
+    "features": {
+      "en": [
+        "ring mount"
+      ],
+      "ja": [
+        "輪形のマイク支え"
+      ]
+    },
+    "uses": {
+      "en": [
+        "podcast covers"
+      ],
+      "ja": [
+        "ポッドキャストの表紙"
+      ]
+    },
+    "connections": [
+      [
+        "capsule",
+        50,
+        22
+      ],
+      [
+        "base",
+        50,
+        94
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "game-controller",
+    "category": "devices",
+    "width": 440,
+    "height": 300,
+    "name": {
+      "en": "Game controller",
+      "ja": "ゲームコントローラー"
+    },
+    "description": {
+      "en": "Two rounded grips frame a cross pad and twin sticks set at different heights.",
+      "ja": "左右の丸い握りの間に、十字ボタンと高さの違う二本のスティックがある。"
+    },
+    "aliases": {
+      "en": [
+        "gamepad"
+      ],
+      "ja": [
+        "ゲームパッド"
+      ]
+    },
+    "features": {
+      "en": [
+        "staggered sticks"
+      ],
+      "ja": [
+        "段違いのスティック"
+      ]
+    },
+    "uses": {
+      "en": [
+        "game event notices"
+      ],
+      "ja": [
+        "ゲーム大会の告知"
+      ]
+    },
+    "connections": [
+      [
+        "left-grip",
+        14,
+        80
+      ],
+      [
+        "right-grip",
+        86,
+        80
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "mechanical-keyboard",
+    "category": "devices",
+    "width": 540,
+    "height": 220,
+    "name": {
+      "en": "Compact keyboard",
+      "ja": "キーボード"
+    },
+    "description": {
+      "en": "Staggered rows of keys recede slightly, with a single key raised above the rest.",
+      "ja": "わずかに奥へすぼまるキーの列がずれて並び、一つだけ高く浮いている。"
+    },
+    "aliases": {
+      "en": [
+        "computer keyboard"
+      ],
+      "ja": [
+        "メカニカルキーボード"
+      ]
+    },
+    "features": {
+      "en": [
+        "raised key"
+      ],
+      "ja": [
+        "浮き上がったキー"
+      ]
+    },
+    "uses": {
+      "en": [
+        "typing practice pages"
+      ],
+      "ja": [
+        "タイピング練習の教材"
+      ]
+    },
+    "connections": [
+      [
+        "left",
+        6,
+        60
+      ],
+      [
+        "right",
+        94,
+        60
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "wireless-mouse",
+    "category": "devices",
+    "width": 280,
+    "height": 360,
+    "name": {
+      "en": "Wireless mouse",
+      "ja": "ワイヤレスマウス"
+    },
+    "description": {
+      "en": "A scroll wheel divides two buttons at the front of an asymmetric rounded shell.",
+      "ja": "左右非対称の丸い本体の先で、ホイールが二つのボタンを分ける。"
+    },
+    "aliases": {
+      "en": [
+        "computer mouse"
+      ],
+      "ja": [
+        "無線マウス"
+      ]
+    },
+    "features": {
+      "en": [
+        "split buttons"
+      ],
+      "ja": [
+        "分かれた左右ボタン"
+      ]
+    },
+    "uses": {
+      "en": [
+        "pointer settings"
+      ],
+      "ja": [
+        "ポインター設定の案内"
+      ]
+    },
+    "connections": [
+      [
+        "wheel",
+        50,
+        25
+      ],
+      [
+        "heel",
+        50,
+        92
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "memory-card-pair",
+    "category": "devices",
+    "width": 380,
+    "height": 320,
+    "name": {
+      "en": "Memory cards",
+      "ja": "メモリーカード"
+    },
+    "description": {
+      "en": "A small card overlaps a larger one, exposing clipped corners and strips of contacts.",
+      "ja": "大小のカードが重なり、欠けた角と金属端子の列が見える。"
+    },
+    "aliases": {
+      "en": [
+        "flash storage cards"
+      ],
+      "ja": [
+        "SDカード"
+      ]
+    },
+    "features": {
+      "en": [
+        "contact strips"
+      ],
+      "ja": [
+        "端子の列"
+      ]
+    },
+    "uses": {
+      "en": [
+        "photo backup guides"
+      ],
+      "ja": [
+        "写真の保存ガイド"
+      ]
+    },
+    "connections": [
+      [
+        "front",
+        32,
+        60
+      ],
+      [
+        "rear",
+        70,
+        38
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "printer-output",
+    "category": "devices",
+    "width": 420,
+    "height": 360,
+    "name": {
+      "en": "Printing page",
+      "ja": "印刷中のプリンター"
+    },
+    "description": {
+      "en": "Paper feeds in at the top while a half-delivered page slides out below.",
+      "ja": "上から用紙が入り、下から印刷途中のページが半分ほど出てくる。"
+    },
+    "aliases": {
+      "en": [
+        "office printer"
+      ],
+      "ja": [
+        "プリンター"
+      ]
+    },
+    "features": {
+      "en": [
+        "half-delivered page"
+      ],
+      "ja": [
+        "出かけの用紙"
+      ]
+    },
+    "uses": {
+      "en": [
+        "print settings help"
+      ],
+      "ja": [
+        "印刷設定のヘルプ"
+      ]
+    },
+    "connections": [
+      [
+        "feed",
+        50,
+        8
+      ],
+      [
+        "page",
+        50,
+        90
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "battery-charging",
+    "category": "devices",
+    "width": 360,
+    "height": 220,
+    "name": {
+      "en": "Charging battery",
+      "ja": "充電中の電池"
+    },
+    "description": {
+      "en": "A lightning bolt cuts across four charge bars inside a horizontal cell.",
+      "ja": "横に置いた電池の中に四本の残量目盛りが並び、稲妻が斜めに貫く。"
+    },
+    "aliases": {
+      "en": [
+        "battery level"
+      ],
+      "ja": [
+        "バッテリー残量"
+      ]
+    },
+    "features": {
+      "en": [
+        "lightning bolt"
+      ],
+      "ja": [
+        "稲妻の印"
+      ]
+    },
+    "uses": {
+      "en": [
+        "power status displays"
+      ],
+      "ja": [
+        "電源状態の表示"
+      ]
+    },
+    "connections": [
+      [
+        "minus",
+        5,
+        50
+      ],
+      [
+        "plus",
+        95,
+        50
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "circuit-chip",
+    "category": "devices",
+    "width": 380,
+    "height": 380,
+    "name": {
+      "en": "Processor chip",
+      "ja": "半導体チップ"
+    },
+    "description": {
+      "en": "Pins line all four sides of a square package while traces branch toward the edge.",
+      "ja": "四辺にピンが並ぶ正方形の部品から、枝分かれした配線が外へ伸びる。"
+    },
+    "aliases": {
+      "en": [
+        "microprocessor"
+      ],
+      "ja": [
+        "CPU"
+      ]
+    },
+    "features": {
+      "en": [
+        "branching traces"
+      ],
+      "ja": [
+        "枝分かれした配線"
+      ]
+    },
+    "uses": {
+      "en": [
+        "hardware explainers"
+      ],
+      "ja": [
+        "電子部品の解説"
+      ]
+    },
+    "connections": [
+      [
+        "core",
+        50,
+        50
+      ],
+      [
+        "trace",
+        92,
+        28
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "security-camera",
+    "category": "devices",
+    "width": 400,
+    "height": 320,
+    "name": {
+      "en": "Security camera",
+      "ja": "防犯カメラ"
+    },
+    "description": {
+      "en": "A bullet-shaped camera points down and away from its wall bracket.",
+      "ja": "壁の金具から伸びた筒形のカメラが、斜め下を見張る。"
+    },
+    "aliases": {
+      "en": [
+        "CCTV camera"
+      ],
+      "ja": [
+        "監視カメラ"
+      ]
+    },
+    "features": {
+      "en": [
+        "wall bracket"
+      ],
+      "ja": [
+        "壁付けの金具"
+      ]
+    },
+    "uses": {
+      "en": [
+        "building safety notices"
+      ],
+      "ja": [
+        "館内の防犯案内"
+      ]
+    },
+    "connections": [
+      [
+        "mount",
+        90,
+        18
+      ],
+      [
+        "lens",
+        14,
+        62
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "smart-speaker",
+    "category": "devices",
+    "width": 280,
+    "height": 360,
+    "name": {
+      "en": "Smart speaker",
+      "ja": "スマートスピーカー"
+    },
+    "description": {
+      "en": "Sound arcs leave one side of a rounded cylinder wrapped in mesh.",
+      "ja": "布目に覆われた丸みのある円筒の片側から、音の弧が広がる。"
+    },
+    "aliases": {
+      "en": [
+        "voice assistant"
+      ],
+      "ja": [
+        "音声アシスタント"
+      ]
+    },
+    "features": {
+      "en": [
+        "mesh cover"
+      ],
+      "ja": [
+        "網目の外装"
+      ]
+    },
+    "uses": {
+      "en": [
+        "voice control instructions"
+      ],
+      "ja": [
+        "音声操作の説明"
+      ]
+    },
+    "connections": [
+      [
+        "speaker",
+        42,
+        55
+      ],
+      [
+        "arc",
+        92,
+        45
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "meeting-table",
+    "category": "workplace",
+    "width": 520,
+    "height": 300,
+    "name": {
+      "en": "Meeting table",
+      "ja": "会議のテーブル"
+    },
+    "description": {
+      "en": "Six chairs sit at uneven distances around an oval table seen from above.",
+      "ja": "真上から見た楕円の机を、引き具合のばらばらな六脚の椅子が囲む。"
+    },
+    "aliases": {
+      "en": [
+        "conference table"
+      ],
+      "ja": [
+        "会議机"
+      ]
+    },
+    "features": {
+      "en": [
+        "six chairs"
+      ],
+      "ja": [
+        "六脚の椅子"
+      ]
+    },
+    "uses": {
+      "en": [
+        "room booking pages"
+      ],
+      "ja": [
+        "会議室の予約画面"
+      ]
+    },
+    "connections": [
+      [
+        "head",
+        8,
+        50
+      ],
+      [
+        "foot",
+        92,
+        50
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "office-chair",
+    "category": "workplace",
+    "width": 320,
+    "height": 440,
+    "name": {
+      "en": "Office chair",
+      "ja": "オフィスチェア"
+    },
+    "description": {
+      "en": "A tall backrest turns to three quarters above a five-spoke base on casters.",
+      "ja": "斜めを向いた高い背もたれの下に、車輪付きの五本脚が広がる。"
+    },
+    "aliases": {
+      "en": [
+        "desk chair"
+      ],
+      "ja": [
+        "事務椅子"
+      ]
+    },
+    "features": {
+      "en": [
+        "five-spoke base"
+      ],
+      "ja": [
+        "車輪付きの五本脚"
+      ]
+    },
+    "uses": {
+      "en": [
+        "workspace planning"
+      ],
+      "ja": [
+        "執務室のレイアウト"
+      ]
+    },
+    "connections": [
+      [
+        "headrest",
+        50,
+        8
+      ],
+      [
+        "base",
+        50,
+        93
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "filing-cabinet",
+    "category": "workplace",
+    "width": 280,
+    "height": 440,
+    "name": {
+      "en": "Filing cabinet",
+      "ja": "書類キャビネット"
+    },
+    "description": {
+      "en": "Tabbed folders stand in the open middle drawer of a three-drawer cabinet.",
+      "ja": "三段の棚の中央が開き、見出し付きのフォルダーが立ち並ぶ。"
+    },
+    "aliases": {
+      "en": [
+        "file drawers"
+      ],
+      "ja": [
+        "書類棚"
+      ]
+    },
+    "features": {
+      "en": [
+        "tabbed folders"
+      ],
+      "ja": [
+        "見出し付きフォルダー"
+      ]
+    },
+    "uses": {
+      "en": [
+        "records management guides"
+      ],
+      "ja": [
+        "文書管理の手引き"
+      ]
+    },
+    "connections": [
+      [
+        "top",
+        50,
+        5
+      ],
+      [
+        "drawer",
+        70,
+        48
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "desk-lamp",
+    "category": "workplace",
+    "width": 340,
+    "height": 420,
+    "name": {
+      "en": "Desk lamp",
+      "ja": "デスクライト"
+    },
+    "description": {
+      "en": "A two-jointed arm holds a shade that casts a cone of light onto the desk.",
+      "ja": "二か所で曲がる腕の先の笠から、机へ円錐形の光が落ちる。"
+    },
+    "aliases": {
+      "en": [
+        "task lamp"
+      ],
+      "ja": [
+        "電気スタンド"
+      ]
+    },
+    "features": {
+      "en": [
+        "jointed arm"
+      ],
+      "ja": [
+        "関節のある腕"
+      ]
+    },
+    "uses": {
+      "en": [
+        "study space tips"
+      ],
+      "ja": [
+        "勉強机の環境づくり"
+      ]
+    },
+    "connections": [
+      [
+        "shade",
+        28,
+        24
+      ],
+      [
+        "base",
+        72,
+        92
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "briefcase-latch",
+    "category": "workplace",
+    "width": 420,
+    "height": 320,
+    "name": {
+      "en": "Briefcase",
+      "ja": "ブリーフケース"
+    },
+    "description": {
+      "en": "Twin latches secure a firm rectangular case beneath an arched handle.",
+      "ja": "弓形の持ち手の下で、二つの留め金が四角い鞄の口を閉じる。"
+    },
+    "aliases": {
+      "en": [
+        "attaché case"
+      ],
+      "ja": [
+        "ビジネスバッグ"
+      ]
+    },
+    "features": {
+      "en": [
+        "twin latches"
+      ],
+      "ja": [
+        "二つの留め金"
+      ]
+    },
+    "uses": {
+      "en": [
+        "job search pages"
+      ],
+      "ja": [
+        "求人情報のページ"
+      ]
+    },
+    "connections": [
+      [
+        "handle",
+        50,
+        10
+      ],
+      [
+        "corner",
+        92,
+        90
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "calendar-page",
+    "category": "workplace",
+    "width": 360,
+    "height": 360,
+    "name": {
+      "en": "Calendar page",
+      "ja": "カレンダー"
+    },
+    "description": {
+      "en": "One date is circled on a ring-bound month sheet whose lower corner lifts.",
+      "ja": "リングで綴じた月めくりの日付を一つだけ丸で囲み、下の角がめくれている。"
+    },
+    "aliases": {
+      "en": [
+        "monthly planner"
+      ],
+      "ja": [
+        "月間カレンダー"
+      ]
+    },
+    "features": {
+      "en": [
+        "circled date"
+      ],
+      "ja": [
+        "丸で囲んだ日付"
+      ]
+    },
+    "uses": {
+      "en": [
+        "event schedules"
+      ],
+      "ja": [
+        "行事の予定表"
+      ]
+    },
+    "connections": [
+      [
+        "rings",
+        50,
+        8
+      ],
+      [
+        "date",
+        64,
+        58
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "paperclip-bundle",
+    "category": "workplace",
+    "width": 340,
+    "height": 300,
+    "name": {
+      "en": "Clipped papers",
+      "ja": "クリップ留めの書類"
+    },
+    "description": {
+      "en": "A single large wire clip holds the top edge of several fanned sheets.",
+      "ja": "扇状にずれた数枚の紙を、大きな針金のクリップが上端で留める。"
+    },
+    "aliases": {
+      "en": [
+        "attached documents"
+      ],
+      "ja": [
+        "ゼムクリップ"
+      ]
+    },
+    "features": {
+      "en": [
+        "large wire clip"
+      ],
+      "ja": [
+        "大きな針金クリップ"
+      ]
+    },
+    "uses": {
+      "en": [
+        "attachment instructions"
+      ],
+      "ja": [
+        "添付書類の案内"
+      ]
+    },
+    "connections": [
+      [
+        "clip",
+        30,
+        12
+      ],
+      [
+        "sheet",
+        75,
+        85
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "stapler-side",
+    "category": "workplace",
+    "width": 440,
+    "height": 240,
+    "name": {
+      "en": "Stapler",
+      "ja": "ホチキス"
+    },
+    "description": {
+      "en": "A staple drops from the open jaw of a stapler seen from the side.",
+      "ja": "横から見たホチキスの口が開き、針が一本こぼれ落ちる。"
+    },
+    "aliases": {
+      "en": [
+        "paper stapler"
+      ],
+      "ja": [
+        "ステープラー"
+      ]
+    },
+    "features": {
+      "en": [
+        "falling staple"
+      ],
+      "ja": [
+        "落ちる針"
+      ]
+    },
+    "uses": {
+      "en": [
+        "stationery catalogs"
+      ],
+      "ja": [
+        "文房具のカタログ"
+      ]
+    },
+    "connections": [
+      [
+        "jaw",
+        10,
+        60
+      ],
+      [
+        "hinge",
+        90,
+        62
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "envelope-open",
+    "category": "workplace",
+    "width": 420,
+    "height": 320,
+    "name": {
+      "en": "Open envelope",
+      "ja": "開いた封筒"
+    },
+    "description": {
+      "en": "A letter rises out of an open flap above the crossed folds of an envelope.",
+      "ja": "ふたの開いた封筒から便箋がのぞき、前面で折り目が交わる。"
+    },
+    "aliases": {
+      "en": [
+        "opened mail"
+      ],
+      "ja": [
+        "開封済みメール"
+      ]
+    },
+    "features": {
+      "en": [
+        "raised letter"
+      ],
+      "ja": [
+        "飛び出した便箋"
+      ]
+    },
+    "uses": {
+      "en": [
+        "newsletter sign-ups"
+      ],
+      "ja": [
+        "メールマガジンの登録"
+      ]
+    },
+    "connections": [
+      [
+        "letter",
+        50,
+        15
+      ],
+      [
+        "seam",
+        50,
+        65
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "org-lanyard",
+    "category": "workplace",
+    "width": 280,
+    "height": 440,
+    "name": {
+      "en": "Name badge on a lanyard",
+      "ja": "首から下げる名札"
+    },
+    "description": {
+      "en": "A V-shaped strap holds a blank card bearing a simple portrait silhouette.",
+      "ja": "V字に下がるひもの先に、人物の影だけを載せた無地の札が付く。"
+    },
+    "aliases": {
+      "en": [
+        "staff pass"
+      ],
+      "ja": [
+        "社員証"
+      ]
+    },
+    "features": {
+      "en": [
+        "portrait silhouette"
+      ],
+      "ja": [
+        "人物のシルエット"
+      ]
+    },
+    "uses": {
+      "en": [
+        "visitor reception signs"
+      ],
+      "ja": [
+        "来客受付の案内"
+      ]
+    },
+    "connections": [
+      [
+        "strap",
+        50,
+        5
+      ],
+      [
+        "card",
+        50,
+        72
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "whiteboard-easel",
+    "category": "workplace",
+    "width": 420,
+    "height": 400,
+    "name": {
+      "en": "Whiteboard",
+      "ja": "ホワイトボード"
+    },
+    "description": {
+      "en": "An unfinished curve crosses a wheeled board above its marker tray.",
+      "ja": "車輪付きの枠に載った板に描きかけの曲線が走り、下にペン受けがある。"
+    },
+    "aliases": {
+      "en": [
+        "dry-erase board"
+      ],
+      "ja": [
+        "白板"
+      ]
+    },
+    "features": {
+      "en": [
+        "unfinished curve"
+      ],
+      "ja": [
+        "描きかけの曲線"
+      ]
+    },
+    "uses": {
+      "en": [
+        "workshop invitations"
+      ],
+      "ja": [
+        "ワークショップの案内"
+      ]
+    },
+    "connections": [
+      [
+        "board",
+        50,
+        35
+      ],
+      [
+        "tray",
+        50,
+        72
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "handshake-clasp",
+    "category": "workplace",
+    "width": 460,
+    "height": 260,
+    "name": {
+      "en": "Handshake",
+      "ja": "握手"
+    },
+    "description": {
+      "en": "Two hands reach from opposite cuffs and lock in a single clear clasp.",
+      "ja": "左右の袖口から伸びた手が、中央でしっかりと組み合う。"
+    },
+    "aliases": {
+      "en": [
+        "business agreement"
+      ],
+      "ja": [
+        "合意の握手"
+      ]
+    },
+    "features": {
+      "en": [
+        "interlocking fingers"
+      ],
+      "ja": [
+        "組み合う指"
+      ]
+    },
+    "uses": {
+      "en": [
+        "partnership announcements"
+      ],
+      "ja": [
+        "提携のお知らせ"
+      ]
+    },
+    "connections": [
+      [
+        "left-cuff",
+        6,
+        60
+      ],
+      [
+        "right-cuff",
+        94,
+        60
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "desk-organizer",
+    "category": "workplace",
+    "width": 360,
+    "height": 360,
+    "name": {
+      "en": "Pen holder",
+      "ja": "ペン立て"
+    },
+    "description": {
+      "en": "A ruler, pencil, scissors and brush rise to different heights from a mesh cup.",
+      "ja": "網目の筒から、定規、鉛筆、はさみ、筆が高さを変えて伸びる。"
+    },
+    "aliases": {
+      "en": [
+        "pencil cup"
+      ],
+      "ja": [
+        "筆立て"
+      ]
+    },
+    "features": {
+      "en": [
+        "mesh cup"
+      ],
+      "ja": [
+        "網目の筒"
+      ]
+    },
+    "uses": {
+      "en": [
+        "office supply lists"
+      ],
+      "ja": [
+        "事務用品の一覧"
+      ]
+    },
+    "connections": [
+      [
+        "ruler",
+        30,
+        8
+      ],
+      [
+        "cup",
+        50,
+        85
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "inbox-trays",
+    "category": "workplace",
+    "width": 400,
+    "height": 320,
+    "name": {
+      "en": "Document trays",
+      "ja": "書類トレー"
+    },
+    "description": {
+      "en": "Three stepped trays hold visibly different amounts of paper.",
+      "ja": "段違いに重なる三つの皿に、量の違う書類が載っている。"
+    },
+    "aliases": {
+      "en": [
+        "letter trays"
+      ],
+      "ja": [
+        "決裁箱"
+      ]
+    },
+    "features": {
+      "en": [
+        "stepped tiers"
+      ],
+      "ja": [
+        "段違いの皿"
+      ]
+    },
+    "uses": {
+      "en": [
+        "task sorting guides"
+      ],
+      "ja": [
+        "仕事の仕分け方"
+      ]
+    },
+    "connections": [
+      [
+        "top",
+        50,
+        15
+      ],
+      [
+        "bottom",
+        50,
+        88
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "rubber-stamp-pad",
+    "category": "workplace",
+    "width": 400,
+    "height": 300,
+    "name": {
+      "en": "Stamp and ink pad",
+      "ja": "スタンプと朱肉"
+    },
+    "description": {
+      "en": "A stamp with a turned handle hovers over an open ink pad beside one fresh mark.",
+      "ja": "ろくろ引きの柄が付いたスタンプの下に朱肉が開き、脇に押したての印影が残る。"
+    },
+    "aliases": {
+      "en": [
+        "approval stamp"
+      ],
+      "ja": [
+        "はんこ"
+      ]
+    },
+    "features": {
+      "en": [
+        "turned handle"
+      ],
+      "ja": [
+        "丸みのある柄"
+      ]
+    },
+    "uses": {
+      "en": [
+        "approval process diagrams"
+      ],
+      "ja": [
+        "承認手続きの図"
+      ]
+    },
+    "connections": [
+      [
+        "handle",
+        30,
+        12
+      ],
+      [
+        "pad",
+        72,
+        72
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "hourglass-running",
+    "category": "workplace",
+    "width": 260,
+    "height": 420,
+    "name": {
+      "en": "Hourglass",
+      "ja": "砂時計"
+    },
+    "description": {
+      "en": "A thread of sand falls between two bulbs held in a three-post frame.",
+      "ja": "三本の柱に支えられた二つのガラス球の間を、砂が細い筋になって落ちる。"
+    },
+    "aliases": {
+      "en": [
+        "sand timer"
+      ],
+      "ja": [
+        "サンドタイマー"
+      ]
+    },
+    "features": {
+      "en": [
+        "falling sand thread"
+      ],
+      "ja": [
+        "細く落ちる砂"
+      ]
+    },
+    "uses": {
+      "en": [
+        "waiting screens"
+      ],
+      "ja": [
+        "待ち時間の表示"
+      ]
+    },
+    "connections": [
+      [
+        "upper",
+        50,
+        25
+      ],
+      [
+        "lower",
+        50,
+        80
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "stacked-binders",
+    "category": "workplace",
+    "width": 360,
+    "height": 380,
+    "name": {
+      "en": "Ring binders",
+      "ja": "ファイルの列"
+    },
+    "description": {
+      "en": "Two binders stand upright while the last one leans, each with a blank spine window.",
+      "ja": "背の見出し欄が空いたファイルが三冊並び、最後の一冊だけ傾く。"
+    },
+    "aliases": {
+      "en": [
+        "lever arch files"
+      ],
+      "ja": [
+        "リングファイル"
+      ]
+    },
+    "features": {
+      "en": [
+        "blank spine windows"
+      ],
+      "ja": [
+        "無地の背見出し"
+      ]
+    },
+    "uses": {
+      "en": [
+        "archive shelf labels"
+      ],
+      "ja": [
+        "保管棚のラベル"
+      ]
+    },
+    "connections": [
+      [
+        "first",
+        15,
+        50
+      ],
+      [
+        "last",
+        85,
+        50
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "target-arrow",
+    "category": "workplace",
+    "width": 380,
+    "height": 380,
+    "name": {
+      "en": "Target with arrow",
+      "ja": "的と矢"
+    },
+    "description": {
+      "en": "An arrow stands in the center of a ringed target turned slightly to one side.",
+      "ja": "斜めを向いた同心円の的の中心に、矢が一本刺さる。"
+    },
+    "aliases": {
+      "en": [
+        "bullseye"
+      ],
+      "ja": [
+        "的中"
+      ]
+    },
+    "features": {
+      "en": [
+        "concentric rings"
+      ],
+      "ja": [
+        "同心円の輪"
+      ]
+    },
+    "uses": {
+      "en": [
+        "goal-setting worksheets"
+      ],
+      "ja": [
+        "目標設定シート"
+      ]
+    },
+    "connections": [
+      [
+        "center",
+        45,
+        52
+      ],
+      [
+        "fletching",
+        92,
+        10
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "megaphone-call",
+    "category": "workplace",
+    "width": 440,
+    "height": 320,
+    "name": {
+      "en": "Megaphone",
+      "ja": "メガホン"
+    },
+    "description": {
+      "en": "A flared horn points up to the right and sends out three separate strokes.",
+      "ja": "ラッパ形の口が右上を向き、三本の線が声の広がりを示す。"
+    },
+    "aliases": {
+      "en": [
+        "loudhailer"
+      ],
+      "ja": [
+        "拡声器"
+      ]
+    },
+    "features": {
+      "en": [
+        "sound strokes"
+      ],
+      "ja": [
+        "声を示す線"
+      ]
+    },
+    "uses": {
+      "en": [
+        "campaign announcements"
+      ],
+      "ja": [
+        "キャンペーンの告知"
+      ]
+    },
+    "connections": [
+      [
+        "grip",
+        28,
+        82
+      ],
+      [
+        "horn",
+        72,
+        32
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "sticky-kanban",
+    "category": "workplace",
+    "width": 480,
+    "height": 320,
+    "name": {
+      "en": "Task board",
+      "ja": "かんばんボード"
+    },
+    "description": {
+      "en": "Blank cards form unequal stacks in three columns, with one crossing a divider.",
+      "ja": "三つの列に無地の札が不ぞろいに並び、一枚が境目をまたいで移る。"
+    },
+    "aliases": {
+      "en": [
+        "kanban board"
+      ],
+      "ja": [
+        "作業ボード"
+      ]
+    },
+    "features": {
+      "en": [
+        "moving card"
+      ],
+      "ja": [
+        "列をまたぐ札"
+      ]
+    },
+    "uses": {
+      "en": [
+        "project status pages"
+      ],
+      "ja": [
+        "進捗状況のページ"
+      ]
+    },
+    "connections": [
+      [
+        "todo",
+        17,
+        20
+      ],
+      [
+        "done",
+        83,
+        20
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "bar-chart-steps",
+    "category": "diagrams",
+    "width": 420,
+    "height": 320,
+    "name": {
+      "en": "Bar chart",
+      "ja": "棒グラフ"
+    },
+    "description": {
+      "en": "Five uneven bars rise from an axis, with the tallest second from the right.",
+      "ja": "軸の上に高さの違う五本の棒が立ち、右から二番目が最も高い。"
+    },
+    "aliases": {
+      "en": [
+        "column chart"
+      ],
+      "ja": [
+        "縦棒グラフ"
+      ]
+    },
+    "features": {
+      "en": [
+        "single tall peak"
+      ],
+      "ja": [
+        "突き出た一本"
+      ]
+    },
+    "uses": {
+      "en": [
+        "sales reports"
+      ],
+      "ja": [
+        "売上の報告書"
+      ]
+    },
+    "connections": [
+      [
+        "origin",
+        8,
+        92
+      ],
+      [
+        "peak",
+        73,
+        10
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "line-chart-trend",
+    "category": "diagrams",
+    "width": 460,
+    "height": 300,
+    "name": {
+      "en": "Line chart",
+      "ja": "折れ線グラフ"
+    },
+    "description": {
+      "en": "A line with round points dips and then climbs above faint horizontal rules.",
+      "ja": "薄い横罫の上で、丸い点を結ぶ線がいったん下がってから上へ伸びる。"
+    },
+    "aliases": {
+      "en": [
+        "trend graph"
+      ],
+      "ja": [
+        "推移グラフ"
+      ]
+    },
+    "features": {
+      "en": [
+        "round data points"
+      ],
+      "ja": [
+        "丸いデータ点"
+      ]
+    },
+    "uses": {
+      "en": [
+        "growth summaries"
+      ],
+      "ja": [
+        "成長の要約資料"
+      ]
+    },
+    "connections": [
+      [
+        "start",
+        8,
+        68
+      ],
+      [
+        "end",
+        92,
+        15
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "donut-chart-slice",
+    "category": "diagrams",
+    "width": 360,
+    "height": 360,
+    "name": {
+      "en": "Donut chart",
+      "ja": "ドーナツグラフ"
+    },
+    "description": {
+      "en": "Four unequal segments form a ring, with one pulled away from the center.",
+      "ja": "長さの違う四つの弧が輪を作り、一つだけ外へ引き出されている。"
+    },
+    "aliases": {
+      "en": [
+        "ring chart"
+      ],
+      "ja": [
+        "円環グラフ"
+      ]
+    },
+    "features": {
+      "en": [
+        "detached segment"
+      ],
+      "ja": [
+        "離れた弧"
+      ]
+    },
+    "uses": {
+      "en": [
+        "budget breakdowns"
+      ],
+      "ja": [
+        "予算の内訳"
+      ]
+    },
+    "connections": [
+      [
+        "center",
+        50,
+        50
+      ],
+      [
+        "slice",
+        85,
+        22
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "pie-chart-cut",
+    "category": "diagrams",
+    "width": 360,
+    "height": 340,
+    "name": {
+      "en": "Pie chart",
+      "ja": "円グラフ"
+    },
+    "description": {
+      "en": "One raised wedge reveals the thickness of a shallow divided disc.",
+      "ja": "浅い円盤から扇形の一切れが持ち上がり、切り口の厚みが見える。"
+    },
+    "aliases": {
+      "en": [
+        "circle graph"
+      ],
+      "ja": [
+        "パイチャート"
+      ]
+    },
+    "features": {
+      "en": [
+        "raised wedge"
+      ],
+      "ja": [
+        "浮いた扇形"
+      ]
+    },
+    "uses": {
+      "en": [
+        "market share slides"
+      ],
+      "ja": [
+        "シェア比較の資料"
+      ]
+    },
+    "connections": [
+      [
+        "center",
+        46,
+        52
+      ],
+      [
+        "wedge",
+        78,
+        24
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "area-chart-layers",
+    "category": "diagrams",
+    "width": 460,
+    "height": 300,
+    "name": {
+      "en": "Stacked area chart",
+      "ja": "積み上げ面グラフ"
+    },
+    "description": {
+      "en": "Three flowing bands build on one another toward the right edge.",
+      "ja": "うねる三つの帯が積み重なり、右へ進むほど厚くなる。"
+    },
+    "aliases": {
+      "en": [
+        "layered graph"
+      ],
+      "ja": [
+        "層グラフ"
+      ]
+    },
+    "features": {
+      "en": [
+        "flowing bands"
+      ],
+      "ja": [
+        "うねる帯"
+      ]
+    },
+    "uses": {
+      "en": [
+        "traffic source reports"
+      ],
+      "ja": [
+        "流入元の分析資料"
+      ]
+    },
+    "connections": [
+      [
+        "left",
+        6,
+        75
+      ],
+      [
+        "right",
+        94,
+        25
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "scatter-plot-cluster",
+    "category": "diagrams",
+    "width": 400,
+    "height": 360,
+    "name": {
+      "en": "Scatter plot",
+      "ja": "散布図"
+    },
+    "description": {
+      "en": "A fitted diagonal passes two loose groups of points and leaves one outlier apart.",
+      "ja": "まばらな点の集まりが二つあり、斜めの近似線から外れた点が一つ離れて浮く。"
+    },
+    "aliases": {
+      "en": [
+        "scatter diagram"
+      ],
+      "ja": [
+        "相関図"
+      ]
+    },
+    "features": {
+      "en": [
+        "lone outlier"
+      ],
+      "ja": [
+        "孤立した外れ値"
+      ]
+    },
+    "uses": {
+      "en": [
+        "statistics lessons"
+      ],
+      "ja": [
+        "統計の授業"
+      ]
+    },
+    "connections": [
+      [
+        "origin",
+        8,
+        92
+      ],
+      [
+        "outlier",
+        84,
+        16
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "gantt-bars",
+    "category": "diagrams",
+    "width": 500,
+    "height": 300,
+    "name": {
+      "en": "Gantt chart",
+      "ja": "ガントチャート"
+    },
+    "description": {
+      "en": "Staggered bars lead through a right-angled link to one milestone diamond.",
+      "ja": "ずらして並べた横棒が直角に折れる線でつながり、最後にひし形の節目が付く。"
+    },
+    "aliases": {
+      "en": [
+        "project timeline"
+      ],
+      "ja": [
+        "工程表"
+      ]
+    },
+    "features": {
+      "en": [
+        "milestone diamond"
+      ],
+      "ja": [
+        "ひし形の節目"
+      ]
+    },
+    "uses": {
+      "en": [
+        "production planning"
+      ],
+      "ja": [
+        "制作の進行計画"
+      ]
+    },
+    "connections": [
+      [
+        "start",
+        8,
+        18
+      ],
+      [
+        "milestone",
+        90,
+        82
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "org-tree",
+    "category": "diagrams",
+    "width": 460,
+    "height": 340,
+    "name": {
+      "en": "Organization tree",
+      "ja": "組織図"
+    },
+    "description": {
+      "en": "One root branches to three nodes, and the middle branch continues one level deeper.",
+      "ja": "一つの頂点から三つに枝分かれし、中央の枝だけがもう一段下へ続く。"
+    },
+    "aliases": {
+      "en": [
+        "hierarchy chart"
+      ],
+      "ja": [
+        "階層図"
+      ]
+    },
+    "features": {
+      "en": [
+        "deeper middle branch"
+      ],
+      "ja": [
+        "深く続く中央の枝"
+      ]
+    },
+    "uses": {
+      "en": [
+        "company introductions"
+      ],
+      "ja": [
+        "会社案内"
+      ]
+    },
+    "connections": [
+      [
+        "root",
+        50,
+        10
+      ],
+      [
+        "leaf",
+        50,
+        90
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "flowchart-decision",
+    "category": "diagrams",
+    "width": 420,
+    "height": 440,
+    "name": {
+      "en": "Decision flowchart",
+      "ja": "判断フローチャート"
+    },
+    "description": {
+      "en": "A rounded start leads to a diamond that splits into two result boxes.",
+      "ja": "角の丸い開始枠からひし形の分岐へ進み、左右二つの結果に分かれる。"
+    },
+    "aliases": {
+      "en": [
+        "yes-no diagram"
+      ],
+      "ja": [
+        "分岐図"
+      ]
+    },
+    "features": {
+      "en": [
+        "decision diamond"
+      ],
+      "ja": [
+        "ひし形の分岐"
+      ]
+    },
+    "uses": {
+      "en": [
+        "troubleshooting steps"
+      ],
+      "ja": [
+        "困ったときの手順"
+      ]
+    },
+    "connections": [
+      [
+        "start",
+        50,
+        7
+      ],
+      [
+        "yes",
+        18,
+        90
+      ],
+      [
+        "no",
+        82,
+        90
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "venn-triple",
+    "category": "diagrams",
+    "width": 380,
+    "height": 360,
+    "name": {
+      "en": "Three-circle Venn diagram",
+      "ja": "三つの輪のベン図"
+    },
+    "description": {
+      "en": "Three equal circles overlap so that every shared region stays distinct.",
+      "ja": "同じ大きさの三つの円が重なり、共通する部分がそれぞれ見分けられる。"
+    },
+    "aliases": {
+      "en": [
+        "set diagram"
+      ],
+      "ja": [
+        "集合図"
+      ]
+    },
+    "features": {
+      "en": [
+        "shared center"
+      ],
+      "ja": [
+        "三つが重なる中心"
+      ]
+    },
+    "uses": {
+      "en": [
+        "concept comparisons"
+      ],
+      "ja": [
+        "考え方の比較"
+      ]
+    },
+    "connections": [
+      [
+        "top",
+        50,
+        18
+      ],
+      [
+        "left",
+        20,
+        72
+      ],
+      [
+        "right",
+        80,
+        72
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "funnel-stages",
+    "category": "diagrams",
+    "width": 360,
+    "height": 400,
+    "name": {
+      "en": "Conversion funnel",
+      "ja": "ファネル図"
+    },
+    "description": {
+      "en": "Four separate bands taper toward a spout that releases a single drop.",
+      "ja": "四段に分かれた帯が下へ細くなり、口からしずくが一つ落ちる。"
+    },
+    "aliases": {
+      "en": [
+        "sales funnel"
+      ],
+      "ja": [
+        "じょうご図"
+      ]
+    },
+    "features": {
+      "en": [
+        "tapering bands"
+      ],
+      "ja": [
+        "細くなる帯"
+      ]
+    },
+    "uses": {
+      "en": [
+        "marketing reviews"
+      ],
+      "ja": [
+        "集客の振り返り"
+      ]
+    },
+    "connections": [
+      [
+        "mouth",
+        50,
+        8
+      ],
+      [
+        "spout",
+        50,
+        92
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "pyramid-levels",
+    "category": "diagrams",
+    "width": 420,
+    "height": 360,
+    "name": {
+      "en": "Layered pyramid",
+      "ja": "ピラミッド図"
+    },
+    "description": {
+      "en": "A small top block floats above three wider levels separated by gaps.",
+      "ja": "隙間を空けて重なる三段の上に、頂点の小さな一段が浮く。"
+    },
+    "aliases": {
+      "en": [
+        "hierarchy pyramid"
+      ],
+      "ja": [
+        "三角階層図"
+      ]
+    },
+    "features": {
+      "en": [
+        "lifted apex"
+      ],
+      "ja": [
+        "浮いた頂点"
+      ]
+    },
+    "uses": {
+      "en": [
+        "priority explanations"
+      ],
+      "ja": [
+        "優先順位の説明"
+      ]
+    },
+    "connections": [
+      [
+        "apex",
+        50,
+        6
+      ],
+      [
+        "base",
+        50,
+        92
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "cycle-arrows",
+    "category": "diagrams",
+    "width": 380,
+    "height": 380,
+    "name": {
+      "en": "Cycle of arrows",
+      "ja": "循環の矢印"
+    },
+    "description": {
+      "en": "Four curved arrows follow one another around an open center.",
+      "ja": "曲がった四本の矢印が、空いた中心のまわりを順に追いかける。"
+    },
+    "aliases": {
+      "en": [
+        "process loop"
+      ],
+      "ja": [
+        "サイクル図"
+      ]
+    },
+    "features": {
+      "en": [
+        "open center"
+      ],
+      "ja": [
+        "空いた中心"
+      ]
+    },
+    "uses": {
+      "en": [
+        "recycling diagrams"
+      ],
+      "ja": [
+        "再利用の流れ図"
+      ]
+    },
+    "connections": [
+      [
+        "top",
+        50,
+        8
+      ],
+      [
+        "bottom",
+        50,
+        92
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "timeline-milestones",
+    "category": "diagrams",
+    "width": 600,
+    "height": 200,
+    "name": {
+      "en": "Timeline",
+      "ja": "タイムライン"
+    },
+    "description": {
+      "en": "Four markers alternate above and below a single horizontal line.",
+      "ja": "一本の横線に沿って、四つの印が上下交互に並ぶ。"
+    },
+    "aliases": {
+      "en": [
+        "chronology"
+      ],
+      "ja": [
+        "年表"
+      ]
+    },
+    "features": {
+      "en": [
+        "alternating markers"
+      ],
+      "ja": [
+        "上下交互の印"
+      ]
+    },
+    "uses": {
+      "en": [
+        "company histories"
+      ],
+      "ja": [
+        "沿革のページ"
+      ]
+    },
+    "connections": [
+      [
+        "start",
+        4,
+        50
+      ],
+      [
+        "end",
+        96,
+        50
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "mind-map-branches",
+    "category": "diagrams",
+    "width": 500,
+    "height": 340,
+    "name": {
+      "en": "Mind map",
+      "ja": "マインドマップ"
+    },
+    "description": {
+      "en": "Six curved branches of different lengths grow from a central oval.",
+      "ja": "中央の楕円から、長さの異なる六本の枝が曲線で広がる。"
+    },
+    "aliases": {
+      "en": [
+        "idea map"
+      ],
+      "ja": [
+        "発想マップ"
+      ]
+    },
+    "features": {
+      "en": [
+        "curved branches"
+      ],
+      "ja": [
+        "曲線の枝"
+      ]
+    },
+    "uses": {
+      "en": [
+        "brainstorming sessions"
+      ],
+      "ja": [
+        "アイデア出しの場"
+      ]
+    },
+    "connections": [
+      [
+        "center",
+        50,
+        50
+      ],
+      [
+        "branch",
+        92,
+        20
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "network-nodes",
+    "category": "diagrams",
+    "width": 420,
+    "height": 380,
+    "name": {
+      "en": "Node network",
+      "ja": "ネットワーク図"
+    },
+    "description": {
+      "en": "Seven nodes in three sizes connect through an irregular mesh of lines.",
+      "ja": "大中小の七つの点が、不規則な網目の線で結ばれる。"
+    },
+    "aliases": {
+      "en": [
+        "connected graph"
+      ],
+      "ja": [
+        "つながりの図"
+      ]
+    },
+    "features": {
+      "en": [
+        "uneven mesh"
+      ],
+      "ja": [
+        "不規則な網目"
+      ]
+    },
+    "uses": {
+      "en": [
+        "system overviews"
+      ],
+      "ja": [
+        "システムの概要図"
+      ]
+    },
+    "connections": [
+      [
+        "hub",
+        48,
+        48
+      ],
+      [
+        "edge",
+        90,
+        20
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "matrix-quadrants",
+    "category": "diagrams",
+    "width": 380,
+    "height": 380,
+    "name": {
+      "en": "Quadrant matrix",
+      "ja": "四象限マトリクス"
+    },
+    "description": {
+      "en": "Crossed axes divide scattered markers into four areas, one of them highlighted.",
+      "ja": "直交する軸が印の散らばる面を四つに分け、その一区画を強調する。"
+    },
+    "aliases": {
+      "en": [
+        "two-by-two matrix"
+      ],
+      "ja": [
+        "2×2の表"
+      ]
+    },
+    "features": {
+      "en": [
+        "highlighted quadrant"
+      ],
+      "ja": [
+        "強調した区画"
+      ]
+    },
+    "uses": {
+      "en": [
+        "strategy discussions"
+      ],
+      "ja": [
+        "戦略の検討資料"
+      ]
+    },
+    "connections": [
+      [
+        "origin",
+        50,
+        50
+      ],
+      [
+        "highlight",
+        76,
+        24
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "gauge-dial",
+    "category": "diagrams",
+    "width": 400,
+    "height": 260,
+    "name": {
+      "en": "Gauge dial",
+      "ja": "メーター"
+    },
+    "description": {
+      "en": "A needle points past the center of a half circle divided into graded segments.",
+      "ja": "段階に分かれた半円の目盛りで、針が中央を越えて右を指す。"
+    },
+    "aliases": {
+      "en": [
+        "performance meter"
+      ],
+      "ja": [
+        "計器"
+      ]
+    },
+    "features": {
+      "en": [
+        "graded segments"
+      ],
+      "ja": [
+        "段階分けした目盛り"
+      ]
+    },
+    "uses": {
+      "en": [
+        "dashboard indicators"
+      ],
+      "ja": [
+        "管理画面の指標"
+      ]
+    },
+    "connections": [
+      [
+        "pivot",
+        50,
+        88
+      ],
+      [
+        "needle",
+        70,
+        30
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "database-cylinders",
+    "category": "diagrams",
+    "width": 320,
+    "height": 380,
+    "name": {
+      "en": "Database stack",
+      "ja": "データベース"
+    },
+    "description": {
+      "en": "Three flat cylinders stack vertically with a gap above the lowest one.",
+      "ja": "平たい円筒が三つ縦に重なり、一番下だけ少し間が空く。"
+    },
+    "aliases": {
+      "en": [
+        "data storage"
+      ],
+      "ja": [
+        "データ保管庫"
+      ]
+    },
+    "features": {
+      "en": [
+        "separated lowest disc"
+      ],
+      "ja": [
+        "離れた最下段"
+      ]
+    },
+    "uses": {
+      "en": [
+        "system architecture diagrams"
+      ],
+      "ja": [
+        "システム構成図"
+      ]
+    },
+    "connections": [
+      [
+        "top",
+        50,
+        8
+      ],
+      [
+        "bottom",
+        50,
+        92
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "sankey-flow",
+    "category": "diagrams",
+    "width": 500,
+    "height": 300,
+    "name": {
+      "en": "Flow diagram",
+      "ja": "サンキー図"
+    },
+    "description": {
+      "en": "A broad stream divides into three widths before one part rejoins another.",
+      "ja": "太い流れが幅の違う三本に分かれ、そのうち一本が再び合流する。"
+    },
+    "aliases": {
+      "en": [
+        "alluvial chart"
+      ],
+      "ja": [
+        "流量図"
+      ]
+    },
+    "features": {
+      "en": [
+        "rejoining stream"
+      ],
+      "ja": [
+        "合流する流れ"
+      ]
+    },
+    "uses": {
+      "en": [
+        "energy use reports"
+      ],
+      "ja": [
+        "エネルギー収支の報告"
+      ]
+    },
+    "connections": [
+      [
+        "source",
+        5,
+        45
+      ],
+      [
+        "outlet",
+        95,
+        25
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "shopping-cart",
+    "category": "commerce",
+    "width": 420,
+    "height": 380,
+    "name": {
+      "en": "Shopping cart",
+      "ja": "ショッピングカート"
+    },
+    "description": {
+      "en": "Two boxes ride in a wire basket cart seen from the side.",
+      "ja": "横から見た金網のかごに、箱が二つ載っている。"
+    },
+    "aliases": {
+      "en": [
+        "shopping trolley"
+      ],
+      "ja": [
+        "買い物カート"
+      ]
+    },
+    "features": {
+      "en": [
+        "wire basket"
+      ],
+      "ja": [
+        "金網のかご"
+      ]
+    },
+    "uses": {
+      "en": [
+        "online checkout pages"
+      ],
+      "ja": [
+        "通販の購入画面"
+      ]
+    },
+    "connections": [
+      [
+        "handle",
+        8,
+        18
+      ],
+      [
+        "wheel",
+        70,
+        92
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "paper-shopping-bag",
+    "category": "commerce",
+    "width": 320,
+    "height": 400,
+    "name": {
+      "en": "Paper shopping bag",
+      "ja": "紙の買い物袋"
+    },
+    "description": {
+      "en": "Tissue paper shows at the opening of a gusseted bag with rope handles.",
+      "ja": "まちのある紙袋にひもの持ち手が付き、口から薄紙がのぞく。"
+    },
+    "aliases": {
+      "en": [
+        "carrier bag"
+      ],
+      "ja": [
+        "ショップ袋"
+      ]
+    },
+    "features": {
+      "en": [
+        "rope handles"
+      ],
+      "ja": [
+        "ひもの持ち手"
+      ]
+    },
+    "uses": {
+      "en": [
+        "store openings"
+      ],
+      "ja": [
+        "新規開店のお知らせ"
+      ]
+    },
+    "connections": [
+      [
+        "handle",
+        50,
+        8
+      ],
+      [
+        "base",
+        50,
+        93
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "shop-awning",
+    "category": "commerce",
+    "width": 460,
+    "height": 360,
+    "name": {
+      "en": "Shopfront",
+      "ja": "店先の日よけ"
+    },
+    "description": {
+      "en": "A striped awning with scalloped edges shades a door and a display window.",
+      "ja": "縁が波形になった縞の日よけが、入口と飾り窓の上に張り出す。"
+    },
+    "aliases": {
+      "en": [
+        "storefront"
+      ],
+      "ja": [
+        "店構え"
+      ]
+    },
+    "features": {
+      "en": [
+        "scalloped edge"
+      ],
+      "ja": [
+        "波形の縁"
+      ]
+    },
+    "uses": {
+      "en": [
+        "local shop maps"
+      ],
+      "ja": [
+        "商店街の地図"
+      ]
+    },
+    "connections": [
+      [
+        "awning",
+        50,
+        20
+      ],
+      [
+        "door",
+        26,
+        90
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "cash-register",
+    "category": "commerce",
+    "width": 420,
+    "height": 380,
+    "name": {
+      "en": "Cash register",
+      "ja": "レジスター"
+    },
+    "description": {
+      "en": "A raised display stands over rows of keys and an open cash drawer.",
+      "ja": "キーの並ぶ本体の上に表示部が立ち、下から現金の引き出しが飛び出す。"
+    },
+    "aliases": {
+      "en": [
+        "checkout till"
+      ],
+      "ja": [
+        "レジ"
+      ]
+    },
+    "features": {
+      "en": [
+        "sprung drawer"
+      ],
+      "ja": [
+        "飛び出した引き出し"
+      ]
+    },
+    "uses": {
+      "en": [
+        "payment instructions"
+      ],
+      "ja": [
+        "会計の案内"
+      ]
+    },
+    "connections": [
+      [
+        "display",
+        50,
+        10
+      ],
+      [
+        "drawer",
+        50,
+        88
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "credit-card-pair",
+    "category": "commerce",
+    "width": 440,
+    "height": 320,
+    "name": {
+      "en": "Payment cards",
+      "ja": "クレジットカード"
+    },
+    "description": {
+      "en": "A blank card with a chip overlaps another card showing its magnetic stripe.",
+      "ja": "チップ付きの無地のカードが、磁気の帯を見せたもう一枚に重なる。"
+    },
+    "aliases": {
+      "en": [
+        "bank cards"
+      ],
+      "ja": [
+        "決済カード"
+      ]
+    },
+    "features": {
+      "en": [
+        "embedded chip"
+      ],
+      "ja": [
+        "埋め込みチップ"
+      ]
+    },
+    "uses": {
+      "en": [
+        "accepted payment lists"
+      ],
+      "ja": [
+        "支払い方法の一覧"
+      ]
+    },
+    "connections": [
+      [
+        "front",
+        35,
+        68
+      ],
+      [
+        "rear",
+        72,
+        28
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "coin-stacks",
+    "category": "commerce",
+    "width": 420,
+    "height": 300,
+    "name": {
+      "en": "Coin stacks",
+      "ja": "積んだ硬貨"
+    },
+    "description": {
+      "en": "Three columns of coins rise in height as a loose coin leans on the shortest.",
+      "ja": "三つの硬貨の山が順に高くなり、一番低い山に一枚が寄りかかる。"
+    },
+    "aliases": {
+      "en": [
+        "piles of money"
+      ],
+      "ja": [
+        "コインの山"
+      ]
+    },
+    "features": {
+      "en": [
+        "leaning coin"
+      ],
+      "ja": [
+        "寄りかかる一枚"
+      ]
+    },
+    "uses": {
+      "en": [
+        "savings guides"
+      ],
+      "ja": [
+        "貯蓄の手引き"
+      ]
+    },
+    "connections": [
+      [
+        "low",
+        15,
+        70
+      ],
+      [
+        "high",
+        80,
+        12
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "folding-wallet",
+    "category": "commerce",
+    "width": 400,
+    "height": 300,
+    "name": {
+      "en": "Wallet with notes",
+      "ja": "お札の入った財布"
+    },
+    "description": {
+      "en": "The edges of two banknotes show above a bifold wallet held open.",
+      "ja": "開いた二つ折りの財布から、二枚のお札の端がのぞく。"
+    },
+    "aliases": {
+      "en": [
+        "billfold"
+      ],
+      "ja": [
+        "二つ折り財布"
+      ]
+    },
+    "features": {
+      "en": [
+        "exposed note edges"
+      ],
+      "ja": [
+        "のぞくお札の端"
+      ]
+    },
+    "uses": {
+      "en": [
+        "household budgeting"
+      ],
+      "ja": [
+        "家計の管理"
+      ]
+    },
+    "connections": [
+      [
+        "note",
+        50,
+        14
+      ],
+      [
+        "fold",
+        50,
+        90
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "receipt-curl",
+    "category": "commerce",
+    "width": 260,
+    "height": 440,
+    "name": {
+      "en": "Curled receipt",
+      "ja": "レシート"
+    },
+    "description": {
+      "en": "Blank lines run down a long slip with a zigzag top and a curled foot.",
+      "ja": "上端がぎざぎざに切れた細長い紙に無地の行が並び、下端は丸まる。"
+    },
+    "aliases": {
+      "en": [
+        "sales slip"
+      ],
+      "ja": [
+        "領収書"
+      ]
+    },
+    "features": {
+      "en": [
+        "zigzag cut"
+      ],
+      "ja": [
+        "ぎざぎざの切り口"
+      ]
+    },
+    "uses": {
+      "en": [
+        "expense claims"
+      ],
+      "ja": [
+        "経費精算の案内"
+      ]
+    },
+    "connections": [
+      [
+        "cut",
+        50,
+        5
+      ],
+      [
+        "curl",
+        50,
+        93
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "gift-box-bow",
+    "category": "commerce",
+    "width": 360,
+    "height": 380,
+    "name": {
+      "en": "Gift box",
+      "ja": "リボンのかかった贈り物"
+    },
+    "description": {
+      "en": "A loose looped bow ties the ribbon over a cube seen from one corner.",
+      "ja": "角を手前に向けた立方体の箱に、緩やかな蝶結びのリボンが掛かる。"
+    },
+    "aliases": {
+      "en": [
+        "wrapped present"
+      ],
+      "ja": [
+        "プレゼント"
+      ]
+    },
+    "features": {
+      "en": [
+        "looped bow"
+      ],
+      "ja": [
+        "蝶結びのリボン"
+      ]
+    },
+    "uses": {
+      "en": [
+        "gift campaigns"
+      ],
+      "ja": [
+        "贈り物の特集"
+      ]
+    },
+    "connections": [
+      [
+        "bow",
+        50,
+        12
+      ],
+      [
+        "corner",
+        50,
+        92
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "parcel-tape",
+    "category": "commerce",
+    "width": 400,
+    "height": 340,
+    "name": {
+      "en": "Taped parcel",
+      "ja": "宅配の段ボール箱"
+    },
+    "description": {
+      "en": "One flap lifts from a carton marked by a tape seam and upward arrows.",
+      "ja": "テープの継ぎ目と上向きの矢印が付いた箱で、ふたの一枚が浮いている。"
+    },
+    "aliases": {
+      "en": [
+        "shipping box"
+      ],
+      "ja": [
+        "段ボール"
+      ]
+    },
+    "features": {
+      "en": [
+        "lifted flap"
+      ],
+      "ja": [
+        "浮いたふた"
+      ]
+    },
+    "uses": {
+      "en": [
+        "packing instructions"
+      ],
+      "ja": [
+        "梱包の手順"
+      ]
+    },
+    "connections": [
+      [
+        "flap",
+        30,
+        12
+      ],
+      [
+        "base",
+        50,
+        92
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "delivery-truck",
+    "category": "commerce",
+    "width": 520,
+    "height": 300,
+    "name": {
+      "en": "Delivery truck",
+      "ja": "配送トラック"
+    },
+    "description": {
+      "en": "A short cab fronts a box body whose rear roll door is half raised.",
+      "ja": "短い運転席の後ろに四角い荷室が続き、後部の巻き上げ扉が半分開く。"
+    },
+    "aliases": {
+      "en": [
+        "cargo van"
+      ],
+      "ja": [
+        "宅配便の車"
+      ]
+    },
+    "features": {
+      "en": [
+        "half-raised roll door"
+      ],
+      "ja": [
+        "半開きの巻き上げ扉"
+      ]
+    },
+    "uses": {
+      "en": [
+        "shipping status pages"
+      ],
+      "ja": [
+        "配送状況の表示"
+      ]
+    },
+    "connections": [
+      [
+        "cab",
+        88,
+        55
+      ],
+      [
+        "door",
+        5,
+        50
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "delivery-scooter",
+    "category": "commerce",
+    "width": 460,
+    "height": 380,
+    "name": {
+      "en": "Delivery scooter",
+      "ja": "配達スクーター"
+    },
+    "description": {
+      "en": "A large cube-shaped box sits behind the seat of a step-through scooter.",
+      "ja": "足元の開いたスクーターの座席の後ろに、大きな四角い箱が載る。"
+    },
+    "aliases": {
+      "en": [
+        "courier moped"
+      ],
+      "ja": [
+        "宅配バイク"
+      ]
+    },
+    "features": {
+      "en": [
+        "rear cargo box"
+      ],
+      "ja": [
+        "後部の荷物箱"
+      ]
+    },
+    "uses": {
+      "en": [
+        "food delivery apps"
+      ],
+      "ja": [
+        "出前アプリ"
+      ]
+    },
+    "connections": [
+      [
+        "front",
+        88,
+        84
+      ],
+      [
+        "box",
+        18,
+        25
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "open-sign-hanging",
+    "category": "commerce",
+    "width": 340,
+    "height": 280,
+    "name": {
+      "en": "Hanging shop sign",
+      "ja": "吊り下げ看板"
+    },
+    "description": {
+      "en": "A blank plaque tilts on a chain hung from a single wall nail.",
+      "ja": "壁の釘一本に掛けた鎖から、無地の札が少し傾いて下がる。"
+    },
+    "aliases": {
+      "en": [
+        "door sign"
+      ],
+      "ja": [
+        "営業札"
+      ]
+    },
+    "features": {
+      "en": [
+        "hanging chain"
+      ],
+      "ja": [
+        "吊り鎖"
+      ]
+    },
+    "uses": {
+      "en": [
+        "opening hours notices"
+      ],
+      "ja": [
+        "営業時間のお知らせ"
+      ]
+    },
+    "connections": [
+      [
+        "nail",
+        50,
+        6
+      ],
+      [
+        "plaque",
+        50,
+        68
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "barcode-scanner",
+    "category": "commerce",
+    "width": 380,
+    "height": 380,
+    "name": {
+      "en": "Barcode scanner",
+      "ja": "バーコードリーダー"
+    },
+    "description": {
+      "en": "A pistol-shaped scanner spreads a beam across a row of bars.",
+      "ja": "握りのある読み取り機から光が扇形に広がり、縦線の並びに当たる。"
+    },
+    "aliases": {
+      "en": [
+        "handheld barcode reader"
+      ],
+      "ja": [
+        "ハンドスキャナー"
+      ]
+    },
+    "features": {
+      "en": [
+        "fan-shaped beam"
+      ],
+      "ja": [
+        "扇形の光"
+      ]
+    },
+    "uses": {
+      "en": [
+        "inventory procedures"
+      ],
+      "ja": [
+        "在庫確認の手順"
+      ]
+    },
+    "connections": [
+      [
+        "scanner",
+        75,
+        22
+      ],
+      [
+        "code",
+        20,
+        85
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "weighing-scale",
+    "category": "commerce",
+    "width": 380,
+    "height": 380,
+    "name": {
+      "en": "Shop scale",
+      "ja": "量り"
+    },
+    "description": {
+      "en": "Fruit rests in a shallow pan above a scale with a round dial.",
+      "ja": "丸い目盛り盤の上に浅い皿があり、果物が載っている。"
+    },
+    "aliases": {
+      "en": [
+        "grocer’s scale"
+      ],
+      "ja": [
+        "はかり"
+      ]
+    },
+    "features": {
+      "en": [
+        "round dial"
+      ],
+      "ja": [
+        "丸い目盛り盤"
+      ]
+    },
+    "uses": {
+      "en": [
+        "price-by-weight signs"
+      ],
+      "ja": [
+        "量り売りの表示"
+      ]
+    },
+    "connections": [
+      [
+        "pan",
+        50,
+        22
+      ],
+      [
+        "dial",
+        50,
+        68
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "market-crate",
+    "category": "commerce",
+    "width": 440,
+    "height": 300,
+    "name": {
+      "en": "Produce crate",
+      "ja": "野菜の木箱"
+    },
+    "description": {
+      "en": "Leafy tops and round vegetables rise above the sides of a slatted crate.",
+      "ja": "板を並べた木箱の縁から、葉物と丸い野菜がのぞく。"
+    },
+    "aliases": {
+      "en": [
+        "vegetable box"
+      ],
+      "ja": [
+        "野菜箱"
+      ]
+    },
+    "features": {
+      "en": [
+        "slatted sides"
+      ],
+      "ja": [
+        "すき間のある板"
+      ]
+    },
+    "uses": {
+      "en": [
+        "farmers market posters"
+      ],
+      "ja": [
+        "朝市のポスター"
+      ]
+    },
+    "connections": [
+      [
+        "greens",
+        35,
+        12
+      ],
+      [
+        "slat",
+        50,
+        82
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "piggy-bank",
+    "category": "commerce",
+    "width": 420,
+    "height": 340,
+    "name": {
+      "en": "Piggy bank",
+      "ja": "貯金箱の豚"
+    },
+    "description": {
+      "en": "A coin hangs above the slot in the back of a round pig seen from the side.",
+      "ja": "横を向いた丸い豚の背の投入口へ、硬貨が一枚落ちようとする。"
+    },
+    "aliases": {
+      "en": [
+        "money box"
+      ],
+      "ja": [
+        "ブタの貯金箱"
+      ]
+    },
+    "features": {
+      "en": [
+        "coin slot"
+      ],
+      "ja": [
+        "硬貨の投入口"
+      ]
+    },
+    "uses": {
+      "en": [
+        "children’s saving lessons"
+      ],
+      "ja": [
+        "子どもの貯金教室"
+      ]
+    },
+    "connections": [
+      [
+        "coin",
+        50,
+        8
+      ],
+      [
+        "snout",
+        92,
+        50
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "clothes-rack",
+    "category": "commerce",
+    "width": 440,
+    "height": 400,
+    "name": {
+      "en": "Clothes rack",
+      "ja": "ハンガーラック"
+    },
+    "description": {
+      "en": "Three different garments hang from a rail on a wheeled frame.",
+      "ja": "車輪付きの枠に渡した棒に、形の違う服が三着掛かる。"
+    },
+    "aliases": {
+      "en": [
+        "garment rail"
+      ],
+      "ja": [
+        "洋服掛け"
+      ]
+    },
+    "features": {
+      "en": [
+        "assorted garments"
+      ],
+      "ja": [
+        "形の違う三着"
+      ]
+    },
+    "uses": {
+      "en": [
+        "fashion sale pages"
+      ],
+      "ja": [
+        "衣料品のセール案内"
+      ]
+    },
+    "connections": [
+      [
+        "rail",
+        50,
+        10
+      ],
+      [
+        "wheel",
+        12,
+        94
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "percent-badge",
+    "category": "commerce",
+    "width": 360,
+    "height": 360,
+    "name": {
+      "en": "Percent badge",
+      "ja": "割引の印"
+    },
+    "description": {
+      "en": "Two rings and a slash form a percent sign inside a torn-edged disc.",
+      "ja": "縁がぎざぎざの円の中に、二つの輪と斜線でパーセントを描く。"
+    },
+    "aliases": {
+      "en": [
+        "discount seal"
+      ],
+      "ja": [
+        "割引シール"
+      ]
+    },
+    "features": {
+      "en": [
+        "torn edge"
+      ],
+      "ja": [
+        "ぎざぎざの縁"
+      ]
+    },
+    "uses": {
+      "en": [
+        "sale price labels"
+      ],
+      "ja": [
+        "値下げの表示"
+      ]
+    },
+    "connections": [
+      [
+        "upper",
+        32,
+        32
+      ],
+      [
+        "lower",
+        68,
+        68
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "warehouse-shelves",
+    "category": "commerce",
+    "width": 480,
+    "height": 360,
+    "name": {
+      "en": "Warehouse shelves",
+      "ja": "倉庫の棚"
+    },
+    "description": {
+      "en": "Cartons fill two bays of racking except for one empty slot.",
+      "ja": "二列の棚に箱が並び、一か所だけ空いている。"
+    },
+    "aliases": {
+      "en": [
+        "storage racking"
+      ],
+      "ja": [
+        "物流倉庫"
+      ]
+    },
+    "features": {
+      "en": [
+        "empty slot"
+      ],
+      "ja": [
+        "空いた一区画"
+      ]
+    },
+    "uses": {
+      "en": [
+        "stock control screens"
+      ],
+      "ja": [
+        "在庫管理の画面"
+      ]
+    },
+    "connections": [
+      [
+        "top",
+        50,
+        8
+      ],
+      [
+        "slot",
+        74,
+        50
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "coffee-cup-steam",
+    "category": "food",
+    "width": 360,
+    "height": 360,
+    "name": {
+      "en": "Cup of coffee",
+      "ja": "湯気の立つコーヒー"
+    },
+    "description": {
+      "en": "Two parted lines of steam rise from a round-handled cup on a saucer.",
+      "ja": "受け皿に載った取っ手付きのカップから、湯気が二筋に分かれて立つ。"
+    },
+    "aliases": {
+      "en": [
+        "hot drink"
+      ],
+      "ja": [
+        "ホットコーヒー"
+      ]
+    },
+    "features": {
+      "en": [
+        "parted steam"
+      ],
+      "ja": [
+        "二筋の湯気"
+      ]
+    },
+    "uses": {
+      "en": [
+        "cafe menus"
+      ],
+      "ja": [
+        "喫茶店のメニュー"
+      ]
+    },
+    "connections": [
+      [
+        "steam",
+        48,
+        8
+      ],
+      [
+        "saucer",
+        50,
+        90
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "teapot-pour",
+    "category": "food",
+    "width": 440,
+    "height": 340,
+    "name": {
+      "en": "Pouring teapot",
+      "ja": "お茶を注ぐ急須"
+    },
+    "description": {
+      "en": "A side-handled pot tips and sends a thin stream into a small bowl.",
+      "ja": "横に柄の付いた急須が傾き、小さな湯飲みへ細くお茶を注ぐ。"
+    },
+    "aliases": {
+      "en": [
+        "Japanese teapot"
+      ],
+      "ja": [
+        "急須"
+      ]
+    },
+    "features": {
+      "en": [
+        "side handle"
+      ],
+      "ja": [
+        "横に伸びる柄"
+      ]
+    },
+    "uses": {
+      "en": [
+        "tea brewing guides"
+      ],
+      "ja": [
+        "お茶のいれ方"
+      ]
+    },
+    "connections": [
+      [
+        "handle",
+        88,
+        38
+      ],
+      [
+        "cup",
+        14,
+        88
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "onigiri-pair",
+    "category": "food",
+    "width": 400,
+    "height": 280,
+    "name": {
+      "en": "Rice balls",
+      "ja": "おにぎり"
+    },
+    "description": {
+      "en": "One triangular rice ball stands upright beside another cut open to its filling.",
+      "ja": "三角のおにぎりが一つ立ち、隣では切り口から具がのぞく。"
+    },
+    "aliases": {
+      "en": [
+        "omusubi"
+      ],
+      "ja": [
+        "おむすび"
+      ]
+    },
+    "features": {
+      "en": [
+        "exposed filling"
+      ],
+      "ja": [
+        "見えている具"
+      ]
+    },
+    "uses": {
+      "en": [
+        "lunch menus"
+      ],
+      "ja": [
+        "昼食の献立"
+      ]
+    },
+    "connections": [
+      [
+        "upright",
+        30,
+        15
+      ],
+      [
+        "cut",
+        75,
+        70
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "ramen-bowl",
+    "category": "food",
+    "width": 420,
+    "height": 360,
+    "name": {
+      "en": "Bowl of ramen",
+      "ja": "ラーメン"
+    },
+    "description": {
+      "en": "Noodles lift above a deep bowl holding half an egg, sliced pork and nori.",
+      "ja": "半熟卵、チャーシュー、海苔の入った深い丼から、麺が持ち上がる。"
+    },
+    "aliases": {
+      "en": [
+        "noodle soup"
+      ],
+      "ja": [
+        "中華そば"
+      ]
+    },
+    "features": {
+      "en": [
+        "lifted noodles"
+      ],
+      "ja": [
+        "持ち上げた麺"
+      ]
+    },
+    "uses": {
+      "en": [
+        "noodle shop signs"
+      ],
+      "ja": [
+        "ラーメン店の看板"
+      ]
+    },
+    "connections": [
+      [
+        "noodles",
+        62,
+        8
+      ],
+      [
+        "foot",
+        50,
+        93
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "sushi-plank",
+    "category": "food",
+    "width": 500,
+    "height": 240,
+    "name": {
+      "en": "Sushi on a board",
+      "ja": "握り寿司の盛り台"
+    },
+    "description": {
+      "en": "Four different pieces sit on a footed board with one gap in the row.",
+      "ja": "脚付きの板に違うネタの握りが四貫並び、列に一か所だけ隙間がある。"
+    },
+    "aliases": {
+      "en": [
+        "nigiri set"
+      ],
+      "ja": [
+        "寿司下駄"
+      ]
+    },
+    "features": {
+      "en": [
+        "footed board"
+      ],
+      "ja": [
+        "脚付きの板"
+      ]
+    },
+    "uses": {
+      "en": [
+        "sushi restaurant menus"
+      ],
+      "ja": [
+        "寿司店の品書き"
+      ]
+    },
+    "connections": [
+      [
+        "first",
+        12,
+        40
+      ],
+      [
+        "last",
+        88,
+        40
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "bento-compartments",
+    "category": "food",
+    "width": 440,
+    "height": 320,
+    "name": {
+      "en": "Bento box",
+      "ja": "お弁当"
+    },
+    "description": {
+      "en": "Dividers separate rice, fish, rolled egg and greens in a box seen from above.",
+      "ja": "上から見た箱の仕切りごとに、ご飯、魚、卵焼き、青菜が収まる。"
+    },
+    "aliases": {
+      "en": [
+        "packed lunch"
+      ],
+      "ja": [
+        "弁当箱"
+      ]
+    },
+    "features": {
+      "en": [
+        "divided sections"
+      ],
+      "ja": [
+        "おかずの仕切り"
+      ]
+    },
+    "uses": {
+      "en": [
+        "meal planning"
+      ],
+      "ja": [
+        "献立づくり"
+      ]
+    },
+    "connections": [
+      [
+        "rice",
+        26,
+        50
+      ],
+      [
+        "egg",
+        78,
+        28
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "bread-loaf-slices",
+    "category": "food",
+    "width": 460,
+    "height": 280,
+    "name": {
+      "en": "Sliced loaf",
+      "ja": "切り分けた食パン"
+    },
+    "description": {
+      "en": "Three slices fall away in sequence from the cut end of a loaf.",
+      "ja": "食パンの切り口から、薄く切った三枚が順に倒れる。"
+    },
+    "aliases": {
+      "en": [
+        "sandwich bread"
+      ],
+      "ja": [
+        "スライスしたパン"
+      ]
+    },
+    "features": {
+      "en": [
+        "falling slices"
+      ],
+      "ja": [
+        "倒れる三枚"
+      ]
+    },
+    "uses": {
+      "en": [
+        "bakery labels"
+      ],
+      "ja": [
+        "パン屋のラベル"
+      ]
+    },
+    "connections": [
+      [
+        "loaf",
+        20,
+        45
+      ],
+      [
+        "slice",
+        90,
+        65
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "croissant-layers",
+    "category": "food",
+    "width": 400,
+    "height": 280,
+    "name": {
+      "en": "Croissant",
+      "ja": "クロワッサン"
+    },
+    "description": {
+      "en": "Separate overlapping bands wrap a crescent that narrows to points at both ends.",
+      "ja": "三日月形の生地に層が一枚ずつ重なり、両端が細くとがる。"
+    },
+    "aliases": {
+      "en": [
+        "French pastry"
+      ],
+      "ja": [
+        "三日月パン"
+      ]
+    },
+    "features": {
+      "en": [
+        "overlapping bands"
+      ],
+      "ja": [
+        "重なる生地の層"
+      ]
+    },
+    "uses": {
+      "en": [
+        "breakfast menus"
+      ],
+      "ja": [
+        "朝食のメニュー"
+      ]
+    },
+    "connections": [
+      [
+        "left",
+        8,
+        72
+      ],
+      [
+        "right",
+        92,
+        72
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "pizza-missing-slice",
+    "category": "food",
+    "width": 400,
+    "height": 380,
+    "name": {
+      "en": "Pizza with a slice out",
+      "ja": "一切れ抜いたピザ"
+    },
+    "description": {
+      "en": "Strands of cheese stretch between a round pizza and the wedge pulled from it.",
+      "ja": "丸いピザから一切れが離れ、その間にチーズが糸を引く。"
+    },
+    "aliases": {
+      "en": [
+        "shared pizza"
+      ],
+      "ja": [
+        "ピッツァ"
+      ]
+    },
+    "features": {
+      "en": [
+        "stretching cheese"
+      ],
+      "ja": [
+        "伸びるチーズ"
+      ]
+    },
+    "uses": {
+      "en": [
+        "party food lists"
+      ],
+      "ja": [
+        "パーティーの料理一覧"
+      ]
+    },
+    "connections": [
+      [
+        "center",
+        46,
+        52
+      ],
+      [
+        "slice",
+        88,
+        20
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "burger-stack",
+    "category": "food",
+    "width": 380,
+    "height": 360,
+    "name": {
+      "en": "Stacked burger",
+      "ja": "ハンバーガー"
+    },
+    "description": {
+      "en": "Lettuce, cheese and a patty form clear layers beneath a seeded bun.",
+      "ja": "ごまの付いたパンの間に、レタス、チーズ、肉の層がはっきり重なる。"
+    },
+    "aliases": {
+      "en": [
+        "hamburger"
+      ],
+      "ja": [
+        "バーガー"
+      ]
+    },
+    "features": {
+      "en": [
+        "seeded bun"
+      ],
+      "ja": [
+        "ごま付きのパン"
+      ]
+    },
+    "uses": {
+      "en": [
+        "fast food menus"
+      ],
+      "ja": [
+        "軽食店のメニュー"
+      ]
+    },
+    "connections": [
+      [
+        "bun",
+        50,
+        8
+      ],
+      [
+        "base",
+        50,
+        92
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "layer-cake-slice",
+    "category": "food",
+    "width": 400,
+    "height": 340,
+    "name": {
+      "en": "Slice of cake",
+      "ja": "ショートケーキ"
+    },
+    "description": {
+      "en": "A strawberry tops a wedge with two bands of cream between its sponge layers.",
+      "ja": "生地の間にクリームを二層はさんだ一切れに、いちごが一つ載る。"
+    },
+    "aliases": {
+      "en": [
+        "strawberry shortcake"
+      ],
+      "ja": [
+        "ケーキ一切れ"
+      ]
+    },
+    "features": {
+      "en": [
+        "two cream layers"
+      ],
+      "ja": [
+        "二層のクリーム"
+      ]
+    },
+    "uses": {
+      "en": [
+        "dessert menus"
+      ],
+      "ja": [
+        "デザートのメニュー"
+      ]
+    },
+    "connections": [
+      [
+        "berry",
+        58,
+        10
+      ],
+      [
+        "tip",
+        10,
+        72
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "ice-cream-cone",
+    "category": "food",
+    "width": 240,
+    "height": 440,
+    "name": {
+      "en": "Ice cream cone",
+      "ja": "アイスクリーム"
+    },
+    "description": {
+      "en": "Two uneven scoops sit on a crosshatched cone as one drip runs down.",
+      "ja": "格子模様のコーンに大小のアイスが二段載り、一筋だけ溶けて垂れる。"
+    },
+    "aliases": {
+      "en": [
+        "double scoop"
+      ],
+      "ja": [
+        "ダブルアイス"
+      ]
+    },
+    "features": {
+      "en": [
+        "melting drip"
+      ],
+      "ja": [
+        "垂れるしずく"
+      ]
+    },
+    "uses": {
+      "en": [
+        "summer treat signs"
+      ],
+      "ja": [
+        "夏の甘味の案内"
+      ]
+    },
+    "connections": [
+      [
+        "scoop",
+        50,
+        14
+      ],
+      [
+        "tip",
+        50,
+        96
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "wine-bottle-glass",
+    "category": "food",
+    "width": 340,
+    "height": 440,
+    "name": {
+      "en": "Bottle and glass",
+      "ja": "ワインボトルとグラス"
+    },
+    "description": {
+      "en": "A tall bottle stands behind a stemmed glass filled halfway.",
+      "ja": "背の高い瓶の手前に、半分まで注いだ脚付きのグラスが立つ。"
+    },
+    "aliases": {
+      "en": [
+        "red wine"
+      ],
+      "ja": [
+        "赤ワイン"
+      ]
+    },
+    "features": {
+      "en": [
+        "stemmed glass"
+      ],
+      "ja": [
+        "脚付きグラス"
+      ]
+    },
+    "uses": {
+      "en": [
+        "drinks lists"
+      ],
+      "ja": [
+        "お酒の一覧"
+      ]
+    },
+    "connections": [
+      [
+        "bottle",
+        32,
+        6
+      ],
+      [
+        "stem",
+        72,
+        92
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "beer-mug-foam",
+    "category": "food",
+    "width": 340,
+    "height": 380,
+    "name": {
+      "en": "Mug of beer",
+      "ja": "ジョッキのビール"
+    },
+    "description": {
+      "en": "Foam spills over one side of a faceted mug with a sturdy handle.",
+      "ja": "厚い取っ手の付いたカット入りのジョッキから、泡が片側へあふれる。"
+    },
+    "aliases": {
+      "en": [
+        "pint of beer"
+      ],
+      "ja": [
+        "生ビール"
+      ]
+    },
+    "features": {
+      "en": [
+        "overflowing foam"
+      ],
+      "ja": [
+        "あふれる泡"
+      ]
+    },
+    "uses": {
+      "en": [
+        "bar event posters"
+      ],
+      "ja": [
+        "酒場の催し案内"
+      ]
+    },
+    "connections": [
+      [
+        "foam",
+        42,
+        10
+      ],
+      [
+        "handle",
+        90,
+        52
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "apple-bitten",
+    "category": "food",
+    "width": 320,
+    "height": 360,
+    "name": {
+      "en": "Bitten apple",
+      "ja": "かじったリンゴ"
+    },
+    "description": {
+      "en": "An irregular bite exposes the core of an apple that keeps its stem.",
+      "ja": "軸の付いたリンゴの片側に不ぞろいなかじり跡があり、芯がのぞく。"
+    },
+    "aliases": {
+      "en": [
+        "eaten apple"
+      ],
+      "ja": [
+        "かじりかけの林檎"
+      ]
+    },
+    "features": {
+      "en": [
+        "exposed core"
+      ],
+      "ja": [
+        "のぞく芯"
+      ]
+    },
+    "uses": {
+      "en": [
+        "healthy snack tips"
+      ],
+      "ja": [
+        "間食の選び方"
+      ]
+    },
+    "connections": [
+      [
+        "stem",
+        52,
+        8
+      ],
+      [
+        "bite",
+        86,
+        45
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "banana-bunch",
+    "category": "food",
+    "width": 400,
+    "height": 320,
+    "name": {
+      "en": "Bunch of bananas",
+      "ja": "バナナの房"
+    },
+    "description": {
+      "en": "Four curved fruits fan out from a single dark crown.",
+      "ja": "黒ずんだ一つの付け根から、曲がった実が四本扇状に広がる。"
+    },
+    "aliases": {
+      "en": [
+        "ripe bananas"
+      ],
+      "ja": [
+        "ばなな"
+      ]
+    },
+    "features": {
+      "en": [
+        "dark crown"
+      ],
+      "ja": [
+        "黒ずんだ付け根"
+      ]
+    },
+    "uses": {
+      "en": [
+        "fruit stall labels"
+      ],
+      "ja": [
+        "果物売り場の札"
+      ]
+    },
+    "connections": [
+      [
+        "crown",
+        78,
+        10
+      ],
+      [
+        "tip",
+        10,
+        70
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "avocado-half",
+    "category": "food",
+    "width": 320,
+    "height": 400,
+    "name": {
+      "en": "Halved avocado",
+      "ja": "切ったアボカド"
+    },
+    "description": {
+      "en": "A cut half with its round pit sits in front of a whole fruit.",
+      "ja": "丸い種の残る半分が手前にあり、奥に切っていない実が重なる。"
+    },
+    "aliases": {
+      "en": [
+        "sliced avocado"
+      ],
+      "ja": [
+        "アボカドの断面"
+      ]
+    },
+    "features": {
+      "en": [
+        "round pit"
+      ],
+      "ja": [
+        "丸い種"
+      ]
+    },
+    "uses": {
+      "en": [
+        "recipe ingredients"
+      ],
+      "ja": [
+        "料理の材料一覧"
+      ]
+    },
+    "connections": [
+      [
+        "pit",
+        42,
+        64
+      ],
+      [
+        "rear",
+        74,
+        28
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "carrot-bundle",
+    "category": "food",
+    "width": 320,
+    "height": 440,
+    "name": {
+      "en": "Bundle of carrots",
+      "ja": "にんじんの束"
+    },
+    "description": {
+      "en": "Three tapering roots are tied together beneath a spread of feathery leaves.",
+      "ja": "羽のような葉を広げた三本の細長い根が、束ねてひもで結ばれる。"
+    },
+    "aliases": {
+      "en": [
+        "bunched carrots"
+      ],
+      "ja": [
+        "人参"
+      ]
+    },
+    "features": {
+      "en": [
+        "feathery leaves"
+      ],
+      "ja": [
+        "羽のような葉"
+      ]
+    },
+    "uses": {
+      "en": [
+        "vegetable garden guides"
+      ],
+      "ja": [
+        "家庭菜園の手引き"
+      ]
+    },
+    "connections": [
+      [
+        "leaves",
+        50,
+        8
+      ],
+      [
+        "tip",
+        50,
+        95
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "chef-pot-boil",
+    "category": "food",
+    "width": 400,
+    "height": 360,
+    "name": {
+      "en": "Boiling pot",
+      "ja": "煮立つ鍋"
+    },
+    "description": {
+      "en": "Bubbles and steam lift the lid of a pot with two handles.",
+      "ja": "泡と湯気が両手鍋のふたを押し上げる。"
+    },
+    "aliases": {
+      "en": [
+        "cooking pot"
+      ],
+      "ja": [
+        "両手鍋"
+      ]
+    },
+    "features": {
+      "en": [
+        "lifted lid"
+      ],
+      "ja": [
+        "浮き上がるふた"
+      ]
+    },
+    "uses": {
+      "en": [
+        "cooking steps"
+      ],
+      "ja": [
+        "調理の手順"
+      ]
+    },
+    "connections": [
+      [
+        "lid",
+        58,
+        20
+      ],
+      [
+        "handle",
+        6,
+        55
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "cutlery-setting",
+    "category": "food",
+    "width": 420,
+    "height": 380,
+    "name": {
+      "en": "Place setting",
+      "ja": "食卓のセッティング"
+    },
+    "description": {
+      "en": "A fork, knife and spoon flank a round plate seen from above.",
+      "ja": "上から見た丸い皿の左右に、フォーク、ナイフ、スプーンが並ぶ。"
+    },
+    "aliases": {
+      "en": [
+        "table setting"
+      ],
+      "ja": [
+        "食器の並べ方"
+      ]
+    },
+    "features": {
+      "en": [
+        "flanking utensils"
+      ],
+      "ja": [
+        "左右の食器"
+      ]
+    },
+    "uses": {
+      "en": [
+        "restaurant reservations"
+      ],
+      "ja": [
+        "飲食店の予約案内"
+      ]
+    },
+    "connections": [
+      [
+        "fork",
+        10,
+        50
+      ],
+      [
+        "knife",
+        85,
+        50
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "armchair-cushion",
+    "category": "home",
+    "width": 400,
+    "height": 380,
+    "name": {
+      "en": "Armchair",
+      "ja": "ひじ掛け椅子"
+    },
+    "description": {
+      "en": "A tilted cushion rests in a deep wing chair with tapered feet.",
+      "ja": "先の細い脚が付いた深い椅子に、クッションが一つ斜めに置かれる。"
+    },
+    "aliases": {
+      "en": [
+        "wing chair"
+      ],
+      "ja": [
+        "一人掛けソファ"
+      ]
+    },
+    "features": {
+      "en": [
+        "tilted cushion"
+      ],
+      "ja": [
+        "傾いたクッション"
+      ]
+    },
+    "uses": {
+      "en": [
+        "living room ideas"
+      ],
+      "ja": [
+        "居間の模様替え"
+      ]
+    },
+    "connections": [
+      [
+        "back",
+        50,
+        8
+      ],
+      [
+        "foot",
+        16,
+        95
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "sofa-throw",
+    "category": "home",
+    "width": 540,
+    "height": 280,
+    "name": {
+      "en": "Sofa with blanket",
+      "ja": "ブランケットを掛けたソファ"
+    },
+    "description": {
+      "en": "A fringed blanket falls over one arm of a three-seat sofa.",
+      "ja": "三人掛けのソファの片方の肘に、房の付いた布が垂れ下がる。"
+    },
+    "aliases": {
+      "en": [
+        "three-seat couch"
+      ],
+      "ja": [
+        "長椅子"
+      ]
+    },
+    "features": {
+      "en": [
+        "fringed throw"
+      ],
+      "ja": [
+        "房付きの布"
+      ]
+    },
+    "uses": {
+      "en": [
+        "furniture catalogs"
+      ],
+      "ja": [
+        "家具のカタログ"
+      ]
+    },
+    "connections": [
+      [
+        "arm",
+        7,
+        50
+      ],
+      [
+        "throw",
+        88,
+        55
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "bed-made",
+    "category": "home",
+    "width": 500,
+    "height": 340,
+    "name": {
+      "en": "Made bed",
+      "ja": "整えたベッド"
+    },
+    "description": {
+      "en": "Two pillows lean on a headboard above a quilt with one corner folded back.",
+      "ja": "枕元の板に枕が二つ寄り、掛け布団の角が一か所めくれている。"
+    },
+    "aliases": {
+      "en": [
+        "double bed"
+      ],
+      "ja": [
+        "ダブルベッド"
+      ]
+    },
+    "features": {
+      "en": [
+        "folded quilt corner"
+      ],
+      "ja": [
+        "めくれた布団の角"
+      ]
+    },
+    "uses": {
+      "en": [
+        "hotel room listings"
+      ],
+      "ja": [
+        "宿の客室案内"
+      ]
+    },
+    "connections": [
+      [
+        "pillow",
+        28,
+        34
+      ],
+      [
+        "quilt",
+        74,
+        72
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "floor-lamp-arc",
+    "category": "home",
+    "width": 340,
+    "height": 460,
+    "name": {
+      "en": "Arc floor lamp",
+      "ja": "フロアランプ"
+    },
+    "description": {
+      "en": "A long bowed stem carries a dome lamp out over empty floor.",
+      "ja": "弓なりの長い支柱が、何もない床の上へドーム形の明かりを差し出す。"
+    },
+    "aliases": {
+      "en": [
+        "arched lamp"
+      ],
+      "ja": [
+        "アーチ形の照明"
+      ]
+    },
+    "features": {
+      "en": [
+        "bowed stem"
+      ],
+      "ja": [
+        "弓なりの支柱"
+      ]
+    },
+    "uses": {
+      "en": [
+        "interior lighting guides"
+      ],
+      "ja": [
+        "室内照明の選び方"
+      ]
+    },
+    "connections": [
+      [
+        "dome",
+        22,
+        24
+      ],
+      [
+        "base",
+        80,
+        94
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "bathtub-claw",
+    "category": "home",
+    "width": 480,
+    "height": 320,
+    "name": {
+      "en": "Claw-foot bathtub",
+      "ja": "猫足のバスタブ"
+    },
+    "description": {
+      "en": "Foam mounds above the rolled rim of a footed tub with an exposed tap.",
+      "ja": "縁の丸まった猫足の浴槽に泡が盛り上がり、端に蛇口が立つ。"
+    },
+    "aliases": {
+      "en": [
+        "freestanding bath"
+      ],
+      "ja": [
+        "洋風の浴槽"
+      ]
+    },
+    "features": {
+      "en": [
+        "clawed feet"
+      ],
+      "ja": [
+        "猫足"
+      ]
+    },
+    "uses": {
+      "en": [
+        "bathroom renovation pages"
+      ],
+      "ja": [
+        "浴室改装の案内"
+      ]
+    },
+    "connections": [
+      [
+        "tap",
+        88,
+        12
+      ],
+      [
+        "foot",
+        16,
+        92
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "washing-machine",
+    "category": "home",
+    "width": 340,
+    "height": 400,
+    "name": {
+      "en": "Washing machine",
+      "ja": "洗濯機"
+    },
+    "description": {
+      "en": "A hinged round door reveals clothes swirling in a front-loading drum.",
+      "ja": "正面の丸い扉の奥で、ドラムが洗濯物を巻き込んで回る。"
+    },
+    "aliases": {
+      "en": [
+        "front-load washer"
+      ],
+      "ja": [
+        "ドラム式洗濯機"
+      ]
+    },
+    "features": {
+      "en": [
+        "round door"
+      ],
+      "ja": [
+        "丸い扉"
+      ]
+    },
+    "uses": {
+      "en": [
+        "laundry instructions"
+      ],
+      "ja": [
+        "洗濯の手順"
+      ]
+    },
+    "connections": [
+      [
+        "dial",
+        80,
+        10
+      ],
+      [
+        "drum",
+        50,
+        60
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "clothesline-shirts",
+    "category": "home",
+    "width": 560,
+    "height": 280,
+    "name": {
+      "en": "Clothesline",
+      "ja": "洗濯物の物干し"
+    },
+    "description": {
+      "en": "Three garments blow at different angles from a sagging line.",
+      "ja": "たるんだひもに掛けた三着の服が、それぞれ違う向きに風を受ける。"
+    },
+    "aliases": {
+      "en": [
+        "washing line"
+      ],
+      "ja": [
+        "物干しひも"
+      ]
+    },
+    "features": {
+      "en": [
+        "sagging line"
+      ],
+      "ja": [
+        "たるんだひも"
+      ]
+    },
+    "uses": {
+      "en": [
+        "household chore charts"
+      ],
+      "ja": [
+        "家事の分担表"
+      ]
+    },
+    "connections": [
+      [
+        "left",
+        4,
+        18
+      ],
+      [
+        "right",
+        96,
+        18
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "broom-dustpan",
+    "category": "home",
+    "width": 340,
+    "height": 440,
+    "name": {
+      "en": "Broom and dustpan",
+      "ja": "ほうきとちりとり"
+    },
+    "description": {
+      "en": "A slanted broom crosses behind a dustpan holding small debris.",
+      "ja": "斜めに立てたほうきの手前で、ちりとりが細かなごみを受ける。"
+    },
+    "aliases": {
+      "en": [
+        "sweeping set"
+      ],
+      "ja": [
+        "掃き掃除の道具"
+      ]
+    },
+    "features": {
+      "en": [
+        "crossed handle"
+      ],
+      "ja": [
+        "斜めに交わる柄"
+      ]
+    },
+    "uses": {
+      "en": [
+        "cleaning rotas"
+      ],
+      "ja": [
+        "掃除当番の表"
+      ]
+    },
+    "connections": [
+      [
+        "handle",
+        78,
+        5
+      ],
+      [
+        "pan",
+        30,
+        88
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "vacuum-cleaner",
+    "category": "home",
+    "width": 440,
+    "height": 380,
+    "name": {
+      "en": "Vacuum cleaner",
+      "ja": "掃除機"
+    },
+    "description": {
+      "en": "A looping hose joins a wheeled canister to an angled floor head.",
+      "ja": "車輪付きの本体から輪を描くホースが伸び、斜めの吸い込み口につながる。"
+    },
+    "aliases": {
+      "en": [
+        "canister vacuum"
+      ],
+      "ja": [
+        "キャニスター掃除機"
+      ]
+    },
+    "features": {
+      "en": [
+        "looping hose"
+      ],
+      "ja": [
+        "輪を描くホース"
+      ]
+    },
+    "uses": {
+      "en": [
+        "appliance manuals"
+      ],
+      "ja": [
+        "家電の説明書"
+      ]
+    },
+    "connections": [
+      [
+        "canister",
+        78,
+        72
+      ],
+      [
+        "head",
+        10,
+        92
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "sewing-machine",
+    "category": "home",
+    "width": 460,
+    "height": 360,
+    "name": {
+      "en": "Sewing machine",
+      "ja": "ミシン"
+    },
+    "description": {
+      "en": "Fabric passes beneath the needle of an arm machine with a handwheel and spool.",
+      "ja": "はずみ車と糸巻きの付いた腕形の機械で、布が針の下を通る。"
+    },
+    "aliases": {
+      "en": [
+        "stitching machine"
+      ],
+      "ja": [
+        "家庭用ミシン"
+      ]
+    },
+    "features": {
+      "en": [
+        "thread spool"
+      ],
+      "ja": [
+        "糸巻き"
+      ]
+    },
+    "uses": {
+      "en": [
+        "sewing classes"
+      ],
+      "ja": [
+        "洋裁教室の案内"
+      ]
+    },
+    "connections": [
+      [
+        "spool",
+        62,
+        6
+      ],
+      [
+        "needle",
+        22,
+        70
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "house-key-ring",
+    "category": "home",
+    "width": 320,
+    "height": 420,
+    "name": {
+      "en": "Keys on a ring",
+      "ja": "鍵束"
+    },
+    "description": {
+      "en": "Two keys with different bits hang from one ring beside a blank fob.",
+      "ja": "一つの輪に、刻みの違う鍵が二本と無地の札が下がる。"
+    },
+    "aliases": {
+      "en": [
+        "key bunch"
+      ],
+      "ja": [
+        "キーホルダー"
+      ]
+    },
+    "features": {
+      "en": [
+        "different key bits"
+      ],
+      "ja": [
+        "刻みの違う鍵"
+      ]
+    },
+    "uses": {
+      "en": [
+        "rental property pages"
+      ],
+      "ja": [
+        "賃貸物件の案内"
+      ]
+    },
+    "connections": [
+      [
+        "ring",
+        50,
+        12
+      ],
+      [
+        "tip",
+        36,
+        94
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "front-door-ajar",
+    "category": "home",
+    "width": 320,
+    "height": 460,
+    "name": {
+      "en": "Door ajar",
+      "ja": "開きかけの玄関ドア"
+    },
+    "description": {
+      "en": "Light falls across the mat through a paneled door opened by a hand’s width.",
+      "ja": "手の幅ほど開いた鏡板の扉から、玄関マットに光が差す。"
+    },
+    "aliases": {
+      "en": [
+        "open doorway"
+      ],
+      "ja": [
+        "玄関"
+      ]
+    },
+    "features": {
+      "en": [
+        "strip of light"
+      ],
+      "ja": [
+        "差し込む光"
+      ]
+    },
+    "uses": {
+      "en": [
+        "welcome messages"
+      ],
+      "ja": [
+        "来客を迎える案内"
+      ]
+    },
+    "connections": [
+      [
+        "knob",
+        70,
+        52
+      ],
+      [
+        "mat",
+        50,
+        94
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "window-curtains",
+    "category": "home",
+    "width": 400,
+    "height": 400,
+    "name": {
+      "en": "Window with curtains",
+      "ja": "カーテンのある窓"
+    },
+    "description": {
+      "en": "One curtain is tied and the other blows beside a four-pane window.",
+      "ja": "四枚ガラスの窓で、片方のカーテンは束ねられ、もう片方は風にふくらむ。"
+    },
+    "aliases": {
+      "en": [
+        "curtained window"
+      ],
+      "ja": [
+        "窓辺"
+      ]
+    },
+    "features": {
+      "en": [
+        "blowing curtain"
+      ],
+      "ja": [
+        "風にふくらむ布"
+      ]
+    },
+    "uses": {
+      "en": [
+        "room ventilation tips"
+      ],
+      "ja": [
+        "換気の呼びかけ"
+      ]
+    },
+    "connections": [
+      [
+        "rod",
+        50,
+        6
+      ],
+      [
+        "sill",
+        50,
+        92
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "wall-clock",
+    "category": "home",
+    "width": 340,
+    "height": 340,
+    "name": {
+      "en": "Wall clock",
+      "ja": "掛け時計"
+    },
+    "description": {
+      "en": "Hands of unequal length cross a round face with a deep rim and twelve ticks.",
+      "ja": "縁の深い丸い文字盤に十二の目盛りがあり、長短の針が時刻を指す。"
+    },
+    "aliases": {
+      "en": [
+        "round clock"
+      ],
+      "ja": [
+        "壁時計"
+      ]
+    },
+    "features": {
+      "en": [
+        "twelve ticks"
+      ],
+      "ja": [
+        "十二の目盛り"
+      ]
+    },
+    "uses": {
+      "en": [
+        "opening time displays"
+      ],
+      "ja": [
+        "営業時間の表示"
+      ]
+    },
+    "connections": [
+      [
+        "center",
+        50,
+        50
+      ],
+      [
+        "noon",
+        50,
+        10
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "alarm-clock-ring",
+    "category": "home",
+    "width": 340,
+    "height": 380,
+    "name": {
+      "en": "Ringing alarm clock",
+      "ja": "目覚まし時計"
+    },
+    "description": {
+      "en": "Short strokes surround a twin-bell clock tilted in mid-ring.",
+      "ja": "二つのベルが付いた時計が鳴りながら傾き、周りに震えの線が出る。"
+    },
+    "aliases": {
+      "en": [
+        "twin-bell clock"
+      ],
+      "ja": [
+        "ベル付き時計"
+      ]
+    },
+    "features": {
+      "en": [
+        "vibration strokes"
+      ],
+      "ja": [
+        "震えを示す線"
+      ]
+    },
+    "uses": {
+      "en": [
+        "reminder settings"
+      ],
+      "ja": [
+        "お知らせの設定"
+      ]
+    },
+    "connections": [
+      [
+        "bell",
+        30,
+        12
+      ],
+      [
+        "foot",
+        68,
+        93
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "watering-can",
+    "category": "home",
+    "width": 440,
+    "height": 340,
+    "name": {
+      "en": "Watering can",
+      "ja": "じょうろ"
+    },
+    "description": {
+      "en": "Droplets fall from the rose at the end of a long spout.",
+      "ja": "長い注ぎ口の先のはす口から、水のしずくがこぼれる。"
+    },
+    "aliases": {
+      "en": [
+        "garden can"
+      ],
+      "ja": [
+        "水やり用じょうろ"
+      ]
+    },
+    "features": {
+      "en": [
+        "sprinkling rose"
+      ],
+      "ja": [
+        "はす口"
+      ]
+    },
+    "uses": {
+      "en": [
+        "plant care cards"
+      ],
+      "ja": [
+        "植物の世話カード"
+      ]
+    },
+    "connections": [
+      [
+        "handle",
+        88,
+        30
+      ],
+      [
+        "rose",
+        8,
+        28
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "mug-shelf",
+    "category": "home",
+    "width": 480,
+    "height": 280,
+    "name": {
+      "en": "Kitchen shelf",
+      "ja": "台所の棚"
+    },
+    "description": {
+      "en": "Stacked bowls sit on a bracketed board with two mugs hanging below.",
+      "ja": "金具で支えた板に重ねた鉢が載り、下にマグカップが二つ掛かる。"
+    },
+    "aliases": {
+      "en": [
+        "cup rack"
+      ],
+      "ja": [
+        "食器棚"
+      ]
+    },
+    "features": {
+      "en": [
+        "hanging mugs"
+      ],
+      "ja": [
+        "吊るしたマグカップ"
+      ]
+    },
+    "uses": {
+      "en": [
+        "kitchen storage ideas"
+      ],
+      "ja": [
+        "台所の収納例"
+      ]
+    },
+    "connections": [
+      [
+        "bowl",
+        28,
+        20
+      ],
+      [
+        "mug",
+        76,
+        78
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "fireplace-hearth",
+    "category": "home",
+    "width": 440,
+    "height": 380,
+    "name": {
+      "en": "Fireplace",
+      "ja": "暖炉"
+    },
+    "description": {
+      "en": "Flames rise from three logs inside an arched opening below a mantel.",
+      "ja": "飾り棚の下のアーチ形の炉で、三本の薪から炎が上がる。"
+    },
+    "aliases": {
+      "en": [
+        "open fire"
+      ],
+      "ja": [
+        "だんろ"
+      ]
+    },
+    "features": {
+      "en": [
+        "three logs"
+      ],
+      "ja": [
+        "三本の薪"
+      ]
+    },
+    "uses": {
+      "en": [
+        "winter lodge pages"
+      ],
+      "ja": [
+        "冬の宿の案内"
+      ]
+    },
+    "connections": [
+      [
+        "mantel",
+        50,
+        12
+      ],
+      [
+        "fire",
+        50,
+        74
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "candle-trio",
+    "category": "home",
+    "width": 360,
+    "height": 360,
+    "name": {
+      "en": "Three candles",
+      "ja": "三本のろうそく"
+    },
+    "description": {
+      "en": "Three candles of different heights carry leaning flames and runs of wax.",
+      "ja": "高さの違う三本のろうそくで炎が揺れ、溶けたろうが筋になって垂れる。"
+    },
+    "aliases": {
+      "en": [
+        "lit candles"
+      ],
+      "ja": [
+        "キャンドル"
+      ]
+    },
+    "features": {
+      "en": [
+        "wax runs"
+      ],
+      "ja": [
+        "垂れたろう"
+      ]
+    },
+    "uses": {
+      "en": [
+        "memorial cards"
+      ],
+      "ja": [
+        "追悼のカード"
+      ]
+    },
+    "connections": [
+      [
+        "tall",
+        50,
+        8
+      ],
+      [
+        "low",
+        82,
+        48
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "toolbox-tray",
+    "category": "home",
+    "width": 440,
+    "height": 340,
+    "name": {
+      "en": "Open toolbox",
+      "ja": "開いた工具箱"
+    },
+    "description": {
+      "en": "Stepped trays rise on both sides of an open cantilever toolbox.",
+      "ja": "左右に開く工具箱から、段違いの受け皿がせり上がる。"
+    },
+    "aliases": {
+      "en": [
+        "tool chest"
+      ],
+      "ja": [
+        "工具入れ"
+      ]
+    },
+    "features": {
+      "en": [
+        "stepped trays"
+      ],
+      "ja": [
+        "段違いの受け皿"
+      ]
+    },
+    "uses": {
+      "en": [
+        "repair service pages"
+      ],
+      "ja": [
+        "修理サービスの案内"
+      ]
+    },
+    "connections": [
+      [
+        "handle",
+        50,
+        8
+      ],
+      [
+        "tray",
+        12,
+        38
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "claw-hammer",
+    "category": "tools",
+    "width": 320,
+    "height": 440,
+    "name": {
+      "en": "Claw hammer",
+      "ja": "金づち"
+    },
+    "description": {
+      "en": "A split claw and shaped grip mark a hammer set on the diagonal.",
+      "ja": "斜めに置いた金づちの頭は片側が二股の釘抜きで、柄は握りに沿ってくびれる。"
+    },
+    "aliases": {
+      "en": [
+        "carpenter’s hammer"
+      ],
+      "ja": [
+        "ハンマー"
+      ]
+    },
+    "features": {
+      "en": [
+        "split claw"
+      ],
+      "ja": [
+        "二股の釘抜き"
+      ]
+    },
+    "uses": {
+      "en": [
+        "carpentry guides"
+      ],
+      "ja": [
+        "大工仕事の手引き"
+      ]
+    },
+    "connections": [
+      [
+        "head",
+        24,
+        16
+      ],
+      [
+        "grip",
+        76,
+        92
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "adjustable-wrench",
+    "category": "tools",
+    "width": 300,
+    "height": 460,
+    "name": {
+      "en": "Adjustable wrench",
+      "ja": "モンキーレンチ"
+    },
+    "description": {
+      "en": "A knurled wheel sets the open jaw above a handle with a hanging hole.",
+      "ja": "刻みの付いたねじで口の幅を変え、柄の端には吊り下げ穴がある。"
+    },
+    "aliases": {
+      "en": [
+        "crescent wrench"
+      ],
+      "ja": [
+        "モンキースパナ"
+      ]
+    },
+    "features": {
+      "en": [
+        "knurled adjuster"
+      ],
+      "ja": [
+        "刻み付きの調整ねじ"
+      ]
+    },
+    "uses": {
+      "en": [
+        "maintenance manuals"
+      ],
+      "ja": [
+        "保守点検の手引き"
+      ]
+    },
+    "connections": [
+      [
+        "jaw",
+        44,
+        8
+      ],
+      [
+        "hole",
+        58,
+        93
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "screwdriver-screw",
+    "category": "tools",
+    "width": 440,
+    "height": 260,
+    "name": {
+      "en": "Screwdriver and screw",
+      "ja": "ドライバーとねじ"
+    },
+    "description": {
+      "en": "A fluted handle and long shaft point toward a half-driven screw.",
+      "ja": "溝付きの柄から伸びる軸の先に、半分までねじ込まれたねじがある。"
+    },
+    "aliases": {
+      "en": [
+        "turnscrew"
+      ],
+      "ja": [
+        "ねじ回し"
+      ]
+    },
+    "features": {
+      "en": [
+        "fluted handle"
+      ],
+      "ja": [
+        "溝付きの柄"
+      ]
+    },
+    "uses": {
+      "en": [
+        "assembly instructions"
+      ],
+      "ja": [
+        "組み立て説明書"
+      ]
+    },
+    "connections": [
+      [
+        "handle",
+        10,
+        40
+      ],
+      [
+        "screw",
+        90,
+        60
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "hand-saw",
+    "category": "tools",
+    "width": 500,
+    "height": 260,
+    "name": {
+      "en": "Hand saw",
+      "ja": "のこぎり"
+    },
+    "description": {
+      "en": "A toothed blade tapers away from a looped wooden handle.",
+      "ja": "輪になった木の柄から、歯の並ぶ刃が先へ向かって細くなる。"
+    },
+    "aliases": {
+      "en": [
+        "wood saw"
+      ],
+      "ja": [
+        "手ノコ"
+      ]
+    },
+    "features": {
+      "en": [
+        "toothed blade"
+      ],
+      "ja": [
+        "歯の並ぶ刃"
+      ]
+    },
+    "uses": {
+      "en": [
+        "woodworking classes"
+      ],
+      "ja": [
+        "木工教室の案内"
+      ]
+    },
+    "connections": [
+      [
+        "handle",
+        88,
+        50
+      ],
+      [
+        "toe",
+        5,
+        45
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "cordless-drill",
+    "category": "tools",
+    "width": 420,
+    "height": 380,
+    "name": {
+      "en": "Cordless drill",
+      "ja": "電動ドリル"
+    },
+    "description": {
+      "en": "A chuck and bit extend from a pistol body standing on a stepped battery.",
+      "ja": "握りの付いた本体の先に刃が伸び、足元に段の付いた電池が収まる。"
+    },
+    "aliases": {
+      "en": [
+        "power drill"
+      ],
+      "ja": [
+        "充電式ドライバー"
+      ]
+    },
+    "features": {
+      "en": [
+        "stepped battery foot"
+      ],
+      "ja": [
+        "段の付いた電池"
+      ]
+    },
+    "uses": {
+      "en": [
+        "tool rental lists"
+      ],
+      "ja": [
+        "工具の貸し出し一覧"
+      ]
+    },
+    "connections": [
+      [
+        "bit",
+        5,
+        28
+      ],
+      [
+        "battery",
+        70,
+        92
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "tape-measure",
+    "category": "tools",
+    "width": 400,
+    "height": 320,
+    "name": {
+      "en": "Tape measure",
+      "ja": "メジャー"
+    },
+    "description": {
+      "en": "A ticked blade with a hooked tip extends from a rounded case.",
+      "ja": "丸みのあるケースから目盛り付きの帯が伸び、先端に爪が付く。"
+    },
+    "aliases": {
+      "en": [
+        "measuring tape"
+      ],
+      "ja": [
+        "巻き尺"
+      ]
+    },
+    "features": {
+      "en": [
+        "hooked tip"
+      ],
+      "ja": [
+        "先端の爪"
+      ]
+    },
+    "uses": {
+      "en": [
+        "size guides"
+      ],
+      "ja": [
+        "寸法の測り方"
+      ]
+    },
+    "connections": [
+      [
+        "case",
+        70,
+        42
+      ],
+      [
+        "hook",
+        7,
+        84
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "paint-roller",
+    "category": "tools",
+    "width": 360,
+    "height": 420,
+    "name": {
+      "en": "Paint roller",
+      "ja": "ペンキローラー"
+    },
+    "description": {
+      "en": "A loaded roller leaves a wet stripe from its bent wire frame.",
+      "ja": "曲がった針金の柄に付いたローラーが、塗りたての帯を残す。"
+    },
+    "aliases": {
+      "en": [
+        "wall roller"
+      ],
+      "ja": [
+        "塗装ローラー"
+      ]
+    },
+    "features": {
+      "en": [
+        "wet stripe"
+      ],
+      "ja": [
+        "塗りたての帯"
+      ]
+    },
+    "uses": {
+      "en": [
+        "home decorating tips"
+      ],
+      "ja": [
+        "壁塗りのこつ"
+      ]
+    },
+    "connections": [
+      [
+        "roller",
+        48,
+        14
+      ],
+      [
+        "handle",
+        66,
+        93
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "paint-bucket-drip",
+    "category": "tools",
+    "width": 360,
+    "height": 380,
+    "name": {
+      "en": "Paint bucket",
+      "ja": "ペンキの缶"
+    },
+    "description": {
+      "en": "One thick pour leaves a tilted open tin with a wire handle.",
+      "ja": "針金の持ち手が付いた缶が傾き、塗料が太く一筋流れ出る。"
+    },
+    "aliases": {
+      "en": [
+        "paint can"
+      ],
+      "ja": [
+        "塗料缶"
+      ]
+    },
+    "features": {
+      "en": [
+        "thick pour"
+      ],
+      "ja": [
+        "太く流れる塗料"
+      ]
+    },
+    "uses": {
+      "en": [
+        "color sample pages"
+      ],
+      "ja": [
+        "色見本のページ"
+      ]
+    },
+    "connections": [
+      [
+        "bail",
+        52,
+        6
+      ],
+      [
+        "pour",
+        12,
+        70
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "pruning-shears",
+    "category": "tools",
+    "width": 320,
+    "height": 420,
+    "name": {
+      "en": "Pruning shears",
+      "ja": "剪定ばさみ"
+    },
+    "description": {
+      "en": "Curved bypass blades open around a small twig.",
+      "ja": "曲がった二枚の刃が開き、細い枝をはさもうとする。"
+    },
+    "aliases": {
+      "en": [
+        "secateurs"
+      ],
+      "ja": [
+        "剪定鋏"
+      ]
+    },
+    "features": {
+      "en": [
+        "bypass blades"
+      ],
+      "ja": [
+        "すれ違う刃"
+      ]
+    },
+    "uses": {
+      "en": [
+        "garden maintenance calendars"
+      ],
+      "ja": [
+        "庭の手入れ暦"
+      ]
+    },
+    "connections": [
+      [
+        "blade",
+        46,
+        10
+      ],
+      [
+        "handle",
+        32,
+        92
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "garden-trowel-fork",
+    "category": "tools",
+    "width": 360,
+    "height": 440,
+    "name": {
+      "en": "Garden hand tools",
+      "ja": "移植ごてと熊手"
+    },
+    "description": {
+      "en": "A trowel and a three-pronged fork cross near their handles.",
+      "ja": "移植ごてと三本爪の熊手が、柄の近くで交差する。"
+    },
+    "aliases": {
+      "en": [
+        "planting tools"
+      ],
+      "ja": [
+        "園芸用具"
+      ]
+    },
+    "features": {
+      "en": [
+        "three prongs"
+      ],
+      "ja": [
+        "三本の爪"
+      ]
+    },
+    "uses": {
+      "en": [
+        "gardening club notices"
+      ],
+      "ja": [
+        "園芸クラブの案内"
+      ]
+    },
+    "connections": [
+      [
+        "trowel",
+        22,
+        10
+      ],
+      [
+        "fork",
+        78,
+        10
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "shovel-soil",
+    "category": "tools",
+    "width": 300,
+    "height": 460,
+    "name": {
+      "en": "Shovel in soil",
+      "ja": "土に立てたスコップ"
+    },
+    "description": {
+      "en": "A spade with a D-shaped handle stands in a mound of broken soil.",
+      "ja": "D字の持ち手が付いたスコップが、崩した土の山に立つ。"
+    },
+    "aliases": {
+      "en": [
+        "digging spade"
+      ],
+      "ja": [
+        "シャベル"
+      ]
+    },
+    "features": {
+      "en": [
+        "D-shaped handle"
+      ],
+      "ja": [
+        "D字の持ち手"
+      ]
+    },
+    "uses": {
+      "en": [
+        "tree planting events"
+      ],
+      "ja": [
+        "植樹会の案内"
+      ]
+    },
+    "connections": [
+      [
+        "handle",
+        50,
+        5
+      ],
+      [
+        "mound",
+        50,
+        92
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "gear-train",
+    "category": "tools",
+    "width": 420,
+    "height": 360,
+    "name": {
+      "en": "Meshing gears",
+      "ja": "かみ合う歯車"
+    },
+    "description": {
+      "en": "Three gears of different sizes meet with their teeth interlocked.",
+      "ja": "大きさの違う三つの歯車が、互いの歯をかみ合わせる。"
+    },
+    "aliases": {
+      "en": [
+        "cogwheels"
+      ],
+      "ja": [
+        "ギア"
+      ]
+    },
+    "features": {
+      "en": [
+        "interlocked teeth"
+      ],
+      "ja": [
+        "かみ合う歯"
+      ]
+    },
+    "uses": {
+      "en": [
+        "mechanism lessons"
+      ],
+      "ja": [
+        "機械の仕組みの教材"
+      ]
+    },
+    "connections": [
+      [
+        "large",
+        32,
+        60
+      ],
+      [
+        "small",
+        84,
+        30
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "nut-and-bolt",
+    "category": "tools",
+    "width": 360,
+    "height": 380,
+    "name": {
+      "en": "Nut and bolt",
+      "ja": "ボルトとナット"
+    },
+    "description": {
+      "en": "A hex bolt with distinct threads sits above a loose nut.",
+      "ja": "ねじ山のはっきりした六角ボルトの下に、外れたナットが転がる。"
+    },
+    "aliases": {
+      "en": [
+        "hex fastener"
+      ],
+      "ja": [
+        "六角ボルト"
+      ]
+    },
+    "features": {
+      "en": [
+        "separate threads"
+      ],
+      "ja": [
+        "はっきりしたねじ山"
+      ]
+    },
+    "uses": {
+      "en": [
+        "parts lists"
+      ],
+      "ja": [
+        "部品の一覧"
+      ]
+    },
+    "connections": [
+      [
+        "head",
+        34,
+        14
+      ],
+      [
+        "nut",
+        74,
+        84
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "pulley-hook",
+    "category": "tools",
+    "width": 300,
+    "height": 460,
+    "name": {
+      "en": "Pulley and hook",
+      "ja": "滑車とフック"
+    },
+    "description": {
+      "en": "Rope runs through a double-wheeled block that ends in a curved hook.",
+      "ja": "二つの車を収めた滑車にロープが通り、下に曲がったフックが付く。"
+    },
+    "aliases": {
+      "en": [
+        "block and tackle"
+      ],
+      "ja": [
+        "つり上げ滑車"
+      ]
+    },
+    "features": {
+      "en": [
+        "curved load hook"
+      ],
+      "ja": [
+        "荷を掛けるフック"
+      ]
+    },
+    "uses": {
+      "en": [
+        "lifting safety guides"
+      ],
+      "ja": [
+        "荷揚げの安全指導"
+      ]
+    },
+    "connections": [
+      [
+        "rope",
+        50,
+        4
+      ],
+      [
+        "hook",
+        50,
+        94
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "magnifier-grid",
+    "category": "tools",
+    "width": 380,
+    "height": 400,
+    "name": {
+      "en": "Magnifying glass",
+      "ja": "虫眼鏡"
+    },
+    "description": {
+      "en": "A round lens with a slanted handle enlarges part of a fine grid.",
+      "ja": "斜めの柄が付いた丸いレンズが、細かな格子の一部を大きく見せる。"
+    },
+    "aliases": {
+      "en": [
+        "magnifying lens"
+      ],
+      "ja": [
+        "ルーペ"
+      ]
+    },
+    "features": {
+      "en": [
+        "enlarged grid"
+      ],
+      "ja": [
+        "拡大された格子"
+      ]
+    },
+    "uses": {
+      "en": [
+        "search help pages"
+      ],
+      "ja": [
+        "検索のヘルプ"
+      ]
+    },
+    "connections": [
+      [
+        "lens",
+        40,
+        38
+      ],
+      [
+        "handle",
+        88,
+        92
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "drawing-compass",
+    "category": "tools",
+    "width": 320,
+    "height": 440,
+    "name": {
+      "en": "Drawing compass",
+      "ja": "製図用コンパス"
+    },
+    "description": {
+      "en": "Two hinged legs trace an arc that has yet to close.",
+      "ja": "上でつながる二本の脚が開き、描きかけの円弧をたどる。"
+    },
+    "aliases": {
+      "en": [
+        "pair of compasses"
+      ],
+      "ja": [
+        "コンパス"
+      ]
+    },
+    "features": {
+      "en": [
+        "unfinished arc"
+      ],
+      "ja": [
+        "描きかけの円弧"
+      ]
+    },
+    "uses": {
+      "en": [
+        "geometry lessons"
+      ],
+      "ja": [
+        "図形の授業"
+      ]
+    },
+    "connections": [
+      [
+        "hinge",
+        50,
+        8
+      ],
+      [
+        "pencil",
+        82,
+        88
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "set-squares",
+    "category": "tools",
+    "width": 440,
+    "height": 340,
+    "name": {
+      "en": "Set squares and ruler",
+      "ja": "三角定規"
+    },
+    "description": {
+      "en": "Two different triangles overlap above a straightedge marked with ticks.",
+      "ja": "形の違う二枚の三角定規が重なり、下に目盛り付きの定規が添う。"
+    },
+    "aliases": {
+      "en": [
+        "drafting triangles"
+      ],
+      "ja": [
+        "製図定規"
+      ]
+    },
+    "features": {
+      "en": [
+        "overlapping triangles"
+      ],
+      "ja": [
+        "重なる三角形"
+      ]
+    },
+    "uses": {
+      "en": [
+        "technical drawing classes"
+      ],
+      "ja": [
+        "製図の授業"
+      ]
+    },
+    "connections": [
+      [
+        "triangle",
+        28,
+        22
+      ],
+      [
+        "ruler",
+        92,
+        90
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "scissors-cutting",
+    "category": "tools",
+    "width": 440,
+    "height": 300,
+    "name": {
+      "en": "Scissors cutting",
+      "ja": "切り進むはさみ"
+    },
+    "description": {
+      "en": "Open blades follow a dashed line into the edge of a sheet.",
+      "ja": "開いた刃が、点線に沿って紙の端から切り進む。"
+    },
+    "aliases": {
+      "en": [
+        "paper scissors"
+      ],
+      "ja": [
+        "ハサミ"
+      ]
+    },
+    "features": {
+      "en": [
+        "dashed cutting line"
+      ],
+      "ja": [
+        "切り取り線"
+      ]
+    },
+    "uses": {
+      "en": [
+        "craft templates"
+      ],
+      "ja": [
+        "工作の型紙"
+      ]
+    },
+    "connections": [
+      [
+        "handle",
+        88,
+        50
+      ],
+      [
+        "cut",
+        14,
+        50
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "needle-thread",
+    "category": "tools",
+    "width": 400,
+    "height": 340,
+    "name": {
+      "en": "Needle and thread",
+      "ja": "針と糸"
+    },
+    "description": {
+      "en": "A long needle draws a looping thread through a row of running stitches.",
+      "ja": "長い針が輪を描く糸を引き、並縫いの目を続けていく。"
+    },
+    "aliases": {
+      "en": [
+        "hand sewing"
+      ],
+      "ja": [
+        "縫い針"
+      ]
+    },
+    "features": {
+      "en": [
+        "running stitches"
+      ],
+      "ja": [
+        "並縫いの目"
+      ]
+    },
+    "uses": {
+      "en": [
+        "mending guides"
+      ],
+      "ja": [
+        "繕い物の手引き"
+      ]
+    },
+    "connections": [
+      [
+        "eye",
+        80,
+        14
+      ],
+      [
+        "stitch",
+        10,
+        82
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "fountain-pen-nib",
+    "category": "tools",
+    "width": 300,
+    "height": 460,
+    "name": {
+      "en": "Fountain pen nib",
+      "ja": "万年筆のペン先"
+    },
+    "description": {
+      "en": "A split nib with a breather hole finishes a single stroke of ink.",
+      "ja": "割れ目と丸い穴のある大きなペン先が、一筋の線を書き終える。"
+    },
+    "aliases": {
+      "en": [
+        "ink pen"
+      ],
+      "ja": [
+        "万年筆"
+      ]
+    },
+    "features": {
+      "en": [
+        "breather hole"
+      ],
+      "ja": [
+        "丸いハート穴"
+      ]
+    },
+    "uses": {
+      "en": [
+        "letter writing pages"
+      ],
+      "ja": [
+        "手紙の書き方"
+      ]
+    },
+    "connections": [
+      [
+        "collar",
+        58,
+        8
+      ],
+      [
+        "point",
+        36,
+        88
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "open-book-pages",
+    "category": "learning",
+    "width": 480,
+    "height": 300,
+    "name": {
+      "en": "Open book",
+      "ja": "開いた本"
+    },
+    "description": {
+      "en": "One leaf turns between two arched pages that meet at the spine.",
+      "ja": "背から左右へ弧を描くページの間で、一枚がめくれる途中にある。"
+    },
+    "aliases": {
+      "en": [
+        "opened book"
+      ],
+      "ja": [
+        "読みかけの本"
+      ]
+    },
+    "features": {
+      "en": [
+        "turning leaf"
+      ],
+      "ja": [
+        "めくれる一枚"
+      ]
+    },
+    "uses": {
+      "en": [
+        "reading lists"
+      ],
+      "ja": [
+        "読書案内"
+      ]
+    },
+    "connections": [
+      [
+        "spine",
+        50,
+        82
+      ],
+      [
+        "leaf",
+        66,
+        14
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "pencil-shaving",
+    "category": "learning",
+    "width": 440,
+    "height": 260,
+    "name": {
+      "en": "Pencil and shaving",
+      "ja": "鉛筆と削りくず"
+    },
+    "description": {
+      "en": "A sharpened hexagonal pencil lies beside one spiral shaving.",
+      "ja": "先のとがった六角鉛筆のそばに、渦を巻く削りくずが一つ落ちる。"
+    },
+    "aliases": {
+      "en": [
+        "sharpened pencil"
+      ],
+      "ja": [
+        "えんぴつ"
+      ]
+    },
+    "features": {
+      "en": [
+        "spiral shaving"
+      ],
+      "ja": [
+        "渦巻く削りくず"
+      ]
+    },
+    "uses": {
+      "en": [
+        "writing exercises"
+      ],
+      "ja": [
+        "書き取りの練習"
+      ]
+    },
+    "connections": [
+      [
+        "point",
+        8,
+        62
+      ],
+      [
+        "shaving",
+        88,
+        30
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "graduation-cap",
+    "category": "learning",
+    "width": 440,
+    "height": 320,
+    "name": {
+      "en": "Graduation cap",
+      "ja": "学位帽"
+    },
+    "description": {
+      "en": "A tassel swings from a diamond-shaped board over a shallow cap.",
+      "ja": "ひし形の板を載せた浅い帽子から、房飾りが揺れて下がる。"
+    },
+    "aliases": {
+      "en": [
+        "mortarboard"
+      ],
+      "ja": [
+        "卒業式の角帽"
+      ]
+    },
+    "features": {
+      "en": [
+        "swinging tassel"
+      ],
+      "ja": [
+        "揺れる房飾り"
+      ]
+    },
+    "uses": {
+      "en": [
+        "graduation notices"
+      ],
+      "ja": [
+        "卒業のお知らせ"
+      ]
+    },
+    "connections": [
+      [
+        "board",
+        50,
+        18
+      ],
+      [
+        "tassel",
+        84,
+        82
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "school-backpack",
+    "category": "learning",
+    "width": 340,
+    "height": 420,
+    "name": {
+      "en": "School backpack",
+      "ja": "通学リュック"
+    },
+    "description": {
+      "en": "A bottle sits at the side of a rounded pack with a front pocket and loose strap.",
+      "ja": "前ポケットのある丸いリュックの脇に水筒が入り、肩ひもが一本垂れる。"
+    },
+    "aliases": {
+      "en": [
+        "student rucksack"
+      ],
+      "ja": [
+        "バックパック"
+      ]
+    },
+    "features": {
+      "en": [
+        "side bottle"
+      ],
+      "ja": [
+        "脇の水筒"
+      ]
+    },
+    "uses": {
+      "en": [
+        "school supply lists"
+      ],
+      "ja": [
+        "学用品の一覧"
+      ]
+    },
+    "connections": [
+      [
+        "loop",
+        50,
+        6
+      ],
+      [
+        "pocket",
+        50,
+        74
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "globe-stand",
+    "category": "learning",
+    "width": 340,
+    "height": 420,
+    "name": {
+      "en": "Desk globe",
+      "ja": "地球儀"
+    },
+    "description": {
+      "en": "A tilted globe turns inside a half ring on a round foot.",
+      "ja": "半円の枠に支えられた球が傾き、丸い台座の上に載る。"
+    },
+    "aliases": {
+      "en": [
+        "world globe"
+      ],
+      "ja": [
+        "卓上の地球儀"
+      ]
+    },
+    "features": {
+      "en": [
+        "half-ring mount"
+      ],
+      "ja": [
+        "半円の枠"
+      ]
+    },
+    "uses": {
+      "en": [
+        "geography lessons"
+      ],
+      "ja": [
+        "地理の授業"
+      ]
+    },
+    "connections": [
+      [
+        "axis",
+        62,
+        8
+      ],
+      [
+        "foot",
+        50,
+        94
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "microscope-stage",
+    "category": "learning",
+    "width": 340,
+    "height": 440,
+    "name": {
+      "en": "Microscope",
+      "ja": "顕微鏡"
+    },
+    "description": {
+      "en": "An angled eyepiece leads to turret lenses above a slide on the stage.",
+      "ja": "斜めの接眼筒の下に対物レンズが並び、台の上の試料をのぞく。"
+    },
+    "aliases": {
+      "en": [
+        "lab microscope"
+      ],
+      "ja": [
+        "光学顕微鏡"
+      ]
+    },
+    "features": {
+      "en": [
+        "turret lenses"
+      ],
+      "ja": [
+        "回転する対物レンズ"
+      ]
+    },
+    "uses": {
+      "en": [
+        "biology worksheets"
+      ],
+      "ja": [
+        "生物の学習プリント"
+      ]
+    },
+    "connections": [
+      [
+        "eyepiece",
+        28,
+        7
+      ],
+      [
+        "slide",
+        58,
+        64
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "telescope-tripod",
+    "category": "learning",
+    "width": 420,
+    "height": 440,
+    "name": {
+      "en": "Telescope",
+      "ja": "天体望遠鏡"
+    },
+    "description": {
+      "en": "A long refractor points up to the right from an uneven tripod.",
+      "ja": "長さの違う三本の脚に載った筒が、右上の空を向く。"
+    },
+    "aliases": {
+      "en": [
+        "astronomical telescope"
+      ],
+      "ja": [
+        "望遠鏡"
+      ]
+    },
+    "features": {
+      "en": [
+        "uneven tripod"
+      ],
+      "ja": [
+        "長さの違う三脚"
+      ]
+    },
+    "uses": {
+      "en": [
+        "stargazing events"
+      ],
+      "ja": [
+        "星空観察会"
+      ]
+    },
+    "connections": [
+      [
+        "lens",
+        92,
+        12
+      ],
+      [
+        "foot",
+        48,
+        95
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "flask-bubbles",
+    "category": "learning",
+    "width": 320,
+    "height": 400,
+    "name": {
+      "en": "Laboratory flask",
+      "ja": "実験用フラスコ"
+    },
+    "description": {
+      "en": "Bubbles escape a conical flask whose liquid sits at an angle.",
+      "ja": "三角フラスコの中で液面が斜めに傾き、泡が口から抜けていく。"
+    },
+    "aliases": {
+      "en": [
+        "Erlenmeyer flask"
+      ],
+      "ja": [
+        "三角フラスコ"
+      ]
+    },
+    "features": {
+      "en": [
+        "angled liquid level"
+      ],
+      "ja": [
+        "傾いた液面"
+      ]
+    },
+    "uses": {
+      "en": [
+        "chemistry lessons"
+      ],
+      "ja": [
+        "化学の授業"
+      ]
+    },
+    "connections": [
+      [
+        "neck",
+        50,
+        12
+      ],
+      [
+        "base",
+        50,
+        92
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "test-tube-rack",
+    "category": "learning",
+    "width": 440,
+    "height": 300,
+    "name": {
+      "en": "Test tube rack",
+      "ja": "試験管立て"
+    },
+    "description": {
+      "en": "Four tubes hold different levels of liquid in an open rack.",
+      "ja": "枠だけの台に試験管が四本立ち、液の高さがそれぞれ違う。"
+    },
+    "aliases": {
+      "en": [
+        "laboratory tubes"
+      ],
+      "ja": [
+        "試験管"
+      ]
+    },
+    "features": {
+      "en": [
+        "varied fill heights"
+      ],
+      "ja": [
+        "異なる液の高さ"
+      ]
+    },
+    "uses": {
+      "en": [
+        "experiment records"
+      ],
+      "ja": [
+        "実験の記録"
+      ]
+    },
+    "connections": [
+      [
+        "first",
+        14,
+        12
+      ],
+      [
+        "last",
+        86,
+        12
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "atom-orbits",
+    "category": "learning",
+    "width": 380,
+    "height": 380,
+    "name": {
+      "en": "Atom model",
+      "ja": "原子模型"
+    },
+    "description": {
+      "en": "Electrons travel three crossing orbits around a clustered nucleus.",
+      "ja": "粒の集まった核のまわりで、三本の軌道が交わり電子が回る。"
+    },
+    "aliases": {
+      "en": [
+        "atomic structure"
+      ],
+      "ja": [
+        "原子の構造"
+      ]
+    },
+    "features": {
+      "en": [
+        "crossing orbits"
+      ],
+      "ja": [
+        "交差する軌道"
+      ]
+    },
+    "uses": {
+      "en": [
+        "physics lessons"
+      ],
+      "ja": [
+        "物理の授業"
+      ]
+    },
+    "connections": [
+      [
+        "nucleus",
+        50,
+        50
+      ],
+      [
+        "electron",
+        88,
+        26
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "dna-helix",
+    "category": "learning",
+    "width": 240,
+    "height": 480,
+    "name": {
+      "en": "DNA double helix",
+      "ja": "二重らせん"
+    },
+    "description": {
+      "en": "Two strands twist around each other with separate rungs between the crossings.",
+      "ja": "二本の鎖が前後に入れ替わりながらねじれ、その間を横木が結ぶ。"
+    },
+    "aliases": {
+      "en": [
+        "genetic strand"
+      ],
+      "ja": [
+        "DNA"
+      ]
+    },
+    "features": {
+      "en": [
+        "front-to-back crossings"
+      ],
+      "ja": [
+        "前後に交わる鎖"
+      ]
+    },
+    "uses": {
+      "en": [
+        "genetics explainers"
+      ],
+      "ja": [
+        "遺伝の解説"
+      ]
+    },
+    "connections": [
+      [
+        "top",
+        50,
+        4
+      ],
+      [
+        "bottom",
+        50,
+        96
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "magnet-field",
+    "category": "learning",
+    "width": 400,
+    "height": 380,
+    "name": {
+      "en": "Magnet and field lines",
+      "ja": "磁石と磁力線"
+    },
+    "description": {
+      "en": "Filings gather into curved lines around the poles of a horseshoe magnet.",
+      "ja": "U字形の磁石の両極のまわりに、砂鉄が曲線を描いて並ぶ。"
+    },
+    "aliases": {
+      "en": [
+        "horseshoe magnet"
+      ],
+      "ja": [
+        "U字磁石"
+      ]
+    },
+    "features": {
+      "en": [
+        "curved filings"
+      ],
+      "ja": [
+        "曲線状の砂鉄"
+      ]
+    },
+    "uses": {
+      "en": [
+        "science experiment sheets"
+      ],
+      "ja": [
+        "理科の実験シート"
+      ]
+    },
+    "connections": [
+      [
+        "bend",
+        50,
+        90
+      ],
+      [
+        "pole",
+        28,
+        22
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "light-bulb-idea",
+    "category": "learning",
+    "width": 320,
+    "height": 420,
+    "name": {
+      "en": "Light bulb",
+      "ja": "電球"
+    },
+    "description": {
+      "en": "Short rays surround a glass bulb with a looped filament and threaded cap.",
+      "ja": "輪を描くフィラメントとねじ込み口金のある電球から、短い光の線が出る。"
+    },
+    "aliases": {
+      "en": [
+        "bright idea"
+      ],
+      "ja": [
+        "ひらめき"
+      ]
+    },
+    "features": {
+      "en": [
+        "looped filament"
+      ],
+      "ja": [
+        "輪を描くフィラメント"
+      ]
+    },
+    "uses": {
+      "en": [
+        "tip boxes"
+      ],
+      "ja": [
+        "豆知識の囲み"
+      ]
+    },
+    "connections": [
+      [
+        "glass",
+        50,
+        30
+      ],
+      [
+        "cap",
+        50,
+        93
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "abacus-frame",
+    "category": "learning",
+    "width": 460,
+    "height": 320,
+    "name": {
+      "en": "Abacus",
+      "ja": "そろばん"
+    },
+    "description": {
+      "en": "A beam separates the upper and lower beads on a row of framed rods.",
+      "ja": "枠の中に並ぶ軸の珠を、横の梁が上下に分ける。"
+    },
+    "aliases": {
+      "en": [
+        "counting frame"
+      ],
+      "ja": [
+        "算盤"
+      ]
+    },
+    "features": {
+      "en": [
+        "dividing beam"
+      ],
+      "ja": [
+        "珠を分ける梁"
+      ]
+    },
+    "uses": {
+      "en": [
+        "arithmetic classes"
+      ],
+      "ja": [
+        "計算教室の案内"
+      ]
+    },
+    "connections": [
+      [
+        "beam",
+        6,
+        34
+      ],
+      [
+        "bead",
+        70,
+        70
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "chalkboard-sums",
+    "category": "learning",
+    "width": 460,
+    "height": 340,
+    "name": {
+      "en": "Chalkboard",
+      "ja": "黒板"
+    },
+    "description": {
+      "en": "Abstract chalk marks fill a framed board above a tray with an eraser.",
+      "ja": "枠付きの板に記号のようなチョークの跡があり、下の受けに黒板消しが載る。"
+    },
+    "aliases": {
+      "en": [
+        "blackboard"
+      ],
+      "ja": [
+        "教室の黒板"
+      ]
+    },
+    "features": {
+      "en": [
+        "chalk marks"
+      ],
+      "ja": [
+        "チョークの跡"
+      ]
+    },
+    "uses": {
+      "en": [
+        "class timetables"
+      ],
+      "ja": [
+        "授業の時間割"
+      ]
+    },
+    "connections": [
+      [
+        "board",
+        50,
+        40
+      ],
+      [
+        "eraser",
+        80,
+        90
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "puzzle-pieces",
+    "category": "learning",
+    "width": 400,
+    "height": 360,
+    "name": {
+      "en": "Jigsaw pieces",
+      "ja": "ジグソーパズル"
+    },
+    "description": {
+      "en": "Three pieces lock together as a fourth moves toward the open space.",
+      "ja": "三つのピースがつながり、残る一つが空いた場所へはまろうとする。"
+    },
+    "aliases": {
+      "en": [
+        "jigsaw puzzle"
+      ],
+      "ja": [
+        "パズルのピース"
+      ]
+    },
+    "features": {
+      "en": [
+        "fourth piece"
+      ],
+      "ja": [
+        "はまる直前の一片"
+      ]
+    },
+    "uses": {
+      "en": [
+        "teamwork slides"
+      ],
+      "ja": [
+        "協力を伝える資料"
+      ]
+    },
+    "connections": [
+      [
+        "joined",
+        28,
+        68
+      ],
+      [
+        "loose",
+        82,
+        20
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "building-blocks",
+    "category": "learning",
+    "width": 400,
+    "height": 360,
+    "name": {
+      "en": "Building blocks",
+      "ja": "積み木"
+    },
+    "description": {
+      "en": "An arch, cylinder and triangle balance in a small tower.",
+      "ja": "アーチ、円柱、三角の積み木が小さな塔になる。"
+    },
+    "aliases": {
+      "en": [
+        "toy blocks"
+      ],
+      "ja": [
+        "つみき"
+      ]
+    },
+    "features": {
+      "en": [
+        "arched block"
+      ],
+      "ja": [
+        "アーチ形の積み木"
+      ]
+    },
+    "uses": {
+      "en": [
+        "preschool notices"
+      ],
+      "ja": [
+        "幼稚園のお便り"
+      ]
+    },
+    "connections": [
+      [
+        "roof",
+        50,
+        8
+      ],
+      [
+        "base",
+        50,
+        92
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "certificate-seal",
+    "category": "learning",
+    "width": 440,
+    "height": 320,
+    "name": {
+      "en": "Certificate",
+      "ja": "賞状"
+    },
+    "description": {
+      "en": "A rosette seal marks a blank bordered certificate with one curled corner.",
+      "ja": "飾り枠の付いた無地の賞状にリボン付きの印章があり、角が一つ丸まる。"
+    },
+    "aliases": {
+      "en": [
+        "award document"
+      ],
+      "ja": [
+        "認定証"
+      ]
+    },
+    "features": {
+      "en": [
+        "rosette seal"
+      ],
+      "ja": [
+        "リボン付きの印章"
+      ]
+    },
+    "uses": {
+      "en": [
+        "course completion pages"
+      ],
+      "ja": [
+        "修了証の案内"
+      ]
+    },
+    "connections": [
+      [
+        "title",
+        50,
+        24
+      ],
+      [
+        "seal",
+        80,
+        78
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "trophy-cup",
+    "category": "learning",
+    "width": 320,
+    "height": 420,
+    "name": {
+      "en": "Trophy cup",
+      "ja": "優勝カップ"
+    },
+    "description": {
+      "en": "A star is cut from a two-handled cup standing on a stepped plinth.",
+      "ja": "段のある台座に両手付きの杯が立ち、胴に星形が抜かれている。"
+    },
+    "aliases": {
+      "en": [
+        "winner’s cup"
+      ],
+      "ja": [
+        "トロフィー"
+      ]
+    },
+    "features": {
+      "en": [
+        "star cutout"
+      ],
+      "ja": [
+        "星形の抜き"
+      ]
+    },
+    "uses": {
+      "en": [
+        "contest results"
+      ],
+      "ja": [
+        "大会の結果発表"
+      ]
+    },
+    "connections": [
+      [
+        "rim",
+        50,
+        8
+      ],
+      [
+        "plinth",
+        50,
+        94
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "speech-translation",
+    "category": "learning",
+    "width": 440,
+    "height": 320,
+    "name": {
+      "en": "Two languages in dialogue",
+      "ja": "翻訳と会話"
+    },
+    "description": {
+      "en": "A Latin A and a hiragana あ appear in two overlapping speech panels.",
+      "ja": "重なり合う二つの吹き出しに、アルファベットのAとひらがなの「あ」が入る。"
+    },
+    "aliases": {
+      "en": [
+        "language exchange"
+      ],
+      "ja": [
+        "言語の切り替え"
+      ]
+    },
+    "features": {
+      "en": [
+        "paired scripts"
+      ],
+      "ja": [
+        "二つの文字"
+      ]
+    },
+    "uses": {
+      "en": [
+        "language settings"
+      ],
+      "ja": [
+        "言語設定の画面"
+      ]
+    },
+    "connections": [
+      [
+        "first",
+        26,
+        35
+      ],
+      [
+        "second",
+        76,
+        65
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "first-aid-kit",
+    "category": "health",
+    "width": 420,
+    "height": 340,
+    "name": {
+      "en": "First-aid kit",
+      "ja": "救急箱"
+    },
+    "description": {
+      "en": "A raised cross marks a hard case with a folding handle.",
+      "ja": "折りたたみの持ち手が付いた硬い箱に、十字が浮き出る。"
+    },
+    "aliases": {
+      "en": [
+        "medical kit"
+      ],
+      "ja": [
+        "応急手当セット"
+      ]
+    },
+    "features": {
+      "en": [
+        "raised cross"
+      ],
+      "ja": [
+        "浮き出た十字"
+      ]
+    },
+    "uses": {
+      "en": [
+        "emergency supply lists"
+      ],
+      "ja": [
+        "防災用品の一覧"
+      ]
+    },
+    "connections": [
+      [
+        "handle",
+        50,
+        8
+      ],
+      [
+        "cross",
+        50,
+        60
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "stethoscope-loop",
+    "category": "health",
+    "width": 380,
+    "height": 420,
+    "name": {
+      "en": "Stethoscope",
+      "ja": "聴診器"
+    },
+    "description": {
+      "en": "Forked tubes curve through one loop to a round chestpiece.",
+      "ja": "二股に分かれた管が一つの輪を描き、先の丸い集音部へつながる。"
+    },
+    "aliases": {
+      "en": [
+        "doctor’s stethoscope"
+      ],
+      "ja": [
+        "診察用聴診器"
+      ]
+    },
+    "features": {
+      "en": [
+        "round chestpiece"
+      ],
+      "ja": [
+        "丸い集音部"
+      ]
+    },
+    "uses": {
+      "en": [
+        "clinic appointments"
+      ],
+      "ja": [
+        "診療の予約案内"
+      ]
+    },
+    "connections": [
+      [
+        "earpiece",
+        30,
+        6
+      ],
+      [
+        "disc",
+        78,
+        84
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "heartbeat-trace",
+    "category": "health",
+    "width": 480,
+    "height": 260,
+    "name": {
+      "en": "Heartbeat trace",
+      "ja": "心拍の波形"
+    },
+    "description": {
+      "en": "A single pulse line crosses the open outline of a heart.",
+      "ja": "途切れたハートの輪郭を、脈打つ一本の線が横切る。"
+    },
+    "aliases": {
+      "en": [
+        "pulse line"
+      ],
+      "ja": [
+        "心電図"
+      ]
+    },
+    "features": {
+      "en": [
+        "open heart outline"
+      ],
+      "ja": [
+        "途切れたハートの輪郭"
+      ]
+    },
+    "uses": {
+      "en": [
+        "heart health pages"
+      ],
+      "ja": [
+        "心臓の健康情報"
+      ]
+    },
+    "connections": [
+      [
+        "start",
+        5,
+        55
+      ],
+      [
+        "end",
+        95,
+        55
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "pill-blister",
+    "category": "health",
+    "width": 380,
+    "height": 300,
+    "name": {
+      "en": "Pills in a blister pack",
+      "ja": "薬のシート"
+    },
+    "description": {
+      "en": "A capsule lies outside the opened pocket of a six-dose foil sheet.",
+      "ja": "六つのふくらみが並ぶシートの一つが破れ、カプセルが外に出ている。"
+    },
+    "aliases": {
+      "en": [
+        "tablet sheet"
+      ],
+      "ja": [
+        "PTPシート"
+      ]
+    },
+    "features": {
+      "en": [
+        "popped pocket"
+      ],
+      "ja": [
+        "破れたふくらみ"
+      ]
+    },
+    "uses": {
+      "en": [
+        "medication reminders"
+      ],
+      "ja": [
+        "服薬のお知らせ"
+      ]
+    },
+    "connections": [
+      [
+        "sheet",
+        36,
+        40
+      ],
+      [
+        "capsule",
+        88,
+        82
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "syringe-vial",
+    "category": "health",
+    "width": 420,
+    "height": 340,
+    "name": {
+      "en": "Syringe and vial",
+      "ja": "注射器とバイアル"
+    },
+    "description": {
+      "en": "A ticked syringe lies diagonally beside a vial with a stopper.",
+      "ja": "目盛り付きの注射器が斜めに置かれ、横に栓をした小瓶が立つ。"
+    },
+    "aliases": {
+      "en": [
+        "vaccine dose"
+      ],
+      "ja": [
+        "ワクチン"
+      ]
+    },
+    "features": {
+      "en": [
+        "stoppered vial"
+      ],
+      "ja": [
+        "栓をした小瓶"
+      ]
+    },
+    "uses": {
+      "en": [
+        "vaccination notices"
+      ],
+      "ja": [
+        "予防接種のお知らせ"
+      ]
+    },
+    "connections": [
+      [
+        "plunger",
+        12,
+        12
+      ],
+      [
+        "vial",
+        82,
+        70
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "adhesive-bandage",
+    "category": "health",
+    "width": 400,
+    "height": 260,
+    "name": {
+      "en": "Adhesive bandage",
+      "ja": "ばんそうこう"
+    },
+    "description": {
+      "en": "One end lifts from a slanted strip with a vented central pad.",
+      "ja": "斜めに貼った帯の中央に通気穴のあるパッドがあり、片端がはがれかかる。"
+    },
+    "aliases": {
+      "en": [
+        "sticking plaster"
+      ],
+      "ja": [
+        "絆創膏"
+      ]
+    },
+    "features": {
+      "en": [
+        "vented pad"
+      ],
+      "ja": [
+        "通気穴のあるパッド"
+      ]
+    },
+    "uses": {
+      "en": [
+        "first aid instructions"
+      ],
+      "ja": [
+        "けがの手当ての説明"
+      ]
+    },
+    "connections": [
+      [
+        "left",
+        8,
+        72
+      ],
+      [
+        "right",
+        92,
+        28
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "tooth-brush-set",
+    "category": "health",
+    "width": 340,
+    "height": 420,
+    "name": {
+      "en": "Toothbrush and tooth",
+      "ja": "歯ブラシと歯"
+    },
+    "description": {
+      "en": "A toothbrush and dots of foam sweep past one rooted molar.",
+      "ja": "根のある奥歯のそばを、泡の粒とともに歯ブラシが通る。"
+    },
+    "aliases": {
+      "en": [
+        "dental care"
+      ],
+      "ja": [
+        "歯みがき"
+      ]
+    },
+    "features": {
+      "en": [
+        "rooted molar"
+      ],
+      "ja": [
+        "根のある奥歯"
+      ]
+    },
+    "uses": {
+      "en": [
+        "dental checkup cards"
+      ],
+      "ja": [
+        "歯科検診のはがき"
+      ]
+    },
+    "connections": [
+      [
+        "bristle",
+        32,
+        18
+      ],
+      [
+        "tooth",
+        68,
+        72
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "eyeglasses-front",
+    "category": "health",
+    "width": 460,
+    "height": 220,
+    "name": {
+      "en": "Eyeglasses",
+      "ja": "めがね"
+    },
+    "description": {
+      "en": "Glints cross two lenses while one temple folds behind the frame.",
+      "ja": "二枚のレンズに光が走り、片方のつるが枠の後ろへ折れている。"
+    },
+    "aliases": {
+      "en": [
+        "spectacles"
+      ],
+      "ja": [
+        "眼鏡"
+      ]
+    },
+    "features": {
+      "en": [
+        "folded temple"
+      ],
+      "ja": [
+        "折りたたんだつる"
+      ]
+    },
+    "uses": {
+      "en": [
+        "eye test notices"
+      ],
+      "ja": [
+        "視力検査の案内"
+      ]
+    },
+    "connections": [
+      [
+        "left",
+        22,
+        50
+      ],
+      [
+        "right",
+        78,
+        50
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "hand-wash-foam",
+    "category": "health",
+    "width": 400,
+    "height": 380,
+    "name": {
+      "en": "Washing hands",
+      "ja": "手洗い"
+    },
+    "description": {
+      "en": "Separate bubbles surround two cupped hands beneath a running tap.",
+      "ja": "蛇口の下で両手を合わせ、まわりに泡が一つずつ浮かぶ。"
+    },
+    "aliases": {
+      "en": [
+        "clean hands"
+      ],
+      "ja": [
+        "手指の衛生"
+      ]
+    },
+    "features": {
+      "en": [
+        "cupped hands"
+      ],
+      "ja": [
+        "合わせた両手"
+      ]
+    },
+    "uses": {
+      "en": [
+        "hygiene posters"
+      ],
+      "ja": [
+        "衛生のポスター"
+      ]
+    },
+    "connections": [
+      [
+        "tap",
+        62,
+        6
+      ],
+      [
+        "hands",
+        46,
+        68
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "face-mask-loops",
+    "category": "health",
+    "width": 420,
+    "height": 280,
+    "name": {
+      "en": "Face mask",
+      "ja": "マスク"
+    },
+    "description": {
+      "en": "Ear loops hang at different angles from a pleated mask.",
+      "ja": "ひだのあるマスクの左右で、耳に掛けるひもが違う角度に垂れる。"
+    },
+    "aliases": {
+      "en": [
+        "surgical mask"
+      ],
+      "ja": [
+        "不織布マスク"
+      ]
+    },
+    "features": {
+      "en": [
+        "horizontal pleats"
+      ],
+      "ja": [
+        "横のひだ"
+      ]
+    },
+    "uses": {
+      "en": [
+        "infection control notices"
+      ],
+      "ja": [
+        "感染対策のお願い"
+      ]
+    },
+    "connections": [
+      [
+        "left-loop",
+        5,
+        45
+      ],
+      [
+        "right-loop",
+        95,
+        45
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "thermometer-reading",
+    "category": "health",
+    "width": 240,
+    "height": 460,
+    "name": {
+      "en": "Thermometer",
+      "ja": "温度計"
+    },
+    "description": {
+      "en": "A column rises from the bulb through a glass stem lined with ticks.",
+      "ja": "ガラス管の下の球から液が上がり、横に目盛りが並ぶ。"
+    },
+    "aliases": {
+      "en": [
+        "temperature gauge"
+      ],
+      "ja": [
+        "寒暖計"
+      ]
+    },
+    "features": {
+      "en": [
+        "raised column"
+      ],
+      "ja": [
+        "上がった液柱"
+      ]
+    },
+    "uses": {
+      "en": [
+        "heat warnings"
+      ],
+      "ja": [
+        "暑さへの注意"
+      ]
+    },
+    "connections": [
+      [
+        "top",
+        50,
+        5
+      ],
+      [
+        "bulb",
+        50,
+        91
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "yoga-stretch",
+    "category": "health",
+    "width": 440,
+    "height": 360,
+    "name": {
+      "en": "Yoga stretch",
+      "ja": "ヨガのポーズ"
+    },
+    "description": {
+      "en": "A simple figure reaches upward in a triangle pose on a rolled-edge mat.",
+      "ja": "端の巻いた敷物の上で、人物が脚を開き三角の姿勢で手を上へ伸ばす。"
+    },
+    "aliases": {
+      "en": [
+        "triangle pose"
+      ],
+      "ja": [
+        "三角のポーズ"
+      ]
+    },
+    "features": {
+      "en": [
+        "raised arm"
+      ],
+      "ja": [
+        "上へ伸ばした腕"
+      ]
+    },
+    "uses": {
+      "en": [
+        "exercise class schedules"
+      ],
+      "ja": [
+        "体操教室の日程"
+      ]
+    },
+    "connections": [
+      [
+        "hand",
+        50,
+        6
+      ],
+      [
+        "foot",
+        12,
+        90
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "running-shoe",
+    "category": "health",
+    "width": 460,
+    "height": 300,
+    "name": {
+      "en": "Running shoe",
+      "ja": "ランニングシューズ"
+    },
+    "description": {
+      "en": "A trailing lace falls beside the thick segmented sole of a shoe in profile.",
+      "ja": "横から見た靴の厚い底に切れ目が入り、ほどけたひもが垂れる。"
+    },
+    "aliases": {
+      "en": [
+        "sports trainer"
+      ],
+      "ja": [
+        "運動靴"
+      ]
+    },
+    "features": {
+      "en": [
+        "segmented sole"
+      ],
+      "ja": [
+        "切れ目のある靴底"
+      ]
+    },
+    "uses": {
+      "en": [
+        "race registration pages"
+      ],
+      "ja": [
+        "大会の申し込み案内"
+      ]
+    },
+    "connections": [
+      [
+        "heel",
+        8,
+        55
+      ],
+      [
+        "toe",
+        93,
+        72
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "dumbbell-pair",
+    "category": "health",
+    "width": 440,
+    "height": 300,
+    "name": {
+      "en": "Dumbbells",
+      "ja": "ダンベル"
+    },
+    "description": {
+      "en": "One hexagonal dumbbell leans across another.",
+      "ja": "六角の重りが付いたダンベルが、もう一本に斜めに寄りかかる。"
+    },
+    "aliases": {
+      "en": [
+        "hand weights"
+      ],
+      "ja": [
+        "鉄アレイ"
+      ]
+    },
+    "features": {
+      "en": [
+        "hexagonal weights"
+      ],
+      "ja": [
+        "六角の重り"
+      ]
+    },
+    "uses": {
+      "en": [
+        "strength workout plans"
+      ],
+      "ja": [
+        "筋力トレーニングの計画"
+      ]
+    },
+    "connections": [
+      [
+        "front",
+        24,
+        72
+      ],
+      [
+        "rear",
+        80,
+        28
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "water-glass-pour",
+    "category": "health",
+    "width": 300,
+    "height": 420,
+    "name": {
+      "en": "Glass of water",
+      "ja": "水の入ったコップ"
+    },
+    "description": {
+      "en": "A curved pour raises a splash crown inside a clear tumbler.",
+      "ja": "曲線を描いて注がれた水が、透明なコップの中で王冠形に跳ねる。"
+    },
+    "aliases": {
+      "en": [
+        "drinking water"
+      ],
+      "ja": [
+        "飲み水"
+      ]
+    },
+    "features": {
+      "en": [
+        "splash crown"
+      ],
+      "ja": [
+        "王冠形のしぶき"
+      ]
+    },
+    "uses": {
+      "en": [
+        "hydration reminders"
+      ],
+      "ja": [
+        "水分補給の呼びかけ"
+      ]
+    },
+    "connections": [
+      [
+        "pour",
+        58,
+        4
+      ],
+      [
+        "base",
+        50,
+        93
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "wheelchair-side",
+    "category": "health",
+    "width": 400,
+    "height": 420,
+    "name": {
+      "en": "Wheelchair",
+      "ja": "車椅子"
+    },
+    "description": {
+      "en": "A large rear wheel sits between a push handle and a footrest in profile.",
+      "ja": "横から見た車椅子の大きな後輪を挟み、介助用の握りと足置きが付く。"
+    },
+    "aliases": {
+      "en": [
+        "manual wheelchair"
+      ],
+      "ja": [
+        "車いす"
+      ]
+    },
+    "features": {
+      "en": [
+        "large rear wheel"
+      ],
+      "ja": [
+        "大きな後輪"
+      ]
+    },
+    "uses": {
+      "en": [
+        "accessibility guides"
+      ],
+      "ja": [
+        "バリアフリーの案内"
+      ]
+    },
+    "connections": [
+      [
+        "handle",
+        14,
+        18
+      ],
+      [
+        "footrest",
+        90,
+        86
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "hard-hat-goggles",
+    "category": "health",
+    "width": 420,
+    "height": 320,
+    "name": {
+      "en": "Hard hat and goggles",
+      "ja": "ヘルメットと保護めがね"
+    },
+    "description": {
+      "en": "A ribbed helmet sits above goggles with protective side shields.",
+      "ja": "筋の入ったヘルメットの下に、側面まで覆う保護めがねが並ぶ。"
+    },
+    "aliases": {
+      "en": [
+        "protective gear"
+      ],
+      "ja": [
+        "安全帽"
+      ]
+    },
+    "features": {
+      "en": [
+        "side shields"
+      ],
+      "ja": [
+        "側面の覆い"
+      ]
+    },
+    "uses": {
+      "en": [
+        "construction site rules"
+      ],
+      "ja": [
+        "工事現場の安全規則"
+      ]
+    },
+    "connections": [
+      [
+        "crown",
+        50,
+        8
+      ],
+      [
+        "goggles",
+        50,
+        82
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "fire-extinguisher",
+    "category": "health",
+    "width": 280,
+    "height": 460,
+    "name": {
+      "en": "Fire extinguisher",
+      "ja": "消火器"
+    },
+    "description": {
+      "en": "A curved hose hangs from a cylinder with a squeeze handle and pin ring.",
+      "ja": "握り手と安全ピンの付いた円筒から、曲がったホースが下がる。"
+    },
+    "aliases": {
+      "en": [
+        "fire safety equipment"
+      ],
+      "ja": [
+        "消火設備"
+      ]
+    },
+    "features": {
+      "en": [
+        "pin ring"
+      ],
+      "ja": [
+        "安全ピンの輪"
+      ]
+    },
+    "uses": {
+      "en": [
+        "evacuation guides"
+      ],
+      "ja": [
+        "避難の手引き"
+      ]
+    },
+    "connections": [
+      [
+        "handle",
+        52,
+        8
+      ],
+      [
+        "nozzle",
+        14,
+        58
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "warning-triangle",
+    "category": "health",
+    "width": 380,
+    "height": 340,
+    "name": {
+      "en": "Warning triangle",
+      "ja": "注意の三角"
+    },
+    "description": {
+      "en": "A rounded triangle with an exclamation cutout stands on a folding support.",
+      "ja": "角の丸い三角に感嘆符が抜かれ、折りたたみの脚で立つ。"
+    },
+    "aliases": {
+      "en": [
+        "caution sign"
+      ],
+      "ja": [
+        "警告表示"
+      ]
+    },
+    "features": {
+      "en": [
+        "exclamation cutout"
+      ],
+      "ja": [
+        "感嘆符の抜き"
+      ]
+    },
+    "uses": {
+      "en": [
+        "hazard notices"
+      ],
+      "ja": [
+        "危険箇所のお知らせ"
+      ]
+    },
+    "connections": [
+      [
+        "apex",
+        50,
+        6
+      ],
+      [
+        "base",
+        50,
+        90
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "shield-check",
+    "category": "health",
+    "width": 320,
+    "height": 400,
+    "name": {
+      "en": "Shield with check",
+      "ja": "チェック入りの盾"
+    },
+    "description": {
+      "en": "A bold check stroke breaks through one edge of a beveled shield.",
+      "ja": "縁に段を付けた盾の中から、チェックの線が外へ突き抜ける。"
+    },
+    "aliases": {
+      "en": [
+        "verified protection"
+      ],
+      "ja": [
+        "安全確認の印"
+      ]
+    },
+    "features": {
+      "en": [
+        "beveled edge"
+      ],
+      "ja": [
+        "段の付いた縁"
+      ]
+    },
+    "uses": {
+      "en": [
+        "account security pages"
+      ],
+      "ja": [
+        "アカウントの安全設定"
+      ]
+    },
+    "connections": [
+      [
+        "crest",
+        50,
+        6
+      ],
+      [
+        "point",
+        50,
+        95
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "acoustic-guitar",
+    "category": "leisure",
+    "width": 320,
+    "height": 480,
+    "name": {
+      "en": "Acoustic guitar",
+      "ja": "アコースティックギター"
+    },
+    "description": {
+      "en": "Six tuning pegs top a slanted guitar with a cutaway body and round sound hole.",
+      "ja": "斜めに構えたギターの胴に丸い穴と片側のくびれがあり、先に六つの糸巻きが付く。"
+    },
+    "aliases": {
+      "en": [
+        "folk guitar"
+      ],
+      "ja": [
+        "フォークギター"
+      ]
+    },
+    "features": {
+      "en": [
+        "cutaway body"
+      ],
+      "ja": [
+        "片側をえぐった胴"
+      ]
+    },
+    "uses": {
+      "en": [
+        "music lesson flyers"
+      ],
+      "ja": [
+        "音楽教室のちらし"
+      ]
+    },
+    "connections": [
+      [
+        "headstock",
+        78,
+        6
+      ],
+      [
+        "body",
+        36,
+        76
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "piano-keys-wave",
+    "category": "leisure",
+    "width": 520,
+    "height": 260,
+    "name": {
+      "en": "Piano keys",
+      "ja": "ピアノの鍵盤"
+    },
+    "description": {
+      "en": "One octave of black and white keys bends into a gentle wave.",
+      "ja": "白鍵と黒鍵の並ぶ一オクターブが、緩やかに波打つ。"
+    },
+    "aliases": {
+      "en": [
+        "piano keyboard"
+      ],
+      "ja": [
+        "鍵盤"
+      ]
+    },
+    "features": {
+      "en": [
+        "bending octave"
+      ],
+      "ja": [
+        "波打つ一オクターブ"
+      ]
+    },
+    "uses": {
+      "en": [
+        "recital programs"
+      ],
+      "ja": [
+        "発表会のプログラム"
+      ]
+    },
+    "connections": [
+      [
+        "low",
+        5,
+        60
+      ],
+      [
+        "high",
+        95,
+        40
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "drum-kit",
+    "category": "leisure",
+    "width": 460,
+    "height": 380,
+    "name": {
+      "en": "Drum kit",
+      "ja": "ドラムセット"
+    },
+    "description": {
+      "en": "Two toms sit above a bass drum between cymbals tilted at different angles.",
+      "ja": "大太鼓の上に小さな太鼓が二つ載り、両脇のシンバルが違う角度に傾く。"
+    },
+    "aliases": {
+      "en": [
+        "drum set"
+      ],
+      "ja": [
+        "ドラムス"
+      ]
+    },
+    "features": {
+      "en": [
+        "tilted cymbals"
+      ],
+      "ja": [
+        "傾いたシンバル"
+      ]
+    },
+    "uses": {
+      "en": [
+        "live music posters"
+      ],
+      "ja": [
+        "ライブのポスター"
+      ]
+    },
+    "connections": [
+      [
+        "cymbal",
+        14,
+        14
+      ],
+      [
+        "bass",
+        50,
+        78
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "vinyl-sleeve",
+    "category": "leisure",
+    "width": 440,
+    "height": 340,
+    "name": {
+      "en": "Record and sleeve",
+      "ja": "レコードとジャケット"
+    },
+    "description": {
+      "en": "A grooved record slides halfway out of a blank square sleeve.",
+      "ja": "溝の刻まれた円盤が、無地の四角いジャケットから半分のぞく。"
+    },
+    "aliases": {
+      "en": [
+        "LP record"
+      ],
+      "ja": [
+        "レコード盤"
+      ]
+    },
+    "features": {
+      "en": [
+        "concentric grooves"
+      ],
+      "ja": [
+        "同心円の溝"
+      ]
+    },
+    "uses": {
+      "en": [
+        "playlist covers"
+      ],
+      "ja": [
+        "プレイリストの表紙"
+      ]
+    },
+    "connections": [
+      [
+        "sleeve",
+        25,
+        50
+      ],
+      [
+        "label",
+        66,
+        50
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "music-notes-staff",
+    "category": "leisure",
+    "width": 480,
+    "height": 260,
+    "name": {
+      "en": "Notes on a staff",
+      "ja": "五線譜の音符"
+    },
+    "description": {
+      "en": "A beamed pair and a single note sit on five bending lines.",
+      "ja": "しなる五本の線に、旗でつながる二つの音符と単独の音符が一つ載る。"
+    },
+    "aliases": {
+      "en": [
+        "sheet music"
+      ],
+      "ja": [
+        "楽譜"
+      ]
+    },
+    "features": {
+      "en": [
+        "beamed notes"
+      ],
+      "ja": [
+        "つながった音符"
+      ]
+    },
+    "uses": {
+      "en": [
+        "concert announcements"
+      ],
+      "ja": [
+        "演奏会のお知らせ"
+      ]
+    },
+    "connections": [
+      [
+        "left",
+        4,
+        50
+      ],
+      [
+        "right",
+        96,
+        45
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "soccer-ball-net",
+    "category": "leisure",
+    "width": 400,
+    "height": 360,
+    "name": {
+      "en": "Football in a net",
+      "ja": "ゴールネットのサッカーボール"
+    },
+    "description": {
+      "en": "A paneled ball stretches the squares of a goal net into curves.",
+      "ja": "格子の網に当たったボールが、ます目を曲線に押し広げる。"
+    },
+    "aliases": {
+      "en": [
+        "goal scored"
+      ],
+      "ja": [
+        "ゴール"
+      ]
+    },
+    "features": {
+      "en": [
+        "stretched net"
+      ],
+      "ja": [
+        "押し広げられた網"
+      ]
+    },
+    "uses": {
+      "en": [
+        "match schedules"
+      ],
+      "ja": [
+        "試合の日程表"
+      ]
+    },
+    "connections": [
+      [
+        "ball",
+        58,
+        58
+      ],
+      [
+        "net",
+        10,
+        12
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "baseball-bat-glove",
+    "category": "leisure",
+    "width": 420,
+    "height": 400,
+    "name": {
+      "en": "Bat, ball and glove",
+      "ja": "バットとグローブ"
+    },
+    "description": {
+      "en": "A stitched ball rests in an open glove with a bat behind it.",
+      "ja": "開いたグローブに縫い目のある球が収まり、後ろにバットが斜めに重なる。"
+    },
+    "aliases": {
+      "en": [
+        "baseball gear"
+      ],
+      "ja": [
+        "野球用具"
+      ]
+    },
+    "features": {
+      "en": [
+        "open glove"
+      ],
+      "ja": [
+        "開いたグローブ"
+      ]
+    },
+    "uses": {
+      "en": [
+        "team recruitment posters"
+      ],
+      "ja": [
+        "部員募集のポスター"
+      ]
+    },
+    "connections": [
+      [
+        "bat",
+        90,
+        6
+      ],
+      [
+        "ball",
+        44,
+        56
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "tennis-racket-ball",
+    "category": "leisure",
+    "width": 360,
+    "height": 440,
+    "name": {
+      "en": "Tennis racket and ball",
+      "ja": "テニスラケットとボール"
+    },
+    "description": {
+      "en": "A seamed ball leaves the strings of a tilted oval racket.",
+      "ja": "傾いた楕円のラケットのガットから、縫い目のある球が飛び出す。"
+    },
+    "aliases": {
+      "en": [
+        "racket sport"
+      ],
+      "ja": [
+        "硬式テニス"
+      ]
+    },
+    "features": {
+      "en": [
+        "strung oval"
+      ],
+      "ja": [
+        "ガットを張った楕円"
+      ]
+    },
+    "uses": {
+      "en": [
+        "court booking pages"
+      ],
+      "ja": [
+        "コートの予約画面"
+      ]
+    },
+    "connections": [
+      [
+        "grip",
+        78,
+        94
+      ],
+      [
+        "ball",
+        14,
+        16
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "basketball-hoop",
+    "category": "leisure",
+    "width": 380,
+    "height": 420,
+    "name": {
+      "en": "Basketball hoop",
+      "ja": "バスケットゴール"
+    },
+    "description": {
+      "en": "A ball hangs above a tilted rim with an open net and square backboard.",
+      "ja": "四角い板に付いた傾く輪の上にボールが浮き、下に網が開く。"
+    },
+    "aliases": {
+      "en": [
+        "basketball goal"
+      ],
+      "ja": [
+        "バスケットボール"
+      ]
+    },
+    "features": {
+      "en": [
+        "open net"
+      ],
+      "ja": [
+        "開いた網"
+      ]
+    },
+    "uses": {
+      "en": [
+        "sports club notices"
+      ],
+      "ja": [
+        "運動部の案内"
+      ]
+    },
+    "connections": [
+      [
+        "ball",
+        34,
+        12
+      ],
+      [
+        "net",
+        46,
+        82
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "chess-knight-pawn",
+    "category": "leisure",
+    "width": 360,
+    "height": 400,
+    "name": {
+      "en": "Chess pieces",
+      "ja": "チェスの駒"
+    },
+    "description": {
+      "en": "A carved knight stands beside a smaller pawn on two board squares.",
+      "ja": "盤の二ますに、彫りのあるナイトと小さなポーンが並ぶ。"
+    },
+    "aliases": {
+      "en": [
+        "chessmen"
+      ],
+      "ja": [
+        "西洋将棋の駒"
+      ]
+    },
+    "features": {
+      "en": [
+        "carved horse head"
+      ],
+      "ja": [
+        "彫り込んだ馬の頭"
+      ]
+    },
+    "uses": {
+      "en": [
+        "strategy game nights"
+      ],
+      "ja": [
+        "卓上ゲームの会"
+      ]
+    },
+    "connections": [
+      [
+        "knight",
+        36,
+        10
+      ],
+      [
+        "pawn",
+        80,
+        44
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "playing-dice",
+    "category": "leisure",
+    "width": 380,
+    "height": 340,
+    "name": {
+      "en": "Pair of dice",
+      "ja": "二つのさいころ"
+    },
+    "description": {
+      "en": "Two dice rest at different angles with pips showing on three faces.",
+      "ja": "向きの違う二つのさいころが並び、それぞれ三つの面に目が見える。"
+    },
+    "aliases": {
+      "en": [
+        "game dice"
+      ],
+      "ja": [
+        "サイコロ"
+      ]
+    },
+    "features": {
+      "en": [
+        "visible pips"
+      ],
+      "ja": [
+        "見えている目"
+      ]
+    },
+    "uses": {
+      "en": [
+        "board game rules"
+      ],
+      "ja": [
+        "すごろくの遊び方"
+      ]
+    },
+    "connections": [
+      [
+        "front",
+        30,
+        68
+      ],
+      [
+        "rear",
+        74,
+        28
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "palette-brushes",
+    "category": "leisure",
+    "width": 440,
+    "height": 360,
+    "name": {
+      "en": "Palette and brushes",
+      "ja": "絵の具とパレット"
+    },
+    "description": {
+      "en": "Two brushes cross a palette with a thumb hole and five pools of paint.",
+      "ja": "親指穴のあるパレットに絵の具が五色置かれ、筆が二本重なる。"
+    },
+    "aliases": {
+      "en": [
+        "artist’s palette"
+      ],
+      "ja": [
+        "画材"
+      ]
+    },
+    "features": {
+      "en": [
+        "five paint pools"
+      ],
+      "ja": [
+        "五つの絵の具だまり"
+      ]
+    },
+    "uses": {
+      "en": [
+        "art class posters"
+      ],
+      "ja": [
+        "絵画教室のポスター"
+      ]
+    },
+    "connections": [
+      [
+        "thumb",
+        28,
+        66
+      ],
+      [
+        "brush",
+        90,
+        10
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "theatre-masks",
+    "category": "leisure",
+    "width": 440,
+    "height": 340,
+    "name": {
+      "en": "Theatre masks",
+      "ja": "喜劇と悲劇の仮面"
+    },
+    "description": {
+      "en": "A smiling mask overlaps a frowning one above trailing ribbons.",
+      "ja": "笑う仮面が悲しむ仮面に重なり、リボンが流れる。"
+    },
+    "aliases": {
+      "en": [
+        "comedy and tragedy"
+      ],
+      "ja": [
+        "演劇のマスク"
+      ]
+    },
+    "features": {
+      "en": [
+        "paired expressions"
+      ],
+      "ja": [
+        "対になる表情"
+      ]
+    },
+    "uses": {
+      "en": [
+        "theatre programs"
+      ],
+      "ja": [
+        "演劇のプログラム"
+      ]
+    },
+    "connections": [
+      [
+        "smile",
+        30,
+        38
+      ],
+      [
+        "frown",
+        74,
+        60
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "film-clapper",
+    "category": "leisure",
+    "width": 400,
+    "height": 360,
+    "name": {
+      "en": "Film clapperboard",
+      "ja": "カチンコ"
+    },
+    "description": {
+      "en": "A striped stick opens on a hinge above a blank slate.",
+      "ja": "無地の板の上で、縞模様の拍子木が蝶番から開く。"
+    },
+    "aliases": {
+      "en": [
+        "movie slate"
+      ],
+      "ja": [
+        "映画のカチンコ"
+      ]
+    },
+    "features": {
+      "en": [
+        "striped stick"
+      ],
+      "ja": [
+        "縞模様の拍子木"
+      ]
+    },
+    "uses": {
+      "en": [
+        "video production pages"
+      ],
+      "ja": [
+        "映像制作の案内"
+      ]
+    },
+    "connections": [
+      [
+        "stick",
+        84,
+        10
+      ],
+      [
+        "slate",
+        50,
+        70
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "birthday-cake",
+    "category": "leisure",
+    "width": 400,
+    "height": 380,
+    "name": {
+      "en": "Birthday cake",
+      "ja": "誕生日ケーキ"
+    },
+    "description": {
+      "en": "Three candles burn above two tiers draped with swags of icing.",
+      "ja": "飾りのクリームが波形に垂れる二段のケーキに、三本のろうそくがともる。"
+    },
+    "aliases": {
+      "en": [
+        "celebration cake"
+      ],
+      "ja": [
+        "バースデーケーキ"
+      ]
+    },
+    "features": {
+      "en": [
+        "icing swags"
+      ],
+      "ja": [
+        "波形のクリーム飾り"
+      ]
+    },
+    "uses": {
+      "en": [
+        "birthday cards"
+      ],
+      "ja": [
+        "誕生日カード"
+      ]
+    },
+    "connections": [
+      [
+        "flame",
+        50,
+        6
+      ],
+      [
+        "plate",
+        50,
+        93
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "party-popper",
+    "category": "leisure",
+    "width": 420,
+    "height": 380,
+    "name": {
+      "en": "Party popper",
+      "ja": "クラッカー"
+    },
+    "description": {
+      "en": "A cone fires curling streamers and mixed confetti up to the right.",
+      "ja": "円錐の筒から、巻いた紙テープと形の違う紙吹雪が右上へ飛び出す。"
+    },
+    "aliases": {
+      "en": [
+        "confetti popper"
+      ],
+      "ja": [
+        "パーティークラッカー"
+      ]
+    },
+    "features": {
+      "en": [
+        "curling streamers"
+      ],
+      "ja": [
+        "巻いた紙テープ"
+      ]
+    },
+    "uses": {
+      "en": [
+        "celebration messages"
+      ],
+      "ja": [
+        "お祝いのメッセージ"
+      ]
+    },
+    "connections": [
+      [
+        "cone",
+        14,
+        88
+      ],
+      [
+        "streamer",
+        86,
+        18
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "decorated-fir",
+    "category": "leisure",
+    "width": 340,
+    "height": 460,
+    "name": {
+      "en": "Decorated fir tree",
+      "ja": "飾り付けたツリー"
+    },
+    "description": {
+      "en": "A garland winds between baubles on a tiered fir topped by a star.",
+      "ja": "段のあるもみの木に飾りひもが巻き、玉飾りと頂上の星が付く。"
+    },
+    "aliases": {
+      "en": [
+        "Christmas tree"
+      ],
+      "ja": [
+        "クリスマスツリー"
+      ]
+    },
+    "features": {
+      "en": [
+        "winding garland"
+      ],
+      "ja": [
+        "巻き付く飾りひも"
+      ]
+    },
+    "uses": {
+      "en": [
+        "holiday cards"
+      ],
+      "ja": [
+        "冬の祝日のカード"
+      ]
+    },
+    "connections": [
+      [
+        "star",
+        50,
+        5
+      ],
+      [
+        "trunk",
+        50,
+        95
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "carved-pumpkin",
+    "category": "leisure",
+    "width": 400,
+    "height": 360,
+    "name": {
+      "en": "Carved pumpkin",
+      "ja": "ジャックオーランタン"
+    },
+    "description": {
+      "en": "A slightly shifted lid tops a ribbed pumpkin with a crooked face.",
+      "ja": "筋のあるかぼちゃにゆがんだ顔が彫られ、ふたが少しずれて載る。"
+    },
+    "aliases": {
+      "en": [
+        "jack-o’-lantern"
+      ],
+      "ja": [
+        "ハロウィンのかぼちゃ"
+      ]
+    },
+    "features": {
+      "en": [
+        "crooked grin"
+      ],
+      "ja": [
+        "ゆがんだ笑い"
+      ]
+    },
+    "uses": {
+      "en": [
+        "Halloween invitations"
+      ],
+      "ja": [
+        "ハロウィンの招待状"
+      ]
+    },
+    "connections": [
+      [
+        "stem",
+        54,
+        7
+      ],
+      [
+        "mouth",
+        50,
+        72
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "kadomatsu-pine",
+    "category": "leisure",
+    "width": 320,
+    "height": 440,
+    "name": {
+      "en": "New Year pine arrangement",
+      "ja": "門松"
+    },
+    "description": {
+      "en": "Pine sprays surround three diagonally cut bamboos wrapped in straw.",
+      "ja": "斜めに切った三本の竹を松の枝が囲み、足元をわらで巻く。"
+    },
+    "aliases": {
+      "en": [
+        "kadomatsu"
+      ],
+      "ja": [
+        "正月飾り"
+      ]
+    },
+    "features": {
+      "en": [
+        "diagonal bamboo cuts"
+      ],
+      "ja": [
+        "竹の斜めの切り口"
+      ]
+    },
+    "uses": {
+      "en": [
+        "New Year cards"
+      ],
+      "ja": [
+        "年賀状"
+      ]
+    },
+    "connections": [
+      [
+        "bamboo",
+        50,
+        6
+      ],
+      [
+        "straw",
+        50,
+        86
+      ]
+    ],
+    "parameters": {}
+  },
+  {
+    "id": "koinobori-stream",
+    "category": "leisure",
+    "width": 480,
+    "height": 340,
+    "name": {
+      "en": "Carp streamers",
+      "ja": "こいのぼり"
+    },
+    "description": {
+      "en": "Three carp of different sizes stream sideways from one pole.",
+      "ja": "一本の竿から、大きさの違う鯉が三匹、風を受けて横になびく。"
+    },
+    "aliases": {
+      "en": [
+        "carp kites"
+      ],
+      "ja": [
+        "五月のぼり"
+      ]
+    },
+    "features": {
+      "en": [
+        "streaming tails"
+      ],
+      "ja": [
+        "風になびく尾"
+      ]
+    },
+    "uses": {
+      "en": [
+        "Children’s Day notices"
+      ],
+      "ja": [
+        "こどもの日の案内"
+      ]
+    },
+    "connections": [
+      [
+        "pole",
+        6,
+        8
+      ],
+      [
+        "tail",
+        94,
+        40
+      ]
+    ],
+    "parameters": {}
   }
 ]

@@ -276,18 +276,18 @@ test("frame exposes transformed content corners separately", () => {
   assert.throws(() => resolve(s, { ...frame, regions: {} }));
 });
 test("assignment partition and full set are independent of submitted cells", () => {
-  const subjects = Array.from({ length: 300 }, (_, i) =>
+  const subjects = Array.from({ length: 500 }, (_, i) =>
     subject("test-" + i, 100, 120, [["stem", 10, 20]]),
   );
   assert.throws(() => plan(subjects), /Fixed plan/);
   assert.throws(() => plan(subjects.slice(1)));
-  for (const id of ["V000", "V061", "V1", ""])
+  for (const id of ["V000", "V101", "V1", ""])
     assert.throws(() => expected(subjects, id));
   const all = expected(subjects);
-  const paths = Array.from({ length: 60 }, (_, i) => [
+  const paths = Array.from({ length: 100 }, (_, i) => [
     ...expected(subjects, "V" + String(i + 1).padStart(3, "0")).keys(),
   ]).flat();
-  assert.equal(paths.length, 3000);
+  assert.equal(paths.length, 5000);
   assert.deepEqual(new Set(paths), new Set(all.keys()));
   const entries = [...all].map(([key, [s, family]]) => [
     key,
@@ -308,15 +308,17 @@ test("assignment partition and full set are independent of submitted cells", () 
   ]);
   const receipts = inspect(all, entries);
   assert.deepEqual(status(receipts, []), {
-    planned: 3000,
-    checked: 3000,
+    planned: 5000,
+    checked: 5000,
     admitted: 0,
     release: "HOLD",
   });
   assert.equal(status(receipts, receipts).release, "HOLD");
-  const previous = receipts.slice(0, 2000);
-  assert.throws(() => status(previous, previous), /Admission mismatch/);
-  assert.throws(() => status(receipts, previous), /Admission mismatch/);
+  for (const size of [2000, 3000]) {
+    const previous = receipts.slice(0, size);
+    assert.throws(() => status(previous, previous), /Admission mismatch/);
+    assert.throws(() => status(receipts, previous), /Admission mismatch/);
+  }
   assert.throws(() => status(receipts, receipts.slice(1)));
   assert.throws(() => status(receipts, receipts, "V001"));
   const changed = structuredClone(receipts);

@@ -17,8 +17,8 @@ import {
 import { inputs } from "./inputs.js";
 
 const planDigest =
-  "e81ffc521dd200f01c25c8f3aeb69e4f27b1ac86697f38dc8d70ce4e8c1b8699";
-const planned = 3000;
+  "d1216894c420ce2ac4592a2f2949b28b7d50c6a5e6fea93de7a379aaf51e801f";
+const planned = 5000;
 function canonical(value) {
   if (Array.isArray(value)) return value.map(canonical);
   if (value && typeof value === "object")
@@ -72,8 +72,8 @@ export function metadata(s) {
 }
 export function plan(subjects) {
   check(
-    Array.isArray(subjects) && subjects.length === 300,
-    "Expected 300 subjects",
+    Array.isArray(subjects) && subjects.length === 500,
+    "Expected 500 subjects",
   );
   const rows = subjects.map((s) => {
     const { id, category, width, height, parameters, connections } =
@@ -87,8 +87,13 @@ export function plan(subjects) {
     "Original 200 registrations changed",
   );
   check(
-    digest(subjects) ===
+    digest(subjects.slice(0, 300)) ===
       "04ff17e8e6475624f7794b614b3c5e0eaa210d1f25729a4113c0e3f0ae6e340a",
+    "First 300 registrations changed",
+  );
+  check(
+    digest(subjects) ===
+      "1375ea78407d91cb6ca615f87c549060751a401ef86b90f84b81c578105d411c",
     "Catalog registration mismatch",
   );
   return subjects;
@@ -96,7 +101,10 @@ export function plan(subjects) {
 
 export function expected(subjects, assignment) {
   if (assignment !== undefined)
-    check(/^V0(0[1-9]|[1-5][0-9]|60)$/.test(string(assignment)), "Assignment");
+    check(
+      /^V(0(0[1-9]|[1-9][0-9])|100)$/.test(string(assignment)),
+      "Assignment",
+    );
   const n = assignment ? Number(assignment.slice(1)) : 0;
   const start = Math.floor((n - 1) / 2) * 10;
   const tones = n

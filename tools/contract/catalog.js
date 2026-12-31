@@ -7,9 +7,9 @@ import { requireValue as check } from "./geometry.js";
 export function assignments() {
   const rows = plan(subjects);
   const remaining = expected(rows);
-  check(remaining.size === 3000, "Incomplete catalog");
+  check(remaining.size === 5000, "Incomplete catalog");
   const groups = {};
-  for (let i = 1; i <= 60; i++) {
+  for (let i = 1; i <= 100; i++) {
     const scope = "V" + String(i).padStart(3, "0");
     const cells = expected(rows, scope);
     check(cells.size === 50, scope);
@@ -30,7 +30,7 @@ if (
   const [scope, ...extra] = process.argv.slice(2);
   check(
     !extra.length && (scope === undefined || Object.hasOwn(groups, scope)),
-    "Expected no arguments or V001 through V060",
+    "Expected no arguments or V001 through V100",
   );
   console.log(JSON.stringify(scope ? groups[scope] : groups, null, 2));
 }

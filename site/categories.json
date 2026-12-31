@@ -11,5 +11,15 @@
   "buildings": "建物",
   "journeys": "旅",
   "ornaments": "装飾",
-  "print": "印刷"
+  "print": "印刷",
+  "devices": "機器",
+  "workplace": "仕事",
+  "diagrams": "図解",
+  "commerce": "店と買い物",
+  "food": "食べもの",
+  "home": "暮らし",
+  "tools": "道具",
+  "learning": "学び",
+  "health": "健康と安全",
+  "leisure": "遊びと行事"
 }

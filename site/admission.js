@@ -58,13 +58,13 @@ const html = ["", "ja/"].flatMap((prefix) => [
   prefix + "404.html",
   ...pages.map((path) => prefix + path + "index.html"),
 ]);
-assert.equal(comparisons.length, 300);
+assert.equal(comparisons.length, 500);
 assert.equal(shared.length, 14);
 assert.equal(html.length, 44);
 const names = [...comparisons, ...shared, ...html].sort();
 const packagedNames = ["_headers", ...names].sort();
-assert.equal(new Set(names).size, 358);
-assert.equal(new Set(packagedNames).size, 359);
+assert.equal(new Set(names).size, 558);
+assert.equal(new Set(packagedNames).size, 559);
 
 export function inventory(root, packaged = false) {
   const wanted = packaged ? packagedNames : names;
