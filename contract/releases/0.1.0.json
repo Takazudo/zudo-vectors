@@ -1,0 +1,18 @@
+{
+  "base": "98d4859800c99a0f129eae7f1d692341b70030ba",
+  "candidate": "f213e5b1c5f8dac24856e38fc50519c24162fb64889ce23f5f49025be3748250",
+  "exports": 4016,
+  "files": 6046,
+  "installed": 51633386,
+  "integrity": "sha512-edysO4p4KTbx9Sm3De9Qvtec3htWqKt2Y8coY23DduQ6yUdUWiE1fSn48qrV1tfVz0yI06UcoaPRDvCUT+NMXg==",
+  "inventory": "b0ba5ff152abf7ffe65a43d93b2ae31d9c47aa70b093c22559d25212813f5555",
+  "notes": "notes/0.1.0.md",
+  "notesSha256": "193513bd19f16fdaf526e1a6586e6449e6aa2f82031c1685f16938b88316dcfe",
+  "package": "@takazudo/zudo-vectors",
+  "packed": 20148314,
+  "policy": "fb0dea52c3470fa9577ca9bcb34a4768b1dd8a9adb66d4f6f8fac9e44d87aa99",
+  "previous": null,
+  "schema": 1,
+  "sha256": "bfd70d6bd07bdc5b4cd9409870cbe0ef1bb7285e132a77ef48eed31fce1452cd",
+  "version": "0.1.0"
+}
