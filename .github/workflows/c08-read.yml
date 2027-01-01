@@ -1,0 +1,67 @@
+name: C08 published package verification
+on:
+  pull_request:
+    branches: [main]
+    types: [opened]
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    if: >-
+      github.repository == 'Takazudo/zudo-vectors' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.head_ref == 'moya/vectors-c08-read' &&
+      github.event.pull_request.base.sha == 'baf18c74f6859684d20bdbbae0bbdd1d64c81870' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01
+        with:
+          cache: false
+      - run: |
+          test "$(node -v)" = v24.19.0
+          test "$(npm -v)" = 11.9.0
+          test "$(python3 -V)" = "Python 3.12.14"
+          git diff --exit-code baf18c74f6859684d20bdbbae0bbdd1d64c81870 HEAD -- . ':(exclude).github/workflows/c08-read.yml'
+      - run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk fonts-noto-core
+      - run: npm ci --ignore-scripts
+      - run: npm exec -- playwright install chromium --only-shell
+      - run: npm run build
+      - name: Verify public bytes, provenance and installed consumer
+        run: |
+          PYTHONPATH=tools python3 -B - <<'PY'
+          import vectors_registry as registry
+          from vectors_release import frozen_history, package_document, same, spec, tag_message, versions
+          from release import digest, parse, require
+
+          source = "8e73c9d313116444bb4754a8dfc1922076361bbf"
+          run = 53126193364
+          release = spec.manifests()[-1]
+          require(release.version == "0.1.2", "wrong version")
+          for name, oid in (
+              (release.mark, "f4860a653a25b65a7debd581f9a732ab7ac3fd39"),
+              (release.tag, "9edfe33ef6a468e7fac5bc137b8c9dc76eb34148"),
+          ):
+              require(spec.git("rev-parse", "refs/tags/" + name) == oid, "ref drift")
+              header, message = spec.git("cat-file", "tag", oid).split("\n\n", 1)
+              require(header.splitlines()[:3] == ["object " + source, "type commit", "tag " + name], "tag drift")
+              binding = parse(message)["binding"]
+              require(digest(binding.encode()) == "68ea2bbeff69efceca4fb2ed748593afc3c1dc4ef6363a5967509840e1eea429", "claim drift")
+              require(message == tag_message(binding), "policy drift")
+              same(parse(binding), source=source, run=run, attempt=1, manifest=release.digest)
+          package = package_document()
+          frozen_history(package, release)
+          require(all(spec.loose(v) <= spec.core(release.version) for v in versions(package)), "unexpected version")
+          require(package["dist-tags"] == {"latest": release.version}, "published tags")
+          raw, verified = registry.audit_version(package["versions"][release.version], binding, release, source, str(run), verify=True)
+          registry.installed(raw, release)
+          print("C08", source, run, release.digest, len(raw), digest(raw), verified)
+          PY
