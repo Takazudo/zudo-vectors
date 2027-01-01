@@ -9,13 +9,18 @@ import release_010 as legacy
 from vectors_release import canonical, timestamp
 
 # Attempt 1 list projection. Reproduce independently before adoption.
-# No caller-supplied digest may replace the missing original failure pin.
+# Timestamped prepare traceback through the runner exit, without trailing LF.
 JOB_FIELDS = (*legacy.FIELDS, "runner_id", "runner_group_id")
 JOBS_SHA = "622d6fbbe2e3644d0718782f2805eb924cc7b4d0435b06f897522595916251ea"
-TRACE_SHA = None
+TRACE_SHA = "e87fface1ac723f13245b459a648c6edeaf7220f4dfcbc600780133d8f00f7ce"
 # Independently reviewed CI job, artifact, archive and rehearsal receipt.
 # Never learn these values from the proposed outcome or the current build.
-CONTRACT_RECEIPT = None
+CONTRACT_RECEIPT = dict(
+    job=164431518321, artifact=18385712984,
+    archive="46f70c723f51ccb481f122d421376beb4cd7897050825e8215463e4f450eda07",
+    proof="037c4d82758d5fe645a3a35f8eeaae3b0dab40eabcc0915ab369ecd5682a351e",
+    reviewed="637c67e8f4864926416b3a4073580dce97b5e242822970e548a41f4287cd19a4",
+)
 HEAD = "2c3ddd9ea9c34fbff6aea7b247cee9b3161f868d"
 CI_SHA = "3051624e39739a9ece69cf3cb4a342c18a6554786e8527d6656e4b562190fefd"
 OUTCOME = "contract/release-outcomes/0.1.1.json"
