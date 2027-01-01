@@ -14,7 +14,7 @@ from types import SimpleNamespace
 import release_spec as spec
 from release import NAME, digest, inventory, parse, require
 
-PRIVATE = 'f213e5b1c5f8dac24856e38fc50519c24162fb64889ce23f5f49025be3748250'
+PRIVATE = '6eec6326471d76a69b022d8b7f7f68d037bf8cd42ad8c584465aee88969685db'
 URL = 'git+https://github.com/Takazudo/zudo-vectors.git'
 OUT = Path('evidence')
 REPORTS = ('pack.json', 'imports.json', 'browser.json')
