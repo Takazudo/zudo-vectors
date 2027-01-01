@@ -1,0 +1,680 @@
+{
+  "id": "stilt-granary",
+  "family": "prism",
+  "author": "Codex (Astra Medium C)",
+  "origin": "Original prism drawing for V050 from the stilt-granary scene brief in issue #107.",
+  "license": "MIT",
+  "palette": {
+    "wash": "#167462",
+    "ink": "#6649ac",
+    "face": "#ab3b6c"
+  },
+  "anchors": {
+    "ridge": [
+      180.0,
+      40.0
+    ],
+    "door": [
+      180.0,
+      180.0
+    ],
+    "ladder": [
+      252.0,
+      360.0
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          21,
+          157
+        ],
+        [
+          "L",
+          91,
+          72
+        ],
+        [
+          "L",
+          179,
+          32
+        ],
+        [
+          "L",
+          134,
+          126
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "wash",
+      "fillRule": "evenodd",
+      "opacity": 0.72
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          18,
+          158
+        ],
+        [
+          "L",
+          133,
+          111
+        ],
+        [
+          "L",
+          179,
+          32
+        ],
+        [
+          "L",
+          223,
+          104
+        ],
+        [
+          "L",
+          166,
+          102
+        ],
+        [
+          "L",
+          146,
+          134
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd",
+      "opacity": 0.81
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          179,
+          32
+        ],
+        [
+          "L",
+          307,
+          78
+        ],
+        [
+          "L",
+          343,
+          146
+        ],
+        [
+          "L",
+          220,
+          118
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "face",
+      "fillRule": "evenodd",
+      "opacity": 0.64
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          49.0,
+          160.0
+        ],
+        [
+          "L",
+          138.0,
+          133.0
+        ],
+        [
+          "L",
+          138.0,
+          224.0
+        ],
+        [
+          "L",
+          49.0,
+          245.0
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          67.0,
+          171.0
+        ],
+        [
+          "L",
+          84.0,
+          166.0
+        ],
+        [
+          "L",
+          84.0,
+          196.0
+        ],
+        [
+          "L",
+          67.0,
+          201.0
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          100.0,
+          161.0
+        ],
+        [
+          "L",
+          119.0,
+          155.0
+        ],
+        [
+          "L",
+          119.0,
+          185.0
+        ],
+        [
+          "L",
+          100.0,
+          191.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd",
+      "opacity": 0.81
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          138.0,
+          125.0
+        ],
+        [
+          "L",
+          312.0,
+          149.0
+        ],
+        [
+          "L",
+          312.0,
+          245.0
+        ],
+        [
+          "L",
+          138.0,
+          224.0
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          158.0,
+          217.0
+        ],
+        [
+          "L",
+          158.0,
+          160.0
+        ],
+        [
+          "Q",
+          180.0,
+          130.0,
+          204.0,
+          165.0
+        ],
+        [
+          "L",
+          204.0,
+          224.0
+        ],
+        [
+          "Z"
+        ],
+        [
+          "M",
+          229.0,
+          165.0
+        ],
+        [
+          "L",
+          286.0,
+          173.0
+        ],
+        [
+          "L",
+          286.0,
+          202.0
+        ],
+        [
+          "L",
+          229.0,
+          194.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "wash",
+      "fillRule": "evenodd",
+      "opacity": 0.72
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          39,
+          234
+        ],
+        [
+          "L",
+          138,
+          214
+        ],
+        [
+          "L",
+          326,
+          237
+        ],
+        [
+          "L",
+          307,
+          259
+        ],
+        [
+          "L",
+          141,
+          236
+        ],
+        [
+          "L",
+          48,
+          257
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "face",
+      "fillRule": "evenodd",
+      "opacity": 0.64
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          68,
+          240
+        ],
+        [
+          "L",
+          84,
+          240
+        ],
+        [
+          "L",
+          89,
+          367
+        ],
+        [
+          "L",
+          63,
+          367
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd",
+      "opacity": 0.81
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          53,
+          288
+        ],
+        [
+          "L",
+          63,
+          264
+        ],
+        [
+          "L",
+          90,
+          264
+        ],
+        [
+          "L",
+          99,
+          288
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "face",
+      "fillRule": "evenodd",
+      "opacity": 0.64
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          133,
+          224
+        ],
+        [
+          "L",
+          149,
+          224
+        ],
+        [
+          "L",
+          154,
+          332
+        ],
+        [
+          "L",
+          128,
+          332
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd",
+      "opacity": 0.81
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          118,
+          272
+        ],
+        [
+          "L",
+          128,
+          248
+        ],
+        [
+          "L",
+          155,
+          248
+        ],
+        [
+          "L",
+          164,
+          272
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "face",
+      "fillRule": "evenodd",
+      "opacity": 0.64
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          284,
+          246
+        ],
+        [
+          "L",
+          300,
+          246
+        ],
+        [
+          "L",
+          305,
+          378
+        ],
+        [
+          "L",
+          279,
+          378
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd",
+      "opacity": 0.81
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          269,
+          294
+        ],
+        [
+          "L",
+          279,
+          270
+        ],
+        [
+          "L",
+          306,
+          270
+        ],
+        [
+          "L",
+          315,
+          294
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "face",
+      "fillRule": "evenodd",
+      "opacity": 0.64
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          82,
+          328
+        ],
+        [
+          "L",
+          141,
+          278
+        ],
+        [
+          "L",
+          141,
+          318
+        ]
+      ],
+      "stroke": "wash",
+      "strokeWidth": 12,
+      "linecap": "round",
+      "linejoin": "round",
+      "opacity": 0.72
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          171,
+          243
+        ],
+        [
+          "L",
+          232,
+          362
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 9,
+      "linecap": "round",
+      "linejoin": "round",
+      "opacity": 0.81
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          211,
+          243
+        ],
+        [
+          "L",
+          272,
+          362
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 9,
+      "linecap": "round",
+      "linejoin": "round",
+      "opacity": 0.81
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          180,
+          259
+        ],
+        [
+          "L",
+          216,
+          259
+        ]
+      ],
+      "stroke": "face",
+      "strokeWidth": 9,
+      "linecap": "round",
+      "linejoin": "round",
+      "opacity": 0.64
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          192,
+          282
+        ],
+        [
+          "L",
+          228,
+          282
+        ]
+      ],
+      "stroke": "face",
+      "strokeWidth": 9,
+      "linecap": "round",
+      "linejoin": "round",
+      "opacity": 0.64
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          204,
+          305
+        ],
+        [
+          "L",
+          240,
+          305
+        ]
+      ],
+      "stroke": "face",
+      "strokeWidth": 9,
+      "linecap": "round",
+      "linejoin": "round",
+      "opacity": 0.64
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          216,
+          328
+        ],
+        [
+          "L",
+          252,
+          328
+        ]
+      ],
+      "stroke": "face",
+      "strokeWidth": 9,
+      "linecap": "round",
+      "linejoin": "round",
+      "opacity": 0.64
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          228,
+          351
+        ],
+        [
+          "L",
+          264,
+          351
+        ]
+      ],
+      "stroke": "face",
+      "strokeWidth": 9,
+      "linecap": "round",
+      "linejoin": "round",
+      "opacity": 0.64
+    }
+  ]
+}
