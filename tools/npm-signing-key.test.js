@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { mock } from "node:test";
 import { signingKey } from "./npm-signing-key.js";
 
 const keyId = "fixture";
@@ -51,4 +52,40 @@ for (const validFor of [
     () => select(attestation, { ...signing, publicKey: invalid }),
     assert.AssertionError,
   );
+}
+
+const at = "2026-06-01T00:00:00.000Z";
+const clock = mock.method(Date, "now", () => Date.parse(at));
+try {
+  const window = (start, end) =>
+    select(attestation, {
+      ...signing,
+      publicKey: { ...publicKey, validFor: { start, end } },
+    });
+  const before = "2024-02-29T00:00:00.000Z";
+  const after = "2028-02-29T00:00:00.000Z";
+  assert.equal(window(at, after), publicKey.rawBytes);
+  assert.equal(window(before, "2026-06-01T00:00:00.001Z"), publicKey.rawBytes);
+  assert.throws(() => window(before, at), assert.AssertionError);
+  assert.throws(() => window(after, undefined), assert.AssertionError);
+  for (const year of ["2025", "2027"]) {
+    for (const invalid of [
+      "2026-02-30T00:00:00.000Z",
+      "0",
+      year + "-02-29T00:00:00.000Z",
+      year + "-01-01",
+      year + "-01-01T24:00:00.000Z",
+      year + "-01-01T00:00:00Z",
+      year + "-01-01T00:00:00.000+00:00",
+      year + "-01-01T00:00:00.000Z\n",
+      [year + "-01-01T00:00:00.000Z"],
+      null,
+      0,
+    ]) {
+      assert.throws(() => window(invalid, after), assert.AssertionError);
+      assert.throws(() => window(before, invalid), assert.AssertionError);
+    }
+  }
+} finally {
+  clock.mock.restore();
 }

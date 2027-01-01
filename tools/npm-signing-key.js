@@ -1,5 +1,15 @@
 import assert from "node:assert/strict";
 
+function utcMillis(value) {
+  assert(
+    typeof value === "string" &&
+      /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(value),
+  );
+  const time = Date.parse(value);
+  assert(Number.isFinite(time) && new Date(time).toISOString() === value);
+  return time;
+}
+
 // TUF can list the same key under both roles, with role-specific dates.
 // Only the signature role can authorize verification of the package bytes.
 export function signingKey(keys, keyid) {
@@ -23,10 +33,7 @@ export function signingKey(keys, keyid) {
     );
   }
   const now = Date.now();
-  assert(
-    typeof validFor.start === "string" && Date.parse(validFor.start) <= now,
-  );
-  if (validFor.end !== undefined)
-    assert(typeof validFor.end === "string" && now < Date.parse(validFor.end));
+  assert(utcMillis(validFor.start) <= now);
+  if (validFor.end !== undefined) assert(now < utcMillis(validFor.end));
   return rawBytes;
 }
