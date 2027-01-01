@@ -100,11 +100,15 @@ def consumer(root, path, version):
 def rehearse(version=None):
     state = source()
     target = spec.target()
+    if target and target.previous == "0.1.1":
+        from preclaim_review import local_decision
+        local_decision(spec.manifests()[-2], target.version, target.manifest["base"])
     if version:
         spec.core(version)
         require(not target, 'already prepared')
     release = target or SimpleNamespace(version=version or spec.REHEARSAL, candidate=PRIVATE)
     subprocess.run(['python3', '-B', 'tools/test_vectors_release.py'], check=True)
+    subprocess.run(['python3', '-B', 'tools/test_preclaim_proposal.py'], check=True)
     subprocess.run(['npm', 'run', 'test:package'], check=True,
                    env={**os.environ, 'npm_config_offline': 'true'})
     private = OUT / 'candidate.tgz'
@@ -144,6 +148,9 @@ def prepare(version, consumed=None):
     else:
         require(version == '0.1.0' and not consumed, 'first version')
     base = spec.git('rev-parse', 'origin/main')
+    if latest and latest.version == '0.1.1':
+        from preclaim_review import local_decision
+        local_decision(latest, version, base)
     notes = Path('notes') / (version + '.md')
     require(spec.git('show', '-s', '--format=%P', 'HEAD') == base
             and spec.git('diff', '--name-status', base, 'HEAD') == 'A\t' + str(notes),

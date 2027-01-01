@@ -136,13 +136,13 @@ def public_resource(url):
 
 def registry(binding, release, verify=False):
     package = parse(fetch(DOCUMENT))
-    from vectors_release import NAME, registration, same, spec, versions
+    from vectors_release import frozen_history, spec, versions, waiting_document
 
-    same(package, name=NAME)
+    frozen_history(package, release)
     require(all(spec.loose(v) <= spec.core(release.version) for v in versions(package)), "unexpected registry version")
     if release.version not in package["versions"]:
         require(release.version not in versions(package), "conflicting registry history")
-        registration(package, release)
+        waiting_document(package, release)
         # Asking for the archive before npm lists it can leave a cached 404 behind.
         raise RegistryPending("version metadata not visible yet")
     require(package["dist-tags"] == {"latest": release.version}, "published tags")

@@ -70,6 +70,10 @@ An unpublished claim is eligible for recovery only when the original operation f
 
 After investigation, authorize consumption in a separate normal owner-merged PR adding only contract/release-outcomes/X.Y.Z.json. Use canonical JSON plus one newline, containing exactly `outcome` set to `CONSUMED_WITHOUT_UPLOAD`, `version`, `marker` (publish tag object SHA), `source` (original merge SHA), `run` (numeric publisher ID), `manifest` (SHA-256) and `receipt` (SHA-256 of the original canonical binding string in that marker). The recovery merge must follow the completed operation. Only then prepare a new version, passing `--consumed PREVIOUS` to `--prepare` for an unchanged candidate.
 
+### Frozen 0.1.1 before claim
+
+The 0.1.1 publisher stopped in prepare before claim. Do not rerun it or create a marker. The seven-field claimed recovery above cannot describe this failure. Follow the [separate pre-claim checks](docs/preclaim-proposal.md) for this operation only. Preparation and publication of 0.1.2 remain on HOLD without the original verified evidence and a separate owner-merged decision. Preserve all earlier frozen checks and the untouched historical reservation.
+
 ### Frozen 0.1.0 predecessor
 
 [Run 53023375302](https://github.com/Takazudo/zudo-vectors/actions/runs/53023375302), attempt 1, used the old combined wait and publish step. Preserve both protected tags and the unpublished draft. Never rerun or reuse 0.1.0. Only this specific failure can qualify through the historical check in [release_010.py](tools/release_010.py). The check pins the original merge and claim, all seven jobs with their steps and times, and the timestamped exception traces through runner exit. The submit trace ends at the failed witness check on line 696 before the only publish invocation on line 699. Missing logs, any drift, a different combined-step failure or an uncertain result must stop recovery.

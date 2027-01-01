@@ -310,6 +310,11 @@ def consumed_without_upload(prior, binding, marker, op):
         checked = legacy.outcome(raw, prior, int(spec.git("show", "-s", "--format=%ct", sha)))
     else:
         require(raw == (canonical(expected) + "\n").encode(), "outcome drift")
+    verify_recovery_merge(sha, path, raw, op, checked)
+    require(not exact_ref(audit_name(prior)), "conflicting completed audit")
+
+
+def verify_recovery_merge(sha, path, raw, op, checked=None):
     require(subprocess.check_output(["git", "show", sha + ":" + path]) == raw, "outcome drift")
     commit = api("commits/" + sha)
     same(commit, sha=sha)
@@ -325,7 +330,6 @@ def consumed_without_upload(prior, binding, marker, op):
     require(timestamp(pr["merged_at"]) > timestamp(op["updated_at"]), "premature recovery")
     if checked is not None:
         require(timestamp(op["updated_at"]) < checked < timestamp(pr["merged_at"]), "inspection order")
-    require(not exact_ref(audit_name(prior)), "conflicting completed audit")
 
 
 def audit_prior(prior, row):
@@ -372,7 +376,8 @@ def audit_prior(prior, row):
     require(verified[1] == parse(audit)["verified"], "registry audit changed")
 
 
-def registration(package, release):
+def registration_document(package, release):
+    """Check the unpublished registry snapshot without running privileged audits."""
     same(package, name=NAME)
     require(any(m["name"] == "takazudo" for m in package["maintainers"]), "scope maintainer")
     require(isinstance(package.get("time"), dict) and isinstance(package.get("versions"), dict),
@@ -398,7 +403,34 @@ def registration(package, release):
     if release.previous == "0.1.0":
         require(release.version == "0.1.1" and digest(canonical(package).encode()) == legacy.STAGE,
                 "unqualified first successor")
-    published_ = predecessor(package, release)
+    if release.previous == "0.1.1":
+        require(release.version == "0.1.2" and digest(canonical(package).encode()) == legacy.STAGE,
+                "unqualified preclaim successor")
+    return seen
+
+
+def waiting_document(package, release):
+    """Validate propagation reads without replaying privileged pre-submit audits."""
+    seen = registration_document(package, release)
+    # The submit gate already audited the complete chain. Compare this read
+    # against that same checkout, including any later consumed releases.
+    expected = set()
+    for prior in spec.manifests():
+        version = prior.version
+        if spec.core(version) >= spec.core(release.version) or version in ("0.1.0", "0.1.1"):
+            continue
+        if not Path(f"contract/release-outcomes/{version}.json").is_file():
+            expected.add(version)
+    require(seen - {"0.0.0-stage"} == expected, "unexpected predecessor history")
+    registration_state(package, release, seen, max(expected, key=spec.core, default=None))
+
+
+def registration(package, release):
+    seen = registration_document(package, release)
+    registration_state(package, release, seen, predecessor(package, release))
+
+
+def registration_state(package, release, seen, published_):
     if published_:
         require(package["dist-tags"] == {"latest": published_}, "latest predecessor")
     else:
@@ -422,7 +454,12 @@ def predecessor(package, release):
     while version is not None:
         require(version in chain, "unclaimed predecessor")
         prior = chain[version]
-        if version in package["versions"]:
+        if version == "0.1.1":
+            import preclaim_review
+            require(version not in versions(package) and version not in package["dist-tags"].values(),
+                    "unexpected 0.1.1 history")
+            preclaim_review.audit(prior, successor)
+        elif version in package["versions"]:
             audit_prior(prior, package["versions"][version])
             newest = newest or version
         else:
@@ -520,11 +557,34 @@ def package_document():
         return parse(r.read())
 
 
+def frozen_history(package, release):
+    """Recheck each public snapshot, including the last one before finalization."""
+    same(package, name=NAME)
+    require(all(isinstance(package.get(key), dict) for key in ("versions", "time", "dist-tags")),
+            "registry history")
+    seen = versions(package) | set(package["dist-tags"].values())
+    for version in ("0.1.0", "0.1.1"):
+        if spec.core(release.version) > spec.core(version):
+            require(version not in seen, "frozen registry history")
+
+
 def ready(release, binding, after=False):
     accepted(release, binding)
     policy = tag_policy()
     retention(api(f"rulesets/{policy['id']}"), policy)
-    if not after:
+    if after:
+        package = package_document()
+        frozen_history(package, release)
+        if ENV["GITHUB_JOB"] == "finalize" or release.version in package["versions"]:
+            require(published(package, release) and package["dist-tags"] == {"latest": release.version},
+                    "publication changed before finalization")
+        else:
+            waiting_document(package, release)
+        if spec.core(release.version) >= (0, 1, 2):
+            import preclaim_review
+            prior, = [r for r in spec.manifests() if r.version == "0.1.1"]
+            preclaim_review.after_submission(prior)
+    else:
         registration(package_document(), release)
     branch = api("branches/main")
     same(branch, protected=True)
@@ -577,9 +637,10 @@ def fields(release, draft):
                 body=release.notes.read_text(), draft=draft, prerelease=False)
 
 
-def listed(release, ident):
+def listed(release, ident, *, target=None):
     rows = [row for row in all_releases() if row["tag_name"] == release.tag
-            or row["name"] == release.title or row["id"] == ident]
+            or row["name"] == release.title or row["id"] == ident
+            or (target is not None and row["target_commitish"] == target)]
     require(len(rows) <= 1, "duplicate release")
     return rows[0] if rows else None
 
