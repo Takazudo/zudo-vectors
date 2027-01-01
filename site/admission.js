@@ -9,6 +9,7 @@ import {
   readdirSync,
   writeFileSync,
 } from "node:fs";
+import { plan } from "../tools/contract/validate.js";
 import { subjects, requireAdmission } from "./source.js";
 const families =
   "fine-line rounded chisel solid duotone folded pixel reverse copper prism".split(
@@ -34,8 +35,10 @@ const pages = [
   ...families.map((f) => "browse/" + f + "/"),
 ];
 assert(imageDigest, "HOLD: vector social card pending (#5)");
-const names = [
-  ...subjects.map(({ id }) => "compare/" + id + ".json"),
+// Ordinary site inventory only. The one-time bootstrap has its own frozen
+// 258/259 contract and must never accept this expanded catalog.
+const comparisons = plan(subjects).map(({ id }) => "compare/" + id + ".json");
+const shared = [
   imagePath,
   "brand.svg",
   "fonts/jost/jost-variable.woff2",
@@ -50,15 +53,21 @@ const names = [
   "lettering-PROVENANCE.json",
   "lettering-NOTICES.txt",
   "theme.js",
-  ...["", "ja/"].flatMap((prefix) => [
-    prefix + "404.html",
-    ...pages.map((path) => prefix + path + "index.html"),
-  ]),
-].sort();
-assert.equal(new Set(names).size, 258);
+];
+const html = ["", "ja/"].flatMap((prefix) => [
+  prefix + "404.html",
+  ...pages.map((path) => prefix + path + "index.html"),
+]);
+assert.equal(comparisons.length, 300);
+assert.equal(shared.length, 14);
+assert.equal(html.length, 44);
+const names = [...comparisons, ...shared, ...html].sort();
+const packagedNames = ["_headers", ...names].sort();
+assert.equal(new Set(names).size, 358);
+assert.equal(new Set(packagedNames).size, 359);
 
 export function inventory(root, packaged = false) {
-  const wanted = packaged ? ["_headers", ...names].sort() : names;
+  const wanted = packaged ? packagedNames : names;
   const files = [];
   function walk(dir) {
     const path = root + "/" + dir;

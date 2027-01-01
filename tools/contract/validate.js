@@ -17,7 +17,8 @@ import {
 import { inputs } from "./inputs.js";
 
 const planDigest =
-  "298b2d26d698a8b44240db6de7ec2a0397f8be94eeb94a8a20fb023645f2ae3b";
+  "e81ffc521dd200f01c25c8f3aeb69e4f27b1ac86697f38dc8d70ce4e8c1b8699";
+const planned = 3000;
 function canonical(value) {
   if (Array.isArray(value)) return value.map(canonical);
   if (value && typeof value === "object")
@@ -71,8 +72,8 @@ export function metadata(s) {
 }
 export function plan(subjects) {
   check(
-    Array.isArray(subjects) && subjects.length === 200,
-    "Expected 200 subjects",
+    Array.isArray(subjects) && subjects.length === 300,
+    "Expected 300 subjects",
   );
   const rows = subjects.map((s) => {
     const { id, category, width, height, parameters, connections } =
@@ -81,8 +82,13 @@ export function plan(subjects) {
   });
   check(digest(rows) === planDigest, "Fixed plan mismatch");
   check(
-    digest(subjects) ===
+    digest(subjects.slice(0, 200)) ===
       "3cb37018a67870bdda060adac5cb37831480d994f5ef54dc6d3910a42f4127e2",
+    "Original 200 registrations changed",
+  );
+  check(
+    digest(subjects) ===
+      "04ff17e8e6475624f7794b614b3c5e0eaa210d1f25729a4113c0e3f0ae6e340a",
     "Catalog registration mismatch",
   );
   return subjects;
@@ -90,7 +96,7 @@ export function plan(subjects) {
 
 export function expected(subjects, assignment) {
   if (assignment !== undefined)
-    check(/^V0(0[1-9]|[1-3][0-9]|40)$/.test(string(assignment)), "Assignment");
+    check(/^V0(0[1-9]|[1-5][0-9]|60)$/.test(string(assignment)), "Assignment");
   const n = assignment ? Number(assignment.slice(1)) : 0;
   const start = Math.floor((n - 1) / 2) * 10;
   const tones = n
@@ -300,13 +306,13 @@ export function status(receipts, admitted, assignment) {
   if (admitted.length) {
     check(
       !assignment &&
-        receipts.length === 2000 &&
+        receipts.length === planned &&
         isDeepStrictEqual(receipts, admitted),
       "Admission mismatch",
     );
   }
   return {
-    planned: 2000,
+    planned,
     checked: receipts.length,
     admitted: admitted.length,
     release: "HOLD",

@@ -9,6 +9,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = 'contract/staged/'
+SCOPES = ['full'] + [f'V{i:03}' for i in range(1, 61)]
 CHECKER = ['tools/contract', 'tools/review', 'tools/staged.py', 'package.json',
            'package-lock.json', 'contract/subjects.json']
 
@@ -76,6 +77,8 @@ def trusted(commit, path, limit):
 
 
 def submission(source, scope, base):
+    if scope not in SCOPES:
+        raise ValueError('invalid assignment')
     revision(source)
     entries, hashes = [], {}
     total = 0
@@ -92,7 +95,7 @@ def submission(source, scope, base):
         if any(not p.startswith(PREFIX) for p in paths):
             raise ValueError('foreign path')
         files = [f for f in blobs(source, PREFIX) if f[0] in paths]
-    if len(files) != (2000 if scope == 'full' else 50):
+    if len(files) != (3000 if scope == 'full' else 50):
         raise ValueError('incorrect submission size')
     for name, oid, size in files:
         relative = name.removeprefix(PREFIX)
@@ -107,7 +110,7 @@ def submission(source, scope, base):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('scope', choices=['full'] + [f'V{i:03}' for i in range(1, 41)])
+    parser.add_argument('scope', choices=SCOPES)
     parser.add_argument('source', help='immutable submission commit SHA in this repository')
     parser.add_argument('--base', help='trusted assignment base SHA, defaults to checker HEAD')
     parser.add_argument('--review', type=Path, help='new optical evidence directory')
