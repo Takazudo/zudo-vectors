@@ -1,5 +1,9 @@
 """Read-only evidence for the one legacy combined-step failure. No replay path."""
+from contextlib import closing
+from http.client import HTTPSConnection
 import re
+import signal
+from urllib.parse import parse_qs, urlsplit
 import time
 
 from release import NAME, digest, parse, require
@@ -49,24 +53,94 @@ def outcome(raw, prior, merged_at):
     return checked
 
 
+MAX_LOG = 16 * 1024 * 1024
+
+
 def trace(raw):
-    lines = raw.decode("utf-8-sig").splitlines()
-    start, = [i for i, line in enumerate(lines) if line.endswith("Traceback (most recent call last):")]
+    text = raw.decode("utf-8-sig")
+    if "\r\n" in text:
+        text = text.replace("\r\n", "\n")
+        require(text.count("\n") == raw.count(b"\r\n"), "mixed newlines")
+    # No splitlines(): alternate separators must never canonicalize to LF.
+    require(text.count("\n") <= 200000, "log line count")
+    lines = text.split("\n")
+    start, = [i for i, line in enumerate(lines) if "Traceback (most recent call last):" in line]
     end, = [i for i, line in enumerate(lines) if "##[error]Process completed with exit code" in line]
     require(start < end, "incomplete historical trace")
+    # Runner colour outside the pinned excerpt may be present. Never strip
+    # anything from the bytes being compared, including formatting sequences.
+    for i, line in enumerate(lines):
+        if i < start or i > end:
+            line = re.sub(r"\x1b\[[0-9;]*m", "", line).replace("\t", " ")
+        require(line.isprintable(), "unexpected log control")
     return digest("\n".join(lines[start:end + 1]).encode())
 
 
-def failure(get, binding, op, jobs):
+def _download(ident):
+    from vectors_release import ENV, REPO, RID, FLOW, same
+    require(type(ident) is int and ident in TRACES, "unknown historical job")
+    same(ENV, GITHUB_REPOSITORY=REPO, GITHUB_REPOSITORY_ID=str(RID),
+         GITHUB_EVENT_NAME="workflow_run", GITHUB_RUN_ATTEMPT="1", GITHUB_REF="refs/heads/main",
+         GITHUB_WORKFLOW_REF=REPO + "/" + FLOW + "@refs/heads/main")
+    require(ENV["GITHUB_JOB"] in ("prepare", "claim", "witness", "submit")
+            and ENV["GH_TOKEN"], "historical log reader scope")
+    # No redirect handler, cookies, credential forwarding, retries or CLI output.
+    with closing(HTTPSConnection("api.github.com", timeout=10)) as api:
+        api.request("GET", f"/repos/{REPO}/actions/jobs/{ident}/logs",
+                    headers={"Authorization": "Bearer " + ENV["GH_TOKEN"],
+                             "User-Agent": "zudo-vectors-release"})
+        with api.getresponse() as response:
+            require(response.status == 302, "expected log redirect")
+            location, = response.headers.get_all("Location")
+    require(re.fullmatch(r"https://[!-~]{1,8192}", location) and not any(c in location for c in "#\\"),
+            "invalid redirect")
+    url = urlsplit(location)
+    require(re.fullmatch(r"productionresultssa[0-9]+\.blob\.core\.windows\.net", url.netloc)
+            and len(url.path) > 1 and not url.path.startswith("//"), "unrecognized storage")
+    signature, = parse_qs(url.query, keep_blank_values=True, strict_parsing=True, max_num_fields=64)["sig"]
+    require(signature, "unsigned redirect")
+    with closing(HTTPSConnection(url.netloc, timeout=10)) as store:
+        store.request("GET", url.path + "?" + url.query)
+        with store.getresponse() as response:
+            require(response.status == 200 and not any(k in response.headers for k in
+                    ("Location", "Content-Range", "Content-Encoding", "Transfer-Encoding")), "log framing")
+            length, = response.headers.get_all("Content-Length")
+            require(re.fullmatch("[1-9][0-9]{0,7}", length) and int(length) <= MAX_LOG, "log size")
+            raw = response.read(int(length) + 1)
+            require(len(raw) == int(length), "short log")
+            return trace(raw)
+
+
+def verified_traces():
+    # Dedicated Linux publisher process. Bound both downloads together,
+    # including DNS and slow responses. Never expose URL, headers or log data.
+    def timeout(*_):
+        raise TimeoutError
+
+    require(signal.getitimer(signal.ITIMER_REAL) == (0, 0), "existing deadline")
+    previous = signal.signal(signal.SIGALRM, timeout)
+    try:
+        signal.alarm(45)
+        result = {}
+        for job, expected in TRACES.items():
+            result[job] = _download(job)
+            require(result[job] == expected, "trace mismatch")
+        return result
+    except Exception:
+        raise ValueError("unverified legacy failure") from None
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, previous)
+
+
+def failure(binding, op, jobs):
     from vectors_release import canonical, same
     same(op, id=RUN, run_attempt=1, head_sha=SOURCE, status="completed", conclusion="failure")
     same(binding, source=SOURCE, run=RUN, attempt=1, version="0.1.0")
     require(digest(canonical(binding).encode()) == BINDING, "legacy claim changed")
     selected = {name: {key: job[key] for key in FIELDS} for name, job in jobs.items()}
     require(digest(canonical(selected).encode()) == JOBS, "legacy job history changed")
-    for ident, expected in TRACES.items():
-        require(trace(get(f"actions/jobs/{ident}/logs", binary=True)) == expected,
-                "unverified legacy failure")
+    return verified_traces()
 
 
 def draft(get, prior):

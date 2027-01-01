@@ -1,5 +1,8 @@
 """Offline checks of the version-aware release protocol. No network, tags or publication."""
 
+from contextlib import redirect_stderr, redirect_stdout
+from email.message import Message
+import traceback
 import base64
 import hashlib
 import io
@@ -569,6 +572,95 @@ class Controls(unittest.TestCase):
         with self.assertRaises(ValueError):
             check(audit=complete.replace("marker", "alien"))
 
+    def test_historical_reader(self):
+        one, two = legacy.TRACES
+        env = dict(GITHUB_REPOSITORY=r.REPO, GITHUB_REPOSITORY_ID=str(r.RID),
+                   GITHUB_EVENT_NAME="workflow_run", GITHUB_RUN_ATTEMPT="1", GITHUB_REF="refs/heads/main",
+                   GITHUB_WORKFLOW_REF=r.REPO + "/" + r.FLOW + "@refs/heads/main",
+                   GITHUB_JOB="prepare", GH_TOKEN="synthetic-auth")
+        host = "productionresultssa12.blob.core.windows.net"
+        url = "https://" + host + "/sample?sig=synthetic-signature"
+        def excerpt(job):
+            return f"Traceback (most recent call last):\nsynthetic-body-{job}\n##[error]Process completed with exit code 1.".encode()
+        pins = {k: r.digest(excerpt(k)) for k in (one, two)}
+        calls = []
+
+        def run(*, body=excerpt(one), location=url, first=302, last=200,
+                length=None, extra=(), change=None, fail=None):
+            calls.clear()
+            class Connection:
+                def __init__(self, origin, timeout):
+                    self.origin = origin
+                    self.timeout = timeout
+                def request(self, method, path, headers=None):
+                    calls.append((self.origin, self.timeout, method, path, headers))
+                    if fail:
+                        raise fail
+                def getresponse(self):
+                    data = body if len(calls) <= 2 else excerpt(two)
+                    response = io.BytesIO(data)
+                    response.headers = Message()
+                    if self.origin == "api.github.com":
+                        response.status = first
+                        if location is not None:
+                            response.headers["Location"] = location
+                    else:
+                        response.status = last
+                        if length != "":
+                            response.headers["Content-Length"] = str(len(data)) if length is None else length
+                    for k, v in extra:
+                        response.headers[k] = v
+                    return response
+                def close(self):
+                    pass
+            with patch.dict(r.ENV, {**env, **(change or {})}, clear=True), \
+                    patch.object(legacy, "HTTPSConnection", Connection), patch.object(legacy, "TRACES", pins):
+                return legacy.verified_traces()
+
+        for body in [excerpt(one), b"\xef\xbb\xbf"+excerpt(one).replace(b"\n", b"\r\n"),
+                     b"\x1b[36;1msetup\x1b[0m\n"+excerpt(one)+b"\ncleanup\n"]:
+            self.assertEqual(run(body=body), pins)
+            self.assertEqual(calls, [item for job in (one, two) for item in (
+                ("api.github.com", 10, "GET", f"/repos/{r.REPO}/actions/jobs/{job}/logs",
+                 {"Authorization": "Bearer synthetic-auth", "User-Agent": "zudo-vectors-release"}),
+                (host, 10, "GET", "/sample?sig=synthetic-signature", None))])
+        bad = [dict(first=i) for i in (200, 301, 307, 401, 403, 404, 410, 429, 500)]
+        bad += [dict(last=i) for i in (206, 302, 403, 404, 503)]
+        bad += [dict(location=x) for x in (None, "", url.replace("https", "http"),
+                url.replace(host, host+".example"), url.replace(host, "x@"+host),
+                url.replace(host, host+":443"), url+"#", url+"&sig=x", url.split("?")[0],
+                url+"\\", url+"\n", url+"x"*8192, "https://api.github.com/log?sig=x")]
+        bad += [dict(length=x) for x in ("", "0", "01", "2", "10000", str(legacy.MAX_LOG+1))]
+        bad += [dict(extra=[(k, "1")]) for k in ("Content-Length", "Location", "Content-Range",
+                                                  "Content-Encoding", "Transfer-Encoding")]
+        bad += [dict(body=x) for x in (b"", b"\xff", excerpt(two), excerpt(one)*2,
+                b"\n".join(reversed(excerpt(one).splitlines())), excerpt(one)[:-1],
+                excerpt(one).replace(b"\n", b"\r\n", 1), b"\x00\n"+excerpt(one))]
+        bad += [dict(body=excerpt(one).replace(b"\n", sep)) for sep in
+                (b"\r", b"\v", b"\f", b"\x1c", b"\x1d", b"\x1e", b"\xc2\x85",
+                 b"\xe2\x80\xa8", b"\xe2\x80\xa9", b"\n\x1b[0m", b"\n\x00")]
+        for case in bad + [dict(fail=TimeoutError(url)), dict(fail=OSError("synthetic-auth"))]:
+            out = io.StringIO()
+            with redirect_stdout(out), redirect_stderr(out):
+                try:
+                    run(**case)
+                except ValueError:
+                    error = traceback.format_exc()
+                else:
+                    self.fail("accepted malformed evidence")
+            self.assertEqual(out.getvalue(), "")
+            self.assertNotRegex(error, "synthetic-|https://")
+            self.assertLessEqual(len(calls), 2)
+        for k in env:
+            with self.assertRaises(ValueError):
+                run(change={k: ""})
+            self.assertFalse(calls)
+        with patch.object(legacy, "HTTPSConnection") as connect:
+            for ident in (one+1, str(one), float(one), True):
+                with self.assertRaises(ValueError):
+                    legacy._download(ident)
+            connect.assert_not_called()
+
     def test_legacy_failure_only(self):
         # Synthetic evidence substitutes only the expected content digests.
         op = dict(id=legacy.RUN, run_attempt=1, head_sha=legacy.SOURCE, status="completed",
@@ -576,14 +668,12 @@ class Controls(unittest.TestCase):
         binding = dict(source=legacy.SOURCE, run=legacy.RUN, attempt=1, version="0.1.0")
         jobs = {k: dict.fromkeys(legacy.FIELDS) for k in evidence.PUBLISH_JOBS}
         for k, ident in (("witness", 164184569043), ("submit", 164184569085)):
-            jobs[k].update(id=ident, name=k, status="completed", conclusion="failure")
+            jobs[k].update(id=ident, name=k, status="completed", conclusion="failure", steps=[dict(number=2)])
         logs = {k: f"Traceback (most recent call last):\n{k}\n##[error]Process completed with exit code 1.".encode()
                 for k in legacy.TRACES}
         def check():
-            def read(path, binary):
-                self.assertTrue(binary)
-                return logs[int(path.split("/")[2])]
-            legacy.failure(read, binding, op, jobs)
+            with patch.object(legacy, "_download", side_effect=lambda key: legacy.trace(logs[key])):
+                legacy.failure(binding, op, jobs)
         with patch.object(legacy, "BINDING", r.digest(r.canonical(binding).encode())), \
              patch.object(legacy, "JOBS", r.digest(r.canonical(jobs).encode())), \
              patch.object(legacy, "TRACES", {k: r.digest(v) for k, v in logs.items()}):
@@ -595,7 +685,9 @@ class Controls(unittest.TestCase):
             for obj, change in [(op, dict(run_attempt=2)), (op, dict(id=legacy.RUN+1)),
                                 (op, dict(conclusion="cancelled")), (binding, dict(source=self.sha)),
                                 (binding, dict(version="0.1.1")), (binding, dict(extra=True)),
-                                (jobs["submit"], dict(id=1)), (jobs["witness"], dict(conclusion="success"))]:
+                                (jobs["submit"], dict(id=1)), (jobs["witness"], dict(conclusion="success")),
+                                (jobs["submit"], dict(steps=[dict(number=1)])),
+                                (jobs["witness"], dict(run_attempt=2))]:
                 with patch.dict(obj, change), self.assertRaises(ValueError):
                     check()
 
