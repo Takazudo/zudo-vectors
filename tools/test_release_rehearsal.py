@@ -12,10 +12,12 @@ from unittest.mock import patch
 import release_010 as legacy
 import release_spec as spec
 from release import digest, parse, require
-from rehearse_release import PRIVATE, REPORTS, source
+from rehearse_release import REPORTS, source
 from release_spec import git
 from vectors_release import canonical
 
+# The frozen 0.1.0 and 0.1.1 manifests predate later collection changes.
+HISTORICAL_PRIVATE = 'f213e5b1c5f8dac24856e38fc50519c24162fb64889ce23f5f49025be3748250'
 NOTES = 'notes/0.1.1.md'
 MANIFEST = 'contract/releases/0.1.1.json'
 PRIOR = 'contract/releases/0.1.0.json'
@@ -69,7 +71,7 @@ def refs(base, notes, head):
 
 
 def predecessor(prior):
-    require(prior.version == '0.1.0' and prior.previous is None and prior.candidate == PRIVATE
+    require(prior.version == '0.1.0' and prior.previous is None and prior.candidate == HISTORICAL_PRIVATE
             and prior.raw == blob(legacy.SOURCE, PRIOR)
             and prior.manifest['policy'] == digest(Path(POLICY).read_bytes())
             and parse(Path(POLICY).read_bytes())['stageSha256'] == legacy.STAGE, 'predecessor drift')
@@ -199,7 +201,7 @@ def candidate(base):
     prior, row = spec.manifests()
     predecessor(prior)
     disclosure(Path(NOTES).read_bytes())
-    require(row.previous == '0.1.0' and row.version == '0.1.1' and row.candidate == PRIVATE
+    require(row.previous == '0.1.0' and row.version == '0.1.1' and row.candidate == HISTORICAL_PRIVATE
             and row.manifest['base'] == base and row.manifest['policy'] == prior.manifest['policy']
             and Path(INDEX).read_bytes() == spec.changelog([prior, row]), 'release binding')
     return row
@@ -258,6 +260,22 @@ def evidence():
 
 
 class GuardTests(unittest.TestCase):
+    DATED = '6eec6326471d76a69b022d8b7f7f68d037bf8cd42ad8c584465aee88969685db'
+
+    def test_dated_pin_cannot_replace_predecessor(self):
+        prior = spec.manifests()[0]
+        prior.candidate = self.DATED
+        with self.assertRaisesRegex(ValueError, 'predecessor drift'):
+            predecessor(prior)
+
+    def test_dated_pin_cannot_replace_successor(self):
+        prior, row = spec.manifests()[:2]
+        row.candidate = self.DATED
+        with patch(__name__ + '.predecessor'), patch.object(spec, 'manifests', return_value=[prior, row]), \
+                patch.object(spec, 'changelog', return_value=Path(INDEX).read_bytes()), \
+                self.assertRaisesRegex(ValueError, 'release binding'):
+            candidate(row.manifest['base'])
+
     def test_role_and_object_binding(self):
         args = dict(role='preparer', base='a'*40, notes='b'*40, head='c'*40,
                     tree='d'*40, manifest='e'*64, rehearsal='')
