@@ -1,7 +1,7 @@
 name: Documentation site
 on:
   pull_request:
-    branches: [main, moya/vectors-foundation]
+    branches: [main, develop, moya/vectors-foundation]
 
 permissions:
   contents: read

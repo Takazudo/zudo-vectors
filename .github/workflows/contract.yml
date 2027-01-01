@@ -1,7 +1,7 @@
 name: Vector contracts
 on:
   pull_request:
-    branches: [main, moya/vectors-foundation]
+    branches: [main, develop, moya/vectors-foundation]
   push:
     branches: [main]
 
@@ -32,6 +32,9 @@ jobs:
           fc-match "sans-serif:lang=ja"
       - run: npm ci --ignore-scripts
       - run: npm run format:md:check
+      - run: npm exec -- mdx-formatter --check ".agents/**/*.md" ".claude/**/*.md" ".grok/**/*.md"
+      - run: node scripts/agent-workflows/check.mjs
+      - run: node --test scripts/agent-workflows/contract.test.mjs
       - run: npm exec -- playwright install chromium --only-shell
       - run: npm test
       - run: python3 -B tools/rehearse_release.py
