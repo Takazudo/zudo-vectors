@@ -40,7 +40,7 @@ for (const family of families)
     );
     expected.push({ family, id, cell, scenes });
   }
-assert.equal(expected.length, fixture ? 20 : 2000);
+assert.equal(expected.length, fixture ? 20 : 3000);
 const cwd = mkdtempSync(join(tmpdir(), "vectors-consumer-"));
 assert(!cwd.startsWith(process.cwd() + "/"));
 const run = (command, args) =>

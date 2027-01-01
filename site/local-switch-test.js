@@ -334,7 +334,7 @@ export async function checkLocalSwitch(browser, base, onPhase) {
               page.querySelector("#plain h2").textContent,
             document.querySelectorAll("#error").length === 1,
             document.querySelectorAll("#gallery-detail").length === 1,
-            document.querySelectorAll("#details article").length === 200,
+            document.querySelectorAll("#details article").length === 300,
           ];
         },
         { source: expected(family), family, ids },

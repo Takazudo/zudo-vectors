@@ -19,7 +19,7 @@ export async function checkCatalog(
   fixture = process.argv.includes("--fixture"),
 ) {
   const expectedCatalog = await catalog(fixture);
-  assert.equal(subjects.length, 200);
+  assert.equal(subjects.length, 300);
   const client = readFileSync(root + "/client.js", "utf8");
   const comparisons = subjects.map(({ id }) => {
     const bytes = readFileSync(root + "/compare/" + id + ".json");
@@ -58,9 +58,9 @@ export async function checkCatalog(
               .replaceAll("&amp;", "&"),
           ),
       );
-      assert.equal(leaves.length, 200);
-      assert.equal(rows.length, 200);
-      assert.equal(samples.length, 200);
+      assert.equal(leaves.length, 300);
+      assert.equal(rows.length, 300);
+      assert.equal(samples.length, 300);
       return { rows, samples, leaves };
     });
     for (const [index, { id }] of subjects.entries()) {
@@ -92,5 +92,5 @@ export async function checkCatalog(
       }
     }
   }
-  console.log("EN/JA row and detail raster parity passed for 2000 cells");
+  console.log("EN/JA row and detail raster parity passed for 3000 cells");
 }

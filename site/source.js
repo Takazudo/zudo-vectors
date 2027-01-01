@@ -18,7 +18,7 @@ export const productionRoot = "evidence/site/";
 export function requireAdmission() {
   assert(
     existsSync("contract/admitted.json"),
-    "HOLD: 2,000 admitted drawings required",
+    "HOLD: admitted drawings required",
   );
   const result = JSON.parse(
     execFileSync("python3", ["-B", "tools/check.py"], {
@@ -26,7 +26,11 @@ export function requireAdmission() {
       maxBuffer: 4_000_000,
     }),
   );
-  assert.equal(result.admitted, 2000, "HOLD: incomplete admission");
+  assert.equal(
+    result.admitted,
+    subjects.length * families.length,
+    "HOLD: incomplete admission",
+  );
 }
 
 // Keep just the default drawing. Convert the measured text paths into data,
@@ -157,7 +161,7 @@ export async function catalog(fixture) {
         family,
         ids: subjects.map((s) => s.id),
       });
-      assert.equal(leaves.length, 200);
+      assert.equal(leaves.length, subjects.length);
       const registry = Object.fromEntries(
         leaves.map((leaf) => [leaf.id, leaf]),
       );

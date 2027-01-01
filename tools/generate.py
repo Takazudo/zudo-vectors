@@ -9,7 +9,7 @@ if not __debug__:
     raise SystemExit('Python assertions required')
 
 TOOLS = ROOT / 'tools'
-DESCRIPTION = '200 vector IDs, each drawn in ten visual families, as typed data and SVG files.'
+DESCRIPTION = '300 vector IDs, each drawn in ten visual families, as typed data and SVG files.'
 KEYWORDS = ['vectors', 'vector-set', 'svg', 'svg-vectors', 'typescript', 'esm', 'tree-shakeable']
 TEMPLATES = TOOLS / 'package'
 

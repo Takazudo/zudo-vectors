@@ -9,8 +9,8 @@ export function social(lang, path, family) {
     t = (en, jp) => (ja ? jp : en);
   const descriptions = {
     "": t(
-      "Explore 200 vectors in ten drawing styles. Compare designs, copy SVG or React code and learn how to use zudo-vectors.",
-      "200種類のベクターを10のスタイルで見比べて、SVGやReactのコードをコピーできます。zudo-vectorsの使い方も紹介します。",
+      "Explore 300 vectors in ten drawing styles. Compare designs, copy SVG or React code and learn how to use zudo-vectors.",
+      "300種類のベクターを10のスタイルで見比べて、SVGやReactのコードをコピーできます。zudo-vectorsの使い方も紹介します。",
     ),
     "concept/": t(
       "See how a single zudo-vectors ID works across ten styles, from Fine line to Prism.",
@@ -55,12 +55,12 @@ export function social(lang, path, family) {
   };
   const description = family
     ? t(
-        "Browse 200 " +
+        "Browse 300 " +
           family +
           " vectors in zudo-vectors. Search by name, compare styles and copy SVG, JSX or TSX.",
         "zudo-vectorsの" +
           family +
-          "スタイルの200種類を検索し、ほかのスタイルとの比較やSVG、JSX、TSXのコピーができます。",
+          "スタイルの300種類を検索し、ほかのスタイルとの比較やSVG、JSX、TSXのコピーができます。",
       )
     : descriptions[path];
   if (!description) throw Error("Missing social description for " + path);

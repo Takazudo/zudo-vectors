@@ -14,9 +14,9 @@ if (process.argv[2] === "fixture") {
   assert.equal(data.entries.length, 20);
 } else {
   assert.deepEqual(validate(data), {
-    planned: 2000,
-    checked: 2000,
-    admitted: 2000,
+    planned: 3000,
+    checked: 3000,
+    admitted: 3000,
     release: "HOLD",
   });
 }

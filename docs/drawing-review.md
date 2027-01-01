@@ -29,7 +29,7 @@ python3 -B tools/staged.py V001 "$PR_HEAD" --base "$ASSIGNED_BASE" --review evid
 python3 -B tools/staged.py full "$INTEGRATION_HEAD" --review evidence/full
 ```
 
-The last two commands require Task 06. Follow [intake](../contract/README.md) to check the PR base, head, added paths and file modes in the immutable submission commit. Never execute a contributor's checker. The optional flag sends the same duplicate-key-checked payload to the optical runner. It calls `validate` before creating output. A single V001–V040 assignment requires its exact 50 paths. Full requires all 2,000 and checks any ledger. Neither command writes approvals. Record the submitted head separately from the trusted checker head. Run from clean source and retain the JSON and sheets with the review.
+The last two commands require Task 06. Follow [intake](../contract/README.md) to check the PR base, head, added paths and file modes in the immutable submission commit. Never execute a contributor's checker. The optional flag sends the same duplicate-key-checked payload to the optical runner. It calls `validate` before creating output. A single V001–V060 assignment requires its exact 50 paths. Full requires all 3,000 and checks any ledger. Neither command writes approvals. Record the submitted head separately from the trusted checker head. Run from clean source and retain the JSON and sheets with the review.
 
 ### Rechecking frozen assignments
 
@@ -55,7 +55,7 @@ Intake covers every finite geometry combination before optical sampling. For an 
 
 ## Reading the evidence
 
-Open `index.html` locally. Compare ten family drawings per subject and 200 subjects per family in full mode, or five by ten in assignment mode. Read each row as light color, light mono, dark color, dark mono and a transparent enlargement. Each cell directory holds those PNG views for every case. Inspect `summary.json` first. Failures stop that cell and return a failing process. A partial folder or missing summary cannot establish a complete run. Resolve all warnings before approval.
+Open `index.html` locally. Compare ten family drawings per subject and 300 subjects per family in full mode, or five by ten in assignment mode. Read each row as light color, light mono, dark color, dark mono and a transparent enlargement. Each cell directory holds those PNG views for every case. Inspect `summary.json` first. Failures stop that cell and return a failing process. A partial folder or missing summary cannot establish a complete run. Resolve all warnings before approval.
 
 Each line in `matrix.jsonl` identifies the SHA-256 of JSON.stringify of [subject, cell], resolved input values, transformed anchors and region corners. Each result is [theme, paint, requested width, surface, actual width, actual height, mean alpha fraction or null on paper, raw RGBA SHA-256]. The 40 renders per case cross natural width and 64, 160, 480, 960 with both themes, both paint modes and transparent or paper surfaces. The proof set produces 6,600 renders. One static cell needs 40. Text controls get empty, short and maximum-length English and Japanese against combined numeric and option minima, defaults and maxima. Also exercise actual defaults, separate extrema, every enum option, boolean state and individual color changes. Every bounded integer gets an individual case. Preflight checks the Cartesian product described in the contract. Inspect additional mixed inputs where interactions matter.
 
