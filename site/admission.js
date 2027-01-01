@@ -9,8 +9,9 @@ import {
   readdirSync,
   writeFileSync,
 } from "node:fs";
+import registered from "../contract/subjects.json" with { type: "json" };
 import { plan } from "../tools/contract/validate.js";
-import { subjects, requireAdmission } from "./source.js";
+import { requireAdmission } from "./source.js";
 const families =
   "fine-line rounded chisel solid duotone folded pixel reverse copper prism".split(
     " ",
@@ -37,7 +38,7 @@ const pages = [
 assert(imageDigest, "HOLD: vector social card pending (#5)");
 // Ordinary site inventory only. The one-time bootstrap has its own frozen
 // 258/259 contract and must never accept this expanded catalog.
-const comparisons = plan(subjects).map(({ id }) => "compare/" + id + ".json");
+const comparisons = plan(registered).map(({ id }) => "compare/" + id + ".json");
 const shared = [
   imagePath,
   "brand.svg",

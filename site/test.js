@@ -381,7 +381,7 @@ try {
         }
         console.log(path, total);
       }
-    assert.equal(total, 4000);
+    assert.equal(total, 6000);
     console.log("direct script-free subjects", mount, total);
   }
   const p = await browser.newPage();
