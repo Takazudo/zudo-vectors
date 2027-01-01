@@ -292,7 +292,7 @@ def historical_runs(get, prior, binding, uploaded):
         executed(steps[name], op, PUBLISH_JOBS[name])
     if op["id"] == legacy.RUN or sha == legacy.SOURCE or binding.get("version") == "0.1.0":
         require(not uploaded and prior.version == "0.1.0", "frozen predecessor")
-        legacy.failure(get, binding, op, steps)
+        legacy.failure(binding, op, steps)
         return op
     if uploaded:
         same(op, conclusion="success")
