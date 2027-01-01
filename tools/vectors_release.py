@@ -368,7 +368,11 @@ def audit_prior(prior, row):
     same(public, tag_name=prior.tag, target_commitish=sha, draft=False, prerelease=False,
          name=prior.title, body=prior.notes.read_text(), assets=[])
     published_at(public)
-    require(timestamp(public["published_at"]) <= timestamp(op["updated_at"]), "late publication")
+    if prior.version == "0.1.2":
+        import release_012
+        release_012.publication(marker, tag, public, parse(audit)["verified"])
+    else:
+        require(timestamp(public["published_at"]) <= timestamp(op["updated_at"]), "late publication")
     require(completion(raw, marker, tag, public, parse(audit)["verified"]) == audit, "prior audit")
     # Re-fetch exact bytes and verify signed provenance against the original operation.
     import vectors_registry as registry

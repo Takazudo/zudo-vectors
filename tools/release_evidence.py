@@ -4,6 +4,7 @@ import re
 import time
 
 import release_010 as legacy
+import release_012 as c08
 
 from release import NAME, digest, parse, require
 from vectors_release import REPO, RID, FLOW, CI, same, timestamp, canonical
@@ -293,6 +294,9 @@ def historical_runs(get, prior, binding, uploaded):
     if op["id"] == legacy.RUN or sha == legacy.SOURCE or binding.get("version") == "0.1.0":
         require(not uploaded and prior.version == "0.1.0", "frozen predecessor")
         legacy.failure(binding, op, steps)
+        return op
+    if op["id"] == c08.RUN or sha == c08.SOURCE or prior.version == "0.1.2":
+        c08.evidence(get, prior, binding, uploaded, op, steps)
         return op
     if uploaded:
         same(op, conclusion="success")
