@@ -1090,5 +1090,78 @@ class Evidence(unittest.TestCase):
                 check(23)
 
 
+class SplitVerification(unittest.TestCase):
+    def test_exact_pair_only(self):
+        import release_012 as c
+        prior = spec.manifests()[2]
+        binding = dict(source=c.SOURCE, attempt=1, run=c.RUN)
+        repo = dict(id=r.RID, full_name=r.REPO)
+        start = '2027-01-01T15:00:00Z'
+        audit = dict(id=c.AUDIT, run_number=1, workflow_id=476813204, head_sha=c.HEAD,
+                     head_commit=dict(id=c.HEAD, tree_id=c.TREE), head_branch='topic',
+                     repository=repo, head_repository=repo, actor=dict(login='Takazudo', id=128233),
+                     run_attempt=1, status='completed', conclusion='success', event='pull_request',
+                     path='audit', created_at=start, run_started_at=start, updated_at=c.FINISHED)
+        op = dict(audit, id=c.RUN, head_sha=c.SOURCE, conclusion='failure',
+                  updated_at='2027-01-01T14:59:00Z')
+
+        def job(run, name, ident, names, result='success'):
+            steps = [dict(name=n, number=i, status='completed', conclusion='success',
+                          started_at=start, completed_at=start) for i, n in enumerate(names, 1)]
+            return dict(name=name, id=ident, run_id=run['id'], head_sha=run['head_sha'], run_attempt=1,
+                        status='completed', conclusion=result, started_at=start, completed_at=start, steps=steps)
+
+        op['run_started_at'] = op['updated_at']
+        rows = {n: job(op, n, i, evidence.PUBLISH_JOBS[n]) for i, n in enumerate(('witness', 'submit'), 1)}
+        for row in rows.values():
+            for item in [row] + row['steps']:
+                item.update(started_at=op['updated_at'], completed_at=op['updated_at'])
+        rows['verify'] = job(op, 'verify', 164515638023, [], 'failure')
+        rows['finalize'] = job(op, 'finalize', 164517955928, [], 'skipped')
+        check = job(audit, 'audit', 164606019412, ['Verify public bytes, provenance and installed consumer'])
+        responses = {f'actions/runs/{c.AUDIT}': audit,
+                     f'actions/runs/{c.AUDIT}/attempts/1/jobs?per_page=100': dict(total_count=1, jobs=[check])}
+
+        def prove(uploaded=True):
+            c.evidence(responses.__getitem__, prior, binding, uploaded, op, rows)
+
+        with patch.multiple(c, BINDING=r.digest(r.canonical(binding).encode()),
+                            PUBLISH_HISTORY=c.fingerprint(op, rows),
+                            AUDIT_HISTORY=c.fingerprint(audit, {'audit': check})):
+            prove()
+            with self.assertRaises(ValueError):
+                prove(False)
+            with patch.object(prior, 'version', '0.1.3'), self.assertRaises(ValueError):
+                prove()
+            for target, delta in [
+                (binding, dict(run=1)), (op, dict(conclusion='success')), (op, dict(run_attempt=2)),
+                (rows['verify'], dict(conclusion='success')), (rows['finalize'], dict(steps=[{}])),
+                (rows['submit'], dict(id=23)), (audit, dict(id=1)), (audit, dict(run_attempt=2)),
+                (audit, dict(path='other')), (audit['head_commit'], dict(tree_id='a'*40)),
+                (check, dict(id=2)), (check, dict(conclusion='failure')), (check, dict(steps=[])),
+                (check['steps'][0], dict(number=4)),
+            ]:
+                with patch.dict(target, delta), self.assertRaises(ValueError):
+                    prove()
+
+    def test_publication_identity_and_boundary(self):
+        import release_012 as c
+        row = dict(id=506367439, node_id='fixture', draft=False, prerelease=False,
+                   author=dict(login='github-actions[bot]', id=41898282),
+                   created_at='2027-01-01T10:39:45Z', updated_at='2027-01-01T16:00:00Z',
+                   published_at='2027-01-01T16:00:00Z')
+        with patch.object(c, 'DRAFT', r.revision(dict(row, updated_at='2027-01-01T10:39:47Z'))):
+            args = [c.MARKER, c.TAG, row, c.VERIFIED]
+            c.publication(*args)
+            for delta in (dict(id=1), dict(node_id='other'), dict(draft=True), dict(published_at=c.FINISHED)):
+                with patch.dict(row, delta), self.assertRaises(ValueError):
+                    c.publication(*args)
+            for i in (0, 1, 3):
+                changed = args.copy()
+                changed[i] = '0'*len(args[i])
+                with self.assertRaises(ValueError):
+                    c.publication(*changed)
+
+
 if __name__ == "__main__":
     unittest.main()
