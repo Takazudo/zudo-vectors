@@ -410,17 +410,27 @@ def registration_document(package, release):
 
 
 def waiting_document(package, release):
-    """The two frozen paths can wait only on the exact reviewed reservation."""
-    if release.previous in ("0.1.0", "0.1.1"):
-        registration_document(package, release)
-        require(tag_policy()["stageSha256"] == legacy.STAGE, "unreviewed reservation")
-    else:
-        registration(package, release)
+    """Validate propagation reads without replaying privileged pre-submit audits."""
+    seen = registration_document(package, release)
+    # The submit gate already audited the complete chain. Compare this read
+    # against that same checkout, including any later consumed releases.
+    expected = set()
+    for prior in spec.manifests():
+        version = prior.version
+        if spec.core(version) >= spec.core(release.version) or version in ("0.1.0", "0.1.1"):
+            continue
+        if not Path(f"contract/release-outcomes/{version}.json").is_file():
+            expected.add(version)
+    require(seen - {"0.0.0-stage"} == expected, "unexpected predecessor history")
+    registration_state(package, release, seen, max(expected, key=spec.core, default=None))
 
 
 def registration(package, release):
     seen = registration_document(package, release)
-    published_ = predecessor(package, release)
+    registration_state(package, release, seen, predecessor(package, release))
+
+
+def registration_state(package, release, seen, published_):
     if published_:
         require(package["dist-tags"] == {"latest": published_}, "latest predecessor")
     else:

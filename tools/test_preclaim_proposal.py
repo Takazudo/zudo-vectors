@@ -240,6 +240,50 @@ class PreclaimProposal(unittest.TestCase):
             audit.assert_not_called()
             old.assert_not_called()
 
+    def test_ordinary_visibility_wait_after_frozen_ancestors(self):
+        old = SimpleNamespace(version="0.1.0", previous=None)
+        frozen = SimpleNamespace(version="0.1.1", previous=old.version)
+        prior = SimpleNamespace(version="0.1.2", previous=frozen.version, candidate="old", integrity="prior")
+        release = SimpleNamespace(version="0.1.3", previous=prior.version, candidate="new")
+        row = dict(name=publisher.NAME, version=prior.version, dist=dict(integrity=prior.integrity))
+        package = dict(name=publisher.NAME, maintainers=[dict(name="takazudo")],
+                       versions={prior.version: row}, time={prior.version: "published"})
+        package["dist-tags"] = {"latest": prior.version}
+        visible = deepcopy(package)
+        visible["versions"][release.version] = {}
+        visible["dist-tags"]["latest"] = release.version
+        with patch.dict(publisher.ENV, GITHUB_JOB="verify", GITHUB_SHA="sha", GITHUB_RUN_ID="run"), \
+                patch.object(publisher.spec, "manifests", return_value=[old, frozen, prior, release]), \
+                patch.object(registry, "audit_version", return_value="verified"), \
+                patch.object(check, "audit", side_effect=ValueError("unexpected reader")) as audit, \
+                patch.object(publisher, "audit_prior") as history:
+            with patch.object(registry, "fetch", side_effect=[canonical(p).encode() for p in (package, visible)]), \
+                    patch.object(registry.time, "sleep") as sleep:
+                self.assertEqual(registry.wait_for_registry("binding", release, sleep=sleep), "verified")
+                sleep.assert_called_once_with(5)
+            audit.assert_not_called()
+            history.assert_not_called()
+            bad = dict(row, dist=dict(integrity="changed"))
+            for change in (dict(versions={prior.version: bad}), dict(versions={}, time={}),
+                           dict(time={release.version: "used"}), dict(time={frozen.version: "used"}),
+                           dict(time={old.version: "used"}), {"dist-tags": {"latest": "0.1.1"}},
+                           {"dist-tags": {}}, {"dist-tags": {"latest": release.version}}):
+                with patch.object(registry, "fetch", return_value=canonical(dict(package, **change)).encode()), \
+                        self.assertRaises((ValueError, KeyError)):
+                    registry.wait_for_registry("binding", release, sleep=self.fail)
+            with patch.object(release, "candidate", prior.candidate), self.assertRaisesRegex(ValueError, "catalog"):
+                publisher.waiting_document(package, release)
+            later = SimpleNamespace(version="0.1.4", previous=release.version, candidate="later")
+            with patch.object(publisher.Path, "is_file", autospec=True, side_effect=lambda p: p.name == "0.1.3.json"):
+                publisher.waiting_document(package, later)
+            with patch.object(publisher.Path, "is_file", return_value=False), \
+                    self.assertRaisesRegex(ValueError, "unexpected predecessor history"):
+                publisher.waiting_document(package, later)
+            with self.assertRaisesRegex(ValueError, "unexpected reader"):
+                publisher.registration(package, release)
+            audit.assert_called_once_with(frozen, prior.version)
+            history.assert_called_once_with(prior, row)
+
     def test_frozen_history_rejected_with_visible_successor(self):
         release = SimpleNamespace(version="0.1.2", previous="0.1.1")
         for job in ("verify", "finalize"):
