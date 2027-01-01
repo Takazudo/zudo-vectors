@@ -76,7 +76,9 @@ After investigation, authorize consumption in a separate normal owner-merged PR 
 
 Before the separate outcome PR, independently recheck the protected objects, draft ID and revision, zero assets, original logs, unchanged full public registry reservation, and absence of the version and attestation. Preserve the historical 0.0.1 entry unchanged. Never approve, reject or delete it. The public `0.0.0-stage` document cannot establish private queue state.
 
-The owner must personally inspect the complete signed-in npm queue for this package before the outcome PR and repeat the inspection immediately before the successor merge. Retain both observations privately. Confirm the sole entry and its provenance against the original reservation evidence. Stop if the identity or provenance is uncertain, any evidence is missing, 0.1.0 or 0.1.1 is pending, or anything else is present or changes. Coordinator observations, approval of this procedure and successful CI cannot substitute for either owner inspection.
+The owner must personally inspect the complete signed-in npm queue for this package before the outcome PR. Immediately before merging the 0.1.1 successor, the owner or a coordinator explicitly authorized to use the owner’s existing signed-in npm account must repeat that full inspection read-only. This delegation applies only to the second check.
+
+Retain both observations privately. For the second, record the actual observer, UTC timestamp, exact package, version, SHA-1 and staging time below, provenance verified against the original reservation evidence, and zero other pending entries for this package. Stop if the identity or provenance is uncertain, any evidence is missing, 0.1.0 or 0.1.1 is pending, or anything else is present or changes. Never infer current queue state from a prior observation, approval or successful CI.
 
 Only for frozen run 53023375302 attempt 1 and its immediate 0.1.1 successor, keep the seven outcome fields above and add exactly three top-level fields. Use numeric `draft` and string `revision` matching the frozen pins, plus a `pendingSubmission` object with exactly the following fields. Do not use `NONE`.
 
