@@ -1,9 +1,15 @@
 """Offline design tests only. No live evidence, production imports of this file or authority."""
 from copy import deepcopy
+import io
+import zipfile
 import unittest
 
 from pathlib import Path
 from unittest.mock import patch
+import vectors_release as publisher
+import release_evidence as evidence
+import vectors_registry as registry
+from types import SimpleNamespace
 
 from release import digest
 import release_010 as legacy
@@ -42,7 +48,8 @@ def pin(rows):
     return digest(canonical({j["name"]: j for j in rows}).encode())
 
 
-PIN = dict(check.IDENTITY, jobs=pin(fixture()), trace=digest(TRACE))
+RECEIPT = dict(job=81, artifact=91, archive="a"*64, proof="b"*64, reviewed="c"*64)
+PIN = dict(check.IDENTITY, jobs=pin(fixture()), trace=digest(TRACE), contractEvidence=RECEIPT)
 
 
 def model(raw, observed):
@@ -51,6 +58,7 @@ def model(raw, observed):
 
 class PreclaimProposal(unittest.TestCase):
     def setUp(self):
+        self.enterContext(patch.multiple(check, TRACE_SHA=None, CONTRACT_RECEIPT=None))
         self.raw = (canonical(PIN) + "\n").encode()
         self.read = deepcopy(dict(identity=PIN, jobs=fixture(), permissions=check.PERMISSIONS,
                              workflow=check.WORKFLOW, claimStarts=[], submitStarts=[], executedSteps=[], uploadStarts=[],
@@ -66,7 +74,7 @@ class PreclaimProposal(unittest.TestCase):
             model(self.raw, self.read)
 
     def pins(self):
-        self.enterContext(patch.multiple(check, JOBS_SHA=PIN["jobs"], TRACE_SHA=PIN["trace"]))
+        self.enterContext(patch.multiple(check, JOBS_SHA=PIN["jobs"], TRACE_SHA=PIN["trace"], CONTRACT_RECEIPT=RECEIPT))
 
     def test_missing_and_contradictory_observations(self):
         self.pins()
@@ -125,7 +133,171 @@ class PreclaimProposal(unittest.TestCase):
 
     def test_never_authorizes_publication(self):
         self.pins()
-        self.assertEqual(model(self.raw, self.read), "REVIEW_ONLY")
+        with self.assertRaisesRegex(ValueError, "missing contract archive"):
+            model(self.raw, self.read)
+
+    def test_closed_before_record_or_network(self):
+        from rehearse_release import prepare, PRIVATE
+        prior = SimpleNamespace(version="0.1.1", candidate=PRIVATE)
+        with patch.object(publisher, "api") as api:
+            with self.assertRaisesRegex(ValueError, "missing independent pins"):
+                check.audit(prior, "0.1.2")
+            api.assert_not_called()
+        with patch("rehearse_release.source"), patch.object(publisher.spec, "manifests", return_value=[prior]), \
+                patch.object(publisher.spec, "git", return_value="base"), patch("rehearse_release.rehearse") as build:
+            with self.assertRaisesRegex(ValueError, "missing independent pins"):
+                prepare("0.1.2", "0.1.1")
+            build.assert_not_called()
+
+    def test_original_chain_and_no_reuse(self):
+        old = SimpleNamespace(version="0.1.0", previous=None)
+        prior = SimpleNamespace(version="0.1.1", previous=old.version, digest=PIN["manifest"])
+        next_release = SimpleNamespace(version="0.1.2", previous=prior.version)
+        package = {"versions": {}, "time": {}, "dist-tags": {}}
+        with patch.object(publisher.spec, "manifests", return_value=[old, prior]), \
+                patch.object(check, "audit") as pre, patch.object(publisher, "audit_prior") as legacy_check:
+            self.assertIsNone(publisher.predecessor(package, next_release))
+            pre.assert_called_once_with(prior, "0.1.2")
+            legacy_check.assert_called_once_with(old, None)
+            for key in package:
+                value = {"latest": "0.1.1"} if key == "dist-tags" else {"0.1.1": {}}
+                with self.assertRaises(ValueError):
+                    publisher.predecessor(dict(package, **{key: value}), next_release)
+            self.assertEqual(pre.call_count, 1)
+        self.pins()
+        for wrong in ("0.1.0", "0.1.1", "0.1.3"):
+            with self.assertRaisesRegex(ValueError, "wrong preclaim chain"):
+                check.local_decision(prior, wrong, "HEAD")
+
+    def test_separate_single_file_decision(self):
+        self.pins()
+        prior = SimpleNamespace(version="0.1.1", previous="0.1.0", digest=PIN["manifest"])
+        replies = ["merge", "base topic", "base", "tree", "tree", "A\t"+check.OUTCOME,
+                   "100644 blob 0000", str(int(check.ENDED)+1), ""]
+        def run(seq):
+            with patch.object(Path, "is_file", return_value=True), patch.object(Path, "is_symlink", return_value=False), \
+                    patch.object(Path, "read_bytes", return_value=self.raw), \
+                    patch.object(publisher.spec, "git", side_effect=seq), \
+                    patch.object(check.subprocess, "check_output", return_value=self.raw):
+                return check.local_decision(prior, "0.1.2", "HEAD")
+        self.assertEqual(run(replies), ("merge", self.raw))
+        for i, bad in [(0, "one\ntwo"), (1, "base"), (2, "other"), (4, "drift"),
+                       (5, "M\t"+check.OUTCOME), (6, "120000 blob 0000"), (7, str(int(check.ENDED)))]:
+            with self.assertRaises(ValueError):
+                run(replies[:i]+[bad]+replies[i+1:])
+
+    def test_absence_requires_two_definitive_404s(self):
+        prior = SimpleNamespace(tag="v0.1.1", mark="zudo-vectors-attempt/0.1.1/publish")
+        missing = registry.RegistryPending("synthetic 404")
+        with patch.dict(publisher.ENV, GITHUB_JOB="claim"), patch.object(publisher, "listed", return_value=None) as listed, \
+                patch.object(publisher, "exact_ref", return_value=[]) as refs, \
+                patch.object(registry, "public_resource", side_effect=missing) as read:
+            check.absence(prior)
+            self.assertEqual([a.args[0] for a in refs.call_args_list],
+                             [prior.tag, prior.mark, "zudo-vectors-attempt/0.1.1/verified"])
+            self.assertEqual([a.args[0] for a in read.call_args_list],
+                             [registry.DOCUMENT+"/0.1.1", registry.attest("0.1.1")])
+            for response in ([b"present"], [missing, b"present"], [TimeoutError()], [missing, OSError()]):
+                read.side_effect = response
+                with self.assertRaises((ValueError, OSError)):
+                    check.absence(prior)
+            listed.return_value = {"draft": True}
+            with self.assertRaisesRegex(ValueError, "conflicting 0.1.1 release"):
+                check.absence(prior)
+            for i in range(3):
+                refs.side_effect = [[]]*i + [["occupied"]]
+                with self.assertRaisesRegex(ValueError, "conflicting 0.1.1 ref"):
+                    check.absence(prior)
+
+    def test_history_and_contract_artifact(self):
+        self.pins()
+        sha, tree = PIN["source"], PIN["tree"]
+        repo = dict(id=publisher.RID, full_name=publisher.REPO)
+        common = dict(repository=repo, head_repository=repo, head_commit=dict(id=sha, tree_id=tree),
+                      head_sha=sha, head_branch="main", run_attempt=1, status="completed")
+        ci = dict(common, id=PIN["contract"], workflow_id=evidence.CONTRACT, path=publisher.CI,
+                  event="push", conclusion="success", run_started_at="2027-01-01T06:58:00Z",
+                  updated_at="2027-01-01T06:58:59Z")
+        op = dict(common, id=PIN["run"], workflow_id=evidence.PUBLISHER, path=publisher.FLOW,
+                  event="workflow_run", conclusion="failure", created_at=stamp(0),
+                  run_started_at=stamp(0), updated_at=stamp(28))
+        job = dict(id=81, run_id=ci["id"], run_attempt=1, head_sha=sha, status="completed",
+                   name="vector-contract", conclusion="success", started_at=ci["run_started_at"],
+                   completed_at=ci["updated_at"], steps=[
+                       dict(number=i, name=name, status="completed", conclusion="success",
+                            started_at=ci["run_started_at"], completed_at=ci["run_started_at"])
+                       for i, name in enumerate(evidence.JOBS["vector-contract"], 1)])
+        meta = dict(id=91, name="vector-evidence-"+sha, digest="sha256:"+RECEIPT["archive"],
+                    workflow_run=dict(id=ci["id"], repository_id=repo["id"], head_repository_id=repo["id"],
+                                      head_branch="main", head_sha=sha), created_at=ci["updated_at"],
+                    expires_at="2027-01-02T00:00:00Z", expired=False, size_in_bytes=1024)
+        lookup = {f"actions/runs/{r['id']}": r for r in (ci, op)}
+        runs = dict(total_count=1, workflow_runs=[op])
+        lookup[f"actions/workflows/{evidence.PUBLISHER}/runs?head_sha={sha}&per_page=100"] = runs
+        lookup[f"actions/runs/{ci['id']}/artifacts"] = dict(total_count=1, artifacts=[meta])
+        for run, rows in ((ci, [job]), (op, fixture())):
+            lookup[f"actions/runs/{run['id']}/attempts/1/jobs?per_page=100"] = dict(total_count=len(rows), jobs=rows)
+        with patch.object(check, "ENDED", timestamp(op["updated_at"])):
+            def run_check():
+                return check.history(lookup.__getitem__, dict(rehearsal=RECEIPT["reviewed"]))
+            self.assertEqual(run_check(), op)
+            for row, delta in [(ci, dict(run_attempt=2)), (op, dict(conclusion="success")),
+                               (op, dict(head_branch="other")), (runs, dict(total_count=2)),
+                               (job, dict(id=82)), (meta, dict(expired=True)), (meta, dict(id=92)),
+                               (meta, dict(digest="sha256:"+"b"*64)), (meta, dict(created_at=stamp(1))),
+                               (meta["workflow_run"], dict(head_sha="other"))]:
+                with patch.dict(row, delta), self.assertRaises(ValueError):
+                    run_check()
+
+    def test_archive_requires_original_ci_bytes_and_admitted_head(self):
+        self.pins()
+        prior = SimpleNamespace(sha256="e"*64, digest=PIN["manifest"])
+        report = canonical(dict(commit=PIN["source"], tree=PIN["tree"], version="0.1.1",
+                                manifest=prior.digest, package=check.NAME, sha256=prior.sha256,
+                                prepared=True, publisher=check.WORKFLOW, workflow=check.CI_SHA,
+                                decision="REVIEW")).encode()
+        archive = io.BytesIO()
+        with zipfile.ZipFile(archive, "w") as z:
+            z.writestr("rehearsal.json", report)
+            for name in ("browser", "imports", "pack"):
+                z.writestr(name+".json", b"{}")
+        raw = archive.getvalue()
+        reviewed = evidence.reviewed_proof(report, check.HEAD)
+        receipt = dict(RECEIPT, proof=digest(report), archive=digest(raw), reviewed=reviewed)
+        meta = dict(id=91, expired=False, name="vector-evidence-"+PIN["source"],
+                    size_in_bytes=len(raw), digest="sha256:"+digest(raw),
+                    workflow_run=dict(id=PIN["contract"], head_sha=PIN["source"], head_branch="main",
+                                      repository_id=publisher.RID, head_repository_id=publisher.RID))
+        admission = dict(head=check.HEAD, rehearsal=reviewed)
+        with patch.object(check, "CONTRACT_RECEIPT", receipt):
+            pin_row = dict(PIN, contractEvidence=receipt)
+            snapshot = canonical(dict(self.read, identity=pin_row)).encode()
+            self.assertEqual(check.review((canonical(pin_row)+"\n").encode(), snapshot, trace=TRACE,
+                                          workflow=WORKFLOW, archive=(raw, meta, prior, admission)), "REVIEW_ONLY")
+            for body, record, admitted in ((raw+b"x", meta, admission), (raw, dict(meta, expired=True), admission),
+                    (raw, dict(meta, id=92), admission), (raw, meta, dict(admission, head="other")),
+                    (raw, meta, dict(admission, rehearsal=digest(report)))):
+                with self.assertRaises(ValueError):
+                    check.verify_archive(body, record, prior, admitted)
+
+    def test_only_original_source_accepts_a_separate_owner_decision(self):
+        self.pins()
+        prior = SimpleNamespace(digest=PIN["manifest"])
+        admission = dict(pr=141, head=check.HEAD)
+        with patch.object(check, "local_decision", return_value=("merge", self.raw)), \
+                patch.object(publisher, "introduction", return_value=PIN["source"]), \
+                patch.object(publisher, "api", return_value={}), \
+                patch.object(publisher, "verify_merge_owner", return_value=admission), \
+                patch.object(check, "history", return_value={"id": PIN["run"]}), \
+                patch.object(publisher, "verify_recovery_merge") as owner, patch.object(check, "absence") as absent:
+            check.audit(prior, "0.1.2")
+            owner.assert_called_once_with("merge", check.OUTCOME, self.raw, {"id": PIN["run"]})
+            absent.assert_called_once_with(prior)
+            with patch.dict(admission, pr=142), self.assertRaises(ValueError):
+                check.audit(prior, "0.1.2")
+            owner.side_effect = ValueError("wrong owner")
+            with self.assertRaisesRegex(ValueError, "wrong owner"):
+                check.audit(prior, "0.1.2")
 
     def test_record(self):
         self.pins()

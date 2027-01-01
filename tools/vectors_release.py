@@ -310,6 +310,11 @@ def consumed_without_upload(prior, binding, marker, op):
         checked = legacy.outcome(raw, prior, int(spec.git("show", "-s", "--format=%ct", sha)))
     else:
         require(raw == (canonical(expected) + "\n").encode(), "outcome drift")
+    verify_recovery_merge(sha, path, raw, op, checked)
+    require(not exact_ref(audit_name(prior)), "conflicting completed audit")
+
+
+def verify_recovery_merge(sha, path, raw, op, checked=None):
     require(subprocess.check_output(["git", "show", sha + ":" + path]) == raw, "outcome drift")
     commit = api("commits/" + sha)
     same(commit, sha=sha)
@@ -325,7 +330,6 @@ def consumed_without_upload(prior, binding, marker, op):
     require(timestamp(pr["merged_at"]) > timestamp(op["updated_at"]), "premature recovery")
     if checked is not None:
         require(timestamp(op["updated_at"]) < checked < timestamp(pr["merged_at"]), "inspection order")
-    require(not exact_ref(audit_name(prior)), "conflicting completed audit")
 
 
 def audit_prior(prior, row):
@@ -398,6 +402,9 @@ def registration(package, release):
     if release.previous == "0.1.0":
         require(release.version == "0.1.1" and digest(canonical(package).encode()) == legacy.STAGE,
                 "unqualified first successor")
+    if release.previous == "0.1.1":
+        require(release.version == "0.1.2" and digest(canonical(package).encode()) == legacy.STAGE,
+                "unqualified preclaim successor")
     published_ = predecessor(package, release)
     if published_:
         require(package["dist-tags"] == {"latest": published_}, "latest predecessor")
@@ -422,7 +429,12 @@ def predecessor(package, release):
     while version is not None:
         require(version in chain, "unclaimed predecessor")
         prior = chain[version]
-        if version in package["versions"]:
+        if version == "0.1.1":
+            import preclaim_review
+            require(version not in versions(package) and version not in package["dist-tags"].values(),
+                    "unexpected 0.1.1 history")
+            preclaim_review.audit(prior, successor)
+        elif version in package["versions"]:
             audit_prior(prior, package["versions"][version])
             newest = newest or version
         else:
