@@ -98,11 +98,9 @@ def history(base, prior):
     delta(parent, decision, {OUTCOME: 'A'})
     require(git('rev-parse', merge + '^{tree}') == git('rev-parse', decision + '^{tree}'),
             'unexpected recovery merge tree')
-    expected = dict(outcome='CONSUMED_WITHOUT_UPLOAD', version='0.1.0', marker=legacy.MARKER,
-                    source=legacy.SOURCE, run=legacy.RUN, manifest=prior.digest, receipt=legacy.BINDING,
-                    pendingSubmission='NONE', draft=legacy.DRAFT, revision=legacy.REVISION)
-    require(blob(merge, OUTCOME) == blob(base, OUTCOME) == (canonical(expected) + '\n').encode(),
-            'wrong recovery decision')
+    raw = blob(merge, OUTCOME)
+    require(raw == blob(base, OUTCOME), 'recovery decision changed')
+    legacy.outcome(raw, prior, int(git('show', '-s', '--format=%ct', merge)))
 
 
 def disclosure(raw):
@@ -328,12 +326,15 @@ class GuardTests(unittest.TestCase):
 
     def test_exact_recovery_history(self):
         prior = spec.manifests()[0]
+        pending = dict(status='ONLY_IDENTIFIED_RESERVATION', package=spec.NAME, version='0.0.1',
+                       sha1='8c8ec9341d83c4bfa27783a28aecb73baced44d7', stagedAt='2026-12-27T10:40Z',
+                       ownerInspectedAt='2026-12-31T19:22:00Z', otherPending=0)
         record = dict(source=legacy.SOURCE, marker=legacy.MARKER, manifest=prior.digest,
                       receipt=legacy.BINDING, run=legacy.RUN, outcome='CONSUMED_WITHOUT_UPLOAD',
-                      version='0.1.0', draft=legacy.DRAFT, revision=legacy.REVISION, pendingSubmission='NONE')
+                      version='0.1.0', draft=legacy.DRAFT, revision=legacy.REVISION, pendingSubmission=pending)
         raw = (canonical(record) + '\n').encode()
         reads = ['merge\n' + legacy.SOURCE, 'main decision', 'main', 'A\t' + OUTCOME,
-                 '100644 blob file', 'tree', 'tree']
+                 '100644 blob file', 'tree', 'tree', '1798750962']
 
         def replay(answers, initial=raw, current=raw):
             with patch(__name__ + '.predecessor'), patch(__name__ + '.git', side_effect=answers), \
@@ -344,13 +345,21 @@ class GuardTests(unittest.TestCase):
         for index, wrong in enumerate((['', legacy.SOURCE, 'new\n' + reads[0], 'merge\nforeign'],
                                        ['main', 'main decision other'], ['wrong', 'main other'],
                                        ['M\t' + OUTCOME, reads[3] + '\nA\tother'], ['120000 blob link'],
-                                       ['different'], ['different'])):
+                                       ['different'], ['different'], ['1'])):
             for value in wrong:
                 values = reads.copy()
                 values[index] = value
                 with self.assertRaises(ValueError):
                     replay(values)
         bad = [raw.strip(), raw + b'\n', spec.manifest_bytes(record), b'{}', raw.replace(b'{', b'{"x":1,')]
+        for invalid in ('NONE', dict(pending, otherPending=1), dict(pending, otherPending=False),
+                        dict(pending, unknown=True), dict(pending, ownerInspectedAt='2026-12-31T19:21:16Z')):
+            bad.append((canonical(dict(record, pendingSubmission=invalid)) + '\n').encode())
+        for key in pending:
+            missing = pending.copy()
+            missing.pop(key)
+            for invalid in (missing, dict(pending, **{key: 'wrong'})):
+                bad.append((canonical(dict(record, pendingSubmission=invalid)) + '\n').encode())
         for key in record:
             changed = record.copy()
             changed.pop(key)

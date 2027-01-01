@@ -1,5 +1,8 @@
 """Read-only evidence for the one legacy combined-step failure. No replay path."""
-from release import digest, require
+import re
+import time
+
+from release import NAME, digest, parse, require
 
 SOURCE = "5fa8f5111bf27001a9893672ba449700a6a10b6b"
 RUN = 53023375302
@@ -19,6 +22,31 @@ TRACES = {
     164184569043: "8d1059b1e65c1705f1884c119708a296bc4d401ca72223a1b0bf3c9384c6827a",
     164184569085: "68d64459aa925c5842bacec68dcbb66381abfd185c32261f62f155b809c92dcb",
 }
+
+
+def outcome(raw, prior, merged_at):
+    """Validate the owner statement, never infer private queue state from the public stub."""
+    from vectors_release import canonical, timestamp
+    doc = parse(raw)
+    pending = doc.get("pendingSubmission") if type(doc) is dict else None
+    require(type(pending) is dict, "missing reservation inspection")
+    inspected = pending.get("ownerInspectedAt")
+    require(type(inspected) is str and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z", inspected),
+            "owner inspection UTC seconds")
+    checked = timestamp(inspected)
+    require(timestamp("2026-12-31T19:21:16Z") < checked < merged_at and checked <= time.time(),
+            "inspection outside recovery window")
+    # The authenticated UI reports the staging minute, not seconds.
+    approved = dict(status="ONLY_IDENTIFIED_RESERVATION", package=NAME, version="0.0.1",
+                    sha1="8c8ec9341d83c4bfa27783a28aecb73baced44d7", stagedAt="2026-12-27T10:40Z",
+                    ownerInspectedAt=inspected, otherPending=0)
+    expected = dict(outcome="CONSUMED_WITHOUT_UPLOAD", version="0.1.0", marker=MARKER,
+                    source=SOURCE, run=RUN, manifest=prior.digest, receipt=BINDING,
+                    pendingSubmission=approved, draft=DRAFT, revision=REVISION)
+    # Byte equality also excludes false, -0 and 0.0 in place of the integer zero.
+    require(prior.version == "0.1.0" and raw == (canonical(expected) + "\n").encode(),
+            "wrong recovery decision")
+    return checked
 
 
 def trace(raw):
