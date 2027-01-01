@@ -343,6 +343,9 @@ class Controls(unittest.TestCase):
         self.assertNotIn("contents: write", text.split("  submit:")[1].split("  verify:")[0])
         self.assertNotIn("secrets.", text)
 
+    def test_tuf_registry_signing_role(self):
+        subprocess.run(["node", "tools/npm-signing-key.test.js"], cwd=HERE, check=True)
+
     def test_registry_and_provenance_tamper(self):
         with self.assertRaises(ValueError):
             registry.metadata({}, b"wrong", self.release)

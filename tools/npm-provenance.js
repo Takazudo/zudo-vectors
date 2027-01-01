@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, realpathSync } from "node:fs";
 import { verify as verifySignature } from "node:crypto";
 import { createRequire } from "node:module";
+import { signingKey } from "./npm-signing-key.js";
 const npm = createRequire(realpathSync(process.argv[2]));
 assert.equal(npm("../package.json").version, "11.9.0");
 const { verify } = npm("sigstore");
@@ -17,11 +18,7 @@ const { keys } = JSON.parse(
 );
 assert(signatures.length > 0);
 for (const { keyid, sig } of signatures) {
-  const matches = keys.filter((key) => key.keyId === keyid);
-  assert.equal(matches.length, 1);
-  const { rawBytes, validFor } = matches[0].publicKey;
-  assert(Date.parse(validFor.start) <= Date.now());
-  assert(!validFor.end || Date.now() < Date.parse(validFor.end));
+  const rawBytes = signingKey(keys, keyid);
   assert(
     verifySignature(
       "sha256",
