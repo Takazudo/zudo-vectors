@@ -376,7 +376,8 @@ def audit_prior(prior, row):
     require(verified[1] == parse(audit)["verified"], "registry audit changed")
 
 
-def registration(package, release):
+def registration_document(package, release):
+    """Check the unpublished registry snapshot without running privileged audits."""
     same(package, name=NAME)
     require(any(m["name"] == "takazudo" for m in package["maintainers"]), "scope maintainer")
     require(isinstance(package.get("time"), dict) and isinstance(package.get("versions"), dict),
@@ -405,6 +406,20 @@ def registration(package, release):
     if release.previous == "0.1.1":
         require(release.version == "0.1.2" and digest(canonical(package).encode()) == legacy.STAGE,
                 "unqualified preclaim successor")
+    return seen
+
+
+def waiting_document(package, release):
+    """The two frozen paths can wait only on the exact reviewed reservation."""
+    if release.previous in ("0.1.0", "0.1.1"):
+        registration_document(package, release)
+        require(tag_policy()["stageSha256"] == legacy.STAGE, "unreviewed reservation")
+    else:
+        registration(package, release)
+
+
+def registration(package, release):
+    seen = registration_document(package, release)
     published_ = predecessor(package, release)
     if published_:
         require(package["dist-tags"] == {"latest": published_}, "latest predecessor")
@@ -532,11 +547,34 @@ def package_document():
         return parse(r.read())
 
 
+def frozen_history(package, release):
+    """Recheck each public snapshot, including the last one before finalization."""
+    same(package, name=NAME)
+    require(all(isinstance(package.get(key), dict) for key in ("versions", "time", "dist-tags")),
+            "registry history")
+    seen = versions(package) | set(package["dist-tags"].values())
+    for version in ("0.1.0", "0.1.1"):
+        if spec.core(release.version) > spec.core(version):
+            require(version not in seen, "frozen registry history")
+
+
 def ready(release, binding, after=False):
     accepted(release, binding)
     policy = tag_policy()
     retention(api(f"rulesets/{policy['id']}"), policy)
-    if not after:
+    if after:
+        package = package_document()
+        frozen_history(package, release)
+        if ENV["GITHUB_JOB"] == "finalize" or release.version in package["versions"]:
+            require(published(package, release) and package["dist-tags"] == {"latest": release.version},
+                    "publication changed before finalization")
+        else:
+            waiting_document(package, release)
+        if spec.core(release.version) >= (0, 1, 2):
+            import preclaim_review
+            prior, = [r for r in spec.manifests() if r.version == "0.1.1"]
+            preclaim_review.after_submission(prior)
+    else:
         registration(package_document(), release)
     branch = api("branches/main")
     same(branch, protected=True)
@@ -589,9 +627,10 @@ def fields(release, draft):
                 body=release.notes.read_text(), draft=draft, prerelease=False)
 
 
-def listed(release, ident):
+def listed(release, ident, *, target=None):
     rows = [row for row in all_releases() if row["tag_name"] == release.tag
-            or row["name"] == release.title or row["id"] == ident]
+            or row["name"] == release.title or row["id"] == ident
+            or (target is not None and row["target_commitish"] == target)]
     require(len(rows) <= 1, "duplicate release")
     return rows[0] if rows else None
 

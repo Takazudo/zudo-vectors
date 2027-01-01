@@ -211,12 +211,24 @@ def history(get, admission):
 
 
 def absence(prior):
-    from vectors_registry import DOCUMENT, attest, public_resource, RegistryPending
-    from vectors_release import ENV, audit_name, exact_ref, listed
+    from vectors_release import ENV
     require(ENV["GITHUB_JOB"] in ("prepare", "claim", "witness", "submit"), "unexpected reader")
+    _check_absence(prior)
+
+
+def after_submission(prior):
+    from vectors_release import ENV
+    require(ENV["GITHUB_JOB"] in ("verify", "finalize"), "unexpected reader")
+    identity()
+    _check_absence(prior)
+
+
+def _check_absence(prior):
+    from vectors_registry import DOCUMENT, attest, public_resource, RegistryPending
+    from vectors_release import audit_name, exact_ref, listed
     for name in (prior.tag, prior.mark, audit_name(prior)):
         require(not exact_ref(name), "conflicting 0.1.1 ref")
-    require(listed(prior, None) is None, "conflicting 0.1.1 release")
+    require(listed(prior, None, target=IDENTITY["source"]) is None, "conflicting 0.1.1 release")
     for url in (DOCUMENT + "/0.1.1", attest("0.1.1")):
         try:
             public_resource(url)

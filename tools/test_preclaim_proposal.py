@@ -209,6 +209,101 @@ class PreclaimProposal(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "conflicting 0.1.1 ref"):
                     check.absence(prior)
 
+    def test_visibility_wait_is_read_only_for_both_frozen_paths(self):
+        stage = "0.0.0-stage"
+        package = dict(name=publisher.NAME, maintainers=[dict(name="takazudo")], time={},
+                       versions={stage: dict(name=publisher.NAME, version=stage)})
+        package["dist-tags"] = {"latest": stage}
+        sha = digest(canonical(package).encode())
+        with patch.dict(publisher.ENV, GITHUB_JOB="verify", GITHUB_SHA="sha", GITHUB_RUN_ID="run"), \
+                patch.object(legacy, "STAGE", sha), patch.object(publisher, "tag_policy", return_value=dict(stageSha256=sha)), \
+                patch.object(registry, "audit_version", return_value="verified"), \
+                patch.object(check, "audit", side_effect=ValueError("unexpected reader")) as audit, \
+                patch.object(publisher, "audit_prior", side_effect=ValueError("unexpected job")) as old:
+            chain = [SimpleNamespace(version="0.1.0", previous=None), SimpleNamespace(version="0.1.1", previous="0.1.0")]
+            for i, version in enumerate(("0.1.1", "0.1.2")):
+                release = SimpleNamespace(version=version, previous=chain[i].version)
+                visible = deepcopy(package)
+                visible["versions"][version] = {}
+                visible["dist-tags"]["latest"] = version
+                with self.subTest(version=version), patch.object(publisher.spec, "manifests", return_value=chain), \
+                        patch.object(registry, "fetch", side_effect=[canonical(p).encode() for p in (package, visible)]), \
+                        patch.object(registry.time, "sleep") as sleep:
+                    self.assertEqual(registry.wait_for_registry("binding", release, sleep=sleep), "verified")
+                    sleep.assert_called_once_with(5)
+                for change in (dict(extra=True), dict(time={version: "used"}), {"dist-tags": {"latest": version}}):
+                    with patch.object(registry, "fetch", return_value=canonical(dict(package, **change)).encode()), \
+                            patch.object(registry.time, "sleep", side_effect=AssertionError("unexpected retry")) as sleep, self.assertRaises(ValueError) as raised:
+                        registry.wait_for_registry("binding", release, sleep=sleep)
+                    self.assertNotIsInstance(raised.exception, registry.RegistryPending)
+                    sleep.assert_not_called()
+            audit.assert_not_called()
+            old.assert_not_called()
+
+    def test_frozen_history_rejected_with_visible_successor(self):
+        release = SimpleNamespace(version="0.1.2", previous="0.1.1")
+        for job in ("verify", "finalize"):
+            for field in ("versions", "time"):
+                for version in ("0.1.1", "0.1.0"):
+                    package = dict(name=publisher.NAME, versions={release.version: {}}, time={})
+                    package["dist-tags"] = {"latest": release.version}
+                    package[field][version] = {}
+                    with self.subTest(job=job, field=field, version=version), \
+                            patch.dict(publisher.ENV, GITHUB_JOB=job, GITHUB_SHA="sha", GITHUB_RUN_ID="run"), \
+                            patch.object(registry, "fetch", return_value=canonical(package).encode()), \
+                            patch.object(registry, "audit_version") as audit:
+                        with self.assertRaisesRegex(ValueError, "frozen registry history"):
+                            registry.registry("binding", release, verify=job == "verify")
+                        audit.assert_not_called()
+
+    def test_other_named_release_targeting_preclaim_merge(self):
+        prior = SimpleNamespace(tag="v0.1.1", mark="zudo-vectors-attempt/0.1.1/publish", title="prior")
+        row = dict(id=123, name="other", tag_name="other", target_commitish=check.IDENTITY["source"], draft=True)
+        with patch.dict(publisher.ENV, GITHUB_JOB="claim"), patch.object(publisher, "all_releases", return_value=[row]), \
+                patch.object(publisher, "exact_ref", return_value=[]), \
+                patch.object(registry, "public_resource", side_effect=registry.RegistryPending("missing")):
+            for draft in (True, False):
+                with self.subTest(draft=draft), patch.dict(row, draft=draft), \
+                        self.assertRaisesRegex(ValueError, "conflicting 0.1.1 release"):
+                    check.absence(prior)
+            with patch.dict(row, target_commitish="main"):
+                check.absence(prior)
+
+    def test_last_read_before_finalization_and_verify_is_independent(self):
+        release = SimpleNamespace(version="0.1.2", previous="0.1.1", integrity="current")
+        prior = SimpleNamespace(version="0.1.1", title="prior", tag="v0.1.1", mark="prior/publish")
+        package = dict(name=publisher.NAME, versions={release.version: dict(dist=dict(integrity="current"))}, time={})
+        package["dist-tags"] = {"latest": release.version}
+        checks = dict(enforcement_level="everyone", checks=[dict(context="vector-contract", app_id=15368)])
+        branch = dict(protected=True, protection=dict(required_status_checks=checks), commit=dict(sha="sha"))
+        with patch.object(publisher, "accepted"), patch.object(publisher, "retention"), \
+                patch.object(publisher, "api", return_value=branch), patch.object(publisher, "exact_ref", return_value=[]), \
+                patch.object(publisher, "package_document", return_value=package), \
+                patch.object(publisher.spec, "manifests", return_value=[prior]), \
+                patch.object(publisher, "all_releases", return_value=[]) as rows, \
+                patch.object(registry, "public_resource", side_effect=registry.RegistryPending("missing")) as read:
+            with patch.dict(publisher.ENV, GITHUB_JOB="finalize"), self.assertRaisesRegex(ValueError, "missing independent pins"):
+                publisher.ready(release, "binding", after=True)
+            read.assert_not_called()
+            self.pins()
+            for job in ("verify", "finalize"):
+                with patch.dict(publisher.ENV, GITHUB_JOB=job, GITHUB_SHA="sha"):
+                    with self.assertRaisesRegex(ValueError, "unexpected reader"):
+                        check.absence(prior)
+                    read.reset_mock()
+                    publisher.ready(release, "binding", after=True)
+                    self.assertEqual(read.call_count, 2)
+                    for key in ("versions", "time", "dist-tags"):
+                        with patch.dict(package[key], {"0.1.1": "0.1.1"}), self.assertRaisesRegex(ValueError, "frozen registry history"):
+                            publisher.ready(release, "binding", after=True)
+                    rows.return_value = [dict(id=5, name="other", tag_name="other", target_commitish=check.IDENTITY["source"])]
+                    with self.assertRaisesRegex(ValueError, "conflicting 0.1.1 release"):
+                        publisher.ready(release, "binding", after=True)
+                    rows.return_value = []
+            with patch.dict(publisher.ENV, GITHUB_JOB="finalize"), patch.dict(package, versions={}), \
+                    self.assertRaisesRegex(ValueError, "publication changed"):
+                publisher.ready(release, "binding", after=True)
+
     def test_history_and_contract_artifact(self):
         self.pins()
         sha, tree = PIN["source"], PIN["tree"]
