@@ -641,13 +641,13 @@ class Controls(unittest.TestCase):
         pr = dict(merged=True, merged_at=stamp(26), merge_commit_sha="outcome", number=13, changed_files=1,
                   merged_by=dict(login="Takazudo", id=128233), head=dict(sha="head"),
                   base=dict(ref="main", sha="base", repo=dict(id=r.RID, full_name=r.REPO)))
-        def check(body=raw, conflicts=None):
+        def check(body=raw, conflicts=None, marker="m"):
             with patch.object(r, "introduction", return_value="outcome"), \
                  patch.object(Path, "read_bytes", return_value=body), \
                  patch.object(subprocess, "check_output", return_value=body), \
                  patch.object(r, "api", side_effect=[commit, [pr], pr]), \
                  patch.object(r, "exact_ref", return_value=conflicts or []):
-                r.consumed_without_upload(self.release, binding, "m", op)
+                r.consumed_without_upload(self.release, binding, marker, op)
         check()
         with self.assertRaises(ValueError):
             check(raw.replace(b'52', b'99'))
@@ -658,15 +658,64 @@ class Controls(unittest.TestCase):
         with patch.dict(pr["merged_by"], id=2), self.assertRaises(ValueError):
             check()
 
-        with patch.dict(op, id=legacy.RUN):
-            with self.assertRaises(ValueError):
-                check()
-            attested = dict(decision, run=legacy.RUN, pendingSubmission="NONE",
-                            draft=legacy.DRAFT, revision=legacy.REVISION)
-            check((r.canonical(attested)+"\n").encode())
-            for change in [dict(pendingSubmission="unknown"), dict(draft=8), dict(revision="wrong")]:
+        claim = dict(source=legacy.SOURCE, run=legacy.RUN, attempt=1, version="0.1.0")
+        pending = dict(status="ONLY_IDENTIFIED_RESERVATION", package=spec.NAME, version="0.0.1",
+                       sha1="8c8ec9341d83c4bfa27783a28aecb73baced44d7", stagedAt="2026-12-27T10:40Z",
+                       ownerInspectedAt="2026-12-31T19:22:00Z", otherPending=0)
+        receipt = r.digest(r.canonical(claim).encode())
+        attested = dict(decision, run=legacy.RUN, source=legacy.SOURCE, marker=legacy.MARKER,
+                        receipt=receipt, pendingSubmission=pending, draft=legacy.DRAFT, revision=legacy.REVISION)
+
+        def body(**changes):
+            return (r.canonical(dict(attested, **changes)) + "\n").encode()
+
+        with patch.dict(op, id=legacy.RUN, run_attempt=1, head_sha=legacy.SOURCE, status="completed",
+                        conclusion="failure", updated_at="2026-12-31T19:21:16Z"), \
+                patch.dict(pr, merged_at="2026-12-31T19:23:00Z"), patch.dict(binding, claim), \
+                patch.object(legacy, "BINDING", receipt), patch.object(spec, "git", return_value="1798750962"):
+            check(body(), marker=legacy.MARKER)
+            for bad in (raw, body(draft=8), body(revision="wrong"), body(extra=True),
+                        body(pendingSubmission="NONE"), body(pendingSubmission=None),
+                        body(pendingSubmission=dict(pending, extra=True)), body().strip(), body()+b"\n",
+                        body().replace(b'"otherPending":0', b'"otherPending":-0'),
+                        body().replace(b'"otherPending":0', b'"otherPending":1,"otherPending":0')):
                 with self.assertRaises(ValueError):
-                    check((r.canonical(dict(attested, **change))+"\n").encode())
+                    check(bad, marker=legacy.MARKER)
+            for key, invalid in {
+                "status": ["NONE", "only_identified_reservation"],
+                "version": ["0.0.0-stage", "0.1.0", "0.1.1"],
+                "package": ["@takazudo/zudo-icons", spec.NAME + " "],
+                "sha1": [pending["sha1"].upper(), "0"*40],
+                "stagedAt": ["2026-12-27T10:41Z", "2026-12-27T10:40:00Z"],
+                "otherPending": [False, True, 0.0, "0", 1, -1, None],
+                "ownerInspectedAt": [None, 0, "", "2026-12-31", "2026-12-31T19:22:00+00:00",
+                                     "2026-12-31T19:22:00.000Z", "2026-12-32T19:22:00Z",
+                                     "2026-12-31T19:21:16Z", "2026-12-31T19:23:00Z",
+                                     "2099-01-01T00:00:00Z"],
+            }.items():
+                for value in invalid:
+                    with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                        check(body(pendingSubmission=dict(pending, **{key: value})), marker=legacy.MARKER)
+            for change in [dict(run_attempt=2), dict(id=legacy.RUN+1), dict(head_sha="other"),
+                           dict(conclusion="success"), dict(updated_at=pending["ownerInspectedAt"])]:
+                with patch.dict(op, change), self.assertRaises(ValueError):
+                    check(body(), marker=legacy.MARKER)
+            with self.assertRaises(ValueError):
+                check(body())
+            with patch.dict(binding, attempt=2), self.assertRaises(ValueError):
+                check(body(), marker=legacy.MARKER)
+            with patch.object(legacy.time, "time", return_value=1), self.assertRaises(ValueError):
+                check(body(), marker=legacy.MARKER)
+
+    def test_reservation_only_for_immediate_successor(self):
+        with patch.object(spec, "manifests", return_value=[self.release]), patch.object(r, "audit_prior") as audit:
+            package = {"versions": {}, "time": {}}
+            successor = hypothetical(self.release.notes.parent, version="0.1.1")
+            r.predecessor(package, successor)
+            audit.assert_called_once_with(self.release, None)
+            successor.version = "0.1.2"
+            with self.assertRaisesRegex(ValueError, "wrong recovery successor"):
+                r.predecessor(package, successor)
 
 
 def stamp(sec):

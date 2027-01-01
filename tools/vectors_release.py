@@ -301,12 +301,16 @@ def consumed_without_upload(prior, binding, marker, op):
     expected = dict(outcome="CONSUMED_WITHOUT_UPLOAD", version=prior.version, marker=marker,
                     source=binding["source"], run=op["id"], manifest=prior.digest,
                     receipt=digest(canonical(binding).encode()))
+    raw = Path(path).read_bytes()
+    checked = None
     if op["id"] == legacy.RUN:
-        # Owner attests the private npm queue was empty. No registry credential in CI.
-        expected.update(pendingSubmission="NONE", draft=legacy.DRAFT, revision=legacy.REVISION)
-    raw = (canonical(expected) + "\n").encode()
-    require(Path(path).read_bytes() == raw and
-            subprocess.check_output(["git", "show", sha + ":" + path]) == raw, "outcome drift")
+        same(op, id=legacy.RUN, run_attempt=1, head_sha=legacy.SOURCE, status="completed", conclusion="failure")
+        same(binding, attempt=1, run=legacy.RUN, source=legacy.SOURCE, version="0.1.0")
+        require(marker == legacy.MARKER and expected["receipt"] == legacy.BINDING, "legacy claim drift")
+        checked = legacy.outcome(raw, prior, int(spec.git("show", "-s", "--format=%ct", sha)))
+    else:
+        require(raw == (canonical(expected) + "\n").encode(), "outcome drift")
+    require(subprocess.check_output(["git", "show", sha + ":" + path]) == raw, "outcome drift")
     commit = api("commits/" + sha)
     same(commit, sha=sha)
     require(len(commit["parents"]) == 2 and len(commit["files"]) == 1, "recovery merge")
@@ -319,6 +323,8 @@ def consumed_without_upload(prior, binding, marker, op):
     same(pr["base"]["repo"], id=RID, full_name=REPO)
     same(pr["head"], sha=commit["parents"][1]["sha"])
     require(timestamp(pr["merged_at"]) > timestamp(op["updated_at"]), "premature recovery")
+    if checked is not None:
+        require(timestamp(op["updated_at"]) < checked < timestamp(pr["merged_at"]), "inspection order")
     require(not exact_ref(audit_name(prior)), "conflicting completed audit")
 
 
@@ -411,7 +417,7 @@ def registration(package, release):
 def predecessor(package, release):
     """Newest published ancestor. Skipped ancestors must be absent and claimed."""
     chain = {r.version: r for r in spec.manifests()}
-    version = release.previous
+    successor, version = release.version, release.previous
     newest = None
     while version is not None:
         require(version in chain, "unclaimed predecessor")
@@ -421,8 +427,10 @@ def predecessor(package, release):
             newest = newest or version
         else:
             require(version not in versions(package), "conflicting predecessor history")
+            if version == "0.1.0":
+                require(successor == "0.1.1", "wrong recovery successor")
             audit_prior(prior, None)
-        version = prior.previous
+        successor, version = version, prior.previous
     return newest
 
 

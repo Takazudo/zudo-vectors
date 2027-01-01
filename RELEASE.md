@@ -74,9 +74,23 @@ After investigation, authorize consumption in a separate normal owner-merged PR 
 
 [Run 53023375302](https://github.com/Takazudo/zudo-vectors/actions/runs/53023375302), attempt 1, used the old combined wait and publish step. Preserve both protected tags and the unpublished draft. Never rerun or reuse 0.1.0. Only this specific failure can qualify through the historical check in [release_010.py](tools/release_010.py). The check pins the original merge and claim, all seven jobs with their steps and times, and the timestamped exception traces through runner exit. The submit trace ends at the failed witness check on line 696 before the only publish invocation on line 699. Missing logs, any drift, a different combined-step failure or an uncertain result must stop recovery.
 
-Before the separate outcome PR, independently recheck the protected objects, draft ID and revision, zero assets, original logs, unchanged full registry reservation, absence of the version and attestation, and absence of any pending npm submission. The registry document cannot attest the private queue. The owner must inspect that queue directly, retain the evidence privately and repeat the check immediately before the successor merge. Freeze on any change, concurrent activity or uncertainty. Never approve a placeholder.
+Before the separate outcome PR, independently recheck the protected objects, draft ID and revision, zero assets, original logs, unchanged full public registry reservation, and absence of the version and attestation. Preserve the historical 0.0.1 entry unchanged. Never approve, reject or delete it. The public `0.0.0-stage` document cannot establish private queue state.
 
-For this run alone the owner-merged outcome must also include `pendingSubmission` set to `NONE`, numeric `draft` and string `revision` matching the frozen pins. This is an explicit owner attestation. No new registry access is granted to Actions. Both claim and witness recheck the frozen draft by ID and list with their existing access. The immediate successor is restricted to 0.1.1 with the original reservation. This tooling change does not record an outcome or authorize a candidate.
+The owner must personally inspect the complete signed-in npm queue for this package before the outcome PR and repeat the inspection immediately before the successor merge. Retain both observations privately. Confirm the sole entry and its provenance against the original reservation evidence. Stop if the identity or provenance is uncertain, any evidence is missing, 0.1.0 or 0.1.1 is pending, or anything else is present or changes. Coordinator observations, approval of this procedure and successful CI cannot substitute for either owner inspection.
+
+Only for frozen run 53023375302 attempt 1 and its immediate 0.1.1 successor, keep the seven outcome fields above and add exactly three top-level fields. Use numeric `draft` and string `revision` matching the frozen pins, plus a `pendingSubmission` object with exactly the following fields. Do not use `NONE`.
+
+| Field | Required value |
+| --- | --- |
+| `status` | `ONLY_IDENTIFIED_RESERVATION` |
+| `package` | `@takazudo/zudo-vectors` |
+| `version` | `0.0.1` |
+| `sha1` | `8c8ec9341d83c4bfa27783a28aecb73baced44d7` |
+| `stagedAt` | `2026-12-27T10:40Z` at the displayed UTC minute precision |
+| `ownerInspectedAt` | Actual first personal inspection time in UTC, `YYYY-MM-DDTHH:MM:SSZ`, after the failed operation and before the outcome merge |
+| `otherPending` | Integer `0` |
+
+The separate owner merge attests the first observation. Keep the second check separate from that immutable record. Actions receives no additional registry access. Both claim and witness recheck the frozen draft by ID and list with their existing access. The historical record never authorizes another attempt at 0.1.0. The shared validator checks the statement and timing only. This tooling change does not record an outcome or authorize a candidate.
 
 The site has independent deployment controls. This package workflow grants no deployment authority.
 
@@ -86,7 +100,7 @@ The [verification workflow](.github/workflows/release-rehearsal.yml) reproduces 
 
 ### Before preparing the successor
 
-1. Complete the [frozen predecessor checks](#frozen-010-predecessor), including the owner's private queue inspection. A public registry response cannot establish that the queue is empty. Preserve the prior draft and both protected annotated tags. Missing evidence or an unresolved objection keeps the release on HOLD.
+1. Complete the [frozen predecessor checks](#frozen-010-predecessor), including the owner's private queue inspection. A public registry response cannot identify the sole permitted queue entry. Preserve the prior draft and both protected annotated tags. Missing evidence or an unresolved objection keeps the release on HOLD.
 2. Use a separate reviewed recovery PR with one commit directly on current main adding only the canonical ten-field outcome above. Require a normal owner merge with an unchanged topic tree. The verifier checks the first-parent history, the outcome bytes, both local and remote tag sets, the annotated objects and claim, the original manifest and the pinned policy. It cannot verify a private queue, owner merge authority or live provider state. The coordinator must verify those separately. The publisher retains its own checks.
 3. On the resulting reviewed main, create the notes commit N adding only `notes/0.1.1.md`. Use `## English` and `## 日本語` in this order, with **FAIL 8/18** in each section. Review the exact text. For hosted verification the assigned preparer pushes N to `release/0.1.1-<N>` using its full lowercase commit ID. Keep prior drafts and evidence separate.
 4. Run the pinned offline checks above and `python3 -B tools/rehearse_release.py --prepare 0.1.1 --consumed 0.1.0` on clean N. Expect only the unstaged change to `CHANGELOG.md` and the new untracked `contract/releases/0.1.1.json`. Review those canonical files and the full inventory, then commit just those files as N's sole direct successor C. Keep the original manifest and private baseline unchanged. Push only the checked C to that same topic. Run `python3 -B tools/rehearse_release.py --active` on clean C.
