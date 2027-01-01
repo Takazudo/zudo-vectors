@@ -19,7 +19,7 @@ The offline test models normalized observations only. Its synthetic hashes and f
 
 ## Evidence pinning and runtime gates
 
-The reviewed job projection is pinned. The trace and contract receipt are deliberately absent. Do not substitute console summaries, the earlier PR-head rehearsal or a reconstructed archive. Never repeat the failed publisher to obtain evidence.
+The verifier pins the reviewed job projection, the SHA-256 of the prepare traceback and the original contract artifact receipt. Recovery still requires a separate owner decision. Do not substitute console summaries, the earlier PR-head rehearsal or a reconstructed archive. Never repeat the failed publisher to obtain evidence.
 
 1. Privately recover the authorized original exception bytes for prepare job 164433476075 on publisher run 53100883132 attempt 1. Independently confirm the failure boundary and SHA-256 over the exact agreed bytes. Retain provenance and byte length. No public raw logs, signed URLs or credentials.
 2. Independently verify the sole original contract artifact from successful push run 53100277235. The contractEvidence fields are job and artifact (positive numeric IDs), archive (SHA-256 of the original ZIP), proof (SHA-256 of the exact rehearsal.json member), and reviewed (the head-normalized digest already bound to #141 admission). Digests are lowercase hex. Compare actual metadata, archive size, CRC, membership, commit, tree, package and workflow identities. The publisher checks the original artifact metadata and expiry against the pinned receipt. Missing or expired history stops recovery.
