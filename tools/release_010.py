@@ -114,17 +114,24 @@ def _download(ident):
 def verified_traces():
     # Dedicated Linux publisher process. Bound both downloads together,
     # including DNS and slow responses. Never expose URL, headers or log data.
+    # socket.create_connection catches OSError (including TimeoutError)
+    # and tries another address. The shared deadline must escape that loop.
+    class DeadlineExpired(Exception):
+        pass
+
     def timeout(*_):
-        raise TimeoutError
+        raise DeadlineExpired
 
     require(signal.getitimer(signal.ITIMER_REAL) == (0, 0), "existing deadline")
     previous = signal.signal(signal.SIGALRM, timeout)
     try:
+        deadline = time.monotonic() + 45
         signal.alarm(45)
         result = {}
         for job, expected in TRACES.items():
             result[job] = _download(job)
             require(result[job] == expected, "trace mismatch")
+        require(time.monotonic() < deadline, "historical deadline")
         return result
     except Exception:
         raise ValueError("unverified legacy failure") from None

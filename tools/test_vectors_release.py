@@ -8,6 +8,7 @@ import hashlib
 import io
 import json
 import os
+import socket
 import subprocess
 from pathlib import Path
 import tempfile
@@ -660,6 +661,48 @@ class Controls(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     legacy._download(ident)
             connect.assert_not_called()
+
+    def test_legacy_deadline_during_address_fallback(self):
+        # Exercise real create_connection address iteration, with no real sockets.
+        addresses = [(socket.AF_INET, socket.SOCK_STREAM, 0, "", (ip, 443))
+                     for ip in ("192.0.2.1", "192.0.2.2")]
+        alarm = legacy.signal.SIGALRM
+        original = legacy.signal.getsignal(alarm)
+        for position in (1, 2, 3, 4, None):
+            with self.subTest(position=position), patch.object(socket, "getaddrinfo", return_value=addresses), \
+                    patch.object(socket, "socket") as fake:
+                attempts = []
+
+                def connect(address):
+                    attempts.append(address)
+                    if len(attempts) == position:
+                        legacy.signal.getsignal(alarm)(alarm, None)
+
+                def download(job):
+                    for _ in range(2):  # API and storage
+                        socket.create_connection(("mock.invalid", 443), timeout=10).close()
+                    return legacy.TRACES[job]
+
+                fake.return_value.connect.side_effect = connect
+                with patch.object(legacy, "_download", download):
+                    if position is None:
+                        self.assertEqual(legacy.verified_traces(), legacy.TRACES)
+                    else:
+                        with self.assertRaisesRegex(ValueError, "unverified legacy failure"):
+                            legacy.verified_traces()
+                self.assertEqual(attempts, [addresses[0][-1]] * (position or 4))
+                self.assertEqual(legacy.signal.getsignal(alarm), original)
+                self.assertEqual(legacy.signal.getitimer(legacy.signal.ITIMER_REAL), (0, 0))
+
+    def test_legacy_monotonic_deadline(self):
+        for elapsed in (44.999, 45, 46):
+            with self.subTest(elapsed=elapsed), patch.object(legacy.time, "monotonic",
+                    side_effect=[100, 100 + elapsed]), patch.object(legacy, "_download", legacy.TRACES.get):
+                if elapsed < 45:
+                    self.assertEqual(legacy.verified_traces(), legacy.TRACES)
+                else:
+                    with self.assertRaisesRegex(ValueError, "unverified legacy failure"):
+                        legacy.verified_traces()
 
     def test_legacy_failure_only(self):
         # Synthetic evidence substitutes only the expected content digests.
