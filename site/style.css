@@ -554,6 +554,7 @@ select {
 }
 .search input {
   padding-left: 40px;
+  text-overflow: ellipsis;
 }
 .seg {
   padding: 3px;
@@ -632,7 +633,7 @@ select {
 }
 .filter {
   display: grid;
-  grid-template-columns: minmax(180px, 1fr) 175px 210px auto;
+  grid-template-columns: minmax(0, 1fr) 175px 210px 210px auto;
   gap: 14px;
   background: var(--bg);
   position: sticky;
@@ -890,7 +891,7 @@ body:has(dialog[open]) {
     grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
   }
   .filter {
-    grid-template-columns: 1fr 145px 190px auto;
+    grid-template-columns: minmax(0, 1fr) 140px 168px 196px auto;
   }
   .catalog {
     gap: 16px;
@@ -917,7 +918,16 @@ body:has(dialog[open]) {
   }
   .filter {
     gap: 8px;
-    grid-template-columns: 1fr 130px 190px auto;
+    grid-template-columns: minmax(0, 1fr) 112px 146px 178px auto;
+  }
+  .filter .selectBox select {
+    padding: 0 28px 0 8px;
+  }
+  .filter .selectBox svg {
+    right: 7px;
+  }
+  .filter .seg button {
+    padding: 0 7px;
   }
   .modalBody .action {
     display: flex;
@@ -975,6 +985,7 @@ body:has(dialog[open]) {
     gap: 10px;
   }
   .filter label:first-child,
+  .filter .sort,
   .filter > div {
     grid-column: span 2;
   }
