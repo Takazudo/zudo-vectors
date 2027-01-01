@@ -7,7 +7,8 @@ def probes():
     for key in ['probe-strip', 'probe-tall']:
         band = key == 'probe-strip'
         height = 40 if band else 160
-        subject = dict(id=key, category='fixture', width=120, height=height,
+        subject = dict(id=key, createdDate='2024-02-29', updatedDate='2024-03-01',
+                       category='fixture', width=120, height=height,
                        name=dict(en=key, ja='テスト' if band else '縦長'),
                        description=dict(en='synthetic', ja='試験'),
                        aliases=dict(en=['example'], ja=['サンプル']),

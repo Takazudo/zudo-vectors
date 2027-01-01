@@ -10,6 +10,7 @@ import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
+import { datedSubjects } from "./package/dates.js";
 import { families, resolve } from "./contract/geometry.js";
 import { arcLeaf } from "./contract/arc-fixture.js";
 import { repeatFixture } from "./contract/repeat-fixture.js";
@@ -21,7 +22,7 @@ const evidence = join(work, "evidence");
 const read = (path) => JSON.parse(readFileSync(path));
 const rows = fixture
   ? read(join(work, "probes.json"))
-  : { subjects: read("contract/subjects.json") };
+  : { subjects: datedSubjects(read("contract/subjects.json")) };
 const cells = new Map(rows.entries);
 const expected = [];
 for (const family of families)

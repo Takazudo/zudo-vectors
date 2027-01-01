@@ -35,6 +35,8 @@ const matches = search("値札");
 const controls = getSubject("label-price-tag")?.parameters;
 ```
 
+Each subject carries `createdDate` and `updatedDate` as calendar days in Asia/Tokyo (`YYYY-MM-DD`). A documented historical gap can be `null`. Creation means first admission. Updates include accepted changes to meaning, design or any of the ten families. Renames preserve history. Formatting, migrations and regeneration alone do not change dates. Discovery results and individual leaves share the same dates and the catalog keeps its original order.
+
 The bilingual index includes names, aliases, descriptions, features, uses, categories and IDs. Missing IDs return undefined. Discovery and validation import no drawings. Build tools in Node can select leaves dynamically.
 
 ```js
