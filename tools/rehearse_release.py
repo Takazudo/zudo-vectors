@@ -97,9 +97,17 @@ def consumer(root, path, version):
     return {n: digest((evidence / n).read_bytes()) for n in REPORTS}
 
 
+def candidate():
+    # A sync PR brings an already accepted manifest into a develop that may have moved on.
+    if os.environ.get('GITHUB_EVENT_NAME') == 'pull_request' and os.environ.get('GITHUB_BASE_REF') == 'develop':
+        spec.manifests()
+        return None
+    return spec.target()
+
+
 def rehearse(version=None):
     state = source()
-    target = spec.target()
+    target = candidate()
     if target and target.previous == "0.1.1":
         from preclaim_review import local_decision
         local_decision(spec.manifests()[-2], target.version, target.manifest["base"])

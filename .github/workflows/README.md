@@ -1,6 +1,6 @@
 # Vector workflows
 
-Both PR checks target main and the integration branch. Full Git history is needed to check the admission source and checker. The site checks use the submitted head. Contract checks also run on main pushes.
+Both PR checks target main, develop and the integration branch. Only pushes to main publish or deploy. Keep main as the default branch, because the publisher runs from the default branch and stops when it is not main. See [branch routing](../../RELEASE.md#branch-routing-and-release-rounds). Full Git history is needed to check the admission source and checker. The site checks use the submitted head. Contract checks also run on main pushes.
 
 Package publication runs automatically after a qualified release PR merge and successful main contracts. Code-only changes and missing manifests stay on HOLD. See [release controls](../../RELEASE.md) for the exact review, admission, OIDC and recovery requirements.
 
