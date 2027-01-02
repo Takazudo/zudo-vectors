@@ -1,3 +1,4 @@
+import { checkStripText } from "./strip-test.js";
 import assert from "node:assert/strict";
 import * as playwright from "playwright";
 import { checkLoading } from "./loading-test.js";
@@ -317,6 +318,7 @@ if (import.meta.main) {
   // with limits measured in Chromium.
   for (const check of [
     checkTour,
+    checkStripText,
     checkShell,
     checkLogo,
     checkLocalSwitch,

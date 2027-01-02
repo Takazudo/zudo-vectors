@@ -1,3 +1,4 @@
+import { checkStripText } from "./strip-test.js";
 import { checkOrder } from "./order-test.js";
 import { imagePath } from "./social.js";
 import { checkPaint } from "./paint-test.js";
@@ -145,6 +146,7 @@ const browser = await chromium.launch({
 const failures = [];
 try {
   await checkOrder(browser, url);
+  if (!process.argv.includes("--fixture")) await checkStripText(browser);
   function results(page, locale) {
     return page.getByRole("list", {
       name: locale ? "ベクターの検索結果" : "Vector search results",

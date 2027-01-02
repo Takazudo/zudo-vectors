@@ -83,9 +83,8 @@ function measure(n, r, paint) {
   // hinted row. Keep the measured fit inside the original region and
   // reserve one thumbnail pixel for raster coverage only. Never extend
   // past the drawing or into another label.
-  const band =
+  const strip =
     Object.hasOwn(r.values, "height") &&
-    !fullInset &&
     upright &&
     d === 1 &&
     f === 0 &&
@@ -97,15 +96,20 @@ function measure(n, r, paint) {
       const [left, , width] = region.box;
       return left + width <= x || left >= x + w;
     });
+  const band = strip && !fullInset;
   const top = band ? Math.max(0, y - pixelY) : y;
   const guardHeight = band ? Math.min(r.height, y + h + pixelY) - top : h;
   const prefix = n.tilt ? `rotate(${n.tilt} ${w / 2} ${h / 2}) ` : "";
   const body = lines
     .filter((l) => l.ink)
-    .map(
-      ({ tx, ty, scale, text }) =>
-        `<text ${paint} text-rendering="geometricPrecision" transform="${prefix}translate(${tx - x} ${ty - top}) scale(${scale})" font-family="${escapeXML(font)}" font-size="${n.fontSize}" xml:space="preserve">${escapeXML(text)}</text>`,
-    )
+    .map(({ tx, ty, scale, text }) => {
+      // A horizontal translation can change glyph rasterization when the
+      // strip is clipped. SVG scales x with the glyphs, so undo that scale
+      // for the local origin. Keep the hinted vertical baseline unchanged.
+      const origin = strip ? `x="${(tx - x) / scale}" ` : "";
+      const transform = `${prefix}translate(${strip ? 0 : tx - x} ${ty - top}) scale(${scale})`;
+      return `<text ${paint} text-rendering="geometricPrecision" ${origin}transform="${transform}" font-family="${escapeXML(font)}" font-size="${n.fontSize}" xml:space="preserve">${escapeXML(text)}</text>`;
+    })
     .join("");
   return `<svg x="${x}" y="${top}" width="${w}" height="${guardHeight}" overflow="hidden">${body}</svg>`;
 }
