@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
 import subjects from "../../contract/subjects.json" with { type: "json" };
@@ -15,7 +16,7 @@ test("single canonical registration includes all typed controls in fixed order",
     ),
     JSON.stringify(plan(subjects), null, 2) + "\n",
   );
-  assert.equal(new Set(subjects.map((s) => s.id)).size, 200);
+  assert.equal(new Set(subjects.map((s) => s.id)).size, 300);
   assert.deepEqual(
     subjects.filter((s) => Object.keys(s.parameters).length).map((s) => s.id),
     functionalIds,
@@ -32,14 +33,14 @@ test("single canonical registration includes all typed controls in fixed order",
       annotations: 14,
       banners: 6,
       frames: 12,
-      plants: 16,
-      animals: 16,
-      sky: 16,
-      landscapes: 16,
-      buildings: 16,
-      journeys: 16,
-      ornaments: 16,
-      print: 16,
+      plants: 36,
+      animals: 36,
+      sky: 26,
+      landscapes: 26,
+      buildings: 26,
+      journeys: 26,
+      ornaments: 26,
+      print: 26,
     },
   );
   for (const s of subjects) {
@@ -53,6 +54,30 @@ test("single canonical registration includes all typed controls in fixed order",
       }
     }
   }
+});
+
+test("the extension has static inputs and distinct fixed contacts", () => {
+  for (const s of subjects.slice(200)) {
+    assert.deepEqual(s.parameters, {});
+    assert.ok([2, 3].includes(s.connections.length), s.id);
+    const locations = new Set();
+    for (const [, x, y] of s.connections) {
+      assert.ok(x >= 0 && x <= 100 && y >= 0 && y <= 100, s.id);
+      locations.add([x, y].join(","));
+    }
+    assert.equal(locations.size, s.connections.length, s.id);
+  }
+});
+
+test("original registration and extension are pinned independently", () => {
+  const rows = structuredClone(subjects);
+  rows[199].features.ja.push("変更");
+  assert.throws(() => plan(rows), /Original 200/);
+  rows[199] = subjects[199];
+  rows[200].description.en += "!";
+  assert.throws(() => plan(rows), /Catalog registration/);
+  rows[299].connections[0][1]++;
+  assert.throws(() => plan(rows), /Fixed plan/);
 });
 
 test("drift fails before accepting submissions", () => {
@@ -78,11 +103,26 @@ test("drift fails before accepting submissions", () => {
   }
 });
 
-test("the 40 assignments partition the exact production paths", () => {
+test("the 60 assignments partition the exact production paths", () => {
   const groups = assignments();
+  assert.equal(Object.keys(groups).length, 60);
+  for (const paths of Object.values(groups)) assert.equal(paths.length, 50);
   const paths = Object.values(groups).flat();
-  assert.equal(paths.length, 2000);
-  assert.equal(new Set(paths).size, 2000);
+  const pathDigest = (list) =>
+    createHash("sha256")
+      .update(list.join("\n") + "\n")
+      .digest("hex");
+  // V001–V040 in docs/catalog-audit.md, then the additional V041–V060.
+  assert.equal(
+    pathDigest(paths.slice(0, 2000)),
+    "ddfb5eb50ab16d9e04ed7bcc867d1036cb7e133834796717b9e4db944f9c4e60",
+  );
+  assert.equal(
+    pathDigest(paths.slice(2000)),
+    "6ac236f694068a40b8f2663f6d222d696d1a8b29befe1e56bba5f0f4411f72f9",
+  );
+  assert.equal(paths.length, 3000);
+  assert.equal(new Set(paths).size, 3000);
   const tones = [
     "fine-line rounded chisel solid duotone",
     "folded pixel reverse copper prism",
@@ -99,55 +139,72 @@ test("the 40 assignments partition the exact production paths", () => {
   }
 });
 
-test("synthetic V039 intake stays on HOLD and rejects foreign or incomplete work", () => {
-  const assignment = "V039";
-  const entries = subjects
-    .slice(190)
-    .flatMap((s) =>
-      "fine-line rounded chisel solid duotone"
-        .split(" ")
-        .map((family, i) => [
-          s.id + "/" + family + ".json",
-          {
-            id: s.id,
-            family,
-            author: "Test",
-            origin: "Synthetic intake probe",
-            license: "MIT",
-            palette: { ink: "#000000" },
-            regions: {},
-            anchors: Object.fromEntries(
-              s.connections.map(([name, x, y]) => [
-                name,
-                [(s.width * x) / 100, (s.height * y) / 100],
-              ]),
-            ),
-            nodes: [{ kind: "circle", cx: 30, cy: 30, r: 4 + i, fill: "ink" }],
-          },
-        ]),
+for (const [assignment, rows, tones] of [
+  ["V039", subjects.slice(190, 200), "fine-line rounded chisel solid duotone"],
+  ["V060", subjects.slice(290, 300), "folded pixel reverse copper prism"],
+]) {
+  test(`synthetic ${assignment} intake stays on HOLD and rejects foreign or incomplete work`, () => {
+    const entries = rows.flatMap((s) =>
+      tones.split(" ").map((family, i) => [
+        s.id + "/" + family + ".json",
+        {
+          id: s.id,
+          family,
+          author: "Test",
+          origin: "Synthetic intake probe",
+          license: "MIT",
+          palette: { ink: "#000000" },
+          regions: {},
+          anchors: Object.fromEntries(
+            s.connections.map(([name, x, y]) => [
+              name,
+              [(s.width * x) / 100, (s.height * y) / 100],
+            ]),
+          ),
+          nodes: [
+            {
+              kind: "rect",
+              x: 30,
+              y: 30,
+              width: 8 + i,
+              height: 8,
+              rx: 0,
+              fill: "ink",
+            },
+          ],
+        },
+      ]),
     );
-  const intake = (entries) => validate({ subjects, assignment, entries });
-  assert.deepEqual(status([], []), {
-    planned: 2000,
-    checked: 0,
-    admitted: 0,
-    release: "HOLD",
+    const intake = (entries) => validate({ subjects, assignment, entries });
+    assert.deepEqual(status([], []), {
+      planned: 3000,
+      checked: 0,
+      admitted: 0,
+      release: "HOLD",
+    });
+    assert.deepEqual(intake(entries), {
+      planned: 3000,
+      checked: 50,
+      admitted: 0,
+      release: "HOLD",
+    });
+    const [path, cell] = entries[0];
+    for (const invalid of [
+      entries.slice(1),
+      [entries[1], ...entries.slice(1)],
+      [["../" + path, cell], ...entries.slice(1)],
+      [...entries, entries[0]],
+      [...entries, ["foreign/solid.json", cell]],
+      [[path, entries[1][1]], ...entries.slice(1)],
+      [[path, entries[5][1]], ...entries.slice(1)],
+    ])
+      assert.throws(() => intake(invalid));
+    assert.throws(
+      () =>
+        validate({ subjects, entries, assignment, admitted: { receipts: [] } }),
+      /Partial admission/,
+    );
+    assert.throws(() => validate({ subjects, entries, assignment: "V040" }));
+    assert.throws(() => validate({ subjects, entries }), /Missing 2950/);
   });
-  assert.deepEqual(intake(entries), {
-    planned: 2000,
-    checked: 50,
-    admitted: 0,
-    release: "HOLD",
-  });
-  const [path, cell] = entries[0];
-  for (const invalid of [
-    entries.slice(1),
-    [...entries, entries[0]],
-    [...entries, ["foreign/solid.json", cell]],
-    [[path, entries[1][1]], ...entries.slice(1)],
-    [[path, entries[5][1]], ...entries.slice(1)],
-  ])
-    assert.throws(() => intake(invalid));
-  assert.throws(() => validate({ subjects, entries, assignment: "V040" }));
-  assert.throws(() => validate({ subjects, entries }), /Missing 1950/);
-});
+}

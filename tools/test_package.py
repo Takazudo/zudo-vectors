@@ -65,7 +65,7 @@ if __name__ == '__main__':
         print('FIXTURE ONLY: two synthetic subjects, zero admissions, release HOLD', flush=True)
         refused = subprocess.run(['node', 'tools/package/project.js'], cwd=ROOT,
                                  input=json.dumps(probes()).encode(), capture_output=True)
-        assert refused.returncode and b'Expected 200 subjects' in refused.stderr and not refused.stdout
+        assert refused.returncode and b'Expected 300 subjects' in refused.stderr and not refused.stdout
         with tempfile.TemporaryDirectory() as tmp:
             verify(Path(tmp), True)
     elif len(sys.argv) == 1:

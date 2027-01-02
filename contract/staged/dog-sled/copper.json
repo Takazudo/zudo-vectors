@@ -1,0 +1,816 @@
+{
+  "id": "dog-sled",
+  "family": "copper",
+  "author": "Codex (Astra Medium C)",
+  "origin": "Original copper drawing for V052 from the dog-sled scene brief in issue #107.",
+  "license": "MIT",
+  "palette": {
+    "ink": "#332e28",
+    "spot": "#9a4919"
+  },
+  "anchors": {
+    "runner": [
+      108.0,
+      208.0
+    ],
+    "harness": [
+      324.0,
+      130.0
+    ],
+    "leader": [
+      486.0,
+      117.0
+    ]
+  },
+  "regions": {},
+  "nodes": [
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          16.0,
+          211.0
+        ],
+        [
+          "L",
+          125.0,
+          211.0
+        ],
+        [
+          "Q",
+          164.0,
+          211.0,
+          172.0,
+          171.0
+        ],
+        [
+          "Q",
+          177.0,
+          221.0,
+          133.0,
+          226.0
+        ],
+        [
+          "L",
+          16.0,
+          226.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          20,
+          87
+        ],
+        [
+          "L",
+          39,
+          175
+        ],
+        [
+          "L",
+          149,
+          175
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          45,
+          180
+        ],
+        [
+          "L",
+          63,
+          211
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 10,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          120,
+          177
+        ],
+        [
+          "L",
+          104,
+          207
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 10,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          43.0,
+          160.0
+        ],
+        [
+          "L",
+          43.0,
+          132.0
+        ],
+        [
+          "Q",
+          82.0,
+          81.0,
+          138.0,
+          145.0
+        ],
+        [
+          "L",
+          140.0,
+          160.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          136,
+          145
+        ],
+        [
+          "L",
+          194,
+          99
+        ],
+        [
+          "L",
+          319,
+          78
+        ],
+        [
+          "L",
+          460,
+          56
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 7,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          195,
+          100
+        ],
+        [
+          "L",
+          231,
+          132
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 7,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          179,
+          140
+        ],
+        [
+          "L",
+          160,
+          113
+        ],
+        [
+          "L",
+          174,
+          118
+        ],
+        [
+          "L",
+          192,
+          130
+        ],
+        [
+          "L",
+          230,
+          132
+        ],
+        [
+          "L",
+          245,
+          111
+        ],
+        [
+          "L",
+          248,
+          94
+        ],
+        [
+          "L",
+          261,
+          108
+        ],
+        [
+          "L",
+          278,
+          115
+        ],
+        [
+          "L",
+          272,
+          126
+        ],
+        [
+          "L",
+          258,
+          129
+        ],
+        [
+          "L",
+          240,
+          159
+        ],
+        [
+          "L",
+          201,
+          155
+        ],
+        [
+          "L",
+          185,
+          159
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          200,
+          149
+        ],
+        [
+          "L",
+          189,
+          180
+        ],
+        [
+          "L",
+          174,
+          183
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          231,
+          153
+        ],
+        [
+          "L",
+          253,
+          178
+        ],
+        [
+          "L",
+          273,
+          176
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 10,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          200,
+          153
+        ],
+        [
+          "L",
+          201,
+          173
+        ],
+        [
+          "L",
+          190,
+          195
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 8,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          235,
+          153
+        ],
+        [
+          "L",
+          227,
+          175
+        ],
+        [
+          "L",
+          236,
+          191
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 8,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          321,
+          79
+        ],
+        [
+          "L",
+          357,
+          111
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 7,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          305,
+          119
+        ],
+        [
+          "L",
+          286,
+          92
+        ],
+        [
+          "L",
+          300,
+          97
+        ],
+        [
+          "L",
+          318,
+          109
+        ],
+        [
+          "L",
+          356,
+          111
+        ],
+        [
+          "L",
+          371,
+          90
+        ],
+        [
+          "L",
+          374,
+          73
+        ],
+        [
+          "L",
+          387,
+          87
+        ],
+        [
+          "L",
+          404,
+          94
+        ],
+        [
+          "L",
+          398,
+          105
+        ],
+        [
+          "L",
+          384,
+          108
+        ],
+        [
+          "L",
+          366,
+          138
+        ],
+        [
+          "L",
+          327,
+          134
+        ],
+        [
+          "L",
+          311,
+          138
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          319,
+          129
+        ],
+        [
+          "L",
+          335,
+          156
+        ],
+        [
+          "L",
+          320,
+          179
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          364,
+          129
+        ],
+        [
+          "L",
+          387,
+          143
+        ],
+        [
+          "L",
+          392,
+          161
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 10,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          317,
+          131
+        ],
+        [
+          "L",
+          303,
+          162
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 8,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          358,
+          137
+        ],
+        [
+          "L",
+          358,
+          167
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 8,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          440,
+          57
+        ],
+        [
+          "L",
+          476,
+          89
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 7,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          424,
+          97
+        ],
+        [
+          "L",
+          405,
+          70
+        ],
+        [
+          "L",
+          419,
+          75
+        ],
+        [
+          "L",
+          437,
+          87
+        ],
+        [
+          "L",
+          475,
+          89
+        ],
+        [
+          "L",
+          490,
+          68
+        ],
+        [
+          "L",
+          493,
+          51
+        ],
+        [
+          "L",
+          506,
+          65
+        ],
+        [
+          "L",
+          523,
+          72
+        ],
+        [
+          "L",
+          517,
+          83
+        ],
+        [
+          "L",
+          503,
+          86
+        ],
+        [
+          "L",
+          485,
+          116
+        ],
+        [
+          "L",
+          446,
+          112
+        ],
+        [
+          "L",
+          430,
+          116
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "ink",
+      "fillRule": "evenodd"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          445,
+          106
+        ],
+        [
+          "L",
+          434,
+          137
+        ],
+        [
+          "L",
+          419,
+          140
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 11,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          476,
+          110
+        ],
+        [
+          "L",
+          498,
+          135
+        ],
+        [
+          "L",
+          518,
+          133
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 10,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          445,
+          110
+        ],
+        [
+          "L",
+          446,
+          130
+        ],
+        [
+          "L",
+          435,
+          152
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 8,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          480,
+          110
+        ],
+        [
+          "L",
+          472,
+          132
+        ],
+        [
+          "L",
+          481,
+          148
+        ]
+      ],
+      "stroke": "ink",
+      "strokeWidth": 8,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    {
+      "kind": "path",
+      "d": [
+        [
+          "M",
+          334.0,
+          84.0
+        ],
+        [
+          "C",
+          334.0,
+          90.08,
+          329.08,
+          95.0,
+          323.0,
+          95.0
+        ],
+        [
+          "C",
+          316.92,
+          95.0,
+          312.0,
+          90.08,
+          312.0,
+          84.0
+        ],
+        [
+          "C",
+          312.0,
+          77.92,
+          316.92,
+          73.0,
+          323.0,
+          73.0
+        ],
+        [
+          "C",
+          329.08,
+          73.0,
+          334.0,
+          77.92,
+          334.0,
+          84.0
+        ],
+        [
+          "Z"
+        ]
+      ],
+      "fill": "spot",
+      "fillRule": "evenodd"
+    }
+  ]
+}

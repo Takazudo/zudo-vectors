@@ -148,8 +148,8 @@ function Home({
           </h1>
           <p>
             {t(
-              "200 vectors, each drawn ten ways.",
-              "200種類のベクターを、10通りの表現で。",
+              "300 vectors, each drawn ten ways.",
+              "300種類のベクターを、10通りの表現で。",
             )}
           </p>
           <div class="flex">

@@ -169,7 +169,7 @@ try {
     await plain.goto(mount + locale + "browse/rounded/");
     assert.equal(
       await results(plain, locale).getByRole("listitem").count(),
-      200,
+      300,
     );
     assert(await plain.locator("#search-privacy").isHidden());
     await checkCurrent(plain.locator("#plain"), "Rounded");
@@ -329,7 +329,7 @@ try {
         const links = await plain
           .locator("li a")
           .evaluateAll((as) => as.map((a) => a.hash));
-        assert.equal(links.length, 200);
+        assert.equal(links.length, 300);
         assert.deepEqual(
           links,
           subjects.map(({ id }) => "#vector-" + id),
@@ -368,7 +368,7 @@ try {
         for (const hash of links) {
           await plain.goto(mount + path + hash);
           // Scope the twelve links to the actual fragment target. A page-wide
-          // :has() on every navigation repeatedly scans all 200 detail panels.
+          // :has() on every navigation repeatedly scans all 300 detail panels.
           const match = await plain.evaluate((hash) => {
             const targets = document.querySelectorAll(hash);
             const article = targets[0]?.closest("article");
@@ -383,7 +383,7 @@ try {
         }
         console.log(path, total);
       }
-    assert.equal(total, 4000);
+    assert.equal(total, 6000);
     console.log("direct script-free subjects", mount, total);
   }
   const p = await browser.newPage();
@@ -1189,7 +1189,7 @@ try {
       await p.waitForFunction(
         () =>
           document.querySelectorAll("li[data-terms]:not([hidden])").length ===
-          200,
+          300,
       );
       assert.equal(await p.inputValue("#category"), "");
       await p.locator("#search").fill("comet-trail");
@@ -1263,7 +1263,7 @@ try {
   const input = p.locator("input[type=search]");
   await input.dispatchEvent("compositionstart");
   await input.fill("つば");
-  assert.equal(await p.locator("li[data-terms]:visible").count(), 200);
+  assert.equal(await p.locator("li[data-terms]:visible").count(), 300);
   await input.dispatchEvent("compositionend");
   await input.fill("つばめ");
   assert.equal(await p.locator("li[data-terms]:visible").count(), 1);

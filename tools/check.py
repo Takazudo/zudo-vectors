@@ -10,12 +10,12 @@ LEDGER = 'contract/admitted.json'
 def admission():
     head = git('rev-parse', 'HEAD').decode().strip()
     if not git('ls-tree', head, '--', LEDGER):
-        raise SystemExit('HOLD: 2000 planned, no committed admission ledger')
+        raise SystemExit('HOLD: 3000 planned, no committed admission ledger')
     if git('status', '--porcelain', '--untracked-files=all', '--', *CHECKER,
            LEDGER, 'contract/staged', 'tools/package', 'tools/generate.py', 'tools/check.py', 'site/search.js'):
         raise SystemExit('HOLD: dirty checker, package inputs, staged art or ledger')
     admitted = trusted(head, LEDGER, 1_000_000)
-    if not isinstance(admitted, dict) or len(admitted.get('receipts', [])) != 2000:
+    if not isinstance(admitted, dict) or len(admitted.get('receipts', [])) != 3000:
         raise SystemExit('HOLD: full independent review receipts required')
     source = revision(admitted['binding']['source'])
     git('merge-base', '--is-ancestor', source, head)

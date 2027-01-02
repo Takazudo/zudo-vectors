@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { origin } from "./admission.js";
+import { assets } from "./bootstrap.js";
 import {
   activeVersion,
   activationDigest,
@@ -16,6 +18,15 @@ import {
   result,
   uploadedId,
 } from "./deploy.js";
+
+// The expanded site must fail the historical bootstrap before any file read.
+const expanded = Object.fromEntries(
+  Array.from({ length: 359 }, (_, i) => [i + ".json", null]),
+);
+assert.throws(
+  () => assets({ origin, files: expanded }, () => assert.fail("read asset")),
+  { code: "ERR_ASSERTION", actual: 359, expected: 259 },
+);
 
 const mainWorkflow = readFileSync(".github/workflows/main-deploy.yml", "utf8");
 const promotion = mainWorkflow

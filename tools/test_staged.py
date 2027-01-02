@@ -1,10 +1,31 @@
 """Attack the Git intake boundary using a disposable repository only."""
+import hashlib
+import json
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
 
 import staged
+
+
+class Registration(unittest.TestCase):
+    def test_ordered_registration_digests(self):
+        # Reproduce the JS pins with a separate encoder and the original key order.
+        rows = json.loads((staged.ROOT / 'contract/subjects.json').read_text(encoding='utf8'))
+        plan = [[s['id'], s['category'], s['width'], s['height'],
+                 list(s['parameters']), s['connections']] for s in rows]
+
+        def digest(value):
+            encoded = json.dumps(value, ensure_ascii=False, separators=(',', ':')).encode()
+            return hashlib.sha256(encoded).hexdigest()
+
+        self.assertEqual(digest(rows[:200]),
+                         '3cb37018a67870bdda060adac5cb37831480d994f5ef54dc6d3910a42f4127e2')
+        self.assertEqual(digest(plan),
+                         'e81ffc521dd200f01c25c8f3aeb69e4f27b1ac86697f38dc8d70ce4e8c1b8699')
+        self.assertEqual(digest(rows),
+                         '04ff17e8e6475624f7794b614b3c5e0eaa210d1f25729a4113c0e3f0ae6e340a')
 
 
 class Intake(unittest.TestCase):
@@ -32,6 +53,23 @@ class Intake(unittest.TestCase):
 
     def read(self, sha):
         return staged.submission(sha, 'V001', self.base)
+
+    def test_scope_limits_and_paths(self):
+        self.assertEqual(staged.submission(self.source, 'V060', self.base), self.read(self.source))
+        for scope in ('V000', 'V061', 'V60'):
+            with self.assertRaisesRegex(ValueError, 'invalid assignment'):
+                staged.submission(self.source, scope, self.base)
+        with self.assertRaisesRegex(ValueError, 'submission size'):
+            staged.submission(self.source, 'full', None)
+        bad = self.directory / 'upper.JSON'
+        self.path.rename(bad)
+        with self.assertRaisesRegex(ValueError, 'invalid submission'):
+            self.read(self.commit())
+        bad.rename(self.root / 'foreign.json')
+        with self.assertRaisesRegex(ValueError, 'foreign path'):
+            self.read(self.commit())
+        with self.assertRaisesRegex(ValueError, '50 additions'):
+            self.read(self.base)
 
     def test_symlinks_and_transient_replacement(self):
         original = self.read(self.source)

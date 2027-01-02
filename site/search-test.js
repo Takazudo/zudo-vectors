@@ -10,7 +10,7 @@ const entries = Array.from(html.matchAll(/data-terms="([^"]+)"/g), (found) => {
   const names = [id, ...labels, ...aliases, category];
   return { id, labels, aliases, category, names, ...index(names) };
 });
-assert.equal(entries.length, 200);
+assert.equal(entries.length, 300);
 const find = (query, from = entries) => match(from, query).map((e) => e.id);
 
 const normalize = (text) =>
@@ -57,6 +57,6 @@ for (const [query, id] of [
   ["curved arrow", "arrow-curved"],
 ])
   assert(find(query).includes(id), query);
-assert.equal(find(" - ").length, 200);
+assert.equal(find(" - ").length, 300);
 assert.deepEqual(find("arrow zzz"), []);
 console.log("Search passed for", terms, "terms");
