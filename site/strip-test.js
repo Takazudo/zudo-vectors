@@ -33,7 +33,8 @@ export async function checkStripText(browser) {
       const latin = "A".repeat(96);
       const japanese = "夏の特別販売".repeat(16);
       let checked = 0;
-      // #151's eight inputs plus the two sensitive #79 thumbnail cases.
+      // #151's eight inputs, additional fractional heights that fail with
+      // a separate scale transform, and the two #79 thumbnail cases.
       for (const [height, text, width, explicit] of [
         [25, latin, 160, true],
         [31, latin, 480],
@@ -43,6 +44,9 @@ export async function checkStripText(browser) {
         [33.5, japanese, 960],
         [31, japanese, 480],
         [57, "見本", 960, true],
+        [16.5, japanese, 480, true],
+        [30.5, japanese, 960, true],
+        [40.5, japanese, 480, true],
         [18.5, japanese, 64],
         [41.5, "Hi", 160, true],
       ]) {
@@ -93,7 +97,7 @@ export async function checkStripText(browser) {
       }
       return checked;
     }, leaves);
-    assert.equal(count, 100);
+    assert.equal(count, 130);
     console.log("Edited highlight-bar clip and crop checks", count);
   } finally {
     await page.close();

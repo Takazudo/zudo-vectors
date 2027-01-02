@@ -103,12 +103,16 @@ function measure(n, r, paint) {
   const body = lines
     .filter((l) => l.ink)
     .map(({ tx, ty, scale, text }) => {
-      // A horizontal translation can change glyph rasterization when the
-      // strip is clipped. SVG scales x with the glyphs, so undo that scale
-      // for the local origin. Keep the hinted vertical baseline unchanged.
-      const origin = strip ? `x="${(tx - x) / scale}" ` : "";
-      const transform = `${prefix}translate(${strip ? 0 : tx - x} ${ty - top}) scale(${scale})`;
-      return `<text ${paint} text-rendering="geometricPrecision" ${origin}transform="${transform}" font-family="${escapeXML(font)}" font-size="${n.fontSize}" xml:space="preserve">${escapeXML(text)}</text>`;
+      // A horizontal translation or scale can change glyph rasterization
+      // under clipping. Use the fitted origin and font size directly for
+      // plain strips. Keep the y transform for vertical baseline hinting
+      // and the original scale for any strokes that must scale with text.
+      const plainStrip = strip && !n.strokeWidth;
+      const position = plainStrip
+        ? `x="${tx - x}" transform="translate(0 ${ty - top})"`
+        : `transform="${prefix}translate(${tx - x} ${ty - top}) scale(${scale})"`;
+      const size = plainStrip ? n.fontSize * scale : n.fontSize;
+      return `<text ${paint} text-rendering="geometricPrecision" ${position} font-family="${escapeXML(font)}" font-size="${size}" xml:space="preserve">${escapeXML(text)}</text>`;
     })
     .join("");
   return `<svg x="${x}" y="${top}" width="${w}" height="${guardHeight}" overflow="hidden">${body}</svg>`;
