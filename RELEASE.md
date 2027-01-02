@@ -1,6 +1,6 @@
 # Package release controls
 
-**HOLD** without a new, reviewed manifest. The workbench and default generated package stay private. Admission of the 2,000 drawings is independent of publication. Supplemental strict Chromium raster comparisons remain **FAIL 8/18** (eight distinct differences across eighteen comparisons). Preserve this disclosure in release notes and review.
+**HOLD** without a new, reviewed manifest. The workbench and default generated package stay private. Admission of the 2,000 drawings is independent of publication. The [pre-fix Chromium strip comparison](https://github.com/Takazudo/zudo-vectors/issues/151#issuecomment-8286748129) recorded **FAIL 8/18** (eight distinct differences across eighteen comparisons). Keep this historical disclosure in release notes and review. Report the corrected renderer’s results separately.
 
 ## Offline checks
 

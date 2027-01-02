@@ -83,9 +83,8 @@ function measure(n, r, paint) {
   // hinted row. Keep the measured fit inside the original region and
   // reserve one thumbnail pixel for raster coverage only. Never extend
   // past the drawing or into another label.
-  const band =
+  const strip =
     Object.hasOwn(r.values, "height") &&
-    !fullInset &&
     upright &&
     d === 1 &&
     f === 0 &&
@@ -97,15 +96,24 @@ function measure(n, r, paint) {
       const [left, , width] = region.box;
       return left + width <= x || left >= x + w;
     });
+  const band = strip && !fullInset;
   const top = band ? Math.max(0, y - pixelY) : y;
   const guardHeight = band ? Math.min(r.height, y + h + pixelY) - top : h;
   const prefix = n.tilt ? `rotate(${n.tilt} ${w / 2} ${h / 2}) ` : "";
   const body = lines
     .filter((l) => l.ink)
-    .map(
-      ({ tx, ty, scale, text }) =>
-        `<text ${paint} text-rendering="geometricPrecision" transform="${prefix}translate(${tx - x} ${ty - top}) scale(${scale})" font-family="${escapeXML(font)}" font-size="${n.fontSize}" xml:space="preserve">${escapeXML(text)}</text>`,
-    )
+    .map(({ tx, ty, scale, text }) => {
+      // A horizontal translation or scale can change glyph rasterization
+      // under clipping. Use the fitted origin and font size directly for
+      // plain strips. Keep the y transform for vertical baseline hinting
+      // and the original scale for any strokes that must scale with text.
+      const plainStrip = strip && !n.strokeWidth;
+      const position = plainStrip
+        ? `x="${tx - x}" transform="translate(0 ${ty - top})"`
+        : `transform="${prefix}translate(${tx - x} ${ty - top}) scale(${scale})"`;
+      const size = plainStrip ? n.fontSize * scale : n.fontSize;
+      return `<text ${paint} text-rendering="geometricPrecision" ${position} font-family="${escapeXML(font)}" font-size="${size}" xml:space="preserve">${escapeXML(text)}</text>`;
+    })
     .join("");
   return `<svg x="${x}" y="${top}" width="${w}" height="${guardHeight}" overflow="hidden">${body}</svg>`;
 }

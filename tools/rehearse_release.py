@@ -14,7 +14,7 @@ from types import SimpleNamespace
 import release_spec as spec
 from release import NAME, digest, inventory, parse, require
 
-PRIVATE = '6eec6326471d76a69b022d8b7f7f68d037bf8cd42ad8c584465aee88969685db'
+PRIVATE = 'e14c4bf3e7307ab4479e0b65a5c5f938c721fdedbae7a7f82c7e4f22f9b34dee'
 URL = 'git+https://github.com/Takazudo/zudo-vectors.git'
 OUT = Path('evidence')
 REPORTS = ('pack.json', 'imports.json', 'browser.json')
@@ -48,7 +48,7 @@ def stable(root, private, release):
                 data = (json.dumps(pkg, indent=2) + '\n').encode()
             elif name == 'README.md':
                 data = (b'# @takazudo/zudo-vectors\n\n200 subjects in ten families. '
-                        b'Supplemental strict Chromium raster comparisons: FAIL 8/18.\n\n'
+                        b'Before the strip text fix (#151), supplemental strict Chromium raster comparisons recorded FAIL 8/18.\n\n'
                         + data.split(b'\n\n', 2)[2])
             path = dist / name
             path.parent.mkdir(exist_ok=True, parents=True)
