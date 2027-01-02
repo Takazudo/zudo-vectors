@@ -194,6 +194,51 @@ function checkout(t) {
     cpSync(path, join(root, path), { recursive: true });
   return root;
 }
+test("npm aliases follow the target package for ownership and match both filter names", async (t) => {
+  const root = temp(t);
+  writeFileSync(join(root, "package-lock.json"), "{}");
+  writeFileSync(
+    join(root, "package.json"),
+    JSON.stringify({
+      dependencies: {
+        local: "npm:@takazudo/foo@^1.0.0",
+        "@takazudo/shim": "npm:bar@1.0.0",
+        "@takazudo/bare": "npm:bar",
+      },
+    }),
+  );
+  const before = snapshot(root);
+  const plan = (...args) =>
+    run(root, [...args, "--dry-run"], {
+      get: () => assert.fail("aliases are preserved without a lookup"),
+      report: () => audit(0),
+    });
+  const own = {
+    file: "package.json",
+    root: ".",
+    field: "dependencies",
+    name: "local",
+    from: "npm:@takazudo/foo@^1.0.0",
+    alias: "@takazudo/foo",
+    reason: "preserve npm alias",
+  };
+  for (const args of [[], ["all"], ["local"], ["@takazudo/foo"]])
+    assert.deepEqual((await plan(...args)).rows, [own]);
+  // A first-party key does not make its third-party target first-party.
+  for (const name of ["@takazudo/shim", "bar"])
+    await assert.rejects(plan(name), /--composite/);
+  const rows = async (...args) =>
+    (await plan("--composite", ...args)).rows.map((r) => [r.name, r.alias]);
+  const third = [
+    ["@takazudo/shim", "bar"],
+    ["@takazudo/bare", "bar"],
+  ];
+  assert.deepEqual(await rows(), [["local", "@takazudo/foo"], ...third]);
+  assert.deepEqual(await rows("bar"), third);
+  assert.deepEqual(await rows("@takazudo/shim"), third.slice(0, 1));
+  await assert.rejects(plan("--composite", "missing"), /unknown filter/);
+  assert.deepEqual(snapshot(root), before);
+});
 test("generator validates all destinations before editing any wrapper", (t) => {
   for (const part of [
     ".grok",

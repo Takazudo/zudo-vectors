@@ -6,7 +6,7 @@ Use the mise.toml pins from a clean root. This repository has one npm lock. Do n
 node scripts/agent-workflows/resolve-bumps.mjs [all | @takazudo/name ...] [--composite] [--json] [--dry-run]
 ```
 
-The command only plans unless `--apply` is given. `--dry-run` overrides `--apply`. `--composite` adds `npm audit` and third-party patch and minor updates to the same plan. First-party packages follow their current channel. A prerelease stays on its own line until someone decides to move it to stable. Workspace, alias, file, Git and tag specs are preserved, and peers are reported for separate review. First-party ownership alone is never a reason to stop.
+The command only plans unless `--apply` is given. `--dry-run` overrides `--apply`. `--composite` adds `npm audit` and third-party patch and minor updates to the same plan. First-party packages follow their current channel. A prerelease stays on its own line until someone decides to move it to stable. An npm alias belongs to the owner of its target package, is reported with that target and matches a filter for either name. Workspace, alias, file, Git and tag specs are preserved, and peers are reported for separate review. First-party ownership alone is never a reason to stop.
 
 **Applying a plan changes the catalog checker.** `tools/staged.py` binds the admitted catalog to the last commit that touched `package.json` or `package-lock.json`. Any dependency change therefore needs a new catalog admission, and with a release PR open it must wait.
 

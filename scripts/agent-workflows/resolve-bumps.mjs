@@ -98,6 +98,10 @@ export function inventory(root) {
   walk(root);
   return { roots, files, review };
 }
+// An alias installs its target, so the target decides ownership.
+function aliasTarget(spec) {
+  return spec.match(/^npm:((?:@[^/@]+\/)?[^/@]+)(?:@.*)?$/)?.[1];
+}
 export function choose(spec, meta, third = false) {
   const [, prefix, v] = spec.match(/^([~^]?)(\d+\.\d+\.\d+(?:[-+].*)?)$/) || [];
   if (!v || !semver.valid(v)) return { reason: "preserve spec" };
@@ -208,15 +212,17 @@ export async function run(root, args, { get = lookup, report = audit } = {}) {
       assert(typeof deps === "object" && !Array.isArray(deps), field);
       for (const [name, from] of Object.entries(deps)) {
         assert(typeof from === "string", name);
-        const third = !name.startsWith("@takazudo/");
+        const alias = aliasTarget(from);
+        const third = !(alias ?? name).startsWith("@takazudo/");
         if (
           (third && !values.composite) ||
-          (filters.size && !filters.has(name))
+          (filters.size && !filters.has(name) && !filters.has(alias))
         )
           continue;
         let result;
         if (field === "peerDependencies")
           result = { reason: "review peer separately" };
+        else if (alias) result = { reason: "preserve npm alias" };
         else if (!/^[~^]?\d+\.\d+\.\d+([-+].*)?$/.test(from))
           result = { reason: "preserve spec" };
         else {
@@ -229,6 +235,7 @@ export async function run(root, args, { get = lookup, report = audit } = {}) {
           field,
           name,
           from,
+          ...(alias && { alias }),
           ...result,
         });
         if (result.to) {
@@ -239,8 +246,10 @@ export async function run(root, args, { get = lookup, report = audit } = {}) {
     }
   for (const name of filters)
     assert(
-      rows.some((r) => r.name === name),
-      "unknown filter " + name,
+      rows.some((r) => r.name === name || r.alias === name),
+      "unknown filter " +
+        name +
+        (values.composite ? "" : " (third-party packages need --composite)"),
     );
   const plan = { roots, review, baseline, rows, unsupported };
   const digest = createHash("sha256")
