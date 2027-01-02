@@ -99,8 +99,8 @@ export function inventory(root) {
   return { roots, files, review };
 }
 // An alias installs its target, so the target decides ownership.
-function aliasTarget(spec) {
-  return spec.match(/^npm:((?:@[^/@]+\/)?[^/@]+)(?:@.*)?$/)?.[1];
+export function aliasTarget(spec) {
+  return spec.match(/^npm:((?:@[\w.~-]+\/)?[\w.~-]+)(?:@.*)?$/i)?.[1];
 }
 export function choose(spec, meta, third = false) {
   const [, prefix, v] = spec.match(/^([~^]?)(\d+\.\d+\.\d+(?:[-+].*)?)$/) || [];

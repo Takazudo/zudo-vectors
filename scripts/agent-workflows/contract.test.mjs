@@ -17,7 +17,7 @@ import { createHash } from "node:crypto";
 import { join, dirname, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { check, instructions, names } from "./check.mjs";
-import { run, choose, advisory } from "./resolve-bumps.mjs";
+import { run, choose, advisory, aliasTarget } from "./resolve-bumps.mjs";
 
 const read = (p) => readFileSync(p, "utf8");
 function temp(t) {
@@ -224,6 +224,10 @@ test("npm aliases follow the target package for ownership and match both filter 
   };
   for (const args of [[], ["all"], ["local"], ["@takazudo/foo"]])
     assert.deepEqual((await plan(...args)).rows, [own]);
+  for (const spec of ["NPM:@takazudo/foo", "npm:@takazudo/foo@"])
+    assert.equal(aliasTarget(spec), "@takazudo/foo");
+  for (const spec of ["npm:^1.0.0", "npm:npm:bar@1", "npm:", "workspace:*"])
+    assert.equal(aliasTarget(spec), undefined, spec);
   // A first-party key does not make its third-party target first-party.
   for (const name of ["@takazudo/shim", "bar"])
     await assert.rejects(plan(name), /--composite/);
@@ -542,21 +546,27 @@ test("release selection on real records: site-only, bot, mismatch and published 
     git("commit", "-qm", message);
     return git("rev-parse", "HEAD");
   };
-  const target = () =>
+  const select = (code, env) =>
     execFileSync(
       "python3",
-      [
-        "-B",
-        "-c",
-        "import release_spec as s; r = s.target(); print(r.version if r else 'HOLD')",
-      ],
+      ["-B", "-c", code + "; print(r.version if r else 'HOLD')"],
       {
         cwd: root,
         encoding: "utf8",
         stdio: ["ignore", "pipe", "pipe"],
-        env: { PATH: process.env.PATH, PYTHONPATH: resolve("tools") },
+        env: {
+          PATH: process.env.PATH,
+          PYTHONPATH: resolve("tools"),
+          ...env,
+        },
       },
     ).trim();
+  const target = () => select("import release_spec as s; r = s.target()");
+  const rehearsed = (event, baseRef) =>
+    select("import rehearse_release as s; r = s.candidate()", {
+      GITHUB_EVENT_NAME: event,
+      GITHUB_BASE_REF: baseRef,
+    });
   const sha = (raw) => createHash("sha256").update(raw).digest("hex");
   for (const path of [
     "contract/releases",
@@ -644,6 +654,31 @@ test("release selection on real records: site-only, bot, mismatch and published 
   git("switch", "-q", "main");
   git("merge", "-q", "--no-ff", "-m", "owner merge", head);
   assert.equal(target(), version);
+  for (const [event, ref] of [
+    ["pull_request", "main"],
+    ["push", ""],
+    ["workflow_run", ""],
+    ["push", "develop"],
+  ])
+    assert.equal(rehearsed(event, ref), version);
+
+  // Contract checks test the merge of a sync PR into a develop that moved on.
+  const accepted = git("rev-parse", "HEAD");
+  git("switch", "-qc", "develop", base);
+  writeFileSync(join(root, "next-round.txt"), "next");
+  commit("development after the freeze");
+  git("merge", "-q", "--no-ff", "-m", "sync", accepted);
+  assert.throws(target, /release-only diff/);
+  assert.throws(() => rehearsed("pull_request", "main"), /release-only diff/);
+  assert.equal(rehearsed("pull_request", "develop"), "HOLD");
+  write({ ...record, policy: "invalid" });
+  assert.throws(
+    () => rehearsed("pull_request", "develop"),
+    /manifest digest policy/,
+  );
+  git("reset", "-q", "--hard");
+  git("switch", "-q", "main");
+
   writeFileSync(join(root, "later.txt"), "later");
   commit("next main push");
   assert.equal(target(), "HOLD");
