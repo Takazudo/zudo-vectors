@@ -57,8 +57,6 @@ def archive(raw, meta):
 
 
 def api(path, create=None, binary=False, *, finalize=False):
-    if ENV.get("GITHUB_JOB") == "witness":
-        require(create is None and not finalize, "read-only witness")
     # gh does read-only downloads including GitHub's signed artifact redirect.
     url = "repos/" + REPO + "/" + path
     if create is None:
@@ -356,10 +354,17 @@ def audit_prior(prior, row):
     if prior.version == "0.1.0":
         require(row is None and op["id"] == legacy.RUN and marker == legacy.MARKER
                 and tag == legacy.TAG, "wrong legacy objects")
-        # Only these two pre-submit jobs can see unpublished drafts.
-        require(ENV["GITHUB_JOB"] in ("prepare", "claim", "witness", "submit"), "unexpected job")
-        if ENV["GITHUB_JOB"] in ("claim", "witness"):
+        # Only claim can read drafts before submission.
+        require(ENV["GITHUB_JOB"] in ("prepare", "claim", "submit"), "unexpected job")
+        if ENV["GITHUB_JOB"] == "claim":
             legacy.draft(api, prior)
+    if prior.version == "0.1.3":
+        import release_013 as stale
+        from preclaim_review import registry_absence
+        registry_absence(prior.version)
+        require(row is None and marker == stale.MARKER and tag == stale.TAG, "wrong frozen objects")
+        if ENV["GITHUB_JOB"] == "claim":
+            stale.draft(api, prior)
     if row is None:
         consumed_without_upload(prior, binding, marker, op)
         return
@@ -404,6 +409,8 @@ def registration_document(package, release):
         "already used",
     )
     require(all(spec.loose(v) < spec.core(release.version) for v in seen), "version order")
+    if release.previous == "0.1.3":
+        require(release.version == "0.1.4", "wrong frozen successor")
     if release.previous == "0.1.0":
         require(release.version == "0.1.1" and digest(canonical(package).encode()) == legacy.STAGE,
                 "unqualified first successor")
@@ -567,7 +574,7 @@ def frozen_history(package, release):
     require(all(isinstance(package.get(key), dict) for key in ("versions", "time", "dist-tags")),
             "registry history")
     seen = versions(package) | set(package["dist-tags"].values())
-    for version in ("0.1.0", "0.1.1"):
+    for version in ("0.1.0", "0.1.1", "0.1.3"):
         if spec.core(release.version) > spec.core(version):
             require(version not in seen, "frozen registry history")
 
@@ -711,6 +718,7 @@ def claim(binding, release):
     marker = create_tag(release.mark, binding)
     tag = create_tag(release.tag, binding)
     result = write_release(release, binding, tag)
+    require(api(f"releases/{result['id']}/assets") == [], "draft assets")
     rev = revision(result)
     output("revision", rev)
     output("draftproof", draft_digest(binding, result["id"], release, rev))
@@ -737,24 +745,7 @@ def rebuild(release):
             f.write(raw)
 
 
-def witness(binding, release):
-    from release_evidence import active_readiness, current_jobs
-    same(ENV, GITHUB_JOB="witness")
-    require(active_readiness(current_jobs(api, int(ENV["GITHUB_RUN_ID"]), ENV["GITHUB_SHA"])["submit"])
-            is not None, "missing active readiness")
-    ready(release, binding)
-    verify_tag(release.mark, ENV["MARKER"], binding)
-    verify_tag(release.tag, ENV["TAG_OBJECT"], binding)
-    draft_id = int(ENV["DRAFT"])
-    same(ENV, DRAFT_PROOF=draft_digest(binding, draft_id, release, ENV["REVISION"]))
-    row = api(f"releases/{draft_id}")
-    check_release(row, False, release)
-    require(api(f"releases/{draft_id}/assets") == [], "draft assets")
-    confirm(release, row)
-
-
 def submit(binding, release):
-    from release_evidence import upload_witness
     same(ENV, GITHUB_JOB="submit", GITHUB_RUN_ATTEMPT="1")
     verify_tag(release.mark, ENV["MARKER"], binding)
     verify_tag(release.tag, ENV["TAG_OBJECT"], binding)
@@ -781,9 +772,7 @@ def submit(binding, release):
         NPM_CONFIG_FETCH_RETRIES="0",
     )
     require(subprocess.check_output(["npm", "--version"], env=env).strip() == b"11.9.0", "npm version")
-    observed = upload_witness(api, int(ENV["GITHUB_RUN_ID"]), ENV["GITHUB_SHA"])
     same(api("branches/main")["commit"], sha=ENV["GITHUB_SHA"])
-    require(0 <= time.time() - observed <= 90, "expired witness")
     subprocess.run(
         [
             "npm",
@@ -892,12 +881,6 @@ def main(mode):
         require(release and release.prepared, "no candidate")
         print(admission(api, pr, source()["tree"], release, preview=True))
         return
-    if mode in ("synchronize", "await-witness"):
-        from release_evidence import rendezvous
-        waiting = mode == "synchronize"
-        same(ENV, GITHUB_JOB="witness" if waiting else "submit", GITHUB_RUN_ATTEMPT="1")
-        rendezvous(api, int(ENV["GITHUB_RUN_ID"]), ENV["GITHUB_SHA"], waiting)
-        return
     if mode == "status":
         rows = spec.manifests()
         print(canonical(dict(**source(), previous=rows[-1].version if rows else None,
@@ -922,8 +905,6 @@ def main(mode):
         claim(binding, release)
     elif mode in ("verify", "finalize"):
         finish(binding, mode, release)
-    elif mode == "witness":
-        witness(binding, release)
     elif mode == "submit":
         submit(binding, release)
     else:

@@ -29,13 +29,13 @@ def fingerprint(run, jobs):
 
 
 def evidence(get, prior, binding, uploaded, op, steps):
-    from release_evidence import PUBLISH_JOBS, REPO, RID, executed, jobs
+    from release_evidence import WITNESS_JOBS, REPO, RID, executed, jobs
 
     require(uploaded and prior.version == "0.1.2" and digest(canonical(binding).encode()) == BINDING,
             "wrong C08 claim")
     same(op, id=RUN, conclusion="failure", head_sha=SOURCE, run_attempt=1)
     for name in ("witness", "submit"):
-        executed(steps[name], op, PUBLISH_JOBS[name])
+        executed(steps[name], op, WITNESS_JOBS[name])
     same(steps["verify"], id=164515638023, conclusion="failure")
     same(steps["finalize"], id=164517955928, conclusion="skipped", steps=[])
     require(fingerprint(op, steps) == PUBLISH_HISTORY, "publisher history drift")
