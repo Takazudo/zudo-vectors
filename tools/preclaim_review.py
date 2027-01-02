@@ -217,7 +217,7 @@ def history(get, admission):
 
 def absence(prior):
     from vectors_release import ENV
-    require(ENV["GITHUB_JOB"] in ("prepare", "claim", "witness", "submit"), "unexpected reader")
+    require(ENV["GITHUB_JOB"] in ("prepare", "claim", "submit"), "unexpected reader")
     _check_absence(prior)
 
 
@@ -229,17 +229,21 @@ def after_submission(prior):
 
 
 def _check_absence(prior):
-    from vectors_registry import DOCUMENT, attest, public_resource, RegistryPending
     from vectors_release import audit_name, exact_ref, listed
     for name in (prior.tag, prior.mark, audit_name(prior)):
         require(not exact_ref(name), "conflicting 0.1.1 ref")
     require(listed(prior, None, target=IDENTITY["source"]) is None, "conflicting 0.1.1 release")
-    for url in (DOCUMENT + "/0.1.1", attest("0.1.1")):
+    registry_absence("0.1.1")
+
+
+def registry_absence(version):
+    from vectors_registry import DOCUMENT, attest, public_resource, RegistryPending
+    for url in (DOCUMENT + "/" + version, attest(version)):
         try:
             public_resource(url)
         except RegistryPending:
             continue
-        raise ValueError("conflicting 0.1.1 registry evidence")
+        raise ValueError(f"conflicting {version} registry evidence")
 
 
 def audit(prior, successor):

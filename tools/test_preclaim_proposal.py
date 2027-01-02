@@ -4,6 +4,7 @@ import io
 import zipfile
 import unittest
 
+import subprocess
 from pathlib import Path
 from unittest.mock import patch
 import vectors_release as publisher
@@ -18,7 +19,8 @@ import preclaim_review as check
 
 QUEUE = check.QUEUE
 TRACE = b"synthetic preclaim failure"
-WORKFLOW = Path(".github/workflows/publish-vectors.yml").read_bytes()
+# The failed operation ran the workflow at its original source, which is pinned by digest.
+WORKFLOW = subprocess.check_output(["git", "show", check.IDENTITY["source"] + ":" + publisher.FLOW])
 NOW = timestamp("2027-01-01T07:00:00Z")
 
 

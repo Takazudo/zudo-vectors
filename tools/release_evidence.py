@@ -158,101 +158,13 @@ def admission(get, pr, tree, release, preview=False):
 
 
 REBUILD = "Rebuild pinned bytes without job credentials"
-READINESS = "Await fresh draft witness"
 UPLOAD = "Publish verified package once"
-WITNESS = "Verify live draft"
 PUBLISH_JOBS = {name: ["Run python3 -B tools/vectors_release.py " + name]
                 for name in ("gate", "prepare", "claim", "verify", "finalize")}
-PUBLISH_JOBS.update(submit=[REBUILD, READINESS, UPLOAD],
-                    witness=["Wait for submit readiness", WITNESS])
-
-
-def current_jobs(get, run_id, sha):
-    result = jobs(get, {"id": run_id})
-    require(len({positive(j["id"]) for j in result.values()}) == len(result), "duplicate live job ID")
-    for job in result.values():
-        same(job, run_id=run_id, run_attempt=1, head_sha=sha)
-    return result
-
-
-def unstarted(row):
-    if row["status"] not in ("pending", "queued"):
-        return False
-    same(row, conclusion=None, started_at=None, completed_at=None)
-    if "steps" in row:
-        require(all(unstarted(step) for step in row["steps"]), "premature step")
-    return True
-
-
-def active_readiness(job):
-    """A waiting step never authorizes a draft check, even if the job has started."""
-    require(len([s for s in job["steps"] if s["name"] == UPLOAD]) <= 1, "duplicate upload")
-    if unstarted(job):
-        return None
-    same(job, status="in_progress", conclusion=None, completed_at=None)
-    steps = [s for s in job["steps"] if s["name"] == READINESS]
-    require(len(steps) <= 1, "duplicate readiness")
-    for step in job["steps"]:
-        if step["name"] == UPLOAD:
-            require(unstarted(step), "premature upload")
-    if not steps or unstarted(steps[0]):
-        return None
-    step, = steps
-    same(step, status="in_progress", conclusion=None, completed_at=None)
-    start = timestamp(step["started_at"])
-    require(timestamp(job["started_at"]) <= start <= time.time(), "readiness interval")
-    return start
-
-
-def fresh_witness(witness, run_id, sha, start):
-    now = time.time()
-    executed(witness, dict(id=run_id, head_sha=sha, run_started_at=witness["started_at"],
-                           updated_at=witness["completed_at"]), PUBLISH_JOBS["witness"])
-    step, = [s for s in witness["steps"] if s["name"] == WITNESS]
-    observed = timestamp(step["started_at"])
-    require(start <= observed <= timestamp(witness["completed_at"]) <= now
-            and now - observed <= 90, "stale or premature witness")
-    return observed
-
-
-def rendezvous(get, run_id, sha, waiting_for_submit):
-    """Only the two reversible wait steps poll. Never repeat draft verification."""
-    deadline = time.monotonic() + (900 if waiting_for_submit else 150)
-    while time.monotonic() < deadline:
-        live = current_jobs(get, run_id, sha)
-        submit = live.get("submit")
-        if submit is not None:
-            start = active_readiness(submit)
-            if start is not None:
-                if waiting_for_submit:
-                    return start
-                witness = live.get("witness")
-                if witness is not None and not unstarted(witness):
-                    if witness["status"] == "completed":
-                        return fresh_witness(witness, run_id, sha, start)
-                    same(witness, status="in_progress", conclusion=None, completed_at=None)
-                    timestamp(witness["started_at"])
-        time.sleep(4)
-    raise TimeoutError("no same-attempt rendezvous")
-
-
-def upload_witness(get, run_id, sha):
-    """One final direct read. Bind this active step to the preceding successful wait."""
-    live = current_jobs(get, run_id, sha)
-    submit, witness = live["submit"], live["witness"]
-    same(submit, status="in_progress", conclusion=None, completed_at=None)
-    rebuild, wait, upload = [s for s in submit["steps"] if s["name"] in PUBLISH_JOBS["submit"]]
-    same(rebuild, name=REBUILD, status="completed", conclusion="success")
-    same(wait, name=READINESS, status="completed", conclusion="success")
-    same(upload, name=UPLOAD, status="in_progress", conclusion=None, completed_at=None)
-    start = timestamp(wait["started_at"])
-    observed = fresh_witness(witness, run_id, sha, start)
-    require(rebuild["number"] < wait["number"] < upload["number"] and
-            timestamp(submit["started_at"]) <= timestamp(rebuild["started_at"])
-            <= timestamp(rebuild["completed_at"]) <= start <= observed
-            <= timestamp(witness["completed_at"]) <= timestamp(wait["completed_at"])
-            <= timestamp(upload["started_at"]) <= time.time(), "invalid upload interval")
-    return observed
+# Earlier releases retain their original seven-job layout and step names.
+WITNESS_JOBS = dict(PUBLISH_JOBS, submit=[REBUILD, "Await fresh draft witness", UPLOAD],
+                    witness=["Wait for submit readiness", "Verify live draft"])
+PUBLISH_JOBS["submit"] = [REBUILD, UPLOAD]
 
 
 def annotated(get, name, sha, policy):
@@ -288,7 +200,9 @@ def historical_runs(get, prior, binding, uploaded):
     require(executed(checks["vector-contract"], ci, JOBS["vector-contract"]) == binding["ciJob"],
             "prior contract job")
     steps = jobs(get, op)
-    require(set(steps) == set(PUBLISH_JOBS), "missing publisher jobs")
+    import release_013 as stale
+    layout = WITNESS_JOBS if prior.version in ("0.1.0", "0.1.2", "0.1.3") else PUBLISH_JOBS
+    require(set(steps) == set(layout), "missing publisher jobs")
     for name in ("gate", "prepare", "claim"):
         executed(steps[name], op, PUBLISH_JOBS[name])
     if op["id"] == legacy.RUN or sha == legacy.SOURCE or binding.get("version") == "0.1.0":
@@ -298,9 +212,12 @@ def historical_runs(get, prior, binding, uploaded):
     if op["id"] == c08.RUN or sha == c08.SOURCE or prior.version == "0.1.2":
         c08.evidence(get, prior, binding, uploaded, op, steps)
         return op
+    if op["id"] == stale.RUN or sha == stale.SOURCE or prior.version == "0.1.3":
+        stale.failure(prior, binding, uploaded, op, steps)
+        return op
     if uploaded:
         same(op, conclusion="success")
-        for name in ("submit", "witness", "verify", "finalize"):
+        for name in ("submit", "verify", "finalize"):
             executed(steps[name], op, PUBLISH_JOBS[name])
     else:
         # An upload step that even started could have succeeded. Freeze it.

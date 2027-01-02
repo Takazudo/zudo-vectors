@@ -78,11 +78,12 @@ def trace(raw):
 
 def _download(ident):
     from vectors_release import ENV, REPO, RID, FLOW, same
-    require(type(ident) is int and ident in TRACES, "unknown historical job")
+    from release_013 import SUBMIT
+    require(type(ident) is int and (ident in TRACES or ident == SUBMIT), "unknown historical job")
     same(ENV, GITHUB_REPOSITORY=REPO, GITHUB_REPOSITORY_ID=str(RID),
          GITHUB_EVENT_NAME="workflow_run", GITHUB_RUN_ATTEMPT="1", GITHUB_REF="refs/heads/main",
          GITHUB_WORKFLOW_REF=REPO + "/" + FLOW + "@refs/heads/main")
-    require(ENV["GITHUB_JOB"] in ("prepare", "claim", "witness", "submit")
+    require(ENV["GITHUB_JOB"] in ("prepare", "claim", "submit")
             and ENV["GH_TOKEN"], "historical log reader scope")
     # No redirect handler, cookies, credential forwarding, retries or CLI output.
     with closing(HTTPSConnection("api.github.com", timeout=10)) as api:
@@ -111,7 +112,9 @@ def _download(ident):
             return trace(raw)
 
 
-def verified_traces():
+def verified_traces(*, frozen_013=False):
+    from release_013 import SUBMIT, TRACE
+    traces = {SUBMIT: TRACE} if frozen_013 else TRACES
     # Dedicated Linux publisher process. Bound both downloads together,
     # including DNS and slow responses. Never expose URL, headers or log data.
     # socket.create_connection catches OSError (including TimeoutError)
@@ -128,7 +131,7 @@ def verified_traces():
         deadline = time.monotonic() + 45
         signal.alarm(45)
         result = {}
-        for job, expected in TRACES.items():
+        for job, expected in traces.items():
             result[job] = _download(job)
             require(result[job] == expected, "trace mismatch")
         require(time.monotonic() < deadline, "historical deadline")
@@ -151,13 +154,17 @@ def failure(binding, op, jobs):
 
 
 def draft(get, prior):
+    check_draft(get, prior, "v0.1.0", DRAFT, SOURCE, REVISION)
+
+
+def check_draft(get, prior, tag, ident, source, expected_revision):
     from vectors_release import compare, listed, revision, same
-    row = get(f"releases/{DRAFT}")
-    same(row, id=DRAFT, tag_name="v0.1.0", name=prior.title, target_commitish=SOURCE,
+    row = get(f"releases/{ident}")
+    same(row, id=ident, tag_name=tag, name=prior.title, target_commitish=source,
          draft=True, prerelease=False, published_at=None, body=prior.notes.read_text(), assets=[])
-    require(revision(row) == REVISION and get(f"releases/{DRAFT}/assets") == [],
+    require(revision(row) == expected_revision and get(f"releases/{ident}/assets") == [],
             "frozen draft changed")
-    current = listed(prior, DRAFT)
+    current = listed(prior, ident)
     require(current is not None, "missing frozen draft")
     compare(current, row)
-    compare(get(f"releases/{DRAFT}"), row)
+    compare(get(f"releases/{ident}"), row)

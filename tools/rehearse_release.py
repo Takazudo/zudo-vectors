@@ -103,6 +103,9 @@ def rehearse(version=None):
     if target and target.previous == "0.1.1":
         from preclaim_review import local_decision
         local_decision(spec.manifests()[-2], target.version, target.manifest["base"])
+    if target and target.previous == "0.1.3":
+        from release_013 import local_decision
+        local_decision(spec.manifests()[-2], target.version, target.manifest["base"])
     if version:
         spec.core(version)
         require(not target, 'already prepared')
@@ -150,6 +153,9 @@ def prepare(version, consumed=None):
     base = spec.git('rev-parse', 'origin/main')
     if latest and latest.version == '0.1.1':
         from preclaim_review import local_decision
+        local_decision(latest, version, base)
+    if latest and latest.version == '0.1.3':
+        from release_013 import local_decision
         local_decision(latest, version, base)
     notes = Path('notes') / (version + '.md')
     require(spec.git('show', '-s', '--format=%P', 'HEAD') == base
